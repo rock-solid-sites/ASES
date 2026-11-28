@@ -366,3 +366,7 @@ Semantic pass across the complete 214-turn compact conversation (269,840 stored 
 ### R74 — ExoMonad and historical research register
 
 Full semantic pass of the surviving compact ExoMonad conversation: 111 turns, 185,260 stored characters; all 36 operator turns and decision-bearing assistant passages reviewed, repetitive material abbreviated. Title-level reconstruction of the reported 22-topic register (14 earlier + 8 added/expanded); original individual metadata and Library artifacts not independently recovered. Existing subjects and owners retained. No new subject, implementation, donor audit or archive mutation. Full semantic coverage: **108/256 (62 compact + 46 legacy)**; 148 remaining; 87 subjects. Next: Peritus own-terms research, followed by adjacent computation/independent research modules.
+
+### R75 — Peritus own-terms research
+
+Completed semantic pass of the surviving 53-turn compact source (193,969 stored characters), including operator corrections, decision-bearing technical sections and final ZIP reassessment; repetitive implementation examples abbreviated. HIR-020 audit boundary confirmed, no new donor/source execution, no new subject. Historical reported findings are not independently reverified current source. Full semantic coverage: **109/256 (63/210 compact; 46/46 legacy)**; 147 remaining, 87 subjects. Next adjacent computation and independent research modules.
