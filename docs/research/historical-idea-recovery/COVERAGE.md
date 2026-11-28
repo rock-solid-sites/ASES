@@ -374,3 +374,7 @@ Completed semantic pass of the surviving 53-turn compact source (193,969 stored 
 ### R76–R77 — EDASES Optimizations and Rust Compilation Costs
 
 Two additional compact conversations semantically reviewed: 35 turns/79,105 stored characters and 21 turns/102,475 stored characters. Last 11,080-character Rust response is an exact suffix duplicate of preceding design; count source rows, not independent evidence. Operator corrections and original RSF-001 design recovered, repetitive examples abbreviated. Reconciled ASES-25 and independent RUST-LOWER-BOUND status/portfolio record; no new subject or implementation. **111/256 full semantic (65/210 compact; 46/46 legacy)**; 145 remaining, 87 subjects. No archive mutation.
+
+### R78–R80 — Linux Remote Control Setup; Control Codex From Phone; Codex-Web study1
+
+Three additional compact semantic passes, previously selective only: 19 turns/23,514 stored chars; 24 turns/33,092; 5 turns/24,400. User goals, architecture decisions and audit evidence/acceptance passages reviewed; repetitive command drafts abbreviated. Historical audit had no new local observations; actual remote compatibility/deployment unverified. Current workspace reconciliation and checkpoint confirm existing owner, superseded VPS topology. **114/256 full semantic (68/210 compact; 46/46 legacy)**; 142 remaining, 87 subjects. No new deployment, issue, implementation or archive mutation.
