@@ -20,10 +20,12 @@ The owner experiments give executable witnesses for local handover, content cont
 - [Checking a history across repeated handovers](Repeated-handover-histories.md) gives a complete decision procedure for an ordered succession with known local orders, and a lower bound on the number of observations needed to explain some failures.
 - [When can ordering between Work Unit effects be removed?](Removing-order-between-work-unit-effects.md) checks local swap sufficiency across reachable prefixes and the failure of pair tests against a shared cap.
 - [When can split authorities publish a handover separately?](When-split-authorities-can-publish-separately.md) derives exactly which observation surfaces must switch together under a one-replacement contract.
+- [How many history witnesses must an online verifier keep?](How-many-history-witnesses-must-a-verifier-keep.md) gives the cut trade-off between trusted evidence and retained legal explanations.
 - [When must Work Unit handover order be fixed?](When-handover-order-must-be-fixed.md) separates ordinary history checking from a witnessed, prefix-preserving cut and gives a late-decision counterexample.
 - [Which gates must fence a handover?](Which-gates-must-fence.md) gives a certificate for barriers on partially completed writes, a selection complexity bound, and controls for cached approvals.
 - [Changing the set of resource owners at handover](Changing-the-set-of-resource-owners.md) extends the arbitrary-member proof to joins and removals, including delayed activation at an owner that never opened.
 - [Aborting a handover without reviving obsolete votes](Abortable-handover-and-catch-up.md) proves abort and direct catch-up first for fixed membership, then for a changing voter set, including a counterexample to simply conjoining the two prior invariants.
+- [When can separate leases authorize the same effect?](Finding-a-common-lease-window.md) derives exact joint commit windows and distinguishes real overlap from a safe common timestamp.
 - [When can a lease replace a Work Unit admission fence?](When-a-lease-can-replace-a-fence.md) derives tight clock-evidence thresholds and distinguishes expiry of admission from custody and charge release.
 - [Which resource owners must a recovered selector fence?](Fencing-after-membership-rollback.md) proves an observation limit under rollback and gives an admission-closure alternative to exact membership recovery.
 - [When is an earlier gate snapshot safe to resume?](Recovering-a-gate-with-votes-in-flight.md) derives an exact recovery threshold for one genuine gate rollback with old summaries and escaped votes still deliverable.
@@ -51,8 +53,11 @@ The owner experiments give executable witnesses for local handover, content cont
 
 ### Nested Work Units and managerial authority
 
+- [Can separate policy owners verify grounded authority through a shared interface?](Composing-authority-through-module-summaries.md) proves exact least-closure composition from local summaries.
+- [When can authorization proofs be combined if they spend a right?](Combining-proofs-that-spend-authority.md) distinguishes reusable grant derivation from disjoint consumption at one coherent cut.
 - [When does delegated authority remain grounded after withdrawal?](Grounding-delegated-authority.md) gives a circular-support counterexample, an exact local recomputation proof and a structural alternative using prior incarnations.
 
+- [How much can role scopes compress independently withdrawable authority?](Role-compression-under-selective-withdrawal.md) gives exact role requirements for one withdrawal and for repeated selective withdrawal.
 - [When can Work Unit containment express managerial authority?](Authority-without-containment.md) characterizes single-subtree scope policies, bounds the cost of using multiple subtrees, and checks a direct policy with independent cross-cutting vetoes.
 - [Which withdrawals must still work after a Work Unit moves?](Reparenting-and-surviving-withdrawals.md) distinguishes point-in-time scope from retained withdrawal power and derives the greatest safe policy under partial visibility.
 - [When can sealed Work Units change parents independently?](Concurrent-moves-of-sealed-Work-Units.md) gives an exact compressed check for every mixture of parent edits and a constructive safe serial schedule when the target containment tree is valid.
