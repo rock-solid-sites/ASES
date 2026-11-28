@@ -38,6 +38,8 @@ The owner experiments give executable witnesses for local handover, content cont
 - [What evidence can restore current owner selection?](Recoverable-owner-selection.md) derives a protected selection construction and the conditions under which an eventless reservation could instead be cancelled.
 - [What can native recovery restore from surviving history?](Restoring-history-without-restoring-authority.md) uses the actual owner write order to separate monotone historical evidence from selected pending obligations and current authority.
 - [Native owner selection rollback](Native-owner-selection-rollback-result.md) exercises three genuine F3 selection cuts and demonstrates F4 historical success with unresolved owner settlement.
+- [What must a rejection witness say about concurrent repair?](Verifying-the-effects-attributed-to-a-rejection.md) proves that matching state and reply traces can hide different settlement authority.
+- [Can a rejected retry settle an older effect?](Can-a-rejected-retry-settle-an-old-effect.md) identifies a source-level owner mutation conditional on old evidence even when the sink rejects the new submission.
 - [What does the native owner actually acknowledge?](Native-acceptance-and-recovery-boundaries.md) maps the protected-witness question onto the pinned native source and identifies where exact retry, F3 currentness and W5/W6 diverge.
 
 - [A local owner witness for activation, replacement and replay](Local-owner-admission-and-replay.md) exercises W5/W6-shaped local histories at process-loss cuts on either side of the actual append commit.
@@ -79,6 +81,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [What changes when three usage reports may overlap?](Reconciling-three-or-more-usage-sources.md) proves the exact aggregate interval and a record-level hardness boundary for three sources.
 - [How much usage can partly overlapping reports establish?](Reconciling-partly-overlapping-usage-evidence.md) derives exact union bounds for two qualified sources and a counterexample for indivisible charges.
 - [What capacity must a Work Unit hold for unresolved external attempts?](Budgeting-for-unresolved-external-attempts.md) derives exact and conservative exposure bounds from enforceable downstream outcome constraints.
+- [Which resource reservations can be honored after a domain loss?](Backing-resource-promises-after-domain-loss.md) gives exact resilient matching conditions for slot loss and correlated outages.
 - [Can early resource bindings leave room for every promised future?](Binding-early-reservations-for-several-futures.md) derives the common binding condition and a hardness boundary with two future alternatives.
 - [When must a reservation name its physical backing?](When-reservations-need-specific-resource-backing.md) gives separate matching criteria for joint feasibility and arbitrary local materialization.
 - [When do authorized resource conversions conserve capacity?](Conservation-under-authorized-resource-conversion.md) gives an exact dual certificate for a positive conserved measure or a productive mixture of rules.
@@ -91,6 +94,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [Which observations must be revalidated at commitment?](Minimum-revalidation-at-commit.md) derives sufficient commit-time observations from possible interference, with decision-table checks for the local owner and an adaptive-read lower bound.
 - [Which state reductions preserve a Work Unit progress proof?](Removing-state-while-preserving-progress.md) verifies infinite path lifting and a spurious stall under a forward-only reduction.
 - [When does a shared scheduler preserve each owner’s progress promise?](Composing-owner-progress-under-shared-scheduling.md) verifies how to carry global fairness to local obligations and gives two starvation witnesses.
+- [When can a Work Unit promise bounded recovery?](When-recovery-can-promise-a-bound.md) distinguishes finite-trace bounds from qualitative fairness and gives a ranking certificate.
 - [When does a recovery implementation have to make progress?](When-recovery-must-make-progress.md) gives an exact finite-state progress test under declared fairness and checks when the promise would be vacuous.
 - [When does a safe recovery choice preserve future progress?](Recovery-as-repeated-decisions.md) gives an exact repeated-decision criterion and a counterexample to reusing one-shot safety.
 - [How much recovery evidence is needed when several outcomes are legal?](Recovery-with-several-legal-outcomes.md) extends exact-answer coloring to alternative outcomes and states when pairwise checks remain complete.
