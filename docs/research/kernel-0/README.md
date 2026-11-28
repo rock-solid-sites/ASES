@@ -29,6 +29,7 @@ The owner experiments give executable witnesses for local handover, content cont
 ### Accepted contents, retries and observations
 
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
+- [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
 - [What evidence can restore current owner selection?](Recoverable-owner-selection.md) derives a protected selection construction and the conditions under which an eventless reservation could instead be cancelled.
 - [What can native recovery restore from surviving history?](Restoring-history-without-restoring-authority.md) uses the actual owner write order to separate monotone historical evidence from selected pending obligations and current authority.
 - [Native owner selection rollback](Native-owner-selection-rollback-result.md) exercises three genuine F3 selection cuts and demonstrates F4 historical success with unresolved owner settlement.
@@ -68,6 +69,8 @@ The owner experiments give executable witnesses for local handover, content cont
 - [What changes when three usage reports may overlap?](Reconciling-three-or-more-usage-sources.md) proves the exact aggregate interval and a record-level hardness boundary for three sources.
 - [How much usage can partly overlapping reports establish?](Reconciling-partly-overlapping-usage-evidence.md) derives exact union bounds for two qualified sources and a counterexample for indivisible charges.
 - [What capacity must a Work Unit hold for unresolved external attempts?](Budgeting-for-unresolved-external-attempts.md) derives exact and conservative exposure bounds from enforceable downstream outcome constraints.
+- [Can early resource bindings leave room for every promised future?](Binding-early-reservations-for-several-futures.md) derives the common binding condition and a hardness boundary with two future alternatives.
+- [When must a reservation name its physical backing?](When-reservations-need-specific-resource-backing.md) gives separate matching criteria for joint feasibility and arbitrary local materialization.
 - [When do authorized resource conversions conserve capacity?](Conservation-under-authorized-resource-conversion.md) gives an exact dual certificate for a positive conserved measure or a productive mixture of rules.
 - [When can a transferred Work Unit allowance be reclaimed?](Transferring-and-reclaiming-resource-allowances.md) gives a conservation proof, a lost-acknowledgment limit and a rollback obligation for dynamic rights transfer.
 - [Which capacity promises can disconnected Work Units honor together?](Disconnected-resource-allowances.md) derives an exact check for fixed independent allowances under shared linear budgets and identifies a limit on definitive global denials.
