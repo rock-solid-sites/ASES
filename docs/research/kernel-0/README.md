@@ -53,6 +53,7 @@ The owner experiments give executable witnesses for local handover, content cont
 
 ### Nested Work Units and managerial authority
 
+- [Can separate policy owners verify grounded authority through a shared interface?](Composing-authority-through-module-summaries.md) proves exact least-closure composition from local summaries.
 - [When can authorization proofs be combined if they spend a right?](Combining-proofs-that-spend-authority.md) distinguishes reusable grant derivation from disjoint consumption at one coherent cut.
 - [When does delegated authority remain grounded after withdrawal?](Grounding-delegated-authority.md) gives a circular-support counterexample, an exact local recomputation proof and a structural alternative using prior incarnations.
 
