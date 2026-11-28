@@ -81,6 +81,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [What changes when three usage reports may overlap?](Reconciling-three-or-more-usage-sources.md) proves the exact aggregate interval and a record-level hardness boundary for three sources.
 - [How much usage can partly overlapping reports establish?](Reconciling-partly-overlapping-usage-evidence.md) derives exact union bounds for two qualified sources and a counterexample for indivisible charges.
 - [What capacity must a Work Unit hold for unresolved external attempts?](Budgeting-for-unresolved-external-attempts.md) derives exact and conservative exposure bounds from enforceable downstream outcome constraints.
+- [Which resource reservations can be honored after a domain loss?](Backing-resource-promises-after-domain-loss.md) gives exact resilient matching conditions for slot loss and correlated outages.
 - [Can early resource bindings leave room for every promised future?](Binding-early-reservations-for-several-futures.md) derives the common binding condition and a hardness boundary with two future alternatives.
 - [When must a reservation name its physical backing?](When-reservations-need-specific-resource-backing.md) gives separate matching criteria for joint feasibility and arbitrary local materialization.
 - [When do authorized resource conversions conserve capacity?](Conservation-under-authorized-resource-conversion.md) gives an exact dual certificate for a positive conserved measure or a productive mixture of rules.
