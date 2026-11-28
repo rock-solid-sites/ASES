@@ -46,4 +46,4 @@ In the pinned native evidence, the outer reply can still know an F4 historical o
 
 ## Mechanized obligations
 
-The [Lean proof](proofs/ClosedEpochOutcomes.lean) verifies the negative-side indistinguishability result, the uniform quotient, and terminal stability for an atomic disposition relation. Run `lean docs/research/kernel-0/proofs/ClosedEpochOutcomes.lean` on Lean 4.19.0. It checked without unavailable proof obligations. The proof does not attest finality or atomicity of the physical effect.
+The [Lean proof](proofs/ClosedEpochOutcomes.lean) verifies the negative-side indistinguishability result, the uniform quotient, and terminal stability for an atomic disposition relation. Run `lean docs/research/kernel-0/proofs/ClosedEpochOutcomes.lean` on Lean 4.19.0. All three lemmas checked with standard Lean axioms. The proof does not attest finality or atomicity of the physical effect.
