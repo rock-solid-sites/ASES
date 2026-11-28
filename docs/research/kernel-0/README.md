@@ -20,6 +20,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [Checking a history across repeated handovers](Repeated-handover-histories.md) gives a complete decision procedure for an ordered succession with known local orders, and a lower bound on the number of observations needed to explain some failures.
 - [When can ordering between Work Unit effects be removed?](Removing-order-between-work-unit-effects.md) checks local swap sufficiency across reachable prefixes and the failure of pair tests against a shared cap.
 - [When can split authorities publish a handover separately?](When-split-authorities-can-publish-separately.md) derives exactly which observation surfaces must switch together under a one-replacement contract.
+- [How many history witnesses must an online verifier keep?](How-many-history-witnesses-must-a-verifier-keep.md) gives the cut trade-off between trusted evidence and retained legal explanations.
 - [When must Work Unit handover order be fixed?](When-handover-order-must-be-fixed.md) separates ordinary history checking from a witnessed, prefix-preserving cut and gives a late-decision counterexample.
 - [Which gates must fence a handover?](Which-gates-must-fence.md) gives a certificate for barriers on partially completed writes, a selection complexity bound, and controls for cached approvals.
 - [Changing the set of resource owners at handover](Changing-the-set-of-resource-owners.md) extends the arbitrary-member proof to joins and removals, including delayed activation at an owner that never opened.
