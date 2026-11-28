@@ -53,6 +53,7 @@ The owner experiments give executable witnesses for local handover, content cont
 
 ### Nested Work Units and managerial authority
 
+- [When can authorization proofs be combined if they spend a right?](Combining-proofs-that-spend-authority.md) distinguishes reusable grant derivation from disjoint consumption at one coherent cut.
 - [When does delegated authority remain grounded after withdrawal?](Grounding-delegated-authority.md) gives a circular-support counterexample, an exact local recomputation proof and a structural alternative using prior incarnations.
 
 - [When can Work Unit containment express managerial authority?](Authority-without-containment.md) characterizes single-subtree scope policies, bounds the cost of using multiple subtrees, and checks a direct policy with independent cross-cutting vetoes.
