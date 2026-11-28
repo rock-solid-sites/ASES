@@ -54,7 +54,48 @@ theorem all_remainders_iff_singleton_roles {Role Target : Type}
       obtain ⟨role, active, covers, only⟩ := singleton target
       exact ⟨role, ⟨active, fun other held => (only other held).symm ▸ required⟩, covers⟩
 
+def Avoids {Role Target : Type} (scope : Role → Target → Prop)
+    (removed : Target → Prop) (role : Role) : Prop :=
+  ∀ target, removed target → ¬ scope role target
+
+theorem withdrawals_iff_joint_separation {Role Target : Type}
+    (enabled : Role → Prop) (scope : Role → Target → Prop) (removed : Target → Prop) :
+    (∃ kept, Subset kept enabled ∧
+      ∀ target, Allows kept scope target ↔ ¬ removed target) ↔
+    (∀ target, ¬ removed target →
+      ∃ role, enabled role ∧ scope role target ∧ Avoids scope removed role) := by
+  constructor
+  · rintro ⟨kept, subset, agrees⟩ target remains
+    obtain ⟨role, active, covers⟩ := (agrees target).mpr remains
+    exact ⟨role, subset role active, covers, fun excluded removedHere hasScope =>
+      ((agrees excluded).mp ⟨role, active, hasScope⟩) removedHere⟩
+  · intro separates
+    refine ⟨fun role => enabled role ∧ Avoids scope removed role,
+      fun _ active => active.1, ?_⟩
+    intro target
+    constructor
+    · rintro ⟨role, ⟨_, avoids⟩, covers⟩ removeTarget
+      exact avoids target removeTarget covers
+    · intro remains
+      obtain ⟨role, active, covers, avoids⟩ := separates target remains
+      exact ⟨role, ⟨active, avoids⟩, covers⟩
+
+theorem filtering_two_cuts_keeps_exactly_their_union
+    {Role Target : Type} (scope : Role → Target → Prop)
+    (first second : Target → Prop) (role : Role) :
+    (Avoids scope first role ∧ Avoids scope second role) ↔
+      Avoids scope (fun target => first target ∨ second target) role := by
+  constructor
+  · rintro ⟨left, right⟩ target (inLeft | inRight)
+    · exact left target inLeft
+    · exact right target inRight
+  · intro both
+    exact ⟨fun target dropped => both target (Or.inl dropped),
+      fun target dropped => both target (Or.inr dropped)⟩
+
 #print axioms one_target_withdrawal_iff_separation
 #print axioms all_remainders_iff_singleton_roles
+#print axioms withdrawals_iff_joint_separation
+#print axioms filtering_two_cuts_keeps_exactly_their_union
 
 end Kernel0.SelectiveRoleWithdrawals
