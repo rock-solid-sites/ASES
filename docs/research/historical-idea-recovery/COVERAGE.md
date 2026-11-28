@@ -370,3 +370,7 @@ Full semantic pass of the surviving compact ExoMonad conversation: 111 turns, 18
 ### R75 — Peritus own-terms research
 
 Completed semantic pass of the surviving 53-turn compact source (193,969 stored characters), including operator corrections, decision-bearing technical sections and final ZIP reassessment; repetitive implementation examples abbreviated. HIR-020 audit boundary confirmed, no new donor/source execution, no new subject. Historical reported findings are not independently reverified current source. Full semantic coverage: **109/256 (63/210 compact; 46/46 legacy)**; 147 remaining, 87 subjects. Next adjacent computation and independent research modules.
+
+### R76–R77 — EDASES Optimizations and Rust Compilation Costs
+
+Two additional compact conversations semantically reviewed: 35 turns/79,105 stored characters and 21 turns/102,475 stored characters. Last 11,080-character Rust response is an exact suffix duplicate of preceding design; count source rows, not independent evidence. Operator corrections and original RSF-001 design recovered, repetitive examples abbreviated. Reconciled ASES-25 and independent RUST-LOWER-BOUND status/portfolio record; no new subject or implementation. **111/256 full semantic (65/210 compact; 46/46 legacy)**; 145 remaining, 87 subjects. No archive mutation.
