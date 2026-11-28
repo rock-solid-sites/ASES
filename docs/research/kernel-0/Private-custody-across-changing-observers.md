@@ -36,7 +36,7 @@ An authorized recovery audience can have a different observation matrix. For its
 
 For one secret bit x and one uniform bit z, suppose the first accessible view is z and a later view is x XOR z. Each alone is uniform independently of x. Together they determine x by XOR. Replacing z in the second copy with a fresh independent mask preserves both marginal properties and makes the joint view uniform on all four pairs, regardless of x. The [Lean proof](proofs/CustodyAcrossObservations.lean) checks the unique mask preimages and the reconstruction equation.
 
-More generally, independent sharing coins per epoch give a block-diagonal B for an observer's pooled views. If the required indistinguishability holds for each block relative to the common L, it holds for their stack. Reusing masking relations, exposing refresh intermediates, or preserving readable old snapshots can change the live observation matrix. Counting only the current holders can then miss a failure even if each current placement has a valid static secrecy proof. Including a copied old message merely because it has an old epoch is necessary if it remains readable by that observer.
+More generally, independent sharing coins per epoch give a block-diagonal B for an observer's pooled views. If the required indistinguishability holds for each block relative to the common L, it holds for their stack. Reusing masking relations, exposing refresh intermediates, or preserving readable old snapshots can change the live observation matrix. Counting only the current holders can then miss a failure even if each current placement has a valid static secrecy proof. A readable retained message belongs in the combined view even after its epoch has retired.
 
 ## Scope of any revocation promise
 
