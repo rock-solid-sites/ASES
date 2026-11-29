@@ -6,7 +6,7 @@ document_type: Research Charter
 status: Experimental
 authority: Derived
 canonical_repository: ases
-last_updated: 2026-11-28
+last_updated: 2026-11-29
 ---
 
 # Formal Computation, Reuse and Avoidance
@@ -33,6 +33,7 @@ This research branch extends the earlier Universal Caching & Computation Reuse s
 - [ARCHIVE-DISCOVERY.md](ARCHIVE-DISCOVERY.md): step 2 semantic discovery criteria, source-backed calibration and candidate corpus reconnaissance plan.
 - [ARCHIVE-FINDINGS.md](ARCHIVE-FINDINGS.md#final-baseline-discovery-synthesis--2026-11-28): dedicated baseline discovery delivered 2026-11-28; 135 dated taxonomy IDs accounted for, 64 findings organized in seven provisional study areas, with explicit source-scope limitations. Restricted receipts and handoff in WNASES-32.
 - [GRAPH-ASSISTED-REVIEW.md](GRAPH-ASSISTED-REVIEW.md): draft controlled comparison and evaluation rubric for source-only, graph-only and graph-assisted chat/review agents.
+- [FRONTIER-RESEARCH-INTERFACE.md](FRONTIER-RESEARCH-INTERFACE.md): operator-requested draft operational interface for offloading routine computation and proof work, with existing controller reuse, proof/claim boundary and pre-run qualification plan. Design only; no trial authorized. Separate public Lean plugin research is deferred to ASES-30.
 - Add topic-specific research documents and runnable experiments here when substantive work warrants them. Keep existing owner artifacts in place; link pinned originals rather than copy or move them. No empty placeholder directories or parallel test lab.
 - Human research direction: Projektor ASES-25; topic graph node `ases-concept-formal-computation-reuse-avoidance`. Execution/reconciliation: WNASES-32. Public technical findings belong on main; private archive source locators remain in authorized records.
 - Related: [comparative implementation research](../Comparative%20Implementation%20Research%20and%20Upstream%20Contribution%20Proposal%202026-11-25.md), [state-model applicability](../../methodology/State-Model%20Applicability%20and%20Reuse%20Method.md), [testing and assurance source map](../Testing%20and%20Assurance%20Source%20Map.md). Independent Rust Safety Foundations remains independently owned.
