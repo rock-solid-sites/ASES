@@ -23,5 +23,6 @@ Research into eliminating computation, authoritative information and physical as
 - [Which bounded transition checks can be removed?](Specializing-the-transition-law.md) replaces generic invariant evaluation with exact operation-local residual conditions and an inductive invariant.
 - [What information must the bounded Kernel-0 holder retain?](Retained-information-in-the-bounded-model.md) derives exact reachable state counts and tight 14-, 13- and 11-bit representation bounds for the complete current view.
 - [How much state can a reply-only interface forget?](Reply-only-information.md) derives the exact future-observation quotient for a strictly narrower interface and identifies when future grantability keeps work values live.
+- [When can withdrawal avoid rewriting descendant state?](Withdrawal-without-descendant-writes.md) gives the exact lazy attenuation criterion and the history cost of granting a parent its old mask back.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
