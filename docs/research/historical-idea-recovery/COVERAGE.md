@@ -485,3 +485,6 @@ Coverage-accounting correction: R15 and R83 credited the same completed compact 
 
 ### R166–R168 — 2026-11-29
 Three further unique compact conversations (647 stored turns, 1,184,951 characters): ATProto reader and independent experimental build, Internet Freedom Architecture 1–2. Semantic recovery covers operator decisions and substantive reported results, not reconstruction of superseded infrastructure or repetition of embedded prompts. Coverage **201/256 (155 compact + 46 legacy)**; 89 subjects; 55 searchable remain. Added a distinct bounded retrieval ablation testbed (historically proposed, not run). Existing research retains the cross-forge graph and upstream-awareness lessons.
+
+### R169–R171 — 2026-11-29
+Three compact identities (scheduler monitoring, resource-console planning, independent creative bot), 189 stored turns / 447,942 characters. Reviewed decision-bearing exchanges and substantive reports; repeated periodic observations, pasted code and superseded drafts abbreviated. **204/256 unique (158 compact +46 legacy)**, 89 subjects, 52 searchable remain. Existing scheduling, resource console and independent project scopes retain the findings; no new proposal promoted.
