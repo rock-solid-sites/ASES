@@ -28,5 +28,6 @@ Research into eliminating computation, authoritative information and physical as
 - [When do overlapping local orders guarantee one coherent history?](Ordering-overlapping-supports.md) gives an exact support criterion and lifts it from static event types to repeated occurrences.
 - [What can replace a retired-lane record?](Irreversible-issuance.md) derives the exact spent-set bound at the grant interface and the reduction under fixed issuance order.
 - [Can replacement leave the rights mask where it is?](Replacement-without-moving-rights.md) derives a position-owned mask representation that eliminates mask movement and dependent updates at replacement.
+- [How many observations must remain trustworthy at the effect?](Fault-tolerant-authority-observation.md) derives exact faulty-observation separation and distinguishes safety from fault-tolerant success.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
