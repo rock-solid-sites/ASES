@@ -11,7 +11,7 @@ depends_on:
 related_documents:
   - docs/research/formal-computation-reuse-avoidance/ARCHIVE-DISCOVERY.md
   - future-research-topics/topics-scratchpad.md
-last_updated: 2026-11-27
+last_updated: 2026-11-29
 ---
 
 # Historical idea recovery and knowledge organization
@@ -21,6 +21,10 @@ last_updated: 2026-11-27
 ## Objective
 
 Starting with ASES conversations and extending to other relevant sources, recover substantive proposed projects, research topics, technical mechanisms, experiments, utilities, product extensions, independent ideas and unfinished investigations discussed in prior conversations but not yet implemented, investigated or meaningfully resolved. Produce a deduplicated, navigable register of actual outstanding ideas, retaining their motivation, evolution, provenance, current status and possible owner. The unit of analysis is the idea, not the conversation.
+
+## Operator refinement — 2026-11-29
+
+The recovery objective is reusable knowledge: preserve the reasoning that led to a decision, substantive learning and conclusions, their applicability and material limitations. Historical artifact custody and Git lineage are not objectives in themselves. Do not expend time recovering obsolete branches, original intermediate artifacts or exact commit ancestry merely for preservation; use surviving conclusions and current owner records when sufficient. Check artifacts only where they could materially change a research conclusion, present status or next action. Retain a lightweight source locator and distinguish reported observations from independently checked results; missing raw artifacts alone are not grounds to repeat settled research. This refines the evidence-recovery steps below without changing access, privacy, scope or implementation authority.
 
 ## Existing work and boundaries
 
