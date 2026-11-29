@@ -25,5 +25,6 @@ Research into eliminating computation, authoritative information and physical as
 - [How much state can a reply-only interface forget?](Reply-only-information.md) derives the exact future-observation quotient for a strictly narrower interface and identifies when future grantability keeps work values live.
 - [When can withdrawal avoid rewriting descendant state?](Withdrawal-without-descendant-writes.md) gives the exact lazy attenuation criterion and the history cost of granting a parent its old mask back.
 - [How much framing does a protected offer need?](Self-delimiting-offers.md) specializes delay-insensitive coding to the bounded catalog and separates structural completeness from malformed-stream rejection.
+- [When do overlapping local orders guarantee one coherent history?](Ordering-overlapping-supports.md) gives an exact support criterion and lifts it from static event types to repeated occurrences.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
