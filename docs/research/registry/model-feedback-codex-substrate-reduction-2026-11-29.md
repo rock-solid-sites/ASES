@@ -48,3 +48,17 @@ Delegation would have been inefficient while deciding what counts as an event, t
 ## Relation to current tooling
 
 The later [Researcher Harness](https://github.com/rock-solid-sites/ASES/blob/e90b426e01ab8cf523eed234c1279d79429875c4/tools/researcher-harness/README.md) is the existing home for bounded command receipts and manual proof handoffs. Its pinned verification records 19 mock-wrapper assertions and leaves actual tool integration and statement-preserving verification unqualified. The real Lean checks above were direct shell calls in the substrate run. They supply candidate replay fixtures and evidence of the setup gap. Neither history measures the productivity or quality of cheaper-worker offload. [Harness verification](https://github.com/rock-solid-sites/ASES/blob/e90b426e01ab8cf523eed234c1279d79429875c4/tools/researcher-harness/VERIFICATION.md)
+
+## Follow-up: researcher console priorities
+
+Operator supplied a second response from the original session on 2026-11-29 (2026-11-30 local). This is retrospective design feedback after exposure to the Researcher Harness, not a blinded assessment, new run or measured performance comparison. The original session recommends a console centered on the active question, pinned evidence and verified checkpoint. In priority order:
+
+1. Scoped evidence retrieval: exact revision, relevant passages/proof, applicability, counterexamples and unresolved boundaries; full source on demand. Example: distinguish clockless event-level publication from actual physical destination completion at 12d010ea, including stale-branch evidence.
+2. Direct proof checking and counterexample search: exact declaration, definitions, imports, allowed axioms and Lean 4.19.0; reject valid but altered statement; return replayable witness, exhaustive bounded result or unknown.
+3. Verified checkpoint/recovery: serialized check/publish/public readback and concise active resume pointer; revision-checked tracker section mutation conflicts rather than overwrites concurrent changes.
+4. Separate experiment preparation and execution: specify whole-pair positive control, delayed-destination countercase, exact observation and positive/negative/inconclusive outcomes; execution admission remains separate and bound to candidate revision and envelope.
+5. Asynchronous handoff for stable batches: immediately return handle, later checked proof-only patch or remaining goals; changes to premises return for research judgment. Tiny repairs or changing observation contracts may not justify delegation; independent criticism has distinct assurance value.
+
+The agent prioritizes deterministic automation ahead of worker delegation and asks for actual workspace capability qualification and distinct tool, wait, review and model usage measurements where exposed. Proposed comparison is frontier effort per accepted finding with scope and assurance matched; no savings, effort-level or performance claim follows from the feedback. The 19 mock-adapter assertions in the current harness do not establish real-tool or statement-preserving integration.
+
+This is a coordinator summary of the operator-supplied response, not an independently retrieved transcript. Preserve the distinction between the original same-run observations above and this post-exposure design recommendation.
