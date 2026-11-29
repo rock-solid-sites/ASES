@@ -134,3 +134,25 @@ Hold research question, source cutoff, admissible assumptions, independence, mod
 ## 8. Current disposition
 
 Draft, not ready to dispatch. Design has not been independently reviewed or exercised. Unknowns: exact cloud-to-controller route and caller auth, authoritative current quota and worker profiles, isolated checker/version and statement comparator for 4.19, appropriate durable request/receipt access boundary, actual host headroom and aggregate budget. Resolve these in existing controller/proof qualification work before selecting any build. If a thin adapter is needed, compile a bounded implementation packet only after the interface and deployment prerequisites are settled. No new global ontology, persistent service, model invocation, experiment, provider charge or public plugin is implied.
+
+
+## 9. Implementation effort tiers (2026-11-29)
+
+Operator asks to maximize existing tools first. Distinguish demonstrated components from actual availability in the intended frontier session.
+
+| Tier | Capability | Change and qualification |
+| --- | --- | --- |
+| 0 — existing tools/procedure | Pinned local Lean/Std proof verification and tactics, Z3/cvc5, local deterministic scripts, bounded enumeration | Prior research used these; inventory exact versions in next session. Keep computation local where possible, use existing proofs and reference commands. No new integration. |
+| 0 | Repository/knowledge retrieval | Use exact Git reads, existing research index and local experimental Knowledge Index CLI; CodeGraph existing owner-authenticated public issue/Actions/B2 route when CI allowance and access permit. No assumption Codex cloud can author issues as required; no private material in public issues. |
+| 0 | External workers with manual controller | Existing OpenCode/Codex CLI and reviewer workflow; prepare frozen proof or harness obligations through Git/Work Notes, authorized controller executes and returns durable receipt. Prior reviewer success is not proof-worker qualification. No unattended launch from arbitrary note. |
+| 0 | Research-session preparation | Supply a curated baseline, known proof source and reusable check commands, explicit operation budget and stop rules. Separate deterministic output and inference. |
+| 1 — small changes | Standard invocation recipes | Short existing-tool shell/CLI recipes for pinned Lean targets, bounded solvers, capture of diagnostics, resource limits and stable evidence references. Reuse rather than wrap every native command. |
+| 1 | Worker handoff convention | One small source-pinned request/receipt convention in existing Git/Work Notes, initially supervised by the existing controller. Compact accepted result vs remaining obligation. No service or new ledger; no automatic execution authority. |
+| 1 | Existing-tool configuration | Install pinned Lean/solvers on an isolated approved worker if absent; VPS inventory 2026-11-28 does not list Lean or SMT solvers. Optional upstream LSP tool for proof authors, not prerequisite. |
+| 1 conditional | Direct researcher-to-controller communication | Try already authorized Git/Work Notes or existing tunnel/CLI path, harmless request/result round trip first. If actual client auth and controller already suffice, thin adapter only. If headless credential, launch authority or supervision missing, this moves to tier 2. |
+| 2 — substantial | Fully unattended dispatch and recovery | Finish existing ASES-13/WNPJNOTE-9 controller integration, authenticated scope, reservation, idempotency, actual termination/isolation, uncertain receipts and expiry. Not a second queue/ledger. |
+| 2 | Independent statement-preserving verification at scale | Qualify exact challenge comparison, axiom/dependency policy, executable code isolation and receipt integrity. Existing Lake/newer toolchain or upstream checker before custom development. Manual constrained checking can begin in tier 0/1; don't claim it provides a general secure service. |
+| 2 | Multi-host capacity and scheduling | Modal/Codespaces/CI route qualification, aggregate metering, permissions, resource reservation, cancellation and custody. Defer until needed. |
+| 2 deferred | Public Lean plugin, new hosted service | ASES-30; upstream-first, separate distribution/security/hosting decision. |
+
+Minimum next-run configuration: curated source context and existing local deterministic tools; a bounded proof/harness handoff to an existing supervised worker if verified. A no-inference round trip through the actual frontier environment is the first integration discriminator. Do not block use of tier 0 on finishing general-purpose dispatch, but don't describe a manually mediated run as unattended offloading. For a truly unattended high-cost run, either qualify a narrow existing transport/authorized controller and result path, or restrict the run to available local tools and explicitly report no autonomous delegation. Current tier estimates describe engineering scope, not measured durations or costs. No new invocation, installation, experiment or tool build authorized by this classification.
