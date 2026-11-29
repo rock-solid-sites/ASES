@@ -85,3 +85,7 @@ Verify source access and existing owner records, confirm the destination, then b
 The complete disposition ledger and private locators remain in WNASES-35. These outputs do not authorize implementation.
 
 - [Recovered research questions and evidence boundaries](RESEARCH-QUESTIONS.md): classification custody, distinct benchmark assets, Jev evidence recovery and Peritus continuation.
+
+## Project-facing consolidation refinement — 2026-11-29
+
+Recover projects and intended practical deliverables as first-class results alongside research questions. Retain independent product, tooling, creative, commercial and research-programme identities even when a related mechanism appears in ASES research. For each project preserve purpose, intended users/outcome, maturity, actual owner and source home where known, and a concrete possible next deliverable or owner decision. Do not require an empirical study to justify retaining a project idea, equate a repository with a shipped product, or infer abandonment from a missing tracker entry. Use a separate restricted project-facing projection of the existing subject register; do not duplicate projects, assign ownership or create work without operator direction.
