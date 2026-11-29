@@ -38,5 +38,6 @@ Research into eliminating computation, authoritative information and physical as
 - [Can state encoding itself rule out a torn publication?](State-encoding-without-an-atomic-write.md) proves the exact one-install code property, endpoint timing and the multi-install read obstruction.
 - [When can the authoritative holder use only irreversible storage?](Irreversible-versus-reusable-storage.md) characterizes finite write-once state and shows why arbitrary bounded-law flip histories require a reusable distinction.
 - [How much trusted information binds outsourced content?](Binding-content-outside-the-holder.md) identifies what an untrusted proof cannot replace and when protected structure shrinks the required trusted labels.
+- [When can conflicting lanes act without shared evidence?](When-conflicts-need-shared-evidence.md) derives an exact no-coordination obstruction without requiring success under contention.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
