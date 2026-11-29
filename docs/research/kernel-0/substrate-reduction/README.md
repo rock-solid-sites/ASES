@@ -17,6 +17,8 @@ last_updated: 2026-11-29
 
 Research into eliminating computation, authoritative information and physical assumptions below the provisional Kernel-0 semantics. The current Evidence Packet and Engine Vision govern adequacy. The pinned direct RTL and protected ingress results are bounded realization evidence. [Engine Architecture and Experiment History](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) records the supersession of the August Versus/Rust architecture.
 
+[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the current synthesis and the physical verification frontier.
+
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.

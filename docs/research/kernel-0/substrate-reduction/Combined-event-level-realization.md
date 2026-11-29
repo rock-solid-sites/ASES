@@ -1,0 +1,56 @@
+---
+title: What remains in the combined bounded realization?
+version: 0.1.0
+program: EDASES
+layer: Research
+document_type: Research Synthesis
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - docs/research/kernel-0/Kernel-0-Evidence-Packet.md
+  - docs/research/kernel-0/substrate-reduction/Event-driven-boundary.md
+  - docs/research/kernel-0/substrate-reduction/Retained-information-in-the-bounded-model.md
+  - docs/research/kernel-0/substrate-reduction/Specializing-the-transition-law.md
+  - docs/research/kernel-0/substrate-reduction/Replacement-without-moving-rights.md
+  - docs/research/kernel-0/substrate-reduction/Selective-reset-evidence.md
+last_updated: 2026-11-29
+---
+
+# What remains in the combined bounded realization?
+
+The bounded law can be realized in an event model by fixed protected offer lanes, one retained current view per interaction domain, fixed data paths for its transition law, and a protected local boundary that publishes an established whole result. That construction needs neither a global clock nor a processor. The strongest reduction is conditional on what can physically be presented, observed and retired. A circuit still needs a proof of how its retention, completion and effect paths supply those conditions.
+
+## Reference and comparison envelope
+
+The [Evidence Packet](../Kernel-0-Evidence-Packet.md) and [Execution Engine Vision](../../../architecture/Execution%20Engine%20Vision.md) define the current requirements. The [August Versus/Rust disposition](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) excludes that architecture from the active baseline. The source law is the September [abstract semantics](https://github.com/rock-solid-sites/ASES/blob/00086d1722a22b481daa834b1e2b0f1a2d3e2b9e/docs/research/kernel-0/Kernel-0-Abstract-Semantics.md), reconciled against [stronger profiles](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/research/kernel-0/Kernel-0-Re-Minimization.md), the [3-profile direct RTL](https://github.com/rock-solid-sites/ASES/blob/c03bf1c470e54f51c299cb3347c547eeeae0e5ce/docs/research/kernel-0/Kernel-0-Direct-RTL-Result.md) and its [fixed protected ingress](https://github.com/rock-solid-sites/ASES/blob/ac9d128e984dddecbbf08c810a9cfc53e9754ac9/docs/research/kernel-0/Kernel-0-Ingress-Reduction.md). [R129](../../historical-idea-recovery/RESEARCH-QUESTIONS.md#r128r129--structural-research-interface-and-substrate-falsification) and the formal computation archive's [AD-019, AD-039 and AD-053](../../formal-computation-reuse-avoidance/ARCHIVE-FINDINGS.md) qualify structural removal, trust movement and transition occurrence. The ASES topic map and recovered subject register were used to locate the applicable results, with no assumption that their navigation entries are specifications.
+
+The comparison below preserves each authentic **submitted catalog event**, its commit or deny outcome, its whole reference effect and its complete current image at the protected observation boundary. Executor loss is within the stated scope. Loss of the holder, physical isolation and analog reliability require additional evidence. Operations may be offered without being submitted or resolved. Contention can defer. Temporary unavailability during an in-place update is permitted where explicitly stated. This differs from exact pin waveforms, literal one-hot sample-edge responses, permanent reply polling and a total state read at every instant. Readouts and claims exposed during the research are part of the comparison only where the consumer is entitled to them.
+
+## Composing the construction
+
+1. **Offer and lifetime.** A fixed lane gives origin. The bounded alphabet can be carried by a self-delimiting monotone data phase. Exact rearm needs trusted preceding capture and clear, or a structural alternative that forbids late old rails. A complete offer only takes custody when the receiver actually binds it to a local commitment path. Arrival of a partial offer requires no global reservation. A clear acknowledgment must not release a source-owned data slot before the necessary contents have been copied or otherwise captured. [Offer encoding](Self-delimiting-offers.md) · [Repeated phases](Repeated-offers-without-a-clock.md)
+2. **Current decision.** Local exclusive use of the affected support, or another sufficient currentness condition, fixes the relevant predecessor. From protected initialization, full generic invariant checks can leave the runtime path. Replace them with the residual grant vacancy check, coupled pair condition and configured denial of exclusive delegation. Current access and exact reply decisions still have to control the effect. Fixed monotone terms can implement a finite transition function with no runtime search. Selective reset must exclude any surviving old branch that could cause a wrong candidate, and an actual result at one endpoint does not prove completion at another. [Specialization](Specializing-the-transition-law.md) · [Fixed evaluation](Monotone-fixed-evaluation.md) · [Selective reset](Selective-reset-evidence.md)
+3. **Retained information and whole effect.** Encode the current image so that the required consumer observations are preserved. Left rights may stay attached to the position while a protected selection changes which lane can exercise them. Retirement still survives the switch. A delegated child can derive its rights from the exact original parent gate when that incarnation can only lose rights. After physical installation, expose only legal endpoints through exclusion plus completion or through an equivalently protected selector. A parity code alone suffices for the work pair under the single-install read envelope, with temporary unavailable observations and no claim for arbitrary overlapping installs. [State bounds](Retained-information-in-the-bounded-model.md) · [Position selection](Replacement-without-moving-rights.md) · [Anchored withdrawal](Withdrawal-without-descendant-writes.md) · [Publication alternatives](Publication-without-pausing-readers.md) · [Pair parity](State-encoding-without-an-atomic-write.md#tight-result-for-the-bounded-work-pair)
+4. **Order where required.** Serial local exclusion is a sufficient realization for one interaction domain. Composition beyond it can exploit static support separation or the chordality and triangle-coverage criterion after establishing local agreement, common occurrence identity and relevant causal edges. Independent positive contributions can also merge when the effects and attributed guard decisions have the required algebra. Individually commuting flips do not justify coalescing assignments from one snapshot. [Local orders](Ordering-overlapping-supports.md) · [Merging effects](When-physical-effects-can-merge.md)
+
+The projection from the event realization erases capture and installation steps until publication. At each published boundary the predecessor is the previous selected current view on the support, the proposal is the captured whole envelope, and the observable successor and reply are the pinned reference outcome. The exact local law and state projection preserve the induction. The reverse non-vacuity argument is constructive. Any finite list of sequential submissions can be staged as complete single offers in order, allowing each local capture and installation to finish. This gives a witnessing run of the abstract realization, where those needed physical events actually occur. It gives neither inevitability nor a deadline. Simultaneous-waveform correspondence is a separate claim.
+
+## What the protected boundary still owes
+
+| Necessary distinction in the specified profile | Witness or limit |
+| --- | --- |
+| An actual submitted offer versus mathematical availability | The same quiescent wiring can admit an available action that never occurs. Two consecutive identical flips need distinguishable occurrences, because one or two change the final result. |
+| Trustworthy current authority and origin | In the same selected state, old and new lanes can send the same payload, although the old must deny and the new must commit. If their whole admission observations are confusable, both outcomes cannot be guaranteed. |
+| Retained state through executor loss | Independently retired lane subsets are distinguishable by one future grant with all lanes inactive. Work content and complete state produce distinguishable current observations. The full-image bounds are 14, 13 and 11 binary bits under the stated observation and retention envelope. |
+| A causal whole-effect boundary | Torn requests and valid-looking torn publications can violate the effect while preserving an invariant. Affected attempts must consult the actual protected current view, and every path capable of exposing or using an intermediate result is part of this claim. |
+| Valid initialization and protected retention | Proof that a legal state stays legal cannot establish the origin of the first image, survive an unconstrained reset or restore an obsolete holder. |
+| Observability of required completion | Idle, denial and a committed stutter can leave exactly the same current image. A later observer promised to distinguish all three needs at least three durable-enough result alternatives across the combined interface. This is why two binary output bits suffice in the RTL. An occurrence-only result signal can avoid holding these alternatives after the observation window if lost replies are permitted. |
+
+The conclusion concerns which distinctions must be supplied under a declared contract. Runtime predicates, phase state, fixed wiring and storage can implement them differently. Lower state cardinality does not by itself lower area. Removing a periodic clock or runtime classifier does not eliminate trust in a protected origin, retention or correct physical event propagation. No universal physical minimum follows from recoding.
+
+## Decision left to physical verification
+
+The critical unresolved assumption is that a concrete protected local cell can deliver both an authenticated event and an observable whole effect with the claimed phase and failure behavior without using a global sampling edge. The narrow witness is an independently delayed protected input, a two-field pair that changes both fields, and one sink that can read or act. Include a fast detector branch and a withheld sink branch. Correct result recognition at the first branch must never enable a partial or wrong sink effect. On reuse, hold a stale internal branch after external clear and verify that the next complete symbol cannot enable it. Cover withdrawal before capture, executor loss after capture with an independent active lane, a resolved denial, and a whole positive transition with continued service. A valid old or new whole reading is allowed at the chosen protected cuts; no contender fairness or power-loss claim is needed.
+
+The existing fixed-ingress RTL proof does not exercise this boundary. The proposed comparison is blocked for execution pending exact admission. Circuit construction, timing qualification and real physical evidence must be distinguished from the event model, even if the latter is mechanically verified.
