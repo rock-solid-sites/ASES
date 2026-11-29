@@ -35,13 +35,16 @@ The owner experiments give executable witnesses for local handover, content cont
 
 - [When can a fence also prove that an old approval never issued?](When-a-fence-attests-that-authority-never-issued.md) distinguishes future closure from enough durable evidence of no past approval.
 - [Can safe terminal votes still leave an attempt unsettled?](When-acceptance-and-cancellation-votes-can-stall.md) gives exact safe threshold and competing-vote stall conditions.
+- [Where must native Work Unit replacement bind the execution?](Where-native-replacement-must-bind-the-execution.md) locates the missing authenticated ingress distinction and gives a reference for both W5/W6 orders.
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
+- [What would make native eventless retirement safe and useful?](Qualifying-native-eventless-retirement.md) narrows the source proof obligations for closure, key retention and terminal eligibility.
 - [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
 - [What can recovery repair without learning an external outcome?](Recovering-an-external-effect-without-an-outcome.md) separates blind convergence of external state from exact historical outcome recovery.
 - [What evidence can restore current owner selection?](Recoverable-owner-selection.md) derives a protected selection construction and the conditions under which an eventless reservation could instead be cancelled.
 - [What can native recovery restore from surviving history?](Restoring-history-without-restoring-authority.md) uses the actual owner write order to separate monotone historical evidence from selected pending obligations and current authority.
 - [Native owner selection rollback](Native-owner-selection-rollback-result.md) exercises three genuine F3 selection cuts and demonstrates F4 historical success with unresolved owner settlement.
 - [What must a rejection witness say about concurrent repair?](Verifying-the-effects-attributed-to-a-rejection.md) proves that matching state and reply traces can hide different settlement authority.
+- [Can native history observation be separated from owner maintenance?](Separating-native-history-observation-from-maintenance.md) compares the live retry, snapshot and privileged detached repair against their actual availability and authority contracts.
 - [Can a rejected retry settle an older effect?](Can-a-rejected-retry-settle-an-old-effect.md) identifies a source-level owner mutation conditional on old evidence even when the sink rejects the new submission.
 - [What does the native owner actually acknowledge?](Native-acceptance-and-recovery-boundaries.md) maps the protected-witness question onto the pinned native source and identifies where exact retry, F3 currentness and W5/W6 diverge.
 
