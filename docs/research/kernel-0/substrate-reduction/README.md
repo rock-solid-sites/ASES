@@ -27,5 +27,6 @@ Research into eliminating computation, authoritative information and physical as
 - [How much framing does a protected offer need?](Self-delimiting-offers.md) specializes delay-insensitive coding to the bounded catalog and separates structural completeness from malformed-stream rejection.
 - [When do overlapping local orders guarantee one coherent history?](Ordering-overlapping-supports.md) gives an exact support criterion and lifts it from static event types to repeated occurrences.
 - [What can replace a retired-lane record?](Irreversible-issuance.md) derives the exact spent-set bound at the grant interface and the reduction under fixed issuance order.
+- [Can replacement leave the rights mask where it is?](Replacement-without-moving-rights.md) derives a position-owned mask representation that eliminates mask movement and dependent updates at replacement.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
