@@ -6,7 +6,7 @@ document_type: Research Finding
 status: Experimental
 authority: Derived
 canonical_repository: ases
-last_updated: 2026-11-27
+last_updated: 2026-11-29
 ---
 
 # First synthesis
@@ -46,3 +46,21 @@ Evidence-resolution order, not project priority: retain historical conclusions w
 ## Limits
 
 The first disposition pass covers 40 canonical keys from the screened material; it does not establish corpus saturation. See [coverage](COVERAGE.md) for the separate conversation-level metrics and exclusions. Restricted source details are not published. No new project, experimental run, policy decision or archive modification follows from this record.
+
+## Indexed-pass synthesis — 2026-11-29
+
+The source inventory is exhausted for this pass: 210 compact and 46 legacy indexed identities; 90 distinct registered subjects across ASES and other appropriate owners. The coverage record distinguishes repeated source identities and overlapping transcripts from new ideas. Nineteen metadata-only records and local coding transcripts remain outside the reviewed set. This is not proof of global corpus saturation, independent replication of historical tests, or implementation of the subjects.
+
+### Decision-oriented lessons
+
+- **Assurance is about discriminating failures, not counts.** A reported HMS CI pipeline could appear green despite failure when shell piping masked the exit status. A payment-sign mutation was not detected by symmetric zero-result inputs; an asymmetric fixture exposed it. These cases motivate independent oracles and checking the test instrument itself. A verified component, a meaningful test case and an independently reproduced finding remain separate things.
+- **Prioritize diagnosis by information gain.** State the target behavior and actual failing boundary, distinguish inaccessible observation from absent functionality, and use a known-good control. Avoid speculative root causes and repetitive checking when an operator can supply the missing fact. Distinguish source, build, deployment and live output.
+- **Preserve the approved objective under optimization.** Performance, accessibility and resource improvements are not permission to change approved design or functional requirements. The same distinction applies to computational reuse: measure marginal benefit against a valid uncomplicated baseline without quietly changing the task or answer quality.
+- **Cheap computation and expensive reasoning have different roles.** Retrieve and reduce evidence economically; use expensive reasoning for decisions and ambiguity. Compare alternative retrieval, caching, composition and negative-result reuse against a matched unoptimized baseline, separating implementation feasibility from measured benefit. A historical ATProto retrieval-ablation proposal was recovered; it is not a completed experiment.
+- **Separate authority and observation.** An observed scheduler record is not a delivered or executed run. A resource-console view does not own resources. Provider API/schema capability, actual account access, user-facing effect and verified output are distinct evidence boundaries. Preserve provenance and negative evidence without turning them into unwarranted conclusions.
+- **Generalize only the mechanism that transfers.** The existing HMS hospitality audit and site model demonstrate an independent client-specific evidence layer, reusable capability and integration contracts, and custom visual design. Existing owner research covers these two layers; do not create duplicate projects merely because separate historical documents or source records describe them.
+- **Retain knowledge rather than artifacts by default.** Preserve the decision, rationale, applicable conditions, evidence status and remaining uncertainty. Recover obsolete code, historical Git ancestry or intermediate artifacts only when they could change a present conclusion or action. Backup integrity alone does not establish complete or recoverable coverage.
+
+### Next stage
+
+The outstanding task is not another indexed-source sweep. Consolidate the 90-subject restricted register into thematic clusters, preserve useful learning and identify the residual questions worth retaining with their existing owners. Distinguish completed knowledge, unresolved research, independent product proposals and active work. A recovered proposal is not a commitment to implement it. Priorities and any experiment require separate operator approval.
