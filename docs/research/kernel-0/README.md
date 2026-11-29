@@ -35,6 +35,7 @@ The owner experiments give executable witnesses for local handover, content cont
 
 - [When can a fence also prove that an old approval never issued?](When-a-fence-attests-that-authority-never-issued.md) distinguishes future closure from enough durable evidence of no past approval.
 - [Can safe terminal votes still leave an attempt unsettled?](When-acceptance-and-cancellation-votes-can-stall.md) gives exact safe threshold and competing-vote stall conditions.
+- [Where must native Work Unit replacement bind the execution?](Where-native-replacement-must-bind-the-execution.md) locates the missing authenticated ingress distinction and gives a reference for both W5/W6 orders.
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
 - [What would make native eventless retirement safe and useful?](Qualifying-native-eventless-retirement.md) narrows the source proof obligations for closure, key retention and terminal eligibility.
 - [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
