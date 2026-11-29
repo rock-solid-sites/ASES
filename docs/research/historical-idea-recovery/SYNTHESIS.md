@@ -64,3 +64,41 @@ The source inventory is exhausted for this pass: 210 compact and 46 legacy index
 ### Next stage
 
 The outstanding task is not another indexed-source sweep. Consolidate the 90-subject restricted register into thematic clusters, preserve useful learning and identify the residual questions worth retaining with their existing owners. Distinguish completed knowledge, unresolved research, independent product proposals and active work. A recovered proposal is not a commitment to implement it. Priorities and any experiment require separate operator approval.
+
+## Thematic consolidation — C01–C03 (2026-11-29)
+
+The 90 recovered subjects have now been mapped exactly once to 12 thematic homes. The restricted Projektor consolidation page retains the full per-subject owner/status/evidence decision map. This is a navigation layer over existing research, not a new hierarchy or backlog. Primary next-action dispositions: 18 existing-owner scopes, 46 conditional residual research questions, seven retained decisions/results/references (no automatic restart), seven deliberate/conditional deferrals and 12 independent owner decisions. These are provisional triage classifications, **not research completion metrics or priorities**. Independent products, creative work and compiler safety research retain their own scope and owners.
+
+### Corrected present-state anchors
+
+- [Task-scoped information architecture decision](../../architecture/Task-Scoped%20Information%20Architecture%20Decision%202026-11-21.md) is accepted. Do not recreate mandatory startup/end documents, a persistent graph or an information resolver; actual behavioral conformance remains separate.
+- [Experiment-and-decision admission](../../methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission) was adopted on 2026-11-28 (ASES-28/WNASES-37); scoped remediation checks passed 68/68. It is not a universal hard gate, runtime enforcement or demonstrated net cost-effectiveness. Do not restart the historical pilot.
+- [OP-01 r1 results](../knowledge-index/OP-01-R1-RESULTS.md) recommend DISCARD for the tested index use pending owner adjudication. The 16 paired retrieval questions measured source support under coordinator scoring, not blind answer accuracy or vector retrieval; 42/42 native links wrong at the observed tree. Reuse that result before contemplating repair or another experiment.
+- [Current Kernel-0 research](../kernel-0/README.md#native-owner-boundary-continuation-2026-11-29) retains open native W5/W6 correspondence and separate F3 settlement/F4 progress conditions. Bounded proofs and historical RTL comparisons do not imply full native conformance.
+- [Formal computation research](../formal-computation-reuse-avoidance/ARCHIVE-FINDINGS.md#final-baseline-discovery-synthesis--2026-11-28) has its own complete baseline discovery, 64 findings in seven candidate study areas. Link to those findings rather than re-import them as 64 new subjects. Retain their original evidence limits, including CodeGraph negative controls and actual local-vs-end-to-end cost.
+
+### Consolidated comparison families
+
+The 46 conditional questions are organized into nine reusable design families (not nine commissioned experiments). Each question remains individually identifiable. Shared fixtures or measurements can avoid redundant setup; do not combine causal variables merely to compress the agenda.
+
+| Family | Conditional questions | Decision-changing discriminator |
+| --- | ---: | --- |
+| Native authority and integrity | 6 | Identify the missing reachable guarantee; separate formal closure, native correspondence, effect fencing, compositional correctness and semantic validity. |
+| Necessary work and claim validity | 4 | Competent baseline, unchanged claim dependencies, correct/stale/unsupported controls, false invalidation and replay cost. |
+| Retrieval and context representation | 2 | Equivalent workload, source budget and model; separate retrieval from representation; compare actual task outcome and cost. |
+| Engineering method and transfer | 9 | Same consequential task and independent oracle, isolate role/rule/framework effects, rework, operator effort, latency and cost. Chronology is not efficacy. |
+| Review and assurance | 7 | Vary test sensitivity, measured perturbation, review mode/timing, evidence completeness, verification notice and search-path framing separately. |
+| Decision, inference and resource economics | 7 | Eligible routes and independent outcome/feasibility checks; distinguish model, representation, effort, instrumentation and allocation, count actual total cost. |
+| Human decision and interaction | 4 | Real oversight/navigation task, comprehension, discoverability, agency, intervention and accessibility; no derived view confers authority. |
+| Specific donor questions | 3 | Investigate concrete missing mechanisms or an explicitly scoped own-terms continuation; no compulsory donor archaeology. |
+| Portability and interoperability | 4 | Exact operation, identity, receipt, authorization and intended caller; compare actual existing route rather than assume capabilities from transport. |
+
+These families relate to the existing AD study areas A–G through demand/necessity, information economy, scoped validity, incremental lifecycle, dependency/authority, discriminating assurance and lifetime cost. The [formal-computation synthesis](../formal-computation-reuse-avoidance/ARCHIVE-FINDINGS.md) owns the mechanism-level findings; the [testing source map](../Testing%20and%20Assurance%20Source%20Map.md), [evaluation framework](../frameworks/Evaluation%20Framework.md), [identifier-first research](../Identifier-First%20Tool%20Calling.md), resource-solver and reviewer-ledger owners retain their own evidence. Cross-reference instead of duplicating canonical records.
+
+### Proposed decision sequence
+
+1. Resolve current owner decisions before further studies: OP-01 disposition, existing native-boundary research, current assurance review and formal-computation programme organization. No new work is assigned by this synthesis.
+2. For any candidate comparison, state what decision could change, what already known evidence is sufficient, and what smallest discriminator would resolve a genuine residual. Apply adopted ASES admission procedure for new ASES experiments, not automatically to independent portfolio projects.
+3. Preserve deferred/reference-only and independent-owner subjects without active work. Confirm independent scope and owner intent before moving any proposal into execution.
+
+The next consolidation step is deeper current-owner reconciliation and selecting only decision-relevant residuals, not another archive sweep or blanket ranking. No historical artifact reconstruction, experiment, model launch, implementation, policy promotion or external disclosure is authorized.
