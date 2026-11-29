@@ -17,7 +17,7 @@ last_updated: 2026-11-29
 
 Research into eliminating computation, authoritative information and physical assumptions below the provisional Kernel-0 semantics. The current Evidence Packet and Engine Vision govern adequacy. The pinned direct RTL and protected ingress results are bounded realization evidence. [Engine Architecture and Experiment History](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) records the supersession of the August Versus/Rust architecture.
 
-[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the current synthesis and the physical verification frontier.
+[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the current synthesis and the physical verification frontier. The [proposed local-phase discriminator](Local-phase-discriminator.md) records the bounded comparison awaiting an admitted candidate.
 
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
@@ -40,5 +40,6 @@ Research into eliminating computation, authoritative information and physical as
 - [How much trusted information binds outsourced content?](Binding-content-outside-the-holder.md) identifies what an untrusted proof cannot replace and when protected structure shrinks the required trusted labels.
 - [When can conflicting lanes act without shared evidence?](When-conflicts-need-shared-evidence.md) derives an exact no-coordination obstruction without requiring success under contention.
 - [When can an earlier decision survive until the effect?](Stable-decisions-without-revalidation.md) gives the maximal region for exact reuse of a reply and relative operation, including permanently missing rights.
+- [Can fixed structure realize the entire finite transition law?](Fixed-transition-structure.md) gives an exact static-route construction and scopes scaling without general programmability.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
