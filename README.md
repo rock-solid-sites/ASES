@@ -63,6 +63,8 @@ Current research investigates questions including:
 ## Repository Organisation
 
 This repository contains research, methodology and implementation planning.
+
+- [Researcher Harness](tools/researcher-harness/README.md): experimental tooling connecting research context, native deterministic instruments and bounded worker handoffs; independently scoped tool subproject.
 Canonical documentation is organised by abstraction level rather than implementation status.
 
 New contributors should begin with:
