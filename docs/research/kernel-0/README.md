@@ -32,6 +32,7 @@ The owner experiments give executable witnesses for local handover, content cont
 
 ### Accepted contents, retries and observations
 
+- [Can safe terminal votes still leave an attempt unsettled?](When-acceptance-and-cancellation-votes-can-stall.md) gives exact safe threshold and competing-vote stall conditions.
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
 - [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
 - [What can recovery repair without learning an external outcome?](Recovering-an-external-effect-without-an-outcome.md) separates blind convergence of external state from exact historical outcome recovery.
