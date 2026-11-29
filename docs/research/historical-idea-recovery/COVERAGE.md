@@ -478,3 +478,7 @@ Five additional compact conversations semantically reviewed (129 stored turns, 5
 ### R161–R162 — 2026-11-29
 
 Two additional compact conversations semantically reviewed (128 stored turns, 283,691 characters): ephemeral environment constraints and controlled vendor-configuration debugging. Coverage: 196/256 searchable conversations (150 compact +46 legacy), 88 subjects. Historical model/VM offers and product-specific operational details were not revalidated. No live system changes, new experiment, or artifact reconstruction.
+
+### R163–R165 — 2026-11-29
+
+Coverage-accounting correction: R15 and R83 credited the same completed compact conversation (rows 9515–9519). Reconciled earlier completion comments against the complete 210-identity SQLite inventory: 149 unique compact plus 46 legacy at R162, i.e. **195/256**, not 196. No findings were lost. R163–R165 reviewed three additional compact product-development conversations, 334 stored turns / 562,689 characters. Corrected coverage **198/256 (152 compact +46 legacy)**, 88 subjects, 58 searchable compact remaining, 19 held. All operator decisions and decision-bearing result sections reviewed; repeated operational updates and long embedded prompts abbreviated. Historical tests not rerun; product-specific decisions stay with existing owners.
