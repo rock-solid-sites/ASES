@@ -7,12 +7,14 @@ document_type: Synthesis
 status: Historical
 authority: Derived
 canonical_repository: ases
-last_updated: 2026-11-24
+last_updated: 2026-11-29
 ---
 
 # Engine architecture and experiment history
 
 Use the [current Execution Engine Vision](../architecture/Execution%20Engine%20Vision.md) and [methodology-to-requirements mapping](../requirements/Methodology%20to%20Requirements%20Mapping%20Specification.md) for present architectural intent. This record explains the evolution and directs researchers to deeper evidence. **Neither a historical proposal nor an unmerged experiment confers current execution authority.** November observations below are read from source-pinned reports, not fresh independent reproductions.
+
+**Superseded architecture — operator clarification, 2026-11-29:** The August Versus/Rust v1 and v1.1 build architecture (including its final pre-launch specification updates) is superseded and is not the architecture being used. Its primitive definitions, object model, transition grammar, resource model, epochs and conformance gates must not be loaded as active design constraints or used as a baseline for current Kernel-0 continuation. Preserve individual historical findings and falsifiers only where their applicability is independently established. This does not retire later, separately scoped Rust experiments or the independent Rust safety research, and does not select a replacement implementation. Use the current realization-neutral requirements and later Kernel-0 evidence instead.
 
 ## How the architecture evolved
 
