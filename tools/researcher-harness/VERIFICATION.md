@@ -19,3 +19,12 @@ sha256sum present sha256sum (GNU coreutils) 9.7
 ```
 
 Tests cover Bash syntax, mock inventory, input hash and process result, explicit not-qualified semantic status, no overwrite, nonzero exit, wrong Lean version refusal, timeout classification, unknown operation, invalid timeout and missing file. Expected rejection diagnostics were emitted. The fixture files are unexecuted examples with known expected outcomes. Remote readback matched tested Git blobs; no independent model review or runtime security claim. Real CLI integration, proof statement/axiom checking, independent sandbox and actual direct dispatch remain unqualified. No model call, external compute spend or deployment performed.
+
+## Final mock-adapter extension
+
+The extended test suite exercises both SMT adapters against argument-checking mock executables. It preserves an `unsat` result and an `unknown` result without classifying either as verified scientific evidence.
+
+- Final test.sh blob `d1f1af124cbae0e8be647a98906061856062e44e`, SHA-256 `b0559e053164881410984fce0247b360c64a97674ec95987e044833ad080f42c`.
+- Actual local output: `19 mock-wrapper assertions passed; no real theorem proved`.
+- Final exact remote source: [2d2ab80b](https://github.com/rock-solid-sites/ASES/commit/2d2ab80b233dc6390e32ce5175bc395f4c0d8fd1); both the unchanged wrapper and extended tests match their locally tested blob identities.
+- Live Lean, Z3 and cvc5 integration is still not tested. No additional resource expenditure or model execution.
