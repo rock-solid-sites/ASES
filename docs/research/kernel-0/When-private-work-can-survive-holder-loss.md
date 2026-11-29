@@ -20,7 +20,7 @@ If the evidence that survives a permitted loss would also belong entirely to a f
 
 ## Exact condition for arbitrary fixed families
 
-Fix one immutable confidential value from a finite set with at least two possible contents under the same authorized public facts. Model a finite set of holders whose views may contain correlated randomized shares. The full inputs available to recovery, including any necessary keys or private authority coordinators, must be represented. Let R be the family of sets of holders required to reconstruct the value. Let P be the family of observer coalitions whose complete available views must have the same distribution for every content.
+Fix one immutable confidential value from a finite set with at least two possible contents under the same authorized public facts. Model a finite set of holders whose views may contain correlated randomized shares. The full inputs available to recovery, including any necessary keys or private authority coordinators, must be represented. Let R be the family of nonempty sets of holders required to reconstruct the value. Let P be the family of observer coalitions whose complete available views must have the same distribution for every content.
 
 Perfect secrecy and exact reconstruction, with unrestricted share size in this static model, are possible exactly when **no required recovery set is contained in a forbidden coalition**.
 
