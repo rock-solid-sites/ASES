@@ -6,7 +6,7 @@ document_type: Research Record
 status: Experimental
 authority: Derived
 canonical_repository: ases
-last_updated: 2026-11-28
+last_updated: 2026-11-29
 ---
 
 # Coverage
@@ -422,3 +422,7 @@ Seven compact conversations, 299 stored turns / 228,182 characters; user correct
 ### R117–R119 — Historical infrastructure and preservation
 
 Three compact conversations, 22 stored turns / 60,905 characters. R117 old runbook review (pinned source corroborates approved direction, execution not begun at that revision); R118 small-server necessity and explicit no purchase intent; R119 preservation audit and direct remote-transfer correction. Current bootstrap owner and preservation status read, no independent restore evidence or current host check inferred. **153/256 full semantic (107 compact +46 legacy)**; 88 distinct subjects, 103 remaining, 19 held metadata-only, zero local coding transcripts. No new subject, purchase, launch, backup or archive mutation. Restricted WNASES-35 R117–R119.
+
+### R120–R121 — Scoped projection repair and tooling lifecycle
+
+Two compact identities, 87 stored turns / 146,229 characters. R120 builder/reviewer continuation reconciled canonical versus helper reachability, introduced shared-helper regression versus pre-existing malformed-input edge, limited reviewer-family independence, and reported local integration with formatter-induced tree mismatch detected and corrected. Exact reported commit not retrieved remotely (commit and pinned source lookup both failed; no push was reported). R121 plugin consolidation reconciled provisional source authority, package/runtime/deployment distinction, missing editable source, historical access-path differences and compatibility testing. Current tooling lifecycle and retirement records read; historical incompatible-version negative-control PR independently retrieved and merged, not a live deployment test. Decision-bearing passages reviewed, repeated payloads and prompt/operational drafts abbreviated. **155/256 full semantic (109 compact +46 legacy)**; 88 distinct subjects, 101 remaining, 19 held metadata-only, zero local coding transcripts. No new subject, build, reviewer launch, deployment or archive mutation. Restricted evidence WNASES-35 R120–R121.
