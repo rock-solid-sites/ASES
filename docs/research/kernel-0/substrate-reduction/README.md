@@ -21,5 +21,6 @@ Research into eliminating computation, authoritative information and physical as
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.
 - [Which bounded transition checks can be removed?](Specializing-the-transition-law.md) replaces generic invariant evaluation with exact operation-local residual conditions and an inductive invariant.
+- [What information must the bounded Kernel-0 holder retain?](Retained-information-in-the-bounded-model.md) derives exact reachable state counts and tight 14-, 13- and 11-bit representation bounds for the complete current view.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
