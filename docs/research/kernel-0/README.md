@@ -32,6 +32,7 @@ The owner experiments give executable witnesses for local handover, content cont
 
 ### Accepted contents, retries and observations
 
+- [When can a fence also prove that an old approval never issued?](When-a-fence-attests-that-authority-never-issued.md) distinguishes future closure from enough durable evidence of no past approval.
 - [Can safe terminal votes still leave an attempt unsettled?](When-acceptance-and-cancellation-votes-can-stall.md) gives exact safe threshold and competing-vote stall conditions.
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
 - [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
