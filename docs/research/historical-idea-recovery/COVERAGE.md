@@ -491,3 +491,6 @@ Three compact identities (scheduler monitoring, resource-console planning, indep
 
 ### R172–R174 — 2026-11-29
 Three compact website/design conversations (306 turns / 791,419 characters). User decisions, design acceptance and consequential verification reports reviewed, repeated mockup/implementation detail abbreviated. **207/256 unique (161 compact +46 legacy)**, 89 subjects, 49 searchable remain. RSSDES-1–4 and RSSWEB already own the design system, schematic comprehension, logo and site acceptance; no new subject.
+
+### R175–R186 — 2026-11-29
+Twelve compact conversations (237 stored turns / 436,322 characters), spanning short link/browser checks, storage and access, independent game/community/client topics, and VPS troubleshooting/retirement. Substantive decisions, outcome reports and limitations recovered; private client details, obsolete prices and historical refs excluded. **219/256 unique (173 compact +46 legacy)**, 90 subjects, 37 searchable remain. Added separate personal file-access wrapper as a private independent candidate; no ASES implementation assignment. Card protocol already registered.
