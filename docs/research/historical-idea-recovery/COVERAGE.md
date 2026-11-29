@@ -458,3 +458,7 @@ Three compact identities, 174 stored turns / 374,576 characters. Decision-bearin
 ### R133–R137 — 2026-11-29
 
 Five additional compact conversations reviewed (440 stored turns, 582,640 characters); 171/256 searchable conversations semantically covered (125 compact + 46 legacy), 88 subjects. The round reconciles execution/refinement work and orchestration economics, three project-management customization conversations, and skill/connector lifecycle work. The review retained substantive decisions, reported findings, evidence boundaries and outstanding questions; repeated operational messages were abbreviated. No original artifacts reconstructed or experiments rerun. See restricted WNASES-35 for locators and reconciliation.
+
+### R138–R143 — 2026-11-29
+
+Six additional compact conversations semantically reviewed (426 stored turns, 631,385 characters): connector restoration, repository administration, remote execution, task-service availability, archive migration and authenticated browser/export boundaries. Coverage: 177/256 searchable conversations (131 compact + 46 legacy), 88 subjects. Superseded operational details were not reconstructed. Reported observations and specific transferable conclusions retained; no live tests or new implementation.
