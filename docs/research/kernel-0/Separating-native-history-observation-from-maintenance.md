@@ -1,6 +1,6 @@
 ---
 title: Can native history observation be separated from owner maintenance?
-version: 0.1.0
+version: 0.2.0
 program: ASES
 layer: Research
 document_type: Source Analysis
@@ -27,6 +27,14 @@ The existing privileged reconciliation command is a candidate maintenance route 
 | Privileged detached reconciliation | Pins a unique final event, the protected attachment and either the full witnessed cut or its exact predecessor. It may advance the witness to the retained final event and then confirm and settle. | It can publish a witness cut and select F3 changes. It first needs the exclusive writer guard. The reserved-event variant records a protected local observation before reusing the settlement path. |
 
 The GET path is not an equivalent replacement for a fresh historical receipt. The explicit operation named local observation is not read-only: when its stricter checks match a recorded reservation and a real final event, it can select `local`, publish and settle. These distinctions are visible directly in the dispatch and source, regardless of the spelling of the operations. [GET dispatch](https://github.com/rock-solid-sites/ASES/blob/0bd51a34700164a5eb77efe98158fa37d1a74e23/docs/research/phase-i-sol-integration/evidence/sources/receipt/research/phase-i-t18-sink-order-20261103/managed-revocation/managed_sink.py#L190-L207) · [Live retry and settlement](https://github.com/rock-solid-sites/ASES/blob/0bd51a34700164a5eb77efe98158fa37d1a74e23/docs/research/phase-ii-native-ownership/native_sink.py#L239-L262) · [Detached dispatch and confirmation](https://github.com/rock-solid-sites/ASES/blob/0bd51a34700164a5eb77efe98158fa37d1a74e23/docs/research/phase-ii-native-publication-reconcile/reconcile.py#L414-L566)
+
+## A fresh read still needs a scoped interface
+
+The imported F4 witness offers fresh cut checks and witness-changing operations through the same handler and protected endpoint. The native Unix adapter requires a private parent and restricts the socket to its owner. It preserves those handlers without assigning different permissions to individual routes. Giving a new observer direct access to that endpoint would therefore also grant the transport access needed for publication. The common root value and echoed nonce identify and bind the exchange within the trusted route. They do not establish a distinct read-only role.
+
+A narrowly authorized history operation can instead use a trusted mediator that exposes only the historical projection. The mediator must bind the exact journal evidence and make its own fresh check through the protected witness path. It should retain the existing boundary around witness publication and selected owner state. If it exports a receipt to a separate verifier, specify whether the verifier trusts the mediator directly or has independently verifiable evidence. Echoed fields from the existing socket exchange do not form a transferable attestation.
+
+The F4 witness also appends a protocol-log entry on each POST, including a fresh check. The local F4 sink records the exchange in its diagnostic log as well. A frame covering selected authority, journal, publication revision and custody can admit those diagnostics explicitly. A promise that covers all observable witness state would need a different treatment of the exposed protocol log. The existing managed status GET obtains neither this fresh witness evidence nor mutation authority by reading the local snapshot. [Witness dispatch and diagnostics](https://github.com/rock-solid-sites/ASES/blob/2358354c/docs/research/phase-i-sol-integration/evidence/sources/receipt/research/phase-i-t18-sink-order-20261103/published-cut/cut_sink.py#L35-L78) · [Sink exchange log](https://github.com/rock-solid-sites/ASES/blob/2358354c/docs/research/phase-i-sol-integration/evidence/sources/receipt/research/phase-i-t18-sink-order-20261103/published-cut/cut_sink.py#L101-L117) · [Private Unix transport](https://github.com/rock-solid-sites/ASES/blob/2358354c/docs/research/phase-ii-native-ownership/unix_transport.py#L48-L81)
 
 ## The availability discriminator
 
