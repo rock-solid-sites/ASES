@@ -30,5 +30,6 @@ Research into eliminating computation, authoritative information and physical as
 - [Can replacement leave the rights mask where it is?](Replacement-without-moving-rights.md) derives a position-owned mask representation that eliminates mask movement and dependent updates at replacement.
 - [How many observations must remain trustworthy at the effect?](Fault-tolerant-authority-observation.md) derives exact faulty-observation separation and distinguishes safety from fault-tolerant success.
 - [When can several resolved effects share one physical update?](When-physical-effects-can-merge.md) separates transition commutation from safe merging and gives an exact guard-stability requirement.
+- [What distinguishes consecutive clockless offers?](Repeated-offers-without-a-clock.md) derives causal hold and reset conditions, including a per-wire-ordered mixed-symbol failure and stopped-source controls.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
