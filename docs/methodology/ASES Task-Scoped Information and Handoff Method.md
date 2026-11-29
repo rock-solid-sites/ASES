@@ -1,6 +1,6 @@
 ---
 title: ASES Task-Scoped Information and Handoff Method
-version: 1.1.9
+version: 1.1.10
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -21,7 +21,7 @@ related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
   - research/agent-information-topology/greenfield-task-context/TASK-VIEW-CONTRACT.md
   - research/agent-information-topology/greenfield-task-context/comparison/RESULTS-2026-11-20.md
-last_updated: 2026-11-28
+last_updated: 2026-11-29
 ---
 
 # ASES Task-Scoped Information and Handoff Method
@@ -86,6 +86,8 @@ Checkpoint the current position in the existing work record: completed verified 
 For agent work, the existing Work Notes packet carries the source and final destination, disposable workspace, active owner or unclaimed status, material blocking dependencies, latest verified remote checkpoint and resume pointer when relevant. These are information obligations, not a prescribed YAML template or database schema. Git retains substantive code, documents, reasoning, evidence and meaningful historical states; Work Notes retains operational state and pointers; Projektor retains human-facing priorities, dependencies and adoption decisions. Do not duplicate canonical technical content in either tracker.
 
 **Cadence depends on execution environment.** Development agents working in interruption-prone execution environments (Codex, OpenCode and equivalent) commit and push substantive progress at short recoverable intervals (aim for five minutes or meaningful checkpoints as appropriate), before long or interruption-prone operations, and at handoff. Chat coordination instead updates the relevant authoritative sources each substantive turn; do not impose a five-minute commit cadence on Chat. Record launch state before dispatch when needed for recovery. Publish useful results, outcomes, evidence, decisions and reusable artifacts to the appropriate repository's `main` branch, classified experimental where applicable, without waiting for the experimental branch's lifetime to end. Independently verify the remote ref/commit or equivalent durable checkpoint and record the latest recoverable position. An unpushed local commit or reported push is not proof of recoverability. If remote publication is blocked, report the missing durability and preserve authorized evidence where possible; do not claim delivery.
+
+**Execution hosts are replaceable, not durable artifact destinations.** This includes the operator's desktop, VPSs, CI runners and cloud workers. Local scratch files and necessary native authentication/runtime caches are permitted for execution, but no retained implementation, configuration, test, research result, account binding, operational observation or evidence may have its sole durable copy on an execution host. Select an authorized destination before generating retained work; privacy determines the destination's access boundary, not whether work is recoverable. Store secret values in approved secret stores, non-secret code/configuration/evidence in the owning repository, and sensitive operational data in an approved durable private store. Do not publish authentication files, raw secrets or unreviewed logs. Verify persisted results by readback or equivalent remote evidence, and link them from the Work Notes checkpoint before reporting completion. Where a destination is unavailable, record the custody blocker and preserve existing material pending verified recovery rather than silently treating a local path as delivery. Do not delete source material before verified transfer. A successful CI status alone does not establish that the intended computation occurred: retain task-specific execution evidence (for example, the expected validator output, verified revision and exit result), including material negative controls and vacuous successes.
 
 ### Chat persistence and record granularity
 
