@@ -33,5 +33,6 @@ Research into eliminating computation, authoritative information and physical as
 - [What distinguishes consecutive clockless offers?](Repeated-offers-without-a-clock.md) derives causal hold and reset conditions, including a per-wire-ordered mixed-symbol failure and stopped-source controls.
 - [When can fixed logic evaluate an offer as its fields arrive?](Monotone-fixed-evaluation.md) gives a monotone finite compilation and a concrete internal reset counterexample.
 - [Which internal reset observations can be omitted?](Selective-reset-evidence.md) gives an exact hazard criterion for clearing only the stale internal signals that can enable a wrong result.
+- [Can state encoding itself rule out a torn publication?](State-encoding-without-an-atomic-write.md) proves the exact one-install code property, endpoint timing and the multi-install read obstruction.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
