@@ -1,0 +1,53 @@
+# Researcher Harness
+
+**Status:** experimental v0.1.0, local baseline only; not an unattended execution controller or a security boundary.
+
+A small ASES tool subproject connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
+
+The [operational interface research](../../docs/research/formal-computation-reuse-avoidance/FRONTIER-RESEARCH-INTERFACE.md) describes the design and unresolved questions. The implementation home is this subfolder, not a duplicate research repository. ASES-30 (future public Lean plugin) remains separate; reuse upstream Lean, solvers, proof tools, existing dispatch and knowledge sources.
+
+## Start here
+
+In an authorized Linux/GNU environment with Bash and coreutils, from the ASES checkout:
+
+```sh
+bash tools/researcher-harness/harness.sh inventory
+bash tools/researcher-harness/test.sh
+```
+
+The inventory probes versions on PATH; a present binary or successful version probe is not qualification. Use preinstalled tools and an offline/no-secret execution workspace. Elan shims may attempt installation if the selected toolchain is absent: use a verified installed toolchain path, not an unqualified shim.
+
+For a **trusted, standalone** Lean 4.19.0 source (Std imports available):
+
+```sh
+bash tools/researcher-harness/harness.sh run lean \
+  docs/research/kernel-0/substrate-reduction/proofs/BoundedState.lean \
+  /tmp/researcher-lean-check-01 60
+```
+
+For a trusted SMT-LIB input:
+
+```sh
+bash tools/researcher-harness/harness.sh run z3 \
+  tools/researcher-harness/fixtures/contradiction.smt2 /tmp/researcher-z3-01 30
+bash tools/researcher-harness/harness.sh run cvc5 \
+  tools/researcher-harness/fixtures/contradiction.smt2 /tmp/researcher-cvc5-01 30
+```
+
+The output directory must be new and its parent must exist. The wrapper snapshots the input, records version, stdout, stderr, hashes, timestamps and exit status; limits the command wall time (1–600s, then a 2s kill grace) and output file size. It never installs tools, starts model inference, calls a provider, modifies source, publishes output or automatically reruns. Missing prerequisites return failure; no success receipt is invented. Exit zero means **process-ok**, not a proved claim or even successful semantic parsing. Check exact declarations, dependencies, allowed axioms and intended statement; independently validate SAT witnesses, bounds, solver unknown and diagnostics. Do not use this tool to execute untrusted Lean or SMT code in a credential-bearing environment. Timeout and file limits are not memory, network, filesystem or process-tree confinement.
+
+The current wrapper is deliberately limited to a copied standalone input; project-local imports and exact dependency environments require their native project commands and a separate check. It does not claim statement comparison, proof isolation, kernel rechecking, or solver proof certification. Receipts hash the copied input and logs, not every dependency or binary. Promote retained sanitized results to their existing owner repository only after qualification; keep private data in approved stores.
+
+## Session preparation and handoff
+
+- [Environment and qualification](ENVIRONMENT.md): installation prerequisites, known controls, what is not tested.
+- [Researcher operation card](OPERATIONS.md): compact instructions, existing evidence retrieval and manual worker requests/results.
+- [Verification record](VERIFICATION.md): actual tested baseline and remaining blockers.
+
+Do not expose unqualified tools as available or have frontier agents spend inference repairing infrastructure. No new service or general queue in v0.1. Use direct deterministic tools first. Use an authorized existing controller for cheaper model work, with immutable request, restricted scope and independently qualified result. A request is not launch authority. Full automatic dispatch belongs to the existing controller work and is not implemented here.
+
+## Next bounded work
+
+Qualify the actual frontier session against real Lean/SMT tools; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+
+License: repository [LICENSE](../../LICENSE).
