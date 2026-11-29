@@ -1,0 +1,14 @@
+[00:00:00] Build started
+[00:00:02] git clone -q --branch=main https://github.com/rock-solid-sites/ASES.git /home/appveyor/projects/ases
+[00:03:06] git checkout -qf 1aa19e84cc62dbec893a299dde55cd22162f7b09
+[00:03:07] Running "test_script" scripts
+[00:03:07] python3 --version
+[00:03:07] Python 3.14.5
+[00:03:07] python3 -c "import sys; assert sys.version_info[:2] == (3, 12), sys.version; print('python-3.12-ok')"
+[00:03:07] Traceback (most recent call last):
+[00:03:07]   File "<string>", line 1, in <module>
+[00:03:07]     import sys; assert sys.version_info[:2] == (3, 12), sys.version; print('python-3.12-ok')
+[00:03:07]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[00:03:07] AssertionError: 3.14.5 (main, May 20 2026, 07:23:22) [GCC 14.3.0]
+[00:03:07] Command exited with code 1
+[00:03:07] Build failed

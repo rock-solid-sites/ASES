@@ -1,0 +1,23 @@
+[00:00:00] Build started
+[00:00:02] git clone -q --branch=main https://github.com/rock-solid-sites/ASES.git /home/appveyor/projects/ases
+[00:02:57] git checkout -qf 1aa19e84cc62dbec893a299dde55cd22162f7b09
+[00:02:58] Running "test_script" scripts
+[00:02:58] python3 --version
+[00:02:58] Python 3.14.5
+[00:02:58] bash -c 'set -euo pipefail; PY=""; for c in python3.12 python3.13 python3 python3.11; do if command -v "$c" >/dev/null 2>&1; then if "$c" -c "import sys; raise SystemExit(0 if sys.version_info[:2]==(3,12) else 1)" 2>/dev/null; then PY="$(command -v "$c")"; break; fi; fi; done; if [ -z "$PY" ]; then echo NO_PYTHON_3_12_FOUND; ls -1 /usr/bin/python3* /usr/local/bin/python3* 2>/dev/null || true; exit 1; fi; echo "PYTHON312=$PY"; "$PY" --version; echo "$PY" > /tmp/py312.path'
+[00:02:58] PYTHON312=/home/appveyor/.pyenv/shims/python3.12
+[00:02:58] Python 3.12.3
+[00:02:58] bash -c 'set -euo pipefail; PY="$(cat /tmp/py312.path)"; echo "== machine =="; uname -a; echo "== cpu =="; nproc; echo "== memory =="; free -h; echo "== revision =="; git rev-parse HEAD; echo "== validator =="; "$PY" data/compute-credits/validate.py'
+[00:02:58] == machine ==
+[00:02:58] Linux appveyor-vm 6.17.0-1013-azure #13~24.04.1-Ubuntu SMP Wed Apr 15 16:52:17 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+[00:02:58] == cpu ==
+[00:02:58] 2
+[00:02:58] == memory ==
+[00:02:58]                total        used        free      shared  buff/cache   available
+[00:02:58] Mem:           5.6Gi       695Mi       3.6Gi       3.9Mi       1.5Gi       4.9Gi
+[00:02:58] Swap:          2.0Gi          0B       2.0Gi
+[00:02:58] == revision ==
+[00:02:58] 1aa19e84cc62dbec893a299dde55cd22162f7b09
+[00:02:58] == validator ==
+[00:02:58] Registry valid
+[00:03:00] Build completed
