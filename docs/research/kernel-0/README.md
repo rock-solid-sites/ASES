@@ -40,6 +40,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [Which quorums can recover a selected owner cut?](Which-quorums-can-recover-owner-selection.md) gives exact certificate-retrieval thresholds and the direct-read boundary across membership changes.
 - [What would make native eventless retirement safe and useful?](Qualifying-native-eventless-retirement.md) narrows the source proof obligations for closure, key retention and terminal eligibility.
 - [Which same-domain operations does a pending native effect need to block?](Separating-pending-effects-from-candidate-disposition.md) identifies a new unaccepted candidate that the sealed owner can prepare but cannot dispose while an older effect remains pending.
+- [Which pending gate prevents native Work Unit progress?](Which-pending-gate-stops-native-progress.md) distinguishes scoped owner progress from the shared exact-cut publication prerequisite for new appends.
 - [Which cancellation outcomes can recovery infer from a closed epoch?](Recovering-cancellation-without-retaining-every-attempt.md) derives which eventless histories a terminal response must distinguish.
 - [What can recovery repair without learning an external outcome?](Recovering-an-external-effect-without-an-outcome.md) separates blind convergence of external state from exact historical outcome recovery.
 - [What evidence can restore current owner selection?](Recoverable-owner-selection.md) derives a protected selection construction and the conditions under which an eventless reservation could instead be cancelled.
