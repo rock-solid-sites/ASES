@@ -48,6 +48,7 @@ The owner experiments give executable witnesses for local handover, content cont
 - [Can native history observation be separated from owner maintenance?](Separating-native-history-observation-from-maintenance.md) compares the live retry, snapshot and privileged detached repair against their actual availability and authority contracts.
 - [Can detached maintenance settle a published effect below the journal tail?](Settling-published-effects-below-the-journal-tail.md) derives a control-suffix history that separates retained-effect settlement from repair of the final witness cut.
 - [What evidence makes a native owner's clear effect state trustworthy?](Joining-native-owner-and-effect-evidence.md) identifies the missing cross-check in a recovered native cut and gives necessary evidence in both directions.
+- [What can a surviving journal establish after the native witness is lost?](What-survives-loss-of-the-native-witness.md) derives a one-event uncertainty bound and distinguishes an authentic F4 receipt from proof of F3 selection.
 - [Can a rejected retry settle an older effect?](Can-a-rejected-retry-settle-an-old-effect.md) identifies a source-level owner mutation conditional on old evidence even when the sink rejects the new submission.
 - [What does the native owner actually acknowledge?](Native-acceptance-and-recovery-boundaries.md) maps the protected-witness question onto the pinned native source and identifies where exact retry, F3 currentness and W5/W6 diverge.
 
