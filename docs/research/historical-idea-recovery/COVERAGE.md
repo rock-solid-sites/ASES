@@ -494,3 +494,6 @@ Three compact website/design conversations (306 turns / 791,419 characters). Use
 
 ### R175–R186 — 2026-11-29
 Twelve compact conversations (237 stored turns / 436,322 characters), spanning short link/browser checks, storage and access, independent game/community/client topics, and VPS troubleshooting/retirement. Substantive decisions, outcome reports and limitations recovered; private client details, obsolete prices and historical refs excluded. **219/256 unique (173 compact +46 legacy)**, 90 subjects, 37 searchable remain. Added separate personal file-access wrapper as a private independent candidate; no ASES implementation assignment. Card protocol already registered.
+
+### R187–R190 — 2026-11-29
+Four compact infrastructure/recovery discussions (521 stored turns / 1,027,693 characters). Substantive decision and validation reports examined; superseded configuration, repeated diagnostics and sensitive access details excluded. **223/256 unique (177 compact +46 legacy)**, 90 subjects, 33 searchable remain. Existing recovery/backup, connector and diagnostic owners retain conclusions. No live host or connector verification.
