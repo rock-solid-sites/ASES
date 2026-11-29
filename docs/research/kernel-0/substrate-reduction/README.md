@@ -1,0 +1,22 @@
+---
+title: Kernel-0 foundational substrate reduction
+version: 0.1.0
+program: EDASES
+layer: Research
+document_type: Research Index
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - docs/research/kernel-0/Kernel-0-Evidence-Packet.md
+  - docs/research/historical-idea-recovery/RESEARCH-QUESTIONS.md
+last_updated: 2026-11-29
+---
+
+# Kernel-0 foundational substrate reduction
+
+Research into eliminating computation, authoritative information and physical assumptions below the provisional Kernel-0 semantics. The current Evidence Packet and Engine Vision govern adequacy. The pinned direct RTL and protected ingress results are bounded realization evidence. [Engine Architecture and Experiment History](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) records the supersession of the August Versus/Rust architecture.
+
+- [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
+
+WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.

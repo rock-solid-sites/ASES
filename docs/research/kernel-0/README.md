@@ -6,6 +6,10 @@ For current architectural intent and non-goals, see the [Execution Engine Vision
 
 The [September reasoning-session decision record](Kernel-0-Reasoning-Session-Decision-Record.md) explains the historical open-derivation protocol; it is not a current launch assignment. Preserve clean-room separation for new open derivations: do not include candidate designs, reviewer conclusions or historical implementation paths unless necessary to the requested task. Actual dispatch requires the current task-relevant skills and authorization, not September model/host assumptions.
 
+## Foundational substrate reduction
+
+[Substrate reduction findings and proofs](substrate-reduction/README.md) extend the bounded direct RTL and protected ingress evidence, beginning with the assumptions supplied by synchronous timing.
+
 ## Experimental findings
 
 The owner experiments give executable witnesses for local handover, content continuity and reply-level isolation. The distributed protocols give conditional proofs about gates, voters and holders. The containment studies identify family-wide counterexamples to inferring authority from structurally valid trees. None selects an engine implementation. The relevant result depends on what the consumer can observe and which restrictions must survive loss.
