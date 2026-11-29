@@ -45,4 +45,25 @@ check field "$tmp/timeout" $'status\ttimeout-or-killed'
 check reject 64 run other "$tmp/a.lean" "$tmp/invalid"
 check reject 64 run lean "$tmp/a.lean" "$tmp/invalid" 0
 check reject 66 run lean "$tmp/missing" "$tmp/invalid"
+# Confirm both solver adapters pass the intended arguments to trusted mock CLIs.
+cat > "$tmp/bin/z3" <<'MOCK'
+#!/bin/bash
+if [[ $1 == --version ]]; then echo 'Z3 mock'; exit 0; fi
+[[ $# == 2 && $1 == -smt2 && $2 == ./input.smt2 ]] || exit 42
+echo unsat
+MOCK
+cat > "$tmp/bin/cvc5" <<'MOCK'
+#!/bin/bash
+if [[ $1 == --version ]]; then echo 'cvc5 mock'; exit 0; fi
+[[ $# == 2 && $1 == --lang=smt2 && $2 == ./input.smt2 ]] || exit 42
+echo unknown
+MOCK
+chmod +x "$tmp/bin/z3" "$tmp/bin/cvc5"
+printf '(check-sat)\n' > "$tmp/input.smt2"
+run run z3 "$tmp/input.smt2" "$tmp/z3" > /dev/null
+check grep -Fxq unsat "$tmp/z3/stdout.log"
+check field "$tmp/z3" $'semantic_outcome\tnot-qualified'
+run run cvc5 "$tmp/input.smt2" "$tmp/cvc5" > /dev/null
+check grep -Fxq unknown "$tmp/cvc5/stdout.log"
+check field "$tmp/cvc5" $'semantic_outcome\tnot-qualified'
 printf '%s mock-wrapper assertions passed; no real theorem proved\n' "$pass"
