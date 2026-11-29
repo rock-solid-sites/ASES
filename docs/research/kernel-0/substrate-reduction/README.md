@@ -31,5 +31,6 @@ Research into eliminating computation, authoritative information and physical as
 - [How many observations must remain trustworthy at the effect?](Fault-tolerant-authority-observation.md) derives exact faulty-observation separation and distinguishes safety from fault-tolerant success.
 - [When can several resolved effects share one physical update?](When-physical-effects-can-merge.md) separates transition commutation from safe merging and gives an exact guard-stability requirement.
 - [What distinguishes consecutive clockless offers?](Repeated-offers-without-a-clock.md) derives causal hold and reset conditions, including a per-wire-ordered mixed-symbol failure and stopped-source controls.
+- [When can fixed logic evaluate an offer as its fields arrive?](Monotone-fixed-evaluation.md) gives a monotone finite compilation and a concrete internal reset counterexample.
 
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
