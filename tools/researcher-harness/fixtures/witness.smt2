@@ -1,0 +1,7 @@
+(set-option :produce-models true)
+(set-logic QF_LIA)
+(declare-const x Int)
+(assert (= x 7))
+(check-sat)
+(get-value (x))
+(exit)
