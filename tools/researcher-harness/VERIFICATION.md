@@ -1,3 +1,18 @@
+---
+title: Researcher Harness — Baseline Verification Record
+version: 0.1.0
+program: ASES
+layer: Research
+document_type: Research Record
+status: Experimental
+authority: Derived
+canonical_repository: ases
+related_documents:
+  - tools/researcher-harness/PROJECT.md
+  - tools/researcher-harness/ENVIRONMENT.md
+last_updated: 2026-11-30
+---
+
 # Initial verification — 2026-11-29
 
 Scope: local wrapper behavior, not proof validity or unattended delegation. Temporary Chat Linux container with Bash, GNU coreutils 9.7, Git 2.47.3 and Node 22.16.0. No real Lean/Lake/elan/Z3/cvc5 executables on PATH; GitHub DNS resolution failed, so no download or real tool run. Actual TierHive and frontier sessions not accessed.
