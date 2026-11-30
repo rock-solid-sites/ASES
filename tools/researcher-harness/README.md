@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.6.0
+version: 0.7.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -15,6 +15,7 @@ related_documents:
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/INSTRUMENTS.md
+  - tools/researcher-harness/RECOVERY.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
 last_updated: 2026-11-30
@@ -22,7 +23,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.6.0, reviewed preparation console, topic/relationship discovery and bounded public instrument requests; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.7.0, reviewed preparation console, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -74,6 +75,10 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 [Bounded public instrument requests](INSTRUMENTS.md) provides a connector-assisted Actions route for three exact qualified operations. Actual Chat dispatch and independent result verification passed; no local installation, secrets, inference or new service. It is not a general controller or arbitrary proof executor.
 
+## Checkpoint and recovery
+
+[Checkpoint and recovery](RECOVERY.md) uses existing Git evidence and Work Notes resume records. The read-only public instrument recovery adapter recovered an actual completed request with lost local handles and unavailable live log, without another instrument execution. General research checkpoint publication remains procedural, not an automated cross-system transaction.
+
 ## Session preparation and handoff
 
 - [Environment and qualification](ENVIRONMENT.md): installation prerequisites, known controls, what is not tested.
@@ -96,6 +101,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. Next qualify durable checkpoint and interrupted result collection/recovery, actual frontier caller access, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access, broader research checkpoint publication automation only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
 
 License: repository [LICENSE](../../LICENSE).
