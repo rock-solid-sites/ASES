@@ -33,7 +33,7 @@ jobs:
           gh api "$repo/issues/141" > "$d/issue.json"
           gh api "$repo/actions/runs?head_sha=13db5dcad675ca7ff768676e1a0209aa73f93dd6&per_page=100" > "$d/runs.json"
           gh api "$repo/actions/runs/46363158710/jobs?per_page=100" > "$d/jobs.json"
-          gh api "$repo/actions/jobs/141662696328/logs" > "$d/job.log"
+          gh api --allow-escape-sequences "$repo/actions/jobs/141662696328/logs" > "$d/job.log"
       - name: Recover existing request with lost handles and absent logs
         run: |
           node tools/researcher-harness/test_recovery.mjs "$PWD" "$RUNNER_TEMP/rsrh-existing"
