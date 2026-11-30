@@ -73,3 +73,9 @@ Current state:
 - **Actual intended researcher environment:** not qualified by a local Chat replay.
 
 Package and official binary download attempts did not supply the missing tools in Chat. GitHub repository access is not the issue. Use the existing authorized provisioned execution host or approved package transfer for remaining tests; do not assume available quota or silently change tool versions. The wrapper's inventory and receipts retain their original semantics.
+
+## Public Actions route — qualified 2026-11-30
+
+The operator selected standard public GitHub Actions runners for native instruments, not the temporary Chat container. [Successful run 46360467394](https://github.com/rock-solid-sites/ASES/actions/runs/46360467394) installed Lean 4.19.0, Z3 4.8.12 and cvc5 1.1.2 and replayed the exact original research sources. Both jobs and all listed controls passed. The cvc5 adapter now explicitly enables incremental mode. See [verification](VERIFICATION.md#public-github-actions-instrument-qualification--2026-11-30) for exact scope, failed first run and recovery, tool versions and limits. The earlier local inventory is historical, not a remaining blocker to these Actions replays.
+
+[Workflow](../../.github/workflows/researcher-harness-qualification.yml) runs on relevant workflow/wrapper changes to main or manual dispatch. Read-only repository access, no secrets, standard hosted runner; existing pinned cases only. This qualifies the bounded native replay and named axiom controls, not arbitrary candidate proof acceptance or an authenticated researcher-visible operation interface. Actual caller request/result qualification is still open.
