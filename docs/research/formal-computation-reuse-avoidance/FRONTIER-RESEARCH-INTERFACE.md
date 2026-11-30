@@ -12,12 +12,15 @@ related_documents:
   - docs/research/experiment-register/ADMISSION-MECHANISM.md
   - docs/research/kernel-0/substrate-reduction/Combined-event-level-realization.md
   - docs/research/formal-computation-reuse-avoidance/ARCHIVE-FINDINGS.md
-last_updated: 2026-11-29
+  - tools/researcher-harness/PROJECT.md
+last_updated: 2026-11-30
 ---
 
 # Frontier research operational interface
 
 **Tool subproject (2026-11-29):** the operator commissioned the standalone [Researcher Harness](../../../tools/researcher-harness/README.md) under ASES, tracked in Projektor RSRH and Work Notes WNRSRH. The implementation and verification records live there; this document remains the research/design antecedent, not a second implementation home. The quick-fix baseline does not establish remote autonomous delegation.
+
+**Project promotion (2026-11-30):** [Researcher Harness — Project Charter](../../../tools/researcher-harness/PROJECT.md) is the authoritative scope and ownership record for the individual ASES project. This document retains design rationale and historical proposals, not the implementation's current readiness or a second project charter.
 
 **Decision under investigation:** Can a frontier researcher spend substantially less scarce inference on routine research work while preserving the independence, scientific meaning, assurance and continuity of its investigations? Operator requested interface design before the next expensive run. This is a proposed task view and qualification plan, not an approved execution service, frozen build packet, new experiment authorization, or Kernel-0 architecture change. Public Lean plugin investigation is deferred to ASES-30.
 
