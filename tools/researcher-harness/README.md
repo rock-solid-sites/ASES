@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.5.0
+version: 0.6.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -14,6 +14,7 @@ related_documents:
   - tools/researcher-harness/TOPICS.md
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
+  - tools/researcher-harness/INSTRUMENTS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
 last_updated: 2026-11-30
@@ -21,7 +22,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.5.0, local baseline, topic/relationship and index discovery adapters, and reviewed preparation console; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.6.0, reviewed preparation console, topic/relationship discovery and bounded public instrument requests; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -69,6 +70,10 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 [Evidence applicability and supersession review](REVIEW.md) connects actual preflight, documentation metadata, selected graph and topic records, comparison-revision checks and explicit coordinator judgments into a reviewed context. Real-data replay passed; review is not scientific acceptance, independent assurance or execution permission.
 
+## Deterministic instrument requests
+
+[Bounded public instrument requests](INSTRUMENTS.md) provides a connector-assisted Actions route for three exact qualified operations. Actual Chat dispatch and independent result verification passed; no local installation, secrets, inference or new service. It is not a general controller or arbitrary proof executor.
+
 ## Session preparation and handoff
 
 - [Environment and qualification](ENVIRONMENT.md): installation prerequisites, known controls, what is not tested.
@@ -91,6 +96,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; next instrument priority is actual frontier session Lean/SMT qualification; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. Next qualify durable checkpoint and interrupted result collection/recovery, actual frontier caller access, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
 
 License: repository [LICENSE](../../LICENSE).
