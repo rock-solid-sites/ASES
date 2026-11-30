@@ -12,6 +12,12 @@ The [September reasoning-session decision record](Kernel-0-Reasoning-Session-Dec
 
 The [December foundational continuation](substrate-reduction/README.md) compares one logical publication with independent retirement of its supports, bounds the retained information for delayed prefix reads, and characterizes when current observers must pause during a split installation. [Combining current authority and historical results](Combining-current-authority-and-historical-results.md) gives a joint information bound and a single protected owner-selection construction for a bounded Work Unit profile.
 
+The [sustained continuation](substrate-reduction/README.md#sustained-continuation-2026-12-01) extends the recovery, observation and progress comparisons. Its [guarded continuing owner proof target](Proof-target-for-a-guarded-continuing-owner.md) states the finite trace contract, compaction invariant and separating histories for selective replacement, exact accepted replay and authorized reclamation.
+
+- [Sharing tenure labels](Sharing-tenure-labels-across-effect-guards.md), [future-safe label reuse](Reusing-tenure-labels-over-future-replacements.md) and [minimum safe allocation evidence](Minimum-evidence-for-choosing-free-tenure-labels.md) separate fixed-cut adequacy, future selective replacement and authenticated choice of one available allocation.
+- [Partial-order receipt release](Releasing-receipts-along-a-partial-order.md) gives an exact disposition bound and a no-replay construction. [What release can forget](What-receipt-release-is-allowed-to-forget.md) adds the old-binding and migration tests.
+- [Unlabelled version fragments](Recovering-from-unlabelled-version-fragments.md) tests whether surviving fragments suffice when their version assignments can vary. [Closed recovery plans](Choosing-a-closed-recovery-plan.md) compares authorized future continuation with reconstruction of the actual past.
+
 ## Experimental findings
 
 The owner experiments give executable witnesses for local handover, content continuity and reply-level isolation. The distributed protocols give conditional proofs about gates, voters and holders. The containment studies identify family-wide counterexamples to inferring authority from structurally valid trees. None selects an engine implementation. The relevant result depends on what the consumer can observe and which restrictions must survive loss.

@@ -34,7 +34,7 @@ Equivalently, the complements of the q-subsets have size n−q, and every b-subs
 
 Three exact cases illustrate the trade-off:
 
-- **One requested label.** At least b+1 summary values are necessary. Any repertoire of at most b selected singletons can all be blocked together. Fix b+1 candidate labels and disclose an available one to attain the bound. It can happen that none of the remaining n−b−1 labels is ever chosen, even though some are available in every history.
+- **One requested label.** At least b+1 summary values are necessary. Any repertoire of at most b selected singletons can all be blocked together. Fix b+1 candidate labels and disclose an available one to attain the bound. Additional labels need not be part of this allocation scheme.
 - **Enough room to make b+1 disjoint batches.** If `n≥q(b+1)`, the same lower bound b+1 is tight for a q-grant batch. With at most b options one can choose one blocker from each and complete a b-subset, making every option unusable. With b+1 disjoint options, at most b can be hit.
 - **Exactly enough unblocked labels.** If `n=b+q`, each B leaves exactly one possible output, its complement. The alphabet needs `binom(n,q)` values and is attained by identifying that complement. There is no compression against exact membership of B in this case.
 

@@ -33,7 +33,7 @@ The public state has selected contents C, a position-to-current-tenure map G, an
 | Current or historical query | Use one selected view and the permission appropriate to the query. Current data is a snapshot at that cut. Exact old-result queries respect the retained binding and I. Neither query creates current mutation authority. |
 | Executor loss | Leave the selected owner view fixed. A ready complete offer whose custody is protected does not depend on this executor to finish. An incomplete offer has not blocked the owner. |
 
-This profile preserves exact results for accepted effects while leaving whether to cache ordinary invalid denials unspecified beyond their immediate no-mutation requirement. It promises scoped outcomes only. Queries of actual cross-owner ordering, durable unknown external outcomes, and unilateral loss of the current selector are distinct extensions.
+This profile preserves exact results for accepted effects while leaving whether to cache ordinary invalid denials unspecified beyond their immediate no-mutation requirement. A released reply is uniform over authorized queries of the released key. Its permission is derived from surviving namespace evidence. If a profile instead distinguishes an exact released payload or issuer, the required comparison evidence cannot be erased with the result. [Release observation comparison](What-receipt-release-is-allowed-to-forget.md) The profile promises scoped outcomes only. Queries of actual cross-owner ordering, durable unknown external outcomes, and unilateral loss of the current selector are distinct extensions.
 
 ## Candidate and simulation obligation
 

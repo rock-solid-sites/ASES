@@ -29,6 +29,15 @@ Research into eliminating computation, authoritative information and physical as
 
 [Guarded acceptance and its observation boundary](Guarded-acceptance-and-its-observation-boundary.md) relates these results to the candidate Kernel-0 transition and identifies which observer, external effect and recovery promises control the next comparison.
 
+### Sustained continuation, 2026-12-01
+
+- [Recovery evidence before an in-place install](Recovery-evidence-before-an-in-place-install.md) distinguishes the largest ambiguity at one interruption cut from a fixed evidence code that must serve every possible cut.
+- [Retained snapshot bindings across scopes](Retained-snapshot-bindings-across-scopes.md) counts named captures constrained to one common history. [Retained evidence for order queries](Retained-evidence-for-order-queries.md) counts actual order comparisons beyond the legal-history interface. [Checking repeated read values](Checking-read-histories-with-repeated-values.md) tests a legal read explanation when one known writer sequence may revisit the same contents.
+- [Capacity for immutable publication](Capacity-for-immutable-publication-with-live-pins.md) separates staging capacity from reference-name retirement. The [observer-pause result](Minimum-observer-pause-for-a-split-publication.md#pause-before-an-unknown-switch-order) now covers a pause plan chosen before the switch order is known.
+- [Independent progress and joint acquisition](Independent-progress-and-joint-acquisition.md) gives the exact fixed-support boundary for two progress promises under irrevocable admission. [Optimistic staging](Progress-with-optimistically-staged-effects.md) gives a separate retry bound and an unbounded-invalidation counterhistory.
+- [Cost of local order witnesses](Cost-of-local-order-witnesses.md) distinguishes the minimum new compared pairs from the larger witnesses that a tree-shaped proof can require.
+- [When can retries reuse the effect rule?](When-can-retries-reuse-the-effect-rule.md) gives a criterion that includes intervening work, exact replies and actual effects.
+
 The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
 
 The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.
