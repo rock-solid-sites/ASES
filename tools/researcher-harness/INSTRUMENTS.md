@@ -12,6 +12,7 @@ depends_on:
   - tools/researcher-harness/ENVIRONMENT.md
 related_documents:
   - tools/researcher-harness/OPERATIONS.md
+  - tools/researcher-harness/RECOVERY.md
   - tools/researcher-harness/VERIFICATION.md
 last_updated: 2026-11-30
 ---
@@ -56,6 +57,6 @@ It checks request/receipt and individual log hashes, terminal run/job status, id
 
 ## Qualified scope
 
-The live [request #141](https://github.com/rock-solid-sites/ASES/issues/141) ran all three operations on [run 46363158710](https://github.com/rock-solid-sites/ASES/actions/runs/46363158710), job 141662696328. Actual Chat connector dispatch and independent connector-result verification passed, including eight runner-side request controls and seven caller-side altered-result controls. See [verification](VERIFICATION.md) and [exact retained result marker](qualification/receipts/issue-141.txt). The standalone Node verification subcommand is implemented; independent caller checks in Chat used actual connector responses and a separate SHA-256 calculation, not a separate invocation of that CLI.
+The live [request #141](https://github.com/rock-solid-sites/ASES/issues/141) ran all three operations on [run 46363158710](https://github.com/rock-solid-sites/ASES/actions/runs/46363158710), job 141662696328. Actual Chat connector dispatch and independent connector-result verification passed, including eight runner-side request controls and seven caller-side altered-result controls. See [verification](VERIFICATION.md) and [exact retained result marker](qualification/receipts/issue-141.txt). Independent caller checks in Chat used actual connector responses and a separate SHA-256 calculation. The standalone Node verifier subsequently passed actual provider-record and retained-receipt recovery tests through the [checkpoint recovery command](RECOVERY.md).
 
-Qualification is restricted to known exact outputs; no arbitrary candidate proof submission, generalized admission/reservation/retry, independent UNSAT certification, automatic local connector access, or frontier Codex/session integration is claimed. Next: recovery from interrupted result collection, durable checkpoint readback, and qualified caller-specific handoff. New research obligations must follow existing task/experiment authorization; do not enlarge the public catalog or launch a model as a fallback.
+Qualification is restricted to known exact outputs; no arbitrary candidate proof submission, generalized admission/reservation/retry, independent UNSAT certification, automatic local connector access, or frontier Codex/session integration is claimed. The initial interrupted-collection recovery and durable receipt readback passed; next qualify caller-specific handoff. New research obligations must follow existing task/experiment authorization; do not enlarge the public catalog or launch a model as a fallback.
