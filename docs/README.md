@@ -1,6 +1,6 @@
 ---
 title: ASES Documentation Navigation and Authority Index
-version: 1.0.39
+version: 1.0.40
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -12,7 +12,7 @@ depends_on:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
 related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
-last_updated: 2026-11-28
+last_updated: 2026-11-30
 ---
 
 # ASES documentation: current sources, history and status
@@ -38,6 +38,10 @@ last_updated: 2026-11-28
 | Research evidence | [Agent information topology research](../research/agent-information-topology/greenfield-task-context/README.md) | Accepted decision's evidence; remains non-normative |
 
 Other documents under `docs/methodology/`, `docs/standards/`, `docs/requirements/`, `docs/architecture/`, `docs/research/`, `research/` and other repository-owned paths are **not automatically retired or endorsed** by this shortlist. Inspect their own metadata and current owner before applying them.
+
+## Individual ASES projects
+
+- [Researcher Harness — Project Charter](../tools/researcher-harness/PROJECT.md): independently owned ASES project, with coordinator preparation and researcher console requirements, explicit research/tool/controller relationships and an experimental local baseline. [Usage and verification](../tools/researcher-harness/README.md). Project identity does not establish deployment or enforcement. Existing generated inventory is a source-revision snapshot; refresh through its generator, not manual edits.
 
 ## Full document inventory and reconciliation
 
