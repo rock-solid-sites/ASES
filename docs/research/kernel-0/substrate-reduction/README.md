@@ -27,6 +27,8 @@ Research into eliminating computation, authoritative information and physical as
 
 [Combining current authority and historical results](../Combining-current-authority-and-historical-results.md) tests these distinctions against Work Unit continuity and constructs one protected owner selection without conflating fresh authority and old receipts.
 
+[Guarded acceptance and its observation boundary](Guarded-acceptance-and-its-observation-boundary.md) relates these results to the candidate Kernel-0 transition and identifies which observer, external effect and recovery promises control the next comparison.
+
 The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
 
 The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.
