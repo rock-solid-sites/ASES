@@ -1,10 +1,30 @@
+---
+title: ASES Researcher Harness — Navigation
+version: 0.1.0
+program: ASES
+layer: Implementation
+document_type: Guide
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - tools/researcher-harness/PROJECT.md
+related_documents:
+  - tools/researcher-harness/OPERATIONS.md
+  - tools/researcher-harness/ENVIRONMENT.md
+  - tools/researcher-harness/VERIFICATION.md
+last_updated: 2026-11-30
+---
+
 # Researcher Harness
 
 **Status:** experimental v0.1.0, local baseline only; not an unattended execution controller or a security boundary.
 
-A small ASES tool subproject connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
+An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
 The [operational interface research](../../docs/research/formal-computation-reuse-avoidance/FRONTIER-RESEARCH-INTERFACE.md) describes the design and unresolved questions. The implementation home is this subfolder, not a duplicate research repository. ASES-30 (future public Lean plugin) remains separate; reuse upstream Lean, solvers, proof tools, existing dispatch and knowledge sources.
+
+**Project scope and relationships:** [Project Charter](PROJECT.md). Promotion on 2026-11-30 retains the existing implementation location and independent project identity.
 
 ## Start here
 
