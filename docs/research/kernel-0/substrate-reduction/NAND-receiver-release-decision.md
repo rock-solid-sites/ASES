@@ -45,6 +45,8 @@ otherwise hold W
 
 During a set the receiver sequence is `(0,0) → (1,0) → (1,1)`, so `W` cannot rise until the new low sustaining level has reached U pin 2 and the new high has reached V pin 5. During a clear it is `(1,1) → (1,0) → (0,0)`, so `W` cannot fall until both current feedback levels have arrived. Independent delays on the two sensor branches can change which mixed state appears first; they cannot make the stateful witness accept that mixed state. This is a hand derivation from the stated transition rule, not a physical C-element qualification.
 
+For retention in one isolated set, the necessary new receiver cut is only `b_u↓@U2`; for one isolated clear it is only `q_v↓@V5`, together with fresh command acceptance and the held-input assumptions. The second sensed pin in `W` is selected to carry a stateful cross-polarity freshness witness across phase reuse, not because either individual retention proof needs both feedback pins. A polarity-specific marker with its own proven opposite-phase retirement could satisfy the same single-phase cut. No minimum physical sensor count is claimed.
+
 The single-witness choice addresses the prepared `0→1→0→1` counterhistory. Two separate flags can leave an old `lowU` assertion at the release guard while the clear has settled and a later set begins. A current-looking flag then authorizes release before the new `b_u↓`. A stateful witness avoids combining two independently reusable stale polarities only if its own input paths are ordered, its old state is consumed and retired at the actual guard, and one phase owns each transition. Merely wiring two level flags into an unqualified gate does not meet this contract.
 
 ## Finite phase and receipt obligation
