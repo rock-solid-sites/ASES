@@ -1,0 +1,43 @@
+name: P04 A39 public runner preflight (no inference)
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/p04-a39-public-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.head_ref == 'review/p04-a39-public-preflight-20261130' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check scoped provider binding
+        env:
+          PGS2_API_KEY: ${{ secrets.PGS2_API_KEY }}
+          PHOENIX_GROVE_API_KEY: ${{ secrets.PHOENIX_GROVE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,json,datetime
+          key=os.environ.get("PGS2_API_KEY") or os.environ.get("PHOENIX_GROVE_API_KEY")
+          if not key:
+              print("PREFLIGHT=SECRET_ABSENT")
+              raise SystemExit(0)
+          print("PREFLIGHT=SECRET_PRESENT")
+          def get(path):
+              req=urllib.request.Request("https://api.pgsgrove.com/v1/"+path,headers={"Authorization":"Bearer "+key,"User-Agent":"Mozilla/5.0"})
+              with urllib.request.urlopen(req,timeout=15) as r: return json.load(r)
+          try:
+              ids={x["id"] for x in get("models")["data"]}
+              print("CATALOG_ALL_THREE="+str(all(m in ids for m in ["deepseek-v4.1-flash-1017","mimo-v2.6-flash","glm-5.3-flash"])))
+          except Exception as e:
+              print("CATALOG_FAILED",type(e).__name__,getattr(e,"code",""))
+          try:
+              u=get("usage")
+              pct=u.get("weekly_used_percent")
+              reset=u.get("weekly_resets_at")
+              valid=isinstance(pct,(int,float)) and 0<=pct<100 and isinstance(reset,str) and datetime.datetime.fromisoformat(reset.replace("Z","+00:00"))>datetime.datetime.now(datetime.timezone.utc)
+              print("CURRENT_WEEKLY_ALLOWANCE_AVAILABLE="+str(valid))
+          except Exception as e:
+              print("USAGE_FAILED",type(e).__name__,getattr(e,"code",""))
+          print("INFERENCE_CALLS=0")
+          PY
