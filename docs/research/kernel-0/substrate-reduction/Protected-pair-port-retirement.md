@@ -1,6 +1,6 @@
 ---
 title: Retirement and snapshot capture at the protected pair port
-version: 0.1.0
+version: 0.2.0
 program: EDASES
 layer: Research
 document_type: Research Report
@@ -31,6 +31,16 @@ Start with Y=1 and both local enables high for read A. Then `d_1=1,d_0=0` and `z
 A receiver that consumes only while assigned a fresh read can hide the raw pulse. Its next acceptance still needs retirement evidence. Delay the late `z_0` pulse in the receiver branch. Let `g_0` fall, restore Y to 1 with a second write and grant read B. Deliver the old low first while delaying B's true `z_1` low. A receiver armed by the grant and accepting the first one-hot word can then consume Y=0 even though Y=1 throughout B. The correct X rail can arrive in time. Waiting for the apparent spacer before granting B does not exclude the late pulse, because the receiver saw that spacer before the pulse was generated. This counterexample distinguishes retirement of a data observation from retirement of a *generator*. A receiver with independently established suppression or phase binding does not use this weak rule.
 
 For each generator whose data can become active before reuse, either prove its consequential enable is low before that data change, keep its old read data frozen, or prove that any surviving transition cannot be accepted in an old or future read. A rail whose data will remain zero throughout the vulnerable interval cannot produce this counterexample. If both Y values can be written and both generators can remain independently enabled, protecting only the previously active rail leaves a missing premise. Reporting both logical output levels at one detector is weaker than satisfying the causal conditions at the read consumer. [Selective reset](Selective-reset-evidence.md)
+
+### Eliminate dormant-enable closure by routing one enable
+
+Modify the candidate at the source of the two P enable pins. Instead of fanning one enable out to both gates, keep separate locally protected `g_0,g_1` channels and activate only the rail for the captured current bit `b`. For Y, P pin 2 enables the true rail and pin 5 the complement. The controller selects one of them using the qualified old image, while exclusion holds `d_b=1,d_(1-b)=0` at the actual data inputs. The unselected channel must emit no transition. Independent wiring and a phase-owned one-hot decoder matter here. A delayed complementary decode of a mutable selection can reintroduce an unintended enable.
+
+Induct from both enable pins idle and no pending transitions. The selected falling output must be consumed before the controller releases this grant. Keep data fixed until its rising withdrawal is observed at the actual read receiver. Since `d_b=1` throughout, the observed withdrawal of that same output proves the corresponding enable went low at its actual generator. The ordered channel and terminal decoder guarantee no later assertion remains. The unselected enable has remained low throughout. Thus both inputs are known retired without an independent sense of the dormant pin in this variant. This changes the wiring obligation from acknowledging a fork to proving a protected route was never armed. The original common-enable design cannot use the same inference. The active-rail handshake still certifies receipt retirement, and stable data and one-shot attribution remain prerequisites.
+
+A weaker reduction can let an unselected rail stay masked while a bit is provably unchanged. Before a later reversal, it needs sink evidence that *all* outstanding enable events on that generator have retired. A low sample taken while an earlier high has not yet arrived is consistent with a subsequent late pulse. Skipping acknowledgement on several idle read phases cannot be recovered from a single low observation without a sequence bound, ordered barrier, or a structural no-send guarantee. This distinction matters if the controller uses the changed-cell footprint to choose which ports to drain.
+
+The cheapest discriminator between the two wirings keeps the old read value stable, delays the unselected enable route, and then attempts the opposite write. The shared fork can admit an old in-flight high even though the output was always spacer on that route. In the separately routed candidate there is no legitimate earlier high on that route to delay. Probe the decoder and actual generator pin to verify the absence claim, and then require a positive read under the opposite selection. Merely slowing a permanently disabled path tests neither route correctness nor nonvacuity.
 
 ## Copy and isolate the read instead
 
