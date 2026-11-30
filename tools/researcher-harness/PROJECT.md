@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Project Charter
-version: 1.0.2
+version: 1.0.3
 program: ASES
 layer: Requirements
 document_type: Requirements Specification
@@ -8,6 +8,7 @@ status: Active
 authority: Canonical
 canonical_repository: ases
 depends_on:
+  - docs/methodology/AI Orchestration Guide.md
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
   - docs/methodology/ASES Bounded Project Build Method.md
   - docs/methodology/Software Customization and Upstream Compatibility Method.md
@@ -24,7 +25,7 @@ consumed_by:
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # ASES Researcher Harness — Project Charter
@@ -35,7 +36,7 @@ last_updated: 2026-11-30
 
 ## Objective and scope
 
-Reduce frontier inference spent on routine research decisions' supporting operations, while preserving independent discovery, scientific meaning, evidence quality, reproducibility and continuity. The harness combines a coordinator-side preparation view and a researcher-side operational console. The interface should make proper evidence delivery, instrument usage, and reporting easier than unsupported actions; initially through convenience, observability and validation rather than mandatory mechanical enforcement. No graphical interface, persistent service or new database is required by the charter.
+Reduce frontier inference spent on routine research decisions' supporting operations, while preserving independent discovery, scientific meaning, evidence quality, reproducibility and continuity. The harness is an experimental realization of the [Research Console specialization](../../docs/methodology/AI%20Orchestration%20Guide.md#role-specific-consoles) of the general Console concept. It combines a coordinator-side preparation view and a researcher-side operational console without making model, agent, role, work or execution identity interchangeable. The interface should make proper evidence delivery, instrument usage, and reporting easier than unsupported actions; initially through convenience, observability and validation rather than mandatory mechanical enforcement. No graphical interface, persistent service or new database is required by the charter.
 
 Coordinator prepares the active question, selected current skills and applicable pinned evidence, counterexamples and limitations, qualified capabilities, authority/resource envelope, verification and durable checkpoint. The task-specific checklist derives from governing skills and the existing task-scoped method; it is not a competing policy or universal document-loading requirement. Keep preparation readiness distinct from permission to execute. The researcher receives the smallest adequate source-linked view and uses existing tools first. Controller-only settings remain separate: select allowance-driven, duration-driven or bounded-work execution per task, with external monitoring and recovery; do not make researchers or builders audit their model identity, entitlement, usage or unrelated resource limits.
 
@@ -61,4 +62,4 @@ These are directional explanations of existing dependencies or topical relations
 
 ## Success and next work
 
-Evaluate accepted findings and assurance scope per unit of exposed frontier effort, separately from model worker effort, compute time, wait/review/coordination overhead and unknown meters. Existing evidence is the 19 mock-wrapper assertions and a retrospective from the prior solo Sol run; neither establishes savings, actual current tool availability, proof equivalence or live controller integration. Prioritize scoped evidence retrieval and task-specific preflight, qualify the actual local tools, then checkpoint/recovery and stable handoff using existing owners. Details: [README](README.md), [operations](OPERATIONS.md), [environment](ENVIRONMENT.md), [verification](VERIFICATION.md). No new experiment, deployment, model run, funding or general enforcement authority is granted by project registration. The operator has clarified the parent-decision relevance rule and the physical trust boundary for the Kernel-0 use case; the [experimental operations procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) records its current application. The broader Agent/Role/Model/Console and strategy-policy formalization is pending in RSRH-1; this charter does not establish those ecosystem-wide definitions or prescribe a separate Console service. See the current verification record for the individually qualified slices, rather than treating the original baseline as the current capability inventory.
+Evaluate accepted findings and assurance scope per unit of exposed frontier effort, separately from model worker effort, compute time, wait/review/coordination overhead and unknown meters. Existing evidence is the 19 mock-wrapper assertions and a retrospective from the prior solo Sol run; neither establishes savings, actual current tool availability, proof equivalence or live controller integration. Prioritize scoped evidence retrieval and task-specific preflight, qualify the actual local tools, then checkpoint/recovery and stable handoff using existing owners. Details: [README](README.md), [operations](OPERATIONS.md), [environment](ENVIRONMENT.md), [verification](VERIFICATION.md). No new experiment, deployment, model run, funding or general enforcement authority is granted by project registration. The operator has clarified the parent-decision relevance rule and the physical trust boundary for the Kernel-0 use case; the [experimental operations procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) records its current application. The [AI Orchestration Guide](../../docs/methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) owns the ASES-wide Agent/Role/Model/Console definitions and [strategic continuation policy](../../docs/methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation); this charter specializes those concepts and does not prescribe a separate Console service. See the current verification record for the individually qualified slices, rather than treating the original baseline as the current capability inventory.

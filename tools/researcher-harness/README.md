@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.8.4
+version: 0.8.5
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -20,14 +20,14 @@ related_documents:
   - tools/researcher-harness/READINESS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Researcher Harness
 
-**Status:** experimental v0.8.4 (scope/relevance procedure revision; P3 code unchanged), reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.8.5 (documentation and methodology reconciliation; P3 code unchanged), reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
-An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
+An individual ASES project implementing an experimental Research Console, a role-specific specialization of the [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console), connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
 The [operational interface research](../../docs/research/formal-computation-reuse-avoidance/FRONTIER-RESEARCH-INTERFACE.md) describes the design and unresolved questions. The implementation home is this subfolder, not a duplicate research repository. ASES-30 (future public Lean plugin) remains separate; reuse upstream Lean, solvers, proof tools, existing dispatch and knowledge sources.
 
@@ -111,6 +111,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred. P1/P2 relevance refinement awaits a subsequent field check; P3 remains controller-qualified, not yet integrated into the receiving session; P4 candidate-specific statement-preserving formalization, P5 actual receiving-host receipt reuse and P6 targeted logical evidence/delegation remain distinct work. ASES-wide formalization of Agent, Role, Model and Console and the strategy-policy changes are pending methodology work (RSRH-1), not adopted through this implementation guide.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred. P1/P2 relevance refinement awaits a subsequent field check; P3 remains controller-qualified, not yet integrated into the receiving session; P4 candidate-specific statement-preserving formalization, P5 actual receiving-host receipt reuse and P6 targeted logical evidence/delegation remain distinct work. The [ASES methodology](../../docs/methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) governs Agent, Role, Model and Console and strategic relevance; this implementation guide supplies evidence and operating details, not independent definitions or adoption of every mechanism.
 
 License: repository [LICENSE](../../LICENSE).

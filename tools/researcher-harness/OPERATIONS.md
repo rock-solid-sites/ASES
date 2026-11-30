@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.8.4
+version: 0.8.5
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -12,7 +12,7 @@ depends_on:
 related_documents:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
   - skills/current/README.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Researcher operation card
@@ -83,10 +83,8 @@ The prepared assignment identifies the current decision and a small set of promi
 
 ## Research relevance and abstraction boundaries
 
-A governing source constrains the questions pursued, not just the claims made or the operations permitted. The effective research assignment identifies the parent objective, current open decision or learning question, and applicable trust/scope boundary in the smallest useful form. Before materially descending another abstraction layer, investigating how a trusted premise is realized, or making a locally unresolved issue the next research obligation, identify the open parent decision that work could change. If none, record the assumption or claim limit and stop that branch. A newly discovered question is valid when its relevance to the parent objective is credible; the procedure does not demand a predetermined result, fixed task graph, per-deduction justification, or a separate decision record for every thought.
+Apply the [canonical strategic relevance and continuation policy](../../docs/methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) and [task-scoped research continuation guidance](../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#research-continuation-and-relevance). The Research Console specializes the [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console); it is not itself an agent, strategy authority, resource manager or proof of enforcement.
 
-Distinguish a limit on a particular claim or realization from a practical blocker to an in-scope branch, a fundamental assumption requiring strategy disposition, and a blocker to all useful authorized work. A premise already accepted at the trust boundary is not an outstanding obligation to discharge. An out-of-scope uncertainty does not justify an evidence request or experiment. If a lower-layer observation changes the required abstract contract, removes a necessary trusted assumption, or distinguishes in-scope alternatives, retain that consequence at the appropriate abstraction and reassess. Otherwise continue independent relevant research.
+Kernel-0 example: assume correct operation of the available physical substrate within the explicit abstract trust contract. Analyze logical receipt ownership, causal closure and composition of trusted primitives; do not pursue electrical construction, loading, slew, transistor sizing or physical fixture qualification as ASES obligations. A missing abstract capability is a conceptual issue, not an instruction to construct hardware. The earlier NAND investigation supplies useful logical counterexamples without establishing a physical realization. When a bounded pair-holder question concludes, return to the parent substrate objective and select relevant independent questions. Do not investigate settled electrical details to extend execution.
 
-At meaningful checkpoints, retain the next question and why it remains relevant when this is not obvious. A checkpoint's proposed next action is not new scope or authority. On resume, reapply the parent objective and current governing constraints; a generic continuation instruction is not permission to pursue stale or out-of-scope next actions. Strategy and coordinator apply the same relevance check before accepting evidence requests, experiment proposals, and blocker dispositions. Keep these checks proportional and use the existing assignment/resume records, not another startup form or mandatory reporting loop.
-
-Kernel-0 example: assume correct operation of the available physical substrate within the explicit abstract trust contract. Analyze logical receipt ownership, causal closure and composition of trusted primitives; do not pursue electrical construction, loading, slew, transistor sizing or physical fixture qualification as ASES obligations. A missing abstract capability is a conceptual issue, not an instruction to construct hardware. The earlier NAND investigation supplies useful logical counterexamples without establishing a physical realization. This is a procedural candidate for P1/P2 based on actual field feedback; effectiveness in a subsequent session remains untested.
+The [field feedback](../../docs/research/registry/model-feedback-codex-substrate-continuation-2026-11-30.md) shows the corrected trust boundary was applied in a later continuation, while repeated local stopping still required operator intervention. Sustained autonomous continuation, cost savings and mechanical enforcement remain unqualified. The Console's procedures and supporting mechanisms are still individually experimental.

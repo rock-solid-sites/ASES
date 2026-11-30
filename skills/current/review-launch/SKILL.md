@@ -1,6 +1,6 @@
 ---
 name: review-launch
-version: 1.1.2
+version: 1.1.3
 description: Launch independent AI reviews with the smallest verified execution route, fixed source revision, explicit model and durable evidence.
 status: current
 ---
@@ -18,7 +18,7 @@ Before preparing or triggering any independent reviewer workflow, apply the curr
 
 **Per-model and per-funding admission:** A mixed provider catalog (including OpenCode Go/Zen, NVIDIA, OpenRouter or Vercel AI Gateway) is never approved wholesale. Track the **selected funding source** separately from the model's price: (1) included subscription allowance, (2) purchased/prepaid API credits, (3) promotional/free credits, (4) genuinely free model/free-tier inference. A provider can offer several at once. Verify current entitlement, actual balance/limits, credit expiration, authorized budget and overflow/fallback behavior for the exact account/model/endpoint. Stop on unknown or automatic paid promotion; an authorized *bounded* prepaid-credit route is not equivalent to unapproved API spending. This does **not** revoke separately authorized Phoenix Grove PGS2 reviews or confer blanket authorization on any provider.
 
-**Necessity/admission reviews:** When reviewing a proposed experiment, apply the [canonical experiment and decision admission procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission). Bind the decision-only packet (if used) to the full frozen registration, use the typed verdict/action contract and separately check the actual recommendation's meaning. Preserve failed/conflicting results; do not vote-shop or confuse a recommendation with dispatch authority. This is a review lens, not a requirement to review every test.
+**Necessity/admission reviews:** When reviewing a proposed experiment, apply the [canonical experiment and decision admission procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission). Bind the decision-only packet (if used) to the full frozen registration, use the typed verdict/action contract and separately check the actual recommendation's meaning. Preserve failed/conflicting results; do not vote-shop or confuse a recommendation with dispatch authority. Apply the [strategic relevance and continuation policy](../../../docs/methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) when necessity or scope is the actual review question. Distinguish an out-of-scope claim limit from a parent blocker; do not require proof below an accepted trust boundary or anchor a clean-room conformance review with irrelevant process history. This is a review lens, not a requirement to review every test.
 
 ## Select the review mode and verify independence
 
