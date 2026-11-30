@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.5.0
+version: 0.5.1
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -21,7 +21,7 @@ last_updated: 2026-11-30
 
 # Local context and preparation console
 
-The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision.
+The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision. Apply the current [research relevance procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) during preparation and resume: identify the parent objective, in-scope question and trusted boundaries. This is coordinator/researcher judgment, not a new mandatory JSON field or a claim that the mechanical preflight checks semantic scope.
 
 ## Use
 
@@ -75,5 +75,5 @@ Exit 0 means mechanically-checked, not readiness or scientific acceptance; exit 
 
 A small Go standard-library program wraps native Git rather than rewriting the Knowledge Index, changing the existing Bash tool runner, or creating a daemon or persistent state. Go is available in the test environment and in the project's approved language set; the compiled command is independently runnable. State-model assessment: not applicable to this read-only transformation (no durable lifecycle or authority transition). Trust the local Git environment, executable, object store and coordinator-provided packet; no untrusted repository or partial clone, remote authentication, confidentiality filter or hostile filesystem guarantee. Use an offline, authorized workspace; the program requests no fetch and sets no-lazy-fetch, no prompt and no optional locks, but is not network confinement. Each Git invocation is time-limited, not an aggregate job deadline. JSON decoding rejects unknown fields/trailing documents and caps bytes; duplicate member names are interpreted by Go's decoder and not independently rejected. This is not an untrusted public-input API.
 
-Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); the complete selected graph-to-preflight path has passed with real data; qualify the actual intended workspace and broader corpus; initial applicability/supersession review passed on selected actual data; improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
+Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); the complete selected graph-to-preflight path has passed with real data; qualify the actual intended workspace and broader corpus; initial applicability/supersession review passed on selected actual data; improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep actual proof statement equivalence and delegation separately qualified. The [P3 checkpoint operation](RECOVERY.md#p3-implemented-slice--v083) has a separately qualified controller-side connector route, not a general capability of this local preparation command. Receiving integration and automatic tracker mutation are not qualified. No new model, provider, service or experiment follows from this tool.
 

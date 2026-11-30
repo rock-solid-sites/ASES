@@ -1,6 +1,6 @@
 ---
 title: Kernel-0 foundational substrate reduction
-version: 0.1.0
+version: 0.1.1
 program: EDASES
 layer: Research
 document_type: Research Index
@@ -17,7 +17,11 @@ last_updated: 2026-11-30
 
 Research into eliminating computation, authoritative information and physical assumptions below the provisional Kernel-0 semantics. The current Evidence Packet and Engine Vision govern adequacy. The pinned direct RTL and protected ingress results are bounded realization evidence. [Engine Architecture and Experiment History](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) records the supersession of the August Versus/Rust architecture.
 
-[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the synthesis and the physical verification frontier. The [proposed local-phase discriminator](Local-phase-discriminator.md) records the bounded comparison awaiting admission. The [destination-acknowledged pair holder](Destination-acknowledged-pair-holder.md) narrows it to destination settlement and reuse of untagged completion paths under explicit event assumptions.
+[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the synthesis and its conditional limits. The [proposed local-phase discriminator](Local-phase-discriminator.md) records a historical prospective comparison, not a pending physical qualification obligation. The [destination-acknowledged pair holder](Destination-acknowledged-pair-holder.md) narrows it to destination settlement and reuse of untagged completion paths under explicit event assumptions.
+
+## Current scope and continuation
+
+Operator clarification, 2026-11-30: physical construction and electrical qualification are outside ASES and the Kernel-0 guarantees. Assume correct operation of available physical primitives/interfaces under an explicit logical trust contract; do not assume the composition or ASES protocol correct. Lower-layer details are useful only where they change an in-scope substrate requirement, necessary trusted assumption or comparison. Treat other physical limits as limits of the particular realization, not outstanding research tasks. See [scope correction and retrospective](../../registry/model-feedback-codex-substrate-continuation-2026-11-30.md#operator-correction-physical-substrate-trust-boundary--2026-11-30). The provisional continuation in draft PR [#143](https://github.com/rock-solid-sites/ASES/pull/143) and [#144](https://github.com/rock-solid-sites/ASES/pull/144) remains unmerged; [latest verified logical/physical-boundary reports](https://github.com/rock-solid-sites/ASES/tree/6bb5530cc2245d6f523e5bffd9ed1bf382dee9b1/docs/research/kernel-0/substrate-reduction) are experimental evidence, not adopted requirements. WNRSRH-3 and WNASES-36 govern the current research position. No physical trial, new experiment admission or PR merge follows from this clarification.
 
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
@@ -42,4 +46,4 @@ Research into eliminating computation, authoritative information and physical as
 - [When can an earlier decision survive until the effect?](Stable-decisions-without-revalidation.md) gives the maximal region for exact reuse of a reply and relative operation, including permanently missing rights.
 - [Can fixed structure realize the entire finite transition law?](Fixed-transition-structure.md) gives an exact static-route construction and scopes scaling without general programmability.
 
-WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
+WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. The physical realization reports retain their historical assumptions and proposed discriminators; physical qualification is not a current ASES deliverable.

@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.8.3
+version: 0.8.4
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -25,7 +25,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.8.3, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.8.4 (scope/relevance procedure revision; P3 code unchanged), reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -67,11 +67,11 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 ## Next-decision preparation
 
-[Decision-specific preparation](DECISION.md) extends the reviewed context with selected candidate mechanisms, primary-source receipts, exact prior research excerpts, counterexamples and the next unresolved comparison. The first actual NAND decision packet is under `trials/substrate-continuation-02/`. Its lightweight Node/Git checker does not rebuild the Go console or invoke instruments; it reports source identity, required tool identity and optional metadata collection shape, not research authority. The provisional PR143 remains explicitly unmerged. Receiving-session readiness is separate.
+[Decision-specific preparation](DECISION.md) extends the reviewed context with selected candidate mechanisms, primary-source receipts, exact prior research excerpts, counterexamples and the next unresolved comparison. The first actual NAND decision packet is under `trials/substrate-continuation-02/`. Its lightweight Node/Git checker does not rebuild the Go console or invoke instruments; it reports source identity, required tool identity and optional metadata collection shape, not research authority. The provisional PR143 remains explicitly unmerged. Receiving-session readiness is separate. This historical packet retains its original concrete comparison for reproducibility; do not reuse its physical qualification agenda as current Kernel-0 scope. See [current research disposition](../../docs/research/kernel-0/substrate-reduction/README.md#current-scope-and-continuation).
 
 ## Machine-generated readiness receipts
 
-[Readiness receipt capture and reuse](READINESS.md) preserves the actual local decision-checker outcome and source/workspace/executable identities. A second role can check unchanged identities against an independently retained receipt digest without repeating the checker. Keep raw operational evidence at the authorized private destination and confirm connector access and authority separately. The active v0.8 trial remains pinned; do not change its conditions during execution.
+[Readiness receipt capture and reuse](READINESS.md) preserves the actual local decision-checker outcome and source/workspace/executable identities. A second role can check unchanged identities against an independently retained receipt digest without repeating the checker. Keep raw operational evidence at the authorized private destination and confirm connector access and authority separately. The historical v0.8 trial remains pinned for reproducibility. A new or resumed assignment must use the current authorized scope and recheck affected readiness identities.
 
 ## Local context and preparation console
 
@@ -101,7 +101,7 @@ Do not expose unqualified tools as available or have frontier agents spend infer
 
 Operator direction, 2026-11-29: the console is both the coordinator's handoff preparation interface and the researcher's operational interface. Make sound evidence delivery, tool use, verification and reporting the convenient path even before mechanical enforcement exists. This is proposed behavior, not implemented functionality.
 
-Derive a task-specific preflight from the [current skills index](../../skills/current/README.md) and [canonical task-scoped method](../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md). The coordinator resolves the active question, expected outcome, applicable sources and skill versions, read/apply versus reference decisions, exact source revisions and access, established findings and counterexamples, open assumptions, qualified tools, evidence obligations, approved authority/envelope and durable destination/resume position. Record relevant missing, conflicting, stale or unqualified items explicitly. A source being linked or marked read is not proof of correct application; distinguish mechanical availability/identity checks from model-assessed relevance and adequacy. Do not load all saved skills or impose a universal startup packet. The preflight is a projection of existing task requirements, not another authority source.
+Derive a task-specific preflight from the [current skills index](../../skills/current/README.md) and [canonical task-scoped method](../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md). The coordinator resolves the active question, expected outcome, applicable sources and skill versions, read/apply versus reference decisions, exact source revisions and access, established findings and counterexamples, open assumptions, qualified tools, evidence obligations, approved authority/envelope and durable destination/resume position. Record relevant missing, conflicting, stale or unqualified items explicitly. A source being linked or marked read is not proof of correct application; distinguish mechanical availability/identity checks from model-assessed relevance and adequacy. Do not load all saved skills or impose a universal startup packet. The preflight is a projection of existing task requirements, not another authority source. At material abstraction changes and resume points apply the [research relevance procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries): parent objective, governing trust boundary, next relevant question; a source pin does not establish correct application.
 
 Preload only the effective task view for the intended role, with concise source excerpts and complete sources available on demand; keep independent reviewers free from originating verdicts where required. Separate preparation-ready from execution-authorized. At handoff, surface unresolved prerequisites rather than pretending readiness; requalify material changes to sources, tools, scope or authority. Record actual capability qualification in the intended environment, not an inventory assertion alone.
 
@@ -111,6 +111,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred. P1/P2 relevance refinement awaits a subsequent field check; P3 remains controller-qualified, not yet integrated into the receiving session; P4 candidate-specific statement-preserving formalization, P5 actual receiving-host receipt reuse and P6 targeted logical evidence/delegation remain distinct work. ASES-wide formalization of Agent, Role, Model and Console and the strategy-policy changes are pending methodology work (RSRH-1), not adopted through this implementation guide.
 
 License: repository [LICENSE](../../LICENSE).
