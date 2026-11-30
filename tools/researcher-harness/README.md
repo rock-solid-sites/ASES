@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.7.0
+version: 0.8.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -16,6 +16,7 @@ related_documents:
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/INSTRUMENTS.md
   - tools/researcher-harness/RECOVERY.md
+  - tools/researcher-harness/DECISION.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
 last_updated: 2026-11-30
@@ -23,7 +24,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.7.0, reviewed preparation console, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.8.0, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -62,6 +63,10 @@ bash tools/researcher-harness/harness.sh run cvc5 \
 The output directory must be new and its parent must exist. The wrapper snapshots the input, records version, stdout, stderr, hashes, timestamps and exit status; limits the command wall time (1–600s, then a 2s kill grace) and output file size. It never installs tools, starts model inference, calls a provider, modifies source, publishes output or automatically reruns. Missing prerequisites return failure; no success receipt is invented. Exit zero means **process-ok**, not a proved claim or even successful semantic parsing. Check exact declarations, dependencies, allowed axioms and intended statement; independently validate SAT witnesses, bounds, solver unknown and diagnostics. Do not use this tool to execute untrusted Lean or SMT code in a credential-bearing environment. Timeout and file limits are not memory, network, filesystem or process-tree confinement.
 
 The current wrapper is deliberately limited to a copied standalone input; project-local imports and exact dependency environments require their native project commands and a separate check. It does not claim statement comparison, proof isolation, kernel rechecking, or solver proof certification. Receipts hash the copied input and logs, not every dependency or binary. Promote retained sanitized results to their existing owner repository only after qualification; keep private data in approved stores.
+
+## Next-decision preparation
+
+[Decision-specific preparation](DECISION.md) extends the reviewed context with selected candidate mechanisms, primary-source receipts, exact prior research excerpts, counterexamples and the next unresolved comparison. The first actual NAND decision packet is under `trials/substrate-continuation-02/`. Its lightweight Node/Git checker does not rebuild the Go console or invoke instruments; it reports source identity, required tool identity and optional metadata collection shape, not research authority. The provisional PR143 remains explicitly unmerged. Receiving-session readiness is separate.
 
 ## Local context and preparation console
 
