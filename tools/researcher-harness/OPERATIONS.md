@@ -30,6 +30,10 @@ This is a compact interface convention for the current local and manually superv
 
 For an already qualified public deterministic operation, use [the instrument request route](INSTRUMENTS.md) from the authorized GitHub connector. Prefer retrieving existing evidence where sufficient; replay only when it adds assurance. Three exact operations are currently available. Preserve the issue/run identity and verify the actual receipt before using the result. This does not authorize arbitrary code execution, a new experiment or model dispatch.
 
+## Checkpoint and recovery
+
+At material transitions verify the accepted artifact at its durable destination and retain the active question, exact source/artifact references, pending obligations and existing execution handles in the owning Work Notes record. Read it back. For an already identified public instrument request, [read-only recovery](RECOVERY.md) can recover the exact result from provider records or the retained Git receipt; it never launches another job. Unknown submission or execution is not permission to retry. General research checkpoint publication is still manual.
+
 ## Manual handoff format
 
 Use the existing Work Notes assignment or authorized Git evidence location. Keep it minimal; reference immutable files instead of reproducing full context. Example (known theorem replay, not a live request):
