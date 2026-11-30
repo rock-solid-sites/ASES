@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.8.2
+version: 0.8.4
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -32,7 +32,7 @@ For an already qualified public deterministic operation, use [the instrument req
 
 ## Checkpoint and recovery
 
-At material transitions verify the accepted artifact at its durable destination and retain the active question, exact source/artifact references, pending obligations and existing execution handles in the owning Work Notes record. Read it back. For an already identified public instrument request, [read-only recovery](RECOVERY.md) can recover the exact result from provider records or the retained Git receipt; it never launches another job. Unknown submission or execution is not permission to retry. General research checkpoint publication is still manual.
+At material transitions verify the accepted artifact at its durable destination and retain the active question, exact source/artifact references, pending obligations and existing execution handles in the owning Work Notes record. Read it back. For an already identified public instrument request, [read-only recovery](RECOVERY.md) can recover the exact result from provider records or the retained Git receipt; it never launches another job. Unknown submission or execution is not permission to retry. A bounded controller-side [checkpoint operation](RECOVERY.md#p3-implemented-slice--v083) is qualified in Chat; direct receiving-session invocation remains open.
 
 ## Manual handoff format
 
@@ -78,4 +78,15 @@ Strategy and researchers/builders share scientific judgment and implementation d
 
 The prepared assignment identifies the current decision and a small set of promising independent or dependent successor obligations, including relevant source pins, assumptions and open evidence. They are starting points, not a compulsory task graph or limit on discovery. On practical friction, repair or use an authorized alternate route if useful. If a missing prerequisite affects one obligation, retain the exact missing premise and request the needed evidence/check through the existing Work Notes record, then continue independent valid work. If a credible finding calls a fundamental premise, objective or applicable authority into question, halt affected research and ask strategy for clarification; do not silently substitute a premise. When no useful authorized path remains, report the substantive blocker or genuine completion. Do not treat an unadmitted experiment as permission to execute it.
 
-**Field case:** WNRSRH-3 uses one issue pointer, a compact source-pinned continuation from PR144/143, and successor obligations for phase receipts, occurrence identity, witness retirement and protected read-port composition. Physical comparator qualification is a parked implementation prerequisite, not a universal research blocker. Actual uptake and continuation behavior remain unverified at launch. The policy is currently procedural; no automatic scheduling, isolation, resource enforcement or telemetry suppression is claimed.
+**Field case:** WNRSRH-3 uses one issue pointer, a compact source-pinned continuation from PR144/143, and successor obligations for phase receipts, occurrence identity, witness retirement and protected read-port composition. Physical comparator qualification was initially described as a parked implementation prerequisite; operator subsequently clarified that electrical qualification is outside ASES, not a pending research obligation. The worker used the handoff and pursued successor deductions, but drifted into physical questions before escalation. See the [retrospective](../../docs/research/registry/model-feedback-codex-substrate-continuation-2026-11-30.md#research-scope-application-and-checkpoint-drift--2026-11-30). The policy is currently procedural; no automatic scheduling, isolation, resource enforcement or telemetry suppression is claimed.
+
+
+## Research relevance and abstraction boundaries
+
+A governing source constrains the questions pursued, not just the claims made or the operations permitted. The effective research assignment identifies the parent objective, current open decision or learning question, and applicable trust/scope boundary in the smallest useful form. Before materially descending another abstraction layer, investigating how a trusted premise is realized, or making a locally unresolved issue the next research obligation, identify the open parent decision that work could change. If none, record the assumption or claim limit and stop that branch. A newly discovered question is valid when its relevance to the parent objective is credible; the procedure does not demand a predetermined result, fixed task graph, per-deduction justification, or a separate decision record for every thought.
+
+Distinguish a limit on a particular claim or realization from a practical blocker to an in-scope branch, a fundamental assumption requiring strategy disposition, and a blocker to all useful authorized work. A premise already accepted at the trust boundary is not an outstanding obligation to discharge. An out-of-scope uncertainty does not justify an evidence request or experiment. If a lower-layer observation changes the required abstract contract, removes a necessary trusted assumption, or distinguishes in-scope alternatives, retain that consequence at the appropriate abstraction and reassess. Otherwise continue independent relevant research.
+
+At meaningful checkpoints, retain the next question and why it remains relevant when this is not obvious. A checkpoint's proposed next action is not new scope or authority. On resume, reapply the parent objective and current governing constraints; a generic continuation instruction is not permission to pursue stale or out-of-scope next actions. Strategy and coordinator apply the same relevance check before accepting evidence requests, experiment proposals, and blocker dispositions. Keep these checks proportional and use the existing assignment/resume records, not another startup form or mandatory reporting loop.
+
+Kernel-0 example: assume correct operation of the available physical substrate within the explicit abstract trust contract. Analyze logical receipt ownership, causal closure and composition of trusted primitives; do not pursue electrical construction, loading, slew, transistor sizing or physical fixture qualification as ASES obligations. A missing abstract capability is a conceptual issue, not an instruction to construct hardware. The earlier NAND investigation supplies useful logical counterexamples without establishing a physical realization. This is a procedural candidate for P1/P2 based on actual field feedback; effectiveness in a subsequent session remains untested.
