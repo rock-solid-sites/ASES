@@ -42,6 +42,7 @@ jobs:
           test "$(git hash-object "$h/fixtures/contradiction.smt2")" = d29b67cb9d235ab7400f2eced5a740031294ed58
           test "$(git hash-object "$h/fixtures/witness.smt2")" = c522874abf3f330c694c40eaa51a365839cdef83
           bash "$h/harness.sh" inventory
+          bash "$h/test.sh"
           export H="$h" S="$s" Q="$RUNNER_TEMP/rsrh-smt"
           mkdir "$Q"
           python3 - <<'PY'
@@ -50,11 +51,11 @@ jobs:
           for tool in ('z3','cvc5'):
               for f in (s/'abortable_induction.smt2',s/'abortable_membership.smt2',h/'fixtures/contradiction.smt2',h/'fixtures/witness.smt2'):
                   out=q/(tool+'-'+f.stem)
-                  subprocess.run(['bash',str(h/'harness.sh'),'run',tool,str(f),str(out),'60'],check=True)
+                  proc=subprocess.run(['bash',str(h/'harness.sh'),'run',tool,str(f),str(out),'60'])
                   stdout=(out/'stdout.log').read_text()
                   stderr=(out/'stderr.log').read_text()
                   print(tool, f.name, repr(stdout), repr(stderr), flush=True)
-                  assert not stderr.strip(), (tool,f,stderr)
+                  assert proc.returncode == 0 and not stderr.strip(), (tool,f,proc.returncode,stdout,stderr)
                   if f.stem.startswith('abortable'):
                       assert stdout.split() == ['unsat']*6+['sat']*2
                   elif f.stem=='contradiction':

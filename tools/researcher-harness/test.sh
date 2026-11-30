@@ -55,7 +55,7 @@ MOCK
 cat > "$tmp/bin/cvc5" <<'MOCK'
 #!/bin/bash
 if [[ $1 == --version ]]; then echo 'cvc5 mock'; exit 0; fi
-[[ $# == 2 && $1 == --lang=smt2 && $2 == ./input.smt2 ]] || exit 42
+[[ $# == 3 && $1 == --incremental && $2 == --lang=smt2 && $3 == ./input.smt2 ]] || exit 42
 echo unknown
 MOCK
 chmod +x "$tmp/bin/z3" "$tmp/bin/cvc5"

@@ -28,7 +28,7 @@ case "${1:-}" in
     case "$tool" in
       lean) file=input.lean; args=("./$file");;
       z3) file=input.smt2; args=(-smt2 "./$file");;
-      cvc5) file=input.smt2; args=(--lang=smt2 "./$file");;
+      cvc5) file=input.smt2; args=(--incremental --lang=smt2 "./$file");;
       *) usage;;
     esac
     [[ -f $src ]] || { printf 'Input is not a regular file\n' >&2; exit 66; }
