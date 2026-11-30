@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.1.0
+version: 0.8.2
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -49,7 +49,7 @@ stop: checked result or bounded search exhausted
 destination: controller-selected authorized existing artifact location
 ```
 
-The controller, not the researcher, resolves actual request revision/identity, authenticated authority, approved model/host/funding profile, resource envelope, confidentiality and receipt. No automatic execution from issue prose. No model self-routing or silent fallback.
+The controller, not the researcher, resolves actual request revision/identity, authenticated authority, approved model/host/funding profile, resource envelope, confidentiality and receipt. Usage counters and attribution belong to the controller's private operational record, not the researcher-facing result. No automatic execution from issue prose. No model self-routing or silent fallback.
 
 Compact result returned to researcher:
 
@@ -60,7 +60,6 @@ outcome: checked | counterexample | bounded-absence | unresolved | failed | prop
 claim: exact target and scope
 evidence: verified artifact and checker receipt references
 limits: what was not established
-usage: actual observed counters or unknown
 next: substantive unresolved question, if any
 ```
 
@@ -68,4 +67,15 @@ These are examples, not accepted evidence. Check evidence scope and scientific m
 
 ## Before a frontier session
 
-Supply only the relevant established facts and source pins, unresolved question and constraints, actual qualified capabilities and authorized envelope. No mandatory new documents. For existing procedures follow ASES task-scoped information, experiment admission and current launch skills. Use the active controller for independent jobs, preserve request handles and collect concise results at meaningful research transitions. Manual handoff is not autonomous execution. No extra reasoning loop merely for tool polling.
+Supply only the relevant established facts and source pins, unresolved question and task-relevant constraints, actual qualified capabilities and permitted operations. No mandatory new documents. For existing procedures follow ASES task-scoped information, experiment admission and current launch skills. Use the active controller for independent jobs, preserve request handles and collect concise results at meaningful research transitions. Manual handoff is not autonomous execution. No extra reasoning loop merely for tool polling.
+
+
+## Worker/controller separation and continuation — v0.8.2 candidate
+
+Use the existing Work Notes assignment body as the worker-facing task view; the launch message is a pointer to that issue. Store controller-only launch settings, model/provider selection, entitlement, allowance, external duration, reset, account telemetry and actual usage separately in the owning coordination record. Do not append controller state to the worker prompt or ask the worker to establish its own model identity, usage, elapsed time or billing. A duration or resource constraint appears in the task view only if it is intrinsic to the work (for example, the timeout of an authorized deterministic instrument). No claim of confidentiality from prompt separation: the worker may have access to coordination records; do not direct it to unrelated metadata, and keep sensitive material in its approved access boundary.
+
+Strategy and researchers/builders share scientific judgment and implementation decisions. Strategy owns conceptual blocker disposition and research direction; orchestration owns dispatch, resource coordination, monitoring, external stopping and recovery. Researchers/builders own practical blocker resolution and escalation of fundamental issues. For each launch the caller chooses allowance-driven, duration-driven or bounded-work execution (with applicable authority and external resource limits). All modes permit early genuine completion or required escalation. An external exhaustion/interruption is not a scientific result or completion; preserve the last verified checkpoint and resume under fresh authorization. Do not require a worker to predict an external stop or generate a closing response before it.
+
+The prepared assignment identifies the current decision and a small set of promising independent or dependent successor obligations, including relevant source pins, assumptions and open evidence. They are starting points, not a compulsory task graph or limit on discovery. On practical friction, repair or use an authorized alternate route if useful. If a missing prerequisite affects one obligation, retain the exact missing premise and request the needed evidence/check through the existing Work Notes record, then continue independent valid work. If a credible finding calls a fundamental premise, objective or applicable authority into question, halt affected research and ask strategy for clarification; do not silently substitute a premise. When no useful authorized path remains, report the substantive blocker or genuine completion. Do not treat an unadmitted experiment as permission to execute it.
+
+**Field case:** WNRSRH-3 uses one issue pointer, a compact source-pinned continuation from PR144/143, and successor obligations for phase receipts, occurrence identity, witness retirement and protected read-port composition. Physical comparator qualification is a parked implementation prerequisite, not a universal research blocker. Actual uptake and continuation behavior remain unverified at launch. The policy is currently procedural; no automatic scheduling, isolation, resource enforcement or telemetry suppression is claimed.
