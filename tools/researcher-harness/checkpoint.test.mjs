@@ -35,6 +35,9 @@ async function checkpointTests(checkpoint){
   await check("duplicate receipt blocks",async()=>{const {s,io}=fake();await checkpoint(q,q,io);s.comments.push({...s.comments[1],id:"duplicate"});return (await checkpoint(q,q,io,"recover")).reason==="checkpoint-record-conflict"&&s.moves===1&&s.writes===2;});
   await check("altered resume conflicts",async()=>{const {s,io}=fake();await checkpoint(q,q,io);return (await checkpoint({...q,resume:"Changed."},q,io,"recover")).reason==="checkpoint-record-conflict";});
   await check("Git publication without intent",async()=>{const {s,io}=fake();s.head=B;return (await checkpoint(q,q,io)).reason==="publication-without-retained-intent"&&s.writes===0;});
+  await check("unknown intent recovery is read only",async()=>{const {s,io}=fake();s.dropAppendAt=1;await checkpoint(q,q,io);const r=await checkpoint(q,q,io,"recover");return r.reason==="no-verified-intent"&&s.writes===1&&s.moves===0;});
+  await check("head changed while recovering existing receipt",async()=>{const {s,io}=fake();await checkpoint(q,q,io);const orig=io.listComments;io.listComments=async()=>{const r=await orig();s.head=H;return r;};const r=await checkpoint(q,q,io,"recover");return r.status==="partial"&&r.reason==="destination-changed-during-recovery"&&s.moves===1&&s.writes===2;});
+  await check("head changed after pointer write",async()=>{const {s,io}=fake();const orig=io.appendComment;io.appendComment=async body=>{const id=await orig(body);if(s.writes===2)s.head=H;return id;};const r=await checkpoint(q,q,io);return r.status==="partial"&&r.reason==="destination-changed-after-pointer"&&s.moves===1&&s.writes===2;});
   return results;
 }
 

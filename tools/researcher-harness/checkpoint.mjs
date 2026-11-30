@@ -8,6 +8,9 @@ export async function checkpoint(q, approved, io, mode = "start") {
   const identity = x => JSON.stringify([x.repository,x.branch,x.issueId,x.base,x.commit,x.tree,x.changes.map(c=>[c.path,c.before===null?null:[c.before.mode,c.before.sha],c.after===null?null:[c.after.mode,c.after.sha]])]);
   const valid = x => x && typeof x.repository==="string" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(x.repository) && typeof x.branch==="string" && /^[A-Za-z0-9_/-]+$/.test(x.branch) && !x.branch.split("/").some(s=>!s||s==="..") && typeof x.issueId==="string" && /^[0-9a-f-]{36}$/.test(x.issueId) && sha(x.base)&&sha(x.commit)&&sha(x.tree)&&x.base!==x.commit && Array.isArray(x.changes)&&x.changes.length>0&&x.changes.length<=64 && x.changes.every(c=>c&&Object.keys(c).sort().join(",")==="after,before,path"&&safePath(c.path)&&entry(c.before)&&entry(c.after)&&JSON.stringify(c.before)!==JSON.stringify(c.after)) && x.changes.every((c,i)=>i===0||x.changes[i-1].path<c.path);
   if(!["start","recover","resume-pointer"].includes(mode)||!valid(q)||!valid(approved)||identity(q)!==identity(approved)||typeof q.resume!=="string"||!q.resume.trim()||q.resume.length>2000) return stop("blocked","request-or-approval-mismatch");
+  // Caller must independently authorize the exact intent, serialize writers, and
+  // use start only for a known fresh attempt. resume-pointer requires evidence
+  // that no pointer write was attempted or explicit reconciliation of its outcome.
   const key = `${q.issueId}:${q.repository}:${q.branch}:${q.commit}`;
   const intentMark=`RSRH-CHECKPOINT intent ${key}\n`, receiptMark=`RSRH-CHECKPOINT receipt ${key}\n`;
   const intentBody=intentMark+identity(q)+"\n"+q.resume;
@@ -58,6 +61,9 @@ export async function checkpoint(q, approved, io, mode = "start") {
     if(state.head!==q.base&&state.head!==q.commit)return stop("blocked","destination-head-conflict");
     if(state.receiptId){
       if(!state.intentId||state.head!==q.commit)return stop("blocked","receipt-without-matching-publication");
+      state.phase="final-readback";
+      state.head=await io.getRef();
+      if(state.head!==q.commit)return stop("partial","destination-changed-during-recovery");
       return stop("complete","already-verified");
     }
     if(state.intentId){
