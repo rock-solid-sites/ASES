@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.2.0
+version: 0.3.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -19,7 +19,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.2.0, local baseline and preparation console only; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.3.0, local baseline, index discovery adapter and preparation console only; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -61,7 +61,7 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 ## Local context and preparation console
 
-[Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; synthetic real-Git tests passed, actual ASES-clone replay remains open. This is a read-only preparation slice, not automatic semantic search, readiness authority or execution.
+[Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; synthetic real-Git tests passed, actual ASES-clone replay remains open. The console now connects the existing experimental Knowledge Index query interface to pinned Git excerpts, rejects mismatched indexed content, and produces candidate ranges for coordinator review. This is lexical discovery and read-only preparation, not semantic evidence acceptance, readiness authority or execution.
 
 ## Session preparation and handoff
 
