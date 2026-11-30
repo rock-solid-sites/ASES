@@ -1,0 +1,52 @@
+name: Researcher readiness receipt qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/researcher-harness/readiness.mjs'
+      - '.github/workflows/researcher-readiness-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare exact real trial objects
+        run: git fetch --no-tags origin 96214ba075c96c02e3e9158b49e069bb941ad884
+      - name: Capture and reuse actual readiness receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          pin=ef6de8f4e150f29ab1ee758b127068bd0392c311
+          p=tools/researcher-harness/trials/substrate-continuation-02/decision.json
+          h=tools/researcher-harness/readiness.mjs
+          gh api 'repos/rock-solid-sites/ASES/actions/runs?head_sha=13db5dcad675ca7ff768676e1a0209aa73f93dd6&per_page=100' > "$d/runs.json"
+          gh api 'repos/rock-solid-sites/ASES/actions/runs/46363158710/jobs?per_page=100' > "$d/jobs.json"
+          node "$h" capture . "$p" "$pin" "$d/ready.json" "$d/runs.json" "$d/jobs.json"
+          dig="$(sha256sum "$d/ready.json" | cut -d' ' -f1)"
+          node "$h" verify . "$p" "$pin" "$d/ready.json" "$dig"
+          node "$h" capture . "$p" "$pin" "$d/no-metadata.json"
+          node "$h" verify . "$p" "$pin" "$d/no-metadata.json" "$(sha256sum "$d/no-metadata.json" | cut -d' ' -f1)"
+          reject() { if "$@"; then echo 'unexpected acceptance'; exit 1; fi; }
+          cp "$d/ready.json" "$d/changed.json"; printf ' ' >> "$d/changed.json"
+          reject node "$h" verify . "$p" "$pin" "$d/changed.json" "$dig"
+          touch RSRH-untracked-control
+          reject node "$h" verify . "$p" "$pin" "$d/ready.json" "$dig"
+          rm RSRH-untracked-control
+          printf '{"workflow_runs":[]}' > "$d/incomplete.json"
+          reject node "$h" capture . "$p" "$pin" "$d/blocked.json" "$d/incomplete.json" "$d/jobs.json"
+          test -s "$d/blocked.json"
+          reject node "$h" verify . "$p" "$pin" "$d/blocked.json" "$(sha256sum "$d/blocked.json" | cut -d' ' -f1)"
+          reject node "$h" capture . "$p" "$pin" "$d/ready.json"
+          reject node "$h" capture . "$p" 0000000000000000000000000000000000000000 "$d/wrong.json"
+          node "$h" verify . "$p" "$pin" "$d/ready.json" "$dig"
+          echo 'RSRH_READINESS_QUALIFIED: 2 capture/reuse routes, 6 rejection controls; blocked checker result retained; no replay at reuse'
