@@ -1,0 +1,35 @@
+---
+title: Researcher Harness — Candidate-specific decision preparation
+version: 0.8.0
+program: ASES
+layer: Implementation
+document_type: Guide
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - tools/researcher-harness/PROJECT.md
+  - tools/researcher-harness/CONSOLE.md
+related_documents:
+  - tools/researcher-harness/RECOVERY.md
+  - tools/researcher-harness/INSTRUMENTS.md
+last_updated: 2026-11-30
+---
+
+# Decision-specific preparation
+
+Extend the existing reviewed context, not research authority. Coordinator supplies next decision, primary-source receipts with revision/page/table locations, counterexamples, alternatives, premises and open comparison. External facts are transcriptions, not a complete PDF or independent proof. Researcher retains selection and deduction. Readiness reviewer validates actual workspace and task-specific capabilities, not a universal install.
+
+[Decision packet](trials/substrate-continuation-02/decision.json) carries the NAND leaf comparison at provisional draft PR143 revision 96214ba075c96c02e3e9158b49e069bb941ad884. Prior reviewed context is continuity only. Reconcile its publication state before changing research files.
+
+From the approved public ASES checkout with exact source commits present:
+
+```sh
+node tools/researcher-harness/decision.mjs check . tools/researcher-harness/trials/substrate-continuation-02/decision.json
+```
+
+Use trusted Git and Node >=18. Checks exact regular blobs and ranges, prior reviewed context, governing baseline, primary receipt structure and candidate fields. Reports actual Node path/version, Git version, PATH candidates and checkout; optional tools are listed but not invoked (including Go, to avoid the prior PATH collision). Obtain missing exact commits via authorized public Git fetch; no silent substitution. No source rebuild, tool installation or broad discovery. Check the approved packet and adapter blob identities independently at the receiving revision.
+
+Optionally pass actual complete REST runs/jobs JSON as the final two arguments. Checks the known handles and collection completeness, not full execution receipt. Use [recovery](RECOVERY.md) for full verification. Missing metadata stays not checked; block a required action if it depends on it. Check the actual authorized GitHub and Work Notes read access and publication route. Report READY for source reasoning only when required checks pass; otherwise precise BLOCKED. If workspace changes, recheck affected identities.
+
+Researcher receives same verified workspace, packet and readiness receipt. Use prepared sources, request genuinely new evidence where needed, prepare but do not execute unadmitted experiments. General candidate-proof submission and serialized cross-system checkpoint remain unimplemented; use existing serialized authorized publication, exact remote readback, Work Notes update and verified draft PR if approval is required. Record avoidable recon, new evidence requests, actual tools, blockers and measured usage when available. Caller selects subscription route and confirms remaining allowance, no overflow/fallback. No launch implied.

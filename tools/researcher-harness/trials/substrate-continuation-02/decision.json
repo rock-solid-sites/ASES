@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "kind": "decision-extension",
+  "repository": "rock-solid-sites/ASES",
+  "scope": "Source-based deduction and exact candidate preparation only; no new physical/simulation experiment, arbitrary instrument submission, model delegation, or PR143 publication authorization.",
+  "researchRevision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+  "researchStatus": "draft PR143, provisional research, not accepted main",
+  "comparisonRevision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+  "continuity": {
+    "revision": "49f3039703b9d6fbebcee1f6d30fcc8457585a46",
+    "path": "tools/researcher-harness/trials/substrate-continuation-01/context.json",
+    "blob": "88fb9404ae3fea670eacf99772d7250466df6bd3",
+    "limit": "Prior reviewed evidence only; current question supersedes prior task."
+  },
+  "question": "Choose or reject a concrete sense/release realization for the actual NAND Y feedback pins while preserving protected pair semantics.",
+  "firstComparison": "Can phase-owned observation of both q_v and b_u at their actual receiving pins safely control release across both reversals, including a stale monitor surviving 0→1→0→1? Compare causal sensing, direction-specific relative timing and the guarded timed HC74 alternative. Identify the least additional trusted evidence.",
+  "outcome": "Candidate selection or exact blocked comparison; smallest prospective discriminator; freeze exact finite transition/receipt proof target if appropriate. No empirical claim.",
+  "sources": [
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/Receiver-pin-sense-for-Y.md",
+      "blob": "3a5e3cf494634d253efe10f83a67cf1a95ba75db",
+      "first": 21,
+      "last": 34,
+      "text": "## Bind sense to the actual pin\n\nFor set, take the sense node at `b_u`, storage U pin 2, after the feedback branch. For clear use `q_v`, storage V pin 5. Observe port data independently at P pins 1 and 4. A second sense branch from the output launch pad or before a delay element cannot certify either receiving pin. A proposed device is one dual push-pull comparator `TLV7012` per sensed node for separate low and high threshold flags. Low detection compares a low reference on the positive input to the node on the negative input. High detection compares the node on the positive input to a high reference. Two inactive flags mean unavailable. The join consumes a qualified phase result from those detectors rather than the raw asynchronous flags. The parts specify hysteresis and power-on behavior. Offset limits are stated under particular common-mode and supply conditions and transition times are given under test conditions. The device is a candidate, without a completed loading or corner analysis for this circuit. [TI SLVSDM5F, §§6.10–6.11 and 7.4](https://www.ti.com/lit/ds/symlink/tlv7012.pdf)\n\nAt 4.5 V, for the `74HC00D` over −40 °C to +85 °C, guaranteed logic input regions extend up to `L = 1.35 V` for low and down to `H = 3.15 V` for high. Under the stated 4 mA output conditions, an HC00 source promises low up to `O_L = 0.33 V` and high down to `O_H = 3.84 V`. The resulting voltages below are feasibility margins between output and input specifications. The *actual* driver must meet the appropriate bound including loading from feedback, read pin, sensor and probe. The data sheet also bounds the permitted input transition rate. Introducing slow test edges outside that range is a change of model. [Nexperia 74HC00 Rev. 11, Tables 5–6](https://assets.nexperia.com/documents/data-sheet/74HC_HCT00.pdf)\n\nLet `ε` bound the sum of reference error, comparator threshold displacement (including used hysteresis edges), pin-to-sense voltage difference, supply/reference offset and allowed noise over the qualifying window. Let `l,h` be the proposed low and high nominal thresholds referred to the pin. Sufficient strict inequalities for safety and normal detection are\n\n```text\nO_L < l − ε_L   and   l + ε_L < L\nH   < h − ε_H   and   h + ε_H < O_H.\n```\n\nThe first pair ensures a guaranteed actual low will be detectable, while an asserted fresh low never certifies a voltage outside the guaranteed low region. The second pair gives the analogous result for high. The best symmetric voltage budgets in these intervals are obtained by midpoint thresholds `l=0.84 V` and `h=3.495 V`, with budgets strictly below `0.51 V` and `0.345 V` respectively. This follows by maximizing the smaller distance to the two ends of each interval. The bounds do not imply the proposed device or a divider meets them. In particular a comparator offset specification taken at half-supply cannot be blindly transferred to two different threshold common modes. Pin thresholds and logic output compatibility with the receiving phase latch also need to be established as joint operating conditions. Typical propagation numbers give no hard response time for this interface.",
+      "use": "scoped-deduction",
+      "limit": "Voltage compatibility/error budgets; no calibrated design."
+    },
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/Receiver-pin-sense-for-Y.md",
+      "blob": "3a5e3cf494634d253efe10f83a67cf1a95ba75db",
+      "first": 42,
+      "last": 54,
+      "text": "### Alternating polarities can skip closure on a monitor\n\nLet `lowU` at the release controller be the low witness from `b_u` and `lowV` the one from `q_v`. Starting at a verified Y=0, complete a set. The controller received `lowU=1`. Then clear successfully using `lowV=1`. The clear's actual storage proof entails that `b_u` has risen, but the falling `lowU` from the monitor can still be in flight. The weak controller retires this phase by waiting for the clear command and its outward Y receipt alone. Start a second set while old `lowU=1` remains at the release guard. Its stale assertion can authorize release after the P data looks correct but before the new `b_u↓`, replaying the held-feedback transient with a nominal pin sensor installed. This requires three authorized alternating change offers and ordered delivery at every branch. It distinguishes settled storage from retirement of an independently reused *witness*.\n\nFor a changed set, the controller can first require that the preceding clear's withdrawal of `lowU` at that guard was observed after its previously consumed high. The clear case uses the corresponding opposite-marker closure after a set. The new assert can then certify a distinct crossing under the stated channel and held-pin rules. Alternatively qualify a phase-owned observation that samples the pin fresh and has no old bypass. A reset at an upstream sense circuit or a check that only the selected monitor has spoken does not supply the omitted branch proof. For a same-value repeat, verified continually settled storage can supply its data condition while a separate current capture supplies the event. There is no requirement to manufacture a new crossing on a wire whose stable value is legitimately reused.\n\n### One stateful witness for both feedback polarities\n\nThe two actual NAND feedback pins have the qualified stable code `(q_v,b_u)=(Y,1−Y)`. In a changed set `q_v` rises first, then `b_u` falls. In a changed clear `b_u` rises first, then `q_v` falls. In either direction `(1,1)` is the only intermediate at those pins in the held-command event model. A pair of qualified observations can therefore drive a Muller C-element with `q_v` and `¬b_u` as its inputs. In the qualified model it holds its previous Y when they disagree and adopts the new value when both inputs agree. The cell's actual inputs matter, including separately delayed positive and inverted sensor paths. The stateful output has a retention-witness role upstream of the separate port and result receipts.\n\nFor a changed command the previous accepted witness proves that the *same two consequential input paths* both received the previous value. With one ordered transition on each path in the phase, each next matching level at the C-element inputs follows the current change. Its new output can only follow both changes, including the actual sustaining feedback. Proceed to command withdrawal once this output is consumed at the release guard and the other required path conditions hold. In the `0→1→0→1` countertest, a clear with the old U-sense assertion still in flight cannot qualify a new low output until that earlier witness retires at the actual transducer input. One value-bearing witness can thus replace a protocol that independently reuses two old-polarity flags. This still needs both input routes to be sound, an initialized stable cell, and phase ownership of the release guard. A naive combinational feedback decomposition can violate the required two-direction behavior through the [join counterexample](Pair-holder-completion-join.md). Test both reversals and the selected cell before treating the witness as physical evidence.\n\n**What this moves.** Output speed and data transport can stay untimed at this interface, provided the measured receiver condition persists and the mark is accepted once in the right phase. The sensor substitutes its level, loading and stability contract. It does not establish old write closure, the opposite command pin's idleness, `JY` retirement, the guard at the read consumer or isolation from bypass paths. This supplies a candidate path for the missing pin witness and preserves the need to characterize the physical cell.",
+      "use": "scoped-deduction",
+      "limit": "Stale monitor and stateful witness; no electrical qualification."
+    },
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/NAND-Y-discriminator-plan.md",
+      "blob": "4cd576d8b5ae123ef2215896221915f99ef38c03",
+      "first": 29,
+      "last": 43,
+      "text": "## Selected leaf fixture proposal\n\n- Use Nexperia `74HC00D` as storage U/V, with S at pin 1, C at pin 4, B feedback at pin 2, Q feedback at pin 5, Q launch pin 3, B launch pin 6. Put the P-port branches at pins 1 and 4 of a separate `74HC00D`. Initial Y=0 is established through a legal clear before a set trial. Initialize Y=1 through a legal set for the clear trial. Hold the alternate command inactive at its actual pin. Keep every live observer closed and make the first run a leaf-only qualification.\n- To delay one sustaining feedback input while preserving its old level, propose one channel of a separate `74HC157D` interposer **only on that branch**. For set, connect the known old logic high to `1I0` pin 2 and B source to `1I1` pin 3. Route `1Y` pin 4 to U feedback pin 2. Tie `E` pin 15 low in the valid powered fixture. `S` pin 1 initially selects the known old high. Hold it there across the source fall, then select the live source. For clear use the Q source and V feedback input. Establish both fixture modes before measuring the asserted command. This interposer intentionally changes the loaded feedback circuit and represents a delay-only event only if the observed branch remains old, then changes once to the new valid level. A transient, drive or threshold violation is a separate result. `S` is common across that chip, so independently controlled branches require separate interposers or separate runs. [Nexperia HC157 Rev. 10, pinning, truth table and operating conditions](https://assets.nexperia.com/documents/data-sheet/74HC_HCT157.pdf)\n- In the base and directed-delay profiles keep the same interposer, instruments and loads. Base selects the live input throughout. For a negative control the release controller deliberately uses the early port or producer evidence. The corrected variant makes release depend on the actual feedback at the named pin. One candidate is the [two-threshold pin monitor](Receiver-pin-sense-for-Y.md), with admissible threshold reference, logic compatibility and capture aperture to be selected. A bench stimulus scheduled by external instrumentation tests response to the threshold sequence. It cannot establish that a separately built controller uses causal feedback or can run without a shared clock.\n- Record the actual storage-pin feedback voltage and command, source Q/B, P data inputs, monitor output **at its consumer**, and the storage state after withdrawal. Distinguish the causal sense evidence from the measuring probe. Use synchronized trace capture for comparing event order. Qualify threshold reference, relative probe times, loading and digitization before using events as witnesses. A stated 4.5 V nominal test point is a starting comparison condition, not a claim for the manufacturer's full temperature or load range. Freeze an exact accepted operating envelope and device/delay model. Require finite delay release in positive cases, and classify independently stuck signals separately.\n\n| First-stage case | Required observation and meaning |\n| --- | --- |\n| Base set and clear | One legal command causes the expected complementary outputs. Preserve the intended value through actual command release and protected diagnostic capture. Both polarities need positive witnesses. |\n| Set with B source and port ready, U feedback held old | Confirm actual `b_u=1` while `B=0`, and ordered qualification of the selected command. If the weak release comes before `b_u↓`, capture the interval and any Q fall. The corrected release remains blocked even with the early data matching. After releasing the interposer require successful set retention. |\n| Clear with Q source and port ready, V feedback held old | Confirm the mirrored order `q_v=1` while Q falls. Observe actual C release and the complement output's retention. No inference from set polarity alone. |\n| Sense/actuation ambiguity | If the two probe points cannot be distinguished, if the mux has introduced a non-delay pulse, if candidate release was driven by a test script instead of the stated receiver, or if loading/slew invalidates the envelope, report the narrower observation. The claimed automatic closure remains unresolved. |\n\nThe early-release control can establish a reachable transient without being connected to an authoritative consumer. A raw transient during exclusion is not sufficient evidence of a wrong visible resolution. The direct logical counterexample and side-by-side timing trace are intended to explain why an early sampled claim would be unsafe. They do not replace the second-stage use test.",
+      "use": "prospective",
+      "limit": "Proposed interposer; no execution authority."
+    },
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/NAND-pair-holder-control-contract.md",
+      "blob": "759694f061c5b3a17cdc88cfddcf85970ee8f4d1",
+      "first": 63,
+      "last": 71,
+      "text": "### A trace invariant for the actual join\n\nFor prefixes of the committing portion of a trace, let `C` count retained commit decisions, `P` count protected publications, and `H_i,L_i` count high and subsequent low accepts at endpoint i's actual holder receiver. Exclude denials from these counts and check their separate result path. The transition table implies, at every prefix,\n\n```text\nL_i ≤ P ≤ H_i ≤ C ≤ L_i + 1   for each i in {X,Y}.\n```\n\nEach high is owned by one decision and must precede its publication. Its low follows publication, and no new decision starts while a prior low is missing. This inductively preserves the bounds from all zero. In a new decision waiting for its high, `C−H_i=1` forces `H_i=L_i=C−1` at that receiver. A prior high with a pending withdrawal cannot serve this new phase. The differences fit finite local stage state. There is no need to implement the counts as unbounded registers. This is a check on *received effects*, so producer or copied detector transitions substituted for actual `H_i,L_i` can pass the numerical check while failing the intended contract. Counts alone also do not reject attribution to the wrong captured request. A later independent proof target should bind these inequalities to the actual receiver transition and phase identity, then prove the exact `R` trace equivalence for the proposed controller.",
+      "use": "scoped-deduction",
+      "limit": "Actual receiver events and attribution; proof target."
+    },
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/Timed-direct-control-Y-candidate.md",
+      "blob": "59b9678308bd43e92f3164f94098b4e07a493a5f",
+      "first": 20,
+      "last": 34,
+      "text": "## Component candidate\n\nUse two `LTC6993IS6-1` rising-edge, non-retriggerable monostables as set and clear pulse sources. For each TSOT-23 package, drive its `TRIG` pin 1 from the protected one-shot phase accept, connect `RSET=100 kΩ` from pin 3 to ground, and set pin 4 `DIV` to `V+` for code 15, `NDIV=1` and negative polarity. Use pin 6 `OUT`, pin 5 supply and pin 2 ground. A shared proposed 4.5 V supply is in the range of both devices. Use stable DIV, the documented decoupling and the specified load envelope. The calculator below applies at the datasheet test conditions and specified package temperature range with an effective `RSET` tolerance within 1% over that envelope. [Analog Devices LTC6993 Rev. F, Electrical Characteristics, Pin Functions and Table 1](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc6993-6993-1-6993-2-6993-3-6993-4.pdf)\n\nThe nominal active-low width is `1 μs × 100 kΩ / 50 kΩ = 2 μs`. The full-temperature `NDIV=1` rising-trigger timer width specification has ±6.0% device error from the formula. The effective resistor tolerance here contributes a separate factor. The conditional minimum at the timer output is `2 μs × 0.99 × 0.94 = 1.8612 μs`. This is a datasheet calculation, not a measured minimum at the storage pin. For each control path, if `d_down` is the delay of its falling edge and `d_up` the delay of its rising edge from timer to actual pin, pulse width there is `timer_width + d_up - d_down`. Consequently even here one needs `sup(d_down - d_up) ≤ 1.8412 μs` to imply the 20 ns required at the `74HC74D` pin under its applicable conditions. Threshold measurement and additional uncertainty use part of that slack. Logic-level compatibility, transition times, pin loading, and stable supplies are separate requirements. [Nexperia 74HC74 Rev. 9, Table 8 and Fig. 6](https://assets.nexperia.com/documents/data-sheet/74HC_HCT74.pdf)\n\nUse one OR isolation stage per command, for instance two gates in a `74HC32D`. `S_n = timerSet_n ∨ inhibit` drives HC74 pin 4. `C_n = timerClear_n ∨ inhibit` drives HC74 pin 1. Keep `inhibit=1` at the actual command gates until the survivor has established timer readiness and ownership. For the first trusted data state keep the pair port closed, qualify both timer outputs high, remove inhibit, then deliberately initialize each bit with exactly one legal command and completion. Do not expose a spontaneous power-up Q. Any earlier behavior while component supply or input levels are undefined is outside the admitted logic interface. A board-level guarantee that no reset/source fault bypasses inhibit requires its own electrical design. The timer data sheet's startup time is typical. For configured negative outputs the transition to high after the supply and DIV settings settle is the available readiness signal; use this at the actual isolation controller. [Nexperia 74HC32 pinning and truth table](https://assets.nexperia.com/documents/data-sheet/74HC_HCT32.pdf) · [Analog Devices LTC6993 Rev. F, Fig. 6](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc6993-6993-1-6993-2-6993-3-6993-4.pdf)\n\nIn qualified operation the holder issues at most one trigger to the selected timer. Bind one accepted pulse at the actual command pin to the current phase. Observe its active level and subsequent release, and require the other actual pin to stay inactive. Check both protected read inputs have arrived and hold the intended stable pair after release, then issue one receipt. A follower command can require additional timer rearm evidence. The datasheet discussion of the rearming interval and typical trigger recognition specifications does not establish a worst-case controller rearm guarantee for a particular routed trigger. Capture, grants and receipt use never depend on an inferred reset from elapsed time alone. An unchanged bit can bypass physical commands under the [changed-footprint proof](Transition-acknowledged-changed-cells.md). If an experimental comparator deliberately pulses for an unchanged bit, output equality cannot witness pulse acceptance.\n\n## Cheapest collision before an experiment\n\nFor both negative-polarity timer devices the data sheet specifies that OUT is held low through startup, before the switch to idle high. Thus a direct wire from each OUT to the respective active-low HC74 input admits `1SD=0,1RD=0` whenever logic inputs are valid and the two startup intervals overlap. The HC74 truth table gives noncomplementary outputs for that input combination. Releasing the two inputs with unqualified skew cannot establish the desired initial value. Even treating ambiguous initial outputs as unavailable does not justify the assumed old pair for the first `pair` decision. The isolation and explicit initialization above remove this activation within the declared logic envelope. They do not constitute certification of startup or power-loss behavior below that envelope.\n\nThis alternative eliminates the external sustained-feedback observation for command withdrawal only by trusting the HC74 and the qualified pulse. It uses the timer's internal gated oscillator. It qualifies for a comparison that removes a shared periodic clock and shared effect edge, while an oscillator-free comparison needs the causal feedback path or another untimed mechanism. Timer expiry only controls pulse duration. The receiver-settlement and receipt-retirement obligations still come from the pair holder's actual Y and observation paths.",
+      "use": "scoped-deduction",
+      "limit": "Timed comparator and startup collision; not qualified."
+    },
+    {
+      "revision": "96214ba075c96c02e3e9158b49e069bb941ad884",
+      "path": "docs/research/kernel-0/substrate-reduction/Pair-holder-relative-timing.md",
+      "blob": "9f13e549f8429be9baa64ddbe6f7d96deaabc1d5",
+      "first": 21,
+      "last": 33,
+      "text": "## A local certificate\n\nFor one source event `u`, let `A` be the required actual receiver event and let `B` be the first later action that would be unsafe before `A`. Use `d_A(ω)` and `d_B(ω)` for their times from `u` under a whole allowed assignment `ω` of delays, levels and state, including the causal gate dependencies. If device behavior requires input `A` to precede `B` by a margin `m(ω)`, the certificate is\n\n```text\ninf over allowed ω of [d_B(ω) - d_A(ω) - m(ω)] ≥ 0.\n```\n\nUse a strict positive margin when equality is outside the component or event contract. This proves the declared inequality for all assignments in the envelope. When maximum `d_A`, minimum `d_B`, and maximum margin can be chosen independently and attained, comparing those three extrema is exact for the inequality. When they are correlated, the separate-extrema check is conservative. For example two routes can have a large common delay that cancels in the difference. The fast-path bound must still hold in every allowed corner and mode. A measurement of one paired trace proves its own slack only. [Stevens, Ginosar and Rotem, *Relative Timing*, §§4–5](https://my.ece.utah.edu/~kstevens/docs/rt-paper.pdf)\n\nAn explicit acknowledgement forces `A` to occur before releasing `B` in every event model execution. A relative timing constraint restricts an otherwise legal interleaving where `B` could overtake `A`. It does not add a mechanism by which `A` delays `B`. If the candidate still permits that interleaving, a downstream tap claimed to establish `A` is insufficient unless it causally covers `A` or is proven conservatively late. No general equality of fanout delays is needed. The obligation is the direction of the inequality for the particular consequence. [Martin, discussion of isochronic forks](https://resolver.caltech.edu/CaltechCSTR:1990.cs-tr-90-02)\n\n## Bind the comparison to the mechanism",
+      "use": "scoped-deduction",
+      "limit": "Directional path inequalities, not measured bounds."
+    }
+  ],
+  "governing": [
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "skills/current/README.md",
+      "blob": "0779fcd874c57bc9aad0c0d8d4ee43735a10c538"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "skills/current/compact-prompt/SKILL.md",
+      "blob": "506857f0a7dbd83a9a12e4db061a0379af778287"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "skills/current/workflow-orchestration/SKILL.md",
+      "blob": "da9e3973ab32dcc4fb92b3777e906505f4265fcd"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "skills/current/agent-launch/SKILL.md",
+      "blob": "00be97a14dcd891389aec79c43605c6fbfbc1f79"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "docs/methodology/ASES Task-Scoped Information and Handoff Method.md",
+      "blob": "a07149010525826ee76a82fbe0b0b3f324db697d"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "docs/research/kernel-0/Kernel-0-Evidence-Packet.md",
+      "blob": "d88b807fb54fd380c8c13b2425ff98f2589d3597"
+    },
+    {
+      "revision": "a4fa18d8d39932f6cc0b17d6ec2553d42fed7a6a",
+      "path": "docs/architecture/Execution Engine Vision.md",
+      "blob": "2d410a86213664242e395c2bd1aaf6a4051fe1af"
+    }
+  ],
+  "primarySources": [
+    {
+      "id": "hc00",
+      "title": "Nexperia 74HC00/74HCT00",
+      "revision": "Rev. 11, 29 April 2025",
+      "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT00.pdf?115=",
+      "locator": "printed pp.3–4, Tables 2,3,5,6",
+      "retrieval": "manufacturer PDF via query-suffixed URL; inspected page images; bare URL timed out",
+      "facts": [
+        "SO14: U inputs 1,2 output 3; V inputs 4,5 output 6; ground 7, supply 14.",
+        "HC00 at 4.5 V, −40 to +85 °C: VIL max 1.35 V, VIH min 3.15 V; at 4 mA loading VOL max 0.33 V, VOH min 3.84 V. Input transition rate max 139 ns/V at 4.5 V."
+      ],
+      "limits": "Electrical table conditions, not proof of latch stability, pin-to-monitor correspondence or loaded circuit. PDF bytes not archived."
+    },
+    {
+      "id": "hc157",
+      "title": "Nexperia 74HC157/74HCT157",
+      "revision": "Rev. 10, 28 May 2024",
+      "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT157.pdf",
+      "locator": "printed pp.3,5,7, Tables 2,3,6,7",
+      "retrieval": "manufacturer PDF text and page images inspected",
+      "facts": [
+        "Select pin 1; channel 1 I0=2, I1=3, Y=4; common active-low enable pin 15. Disabled outputs low; select 0/1 picks input 0/1.",
+        "HC at 4.5 V, −40 to +85 °C, 50 pF: input/select-to-output max 31 ns, enable-to-output max 29 ns, transition max 19 ns."
+      ],
+      "limits": "No minimum bound in those rows; interposer must hold old valid level then make one valid transition; common select prevents independent channels on one package. No inferred glitch freedom."
+    },
+    {
+      "id": "tlv7012",
+      "title": "TI TLV701x/TLV702x",
+      "revision": "SLVSDM5F, March 2020",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv7012.pdf",
+      "locator": "printed p.8, §§6.10–6.11",
+      "retrieval": "manufacturer PDF text and page image inspected",
+      "facts": [
+        "Dual comparator offset max ±8 mV, hysteresis 2–15 mV at 1.8/5 V and half-supply common mode; TLV7012 VOH min 4.65 V, VOL max 0.35 V at 5 V, 3 mA.",
+        "310 ns falling and 260 ns rising typical at 5 V, 15 pF, 100 mV overdrive, 25 °C. Startup row 20 µs typical."
+      ],
+      "limits": "No transfer of offset/output specs to unqualified 4.5 V or threshold common mode/load. No worst-case delay from typical entries."
+    },
+    {
+      "id": "tlv3602",
+      "title": "TI TLV360x",
+      "revision": "SNOSDB1E, April 2023",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv3602.pdf?ts=1793975447234",
+      "locator": "printed pp.7–9, §6.5 and footnote (1)",
+      "retrieval": "manufacturer indexed PDF text; screenshot attempted but cache miss; lead only",
+      "facts": [
+        "Dual push-pull candidate; characterized propagation maximum 4.5 ns at −40 to +125 °C with 50 mV overdrive/underdrive. Table conditions 2.5/3.3/5 V, 5 pF, VCM=VEE+300 mV unless stated.",
+        "Quiescent current per channel max 7 mA in specified high-output state."
+      ],
+      "limits": "Different load, supply and threshold conditions. Faster sensing does not retire flags or establish actual gate input. Targeted confirmation needed; not selected."
+    },
+    {
+      "id": "hc74",
+      "title": "Nexperia 74HC74/74HCT74",
+      "revision": "Rev. 9, 2 April 2024",
+      "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT74.pdf",
+      "locator": "printed pp.4,7,11, Tables 2,3,8 and Fig.6",
+      "retrieval": "manufacturer PDF text and page images pp.4,7",
+      "facts": [
+        "Section 1 reset 1, data 2, clock 3, set 4, Q 5, complement 6; both direct controls low give both outputs high.",
+        "HC at 4.5 V, −40 to +85 °C: direct low pulse min 20 ns, control-to-output max 50 ns at 50 pF."
+      ],
+      "limits": "Pulse width is not destination settlement; at +125 °C minimum is 24 ns. Timed comparator is not oscillator-free."
+    },
+    {
+      "id": "ltc6993",
+      "title": "Analog Devices LTC6993 family",
+      "revision": "Rev. F",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ltc6993-6993-1-6993-2-6993-3-6993-4.pdf",
+      "locator": "printed pp.1,4,15; pulse formula, electrical characteristics, Fig.6",
+      "retrieval": "manufacturer PDF text and page images pp.4,15",
+      "facts": [
+        "LTC6993-1 rising-edge nonretriggerable; NDIV=1 formula gives 2 µs for 100 kΩ, full-temperature accuracy ±6% under table conditions (5 kΩ, 5 pF unless specified).",
+        "OUT remains low during startup then rises to negative-pulse idle once configured; typical startup scales with oscillator period."
+      ],
+      "limits": "Conditional 1% resistor/6% timer minimum 1.8612 µs is arithmetic, not at HC74 input. Qualify actual width, skew, levels and isolation. DIV code/pins not independently rechecked here."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "causal",
+      "mechanism": "HC00 held one-hot command; actual feedback sensor and stateful q_v / not b_u witness",
+      "premises": [
+        "Qualified prior phase; ordered single transitions; held receiver region stable",
+        "Voltage/load/slew budget and actual sense at receiving pin"
+      ],
+      "counterexamples": [
+        "B/port ready but b_u old",
+        "0→1→0→1 stale lowU",
+        "storage settled but port old"
+      ],
+      "open": "Select reference, sensing and actual stateful release path; distinguish two-polarity retirement from speed."
+    },
+    {
+      "id": "relative",
+      "mechanism": "Directional timing certificate at actual feedback, command and port sinks",
+      "premises": [
+        "Verified min/max bounds for exact topology and corner; measurement and fork skew"
+      ],
+      "counterexamples": [
+        "Source order without sink order",
+        "Unbounded destination delay"
+      ],
+      "open": "Specify exact causal order; identify missing min/max bounds, no certificate from typical values."
+    },
+    {
+      "id": "timed",
+      "mechanism": "HC74 direct set/reset and isolated LTC6993 pulse",
+      "premises": [
+        "Actual pulse width and opposite pin exclusion; initialization, ready and retirement"
+      ],
+      "counterexamples": [
+        "Both startup outputs low",
+        "Same-value output not proof of accepted pulse",
+        "Stale completion after release"
+      ],
+      "open": "Compare trusted timing and startup isolation against causal sensing; no measured pulse/board."
+    }
+  ],
+  "capabilities": {
+    "required": [
+      "Node >=18 and actual Git; approved checkout and exact source objects",
+      "No Go build required for this extension",
+      "Existing GitHub and Work Notes routes; verified publication or draft PR"
+    ],
+    "optional": [
+      "Existing known replay route only; no generalized candidate submission",
+      "Lean 4.19.0/SMT only if independently qualified and needed; not required for source reasoning"
+    ],
+    "recovery": "If material, use raw REST /actions/runs?head_sha=13db5dcad675ca7ff768676e1a0209aa73f93dd6&per_page=100 and /actions/runs/46363158710/jobs?per_page=100, complete total_count and unique records. Normalized helper invalid. No redispatch on unknown."
+  },
+  "destination": {
+    "research": "ASES substrate-reduction directory; reconcile provisional PR143; isolated branch and verified draft PR if main approval required",
+    "resume": "WNASES-36",
+    "feedback": "WNRSRH-2",
+    "authority": "No physical execution admission or model delegation"
+  },
+  "limits": [
+    "External receipts are factual transcriptions with revision/page references, not PDF byte hashes or complete literature review.",
+    "PR source not silently treated as merged.",
+    "No measured circuit, simulator, solver proof or automatic admission."
+  ],
+  "acceptance": [
+    "Use prepared evidence for first decision; distinguish foreseeable missing evidence from genuinely new requests.",
+    "Return concrete decision, rejected alternatives, exact missing premises and smallest prospective discriminator.",
+    "Report readiness, verified checkpoint, actual measured usage if available; unknown remains unknown."
+  ]
+}

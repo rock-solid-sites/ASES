@@ -1,0 +1,37 @@
+name: Researcher decision preparation qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/researcher-harness/decision.mjs'
+      - 'tools/researcher-harness/trials/substrate-continuation-02/decision.json'
+      - '.github/workflows/researcher-decision-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact provisional research revision
+        run: |
+          git fetch --no-tags origin 96214ba075c96c02e3e9158b49e069bb941ad884
+          test "$(git rev-parse FETCH_HEAD)" = "96214ba075c96c02e3e9158b49e069bb941ad884"
+      - name: Verify actual decision packet and complete known metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/rsrh-decision"
+          mkdir "$d"
+          gh api 'repos/rock-solid-sites/ASES/actions/runs?head_sha=13db5dcad675ca7ff768676e1a0209aa73f93dd6&per_page=100' > "$d/runs.json"
+          gh api 'repos/rock-solid-sites/ASES/actions/runs/46363158710/jobs?per_page=100' > "$d/jobs.json"
+          node tools/researcher-harness/decision.mjs test . tools/researcher-harness/trials/substrate-continuation-02/decision.json "$d/runs.json" "$d/jobs.json"
+          node tools/researcher-harness/decision.mjs check . tools/researcher-harness/trials/substrate-continuation-02/decision.json "$d/runs.json" "$d/jobs.json"
