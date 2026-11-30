@@ -26,6 +26,10 @@ This is a compact interface convention for the current local and manually superv
 - Independent proof/formalization or fixture preparation: send a bounded request to the already authorized controller. Do not select or launch a different model, access credentials or build a dispatch service. Preparation is not empirical execution.
 - Unresolved scientific issue: retain it for frontier reasoning. Do not spend expensive inference on routine worker repair, tool installation, polling or transport failure.
 
+## Bounded public replay
+
+For an already qualified public deterministic operation, use [the instrument request route](INSTRUMENTS.md) from the authorized GitHub connector. Prefer retrieving existing evidence where sufficient; replay only when it adds assurance. Three exact operations are currently available. Preserve the issue/run identity and verify the actual receipt before using the result. This does not authorize arbitrary code execution, a new experiment or model dispatch.
+
 ## Manual handoff format
 
 Use the existing Work Notes assignment or authorized Git evidence location. Keep it minimal; reference immutable files instead of reproducing full context. Example (known theorem replay, not a live request):
