@@ -21,6 +21,8 @@ Research into eliminating computation, authoritative information and physical as
 
 The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.
 
+[Phase ownership at the NAND pair holder](NAND-pair-holder-phase-refinement.md) binds the receipt counts to actual receiver events, same-value commands and protected result acceptance. [Deferred pair port settlement](Deferred-pair-port-settlement.md) gives a false retirement trace for two queued data changes and a per-bit barrier for the optional early publication variant.
+
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.
