@@ -1,6 +1,6 @@
 ---
 title: Methodology to Requirements Mapping Specification
-version: 2026-11-24.1
+version: 2026-12-01.1
 program: ASES
 layer: Requirements
 document_type: Requirements Specification
@@ -11,6 +11,7 @@ canonical_repository: ases
 depends_on:
   - Concept: Levels of Abstraction
   - AI Orchestration Guide
+  - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
 
 consumed_by:
   - Execution Engine Vision
@@ -19,7 +20,7 @@ related_documents:
   - Evaluation Framework
 
 supersedes: []
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 
 # Methodology → Requirements Mapping
@@ -164,6 +165,16 @@ The execution system should coordinate rather than replace participants.
 
 ---
 
+## Agent continuity and Console support
+
+Derive the following from the [Agent, Role, Model and Console methodology](../methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles). The execution system shall support these behaviours where applicable; implementation can use existing components or human-supervised operations.
+
+- Distinguish Agent identity and Role assignment, actual Model/route, Execution and continuing Work Unit position. Support authorized capability-compatible replacement without granting obsolete execution authority or assuming identical reasoning. Preserve actual provenance for independent review.
+- Make relevant governing context, authorized instruments/operations, communication, evidence/verification and recoverable position available through role-appropriate Console interfaces. Reuse shared capabilities and actual authority boundaries; do not require a separate GUI, service, database or a dedicated implementation per role.
+- Support research continuity across independent branch completion and blocked prerequisites, including scope-relevant next questions, explicit assumptions and conditional findings. Provide targeted evidence retrieval, proof/counterexample instruments, experiment preparation and bounded requests to existing authorized controllers where needed. Keep scientific judgment with the assigned participants.
+- Separate caller-side admission, funding, model/host selection, external resource monitoring, execution disposition and recovery from worker task views. Support the applicable allowance-driven, duration-driven or bounded-work policy without treating exhaustion as scientific completion.
+- Preserve the distinction between preparation, verified readiness, authorized execution, observed outcome, scientific acceptance and durable checkpoint. A Console output does not itself grant authority or establish conformance.
+
 ## Validation
 
 The execution system shall support methodological validation.
@@ -241,6 +252,9 @@ The following mappings illustrate how methodological principles become implement
 | Validation precedes promotion | Prevent promotion until validation succeeds |
 | Workflow should minimise human error | Mechanically enforce required methodology |
 | Humans retain accountability | Require explicit human approval where defined |
+| Agent and Model are distinct | Preserve continuing work position and actual execution/model provenance across compatible replacements |
+| Console supports Role without granting authority | Expose role-relevant context, permitted operations, evidence and recovery through existing boundaries |
+| Local closure is not necessarily parent completion | Preserve scoped dispositions and meaningful successor questions without forcing a fixed pipeline |
 
 These mappings are illustrative rather than exhaustive.
 
