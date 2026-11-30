@@ -19,6 +19,8 @@ Research into eliminating computation, authoritative information and physical as
 
 [Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the synthesis and the physical verification frontier. The [proposed local-phase discriminator](Local-phase-discriminator.md) records the bounded comparison awaiting admission. The [destination-acknowledged pair holder](Destination-acknowledged-pair-holder.md) narrows it to destination settlement and reuse of untagged completion paths under explicit event assumptions.
 
+The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.
+
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.
