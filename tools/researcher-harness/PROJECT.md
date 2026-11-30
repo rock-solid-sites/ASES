@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Project Charter
-version: 1.0.0
+version: 1.0.1
 program: ASES
 layer: Requirements
 document_type: Requirements Specification
@@ -37,9 +37,9 @@ last_updated: 2026-11-30
 
 Reduce frontier inference spent on routine research decisions' supporting operations, while preserving independent discovery, scientific meaning, evidence quality, reproducibility and continuity. The harness combines a coordinator-side preparation view and a researcher-side operational console. The interface should make proper evidence delivery, instrument usage, and reporting easier than unsupported actions; initially through convenience, observability and validation rather than mandatory mechanical enforcement. No graphical interface, persistent service or new database is required by the charter.
 
-Coordinator prepares the active question, selected current skills and applicable pinned evidence, counterexamples and limitations, qualified capabilities, authority/resource envelope, verification and durable checkpoint. The task-specific checklist derives from governing skills and the existing task-scoped method; it is not a competing policy or universal document-loading requirement. Keep preparation readiness distinct from permission to execute. The researcher receives the smallest adequate source-linked view and uses existing tools first.
+Coordinator prepares the active question, selected current skills and applicable pinned evidence, counterexamples and limitations, qualified capabilities, authority/resource envelope, verification and durable checkpoint. The task-specific checklist derives from governing skills and the existing task-scoped method; it is not a competing policy or universal document-loading requirement. Keep preparation readiness distinct from permission to execute. The researcher receives the smallest adequate source-linked view and uses existing tools first. Controller-only settings remain separate: select allowance-driven, duration-driven or bounded-work execution per task, with external monitoring and recovery; do not make researchers or builders audit their model identity, entitlement, usage or unrelated resource limits.
 
-Researcher capability priorities, informed by the original session's retrospective: scoped evidence retrieval; proof checking and counterexample search; verified checkpoint/recovery; experiment preparation distinct from execution; asynchronous handoff of stable independent obligations. Scientific problem selection, observation contract, disputed abstractions, interpretation and changes to assumptions remain the researcher's decisions. Delegate only when the work is separable and the likely benefit justifies handoff/verification costs.
+Researcher capability priorities, informed by the original session's retrospective: scoped evidence retrieval; proof checking and counterexample search; verified checkpoint/recovery; experiment preparation distinct from execution; asynchronous handoff of stable independent obligations. Strategy and researcher share scientific judgment and implementation decisions; the researcher exercises local scientific judgment and escalates challenges to fundamental assumptions for strategy disposition. Orchestration coordinates execution rather than adjudicating conceptual blockers. Delegate only when the work is separable and the likely benefit justifies handoff/verification costs.
 
 ## Relationship and ownership crosswalk
 
