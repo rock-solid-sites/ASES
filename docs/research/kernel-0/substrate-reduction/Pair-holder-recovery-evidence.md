@@ -1,6 +1,6 @@
 ---
 title: Recovery evidence beyond a surviving pair holder
-version: 0.1.0
+version: 0.2.0
 program: EDASES
 layer: Research
 document_type: Research Report
@@ -36,6 +36,12 @@ The pair-holder's runtime uses terminal receipt causality to protect reuse. A re
 The base case permits a lost original reply and keeps the *holder* alive after executor loss. This scope requires neither nonvolatile storage of every response nor an unbounded audit history. For an independently requested stronger scope, suppose the system answers exact prior settlement for each of `N` distinct identities after a holder reset. Let each authenticated offer be a stutter on `11`, and choose independently whether it is submitted and published or left an offer. This is allowed by the bounded event envelope. The final image is `11` in all histories. The (2^N) subsets have different required answers to at least one identity query. Distinct answers require distinct retained states over all trusted evidence sources used in recovery. At least N bits of discrimination information are necessary for this family, in addition to any context needed to name and trust the identities. This lower bound does not apply to an interface that allows unavailable answers, limits outstanding settlement promises, or delegates durable evidence to a separate available trusted source. Such a source still counts in the combined retained state.
 
 A single in-flight slot can avoid retaining a permanent sequence if it promises only exact continuation of that slot and establishes terminal retirement before reusing identity. A possible recovery protocol retains its authenticated descriptor, exact target and predecessor identity before any physical write. It holds a surviving effect gate closed, completes or repairs the controlled in-place installation, verifies actual published destinations, and settles using a durable outcome witness or a replay-safe typed sink. Recovery of a partially written data cell can be idempotent for the exact `pair` assignment. A second command remains unsafe if an old set/clear path is still physically live. This protocol introduces genuinely stronger trusted assumptions. Saving the descriptor does not make late traffic or the result sink trustworthy. A reference with a durable atomic immutable selector can preserve the old view during preparation, but needs that selector's durable write/selection contract and still needs attributed effects.
+
+### Snapshot capacity under stalled delivery
+
+In the independent pair slice, suppose N named reads can each finish protected capture, overlap later commits, indefinitely withhold delivery, and then query their exact captured pair. The writes can arrange any of the four pair values before each read. All sequences can end with the same current `00`. The (4^N) possible captured tuples are pairwise distinguishable by future read completion. At least (2N) bits of trusted retained value information are required across the parts of the interface that can answer the queries, even if the reader execution is the only component delayed. This holds even when a static table supplies all four literal values. A constant table supplies the decoding; each outstanding identity still needs its own binding unless the reader already possesses it. Any information exported to a surviving snapshot consumer counts in that interface.
+
+Consequently a single protected snapshot slot can remove a reader's **delivery** delay from write exclusion without promising unbounded new captures during that delivery. The port can defer a new read, return a name whose binding has been transferred, or apply an explicitly allowed cancellation with causal retirement of the old output route. The writer's owned local result and a disappeared executor's remote reply must keep separate lifetimes. Choosing a bounded local slot does not require a time limit or a model that declares every long delay a cancellation. [Protected port contract](Protected-pair-port-retirement.md)
 
 ## Minimal adjacent discriminator
 
