@@ -1,6 +1,6 @@
 ---
 title: Control contract for the NAND pair-holder candidate
-version: 0.1.1
+version: 0.2.0
 program: EDASES
 layer: Research
 document_type: Research Report
@@ -59,6 +59,16 @@ Induct on holder releases with initial protected `00` and all old routes inactiv
 4. In a read the captured complete word comes from the same held current image. The routed enable proof excludes inactive-rail pulses. Observing the actual active output's return while its data was held proves generator release and consumes the old rail. Both bits stay stable throughout this capture. A delayed historical snapshot has the read's earlier valid meaning.
 
 For a positive schedule deliver one complete offer, complete any previously admitted use, give it the reservation and deliver the finite endpoint, receipt and result moves in order. The read generators stay disabled until protected publication and later deliberate read acquisition, so they cannot be required to seed prepublication settling. An incompletely offered lane contributes no request to this schedule. Executor absence after capture removes no required move. A sequence including repeated `pair(3)` and explicit denial has one R act per submitted occurrence even if no distinguishable physical state value changes. These are constructive schedules in the digital model. They assume that the actual component can reach the qualified states. A physical claim needs a realization of every supplied sub-contract.
+
+### A trace invariant for the actual join
+
+For prefixes of the committing portion of a trace, let `C` count retained commit decisions, `P` count protected publications, and `H_i,L_i` count high and subsequent low accepts at endpoint i's actual holder receiver. Exclude denials from these counts and check their separate result path. The transition table implies, at every prefix,
+
+```text
+L_i ≤ P ≤ H_i ≤ C ≤ L_i + 1   for each i in {X,Y}.
+```
+
+Each high is owned by one decision and must precede its publication. Its low follows publication, and no new decision starts while a prior low is missing. This inductively preserves the bounds from all zero. In a new decision waiting for its high, `C−H_i=1` forces `H_i=L_i=C−1` at that receiver. A prior high with a pending withdrawal cannot serve this new phase. The differences fit finite local stage state. There is no need to implement the counts as unbounded registers. This is a check on *received effects*, so producer or copied detector transitions substituted for actual `H_i,L_i` can pass the numerical check while failing the intended contract. Counts alone also do not reject attribution to the wrong captured request. A later independent proof target should bind these inequalities to the actual receiver transition and phase identity, then prove the exact `R` trace equivalence for the proposed controller.
 
 ## Assumptions still requiring realization
 
