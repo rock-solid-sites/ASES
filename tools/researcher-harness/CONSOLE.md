@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.2.0
+version: 0.3.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -19,7 +19,7 @@ last_updated: 2026-11-30
 
 # Local context and preparation console
 
-The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Source discovery and semantic selection happen upstream; the console never silently chooses an alternative revision.
+The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision.
 
 ## Use
 
@@ -28,10 +28,32 @@ From an authorized, trusted local SHA-1 Git checkout with all selected objects a
 ```sh
 go build -o /tmp/rsrh-console tools/researcher-harness/console.go
 /tmp/rsrh-console . tools/researcher-harness/fixtures/clockless-context.json
-go test -v tools/researcher-harness/console.go tools/researcher-harness/console_test.go
+go test -v tools/researcher-harness/console.go tools/researcher-harness/console_test.go tools/researcher-harness/discovery_test.go
 ```
 
 Build output is disposable. The example is a historical context replay, not a live assignment. Its exact source revisions and ranges were inspected through the GitHub connector; execution against the real ASES clone remains unqualified. Local network access failed, so the tested console ran against temporary real Git repositories with synthetic evidence. Use a fresh verified governing-skill baseline for actual handoffs rather than reusing the example's historical skill revision.
+
+## Discover evidence using the existing Knowledge Index
+
+Use an authorized, closed, disposable public-only ASES index snapshot built with the existing [Knowledge Index prototype](../../scripts/knowledge_index/README.md). For a selected public checkout and already verified commit, use the existing prototype's documented build procedure; do not rebuild or mutate its source database through the harness. The snapshot must not be changed concurrently. Do not import private archives or Work Notes. Visibility labels are not access controls.
+
+```sh
+python3 tools/researcher-harness/index_bridge.py /tmp/ases-public.sqlite 'physical destination' > /tmp/rsrh-index-hits.json
+/tmp/rsrh-console discover . "$ASES_COMMIT" /tmp/rsrh-index-hits.json
+```
+
+Set `ASES_COMMIT` to the exact full locally available 40-hex commit, not main or HEAD. The bridge imports the existing Python indexer's `query` function and exports up to 12 public ASES Markdown document hits with their indexed SHA-256 content fingerprints; it reads an existing snapshot and creates no new index. The existing query API itself returns all matches before the adapter caps the export. The supplemental lookup is read-only, but the original query API uses a normal SQLite connection; use a closed, trusted disposable snapshot, not a shared writable service or hostile database. Python is retained solely as thin compatibility glue to the existing experimental implementation; the harness console remains Go.
+
+The Go console verifies each hit against Git objects at the selected commit, including the indexer's UTF-8/universal-newline digest convention (not a commit hash), checks the exact repository path, and proposes a bounded lexical excerpt (at most five lines before shrinking for the byte limit). It returns the exact blob, line range, text and per-hit status or reason. Changed content, foreign paths, missing files, and unsupported/unmatched content cannot supply candidate excerpts. The original title and ID are index metadata, not verified semantic identity. The digest establishes normalized content correspondence, not indexing history, provenance authority or scientific validity. Discovery's exit 0 means the report was produced; inspect individual statuses and truncation even when there are no usable candidates. Query terms and excerpts are not semantic retrieval or completeness guarantees.
+
+Copy only accepted candidate locations into the existing preflight packet's Evidence entries, with explicitly reviewed Kind and Applicability. Inspect surrounding passages, conflicting evidence and supersession where needed. The console does not auto-accept discoveries. Topic/graph/archival source selection remains manual through existing owners; no new database, private connector, automatic policy selection or execution authority.
+
+```sh
+cd tools/researcher-harness
+python3 -m unittest -v test_index_bridge.py
+```
+
+Local verification used a real FTS5 database with a fixture reproducing the upstream query/schema contract and actual local Git objects. The shipped bridge imports the real upstream function, but the complete ASES checkout and actual indexer integration were not run here because GitHub DNS resolution failed. See [verification](VERIFICATION.md).
 
 ## Packet semantics
 
@@ -47,5 +69,5 @@ Exit 0 means mechanically-checked, not readiness or scientific acceptance; exit 
 
 A small Go standard-library program wraps native Git rather than rewriting the Knowledge Index, changing the existing Bash tool runner, or creating a daemon or persistent state. Go is available in the test environment and in the project's approved language set; the compiled command is independently runnable. State-model assessment: not applicable to this read-only transformation (no durable lifecycle or authority transition). Trust the local Git environment, executable, object store and coordinator-provided packet; no untrusted repository or partial clone, remote authentication, confidentiality filter or hostile filesystem guarantee. Use an offline, authorized workspace; the program requests no fetch and sets no-lazy-fetch, no prompt and no optional locks, but is not network confinement. Each Git invocation is time-limited, not an aggregate job deadline. JSON decoding rejects unknown fields/trailing documents and caps bytes; duplicate member names are interpreted by Go's decoder and not independently rejected. This is not an untrusted public-input API.
 
-Next bounded work: verify the real ASES fixture in the intended workspace; connect existing source discovery to selected ranges and add an explicit applicability/supersession review step, improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
+Next bounded work: verify the actual indexer and real ASES fixture in the intended workspace; connect source-backed topic/relationship discovery where useful without copying graph data; add explicit applicability/supersession review, improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
 
