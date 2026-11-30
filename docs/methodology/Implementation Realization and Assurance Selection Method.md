@@ -1,6 +1,6 @@
 ---
 title: Constraint-Driven Realization and Assurance Selection Method
-version: 2026-11-24.1
+version: 2026-12-01.1
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -15,7 +15,7 @@ related_documents:
 consumed_by:
   - project verification architectures
   - project implementation decision records
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 
 # Constraint-Driven Realization and Assurance Selection Method
@@ -36,7 +36,7 @@ This method has **two levels of application**: a bounded implementation-language
 4. **Preserve an open search space for substantial systems.** Search across mechanisms and system boundaries without presuming a language, runtime, deployment topology or conventional architecture. Find opportunities to remove components and failure modes rather than merely mitigate them. Apply the explicit language safety exclusions and use the small-project shortcut only when its scope conditions hold.
 5. **Separate constraints from optimization.** Safety and other non-negotiable guarantees are gates. Among surviving candidates, compare verified fitness, trusted-base size, performance headroom, complexity, cost, agent implementation/review reliability, and maintenance. No amount of convenience compensates for a failed mandatory guarantee.
 6. **Use appropriate assurance.** Ask which properties are mechanically enforced, proven, tested, observed or still assumed; distinguish abstract-model correctness from actual realization conformance. A type system, memory-safety claim or formally verified subcomponent is not proof of the whole system.
-7. **Minimize the actual trusted boundary.** Account for libraries, runtimes, compilers, firmware/hardware, operating systems, permissions, external processes, network services and operator procedures wherever the claimed property depends on them.
+7. **Minimize the actual trusted boundary.** Account for libraries, runtimes, compilers, firmware/hardware, operating systems, permissions, external processes, network services and operator procedures wherever the claimed property depends on them. Distinguish the required trusted logical contract and conformance evidence from an obligation to investigate or construct the internals of a trusted dependency. Apply the [strategic relevance and continuation policy](AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) before descending below the relevant abstraction. Do not waive a mandatory guarantee or assume unproved composition correct; a credible challenge to the accepted premise belongs with Strategy.
 8. **Reopen on evidence.** A new failure, requirement, platform constraint or verifiable alternative can change exclusions and the selected realization. Record the reason and affected guarantees.
 
 ## Universal implementation-language exclusions
