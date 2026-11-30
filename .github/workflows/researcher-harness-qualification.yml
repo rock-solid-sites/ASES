@@ -1,0 +1,178 @@
+name: Researcher Harness instrument qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/researcher-harness-qualification.yml'
+      - 'tools/researcher-harness/harness.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/researcher-harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 12d010eab53142550415a097fbe63cef17178ea4
+          path: research-source
+          persist-credentials: false
+          sparse-checkout: docs/research/kernel-0
+      - name: Install native solvers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends z3 cvc5
+          z3 --version
+          cvc5 --version
+          dpkg-query -W z3 cvc5
+      - name: Replay exact existing research and fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          h="$PWD/tools/researcher-harness"
+          s="$PWD/research-source/docs/research/kernel-0"
+          test "$(git -C research-source rev-parse HEAD)" = 12d010eab53142550415a097fbe63cef17178ea4
+          test "$(git hash-object "$s/abortable_induction.smt2")" = 0c2e1dfcd07605751b09bd1dc0ced403530dd99a
+          test "$(git hash-object "$s/abortable_membership.smt2")" = 38becb37adba84803c22739ee7629ddd731daf11
+          test "$(git hash-object "$h/fixtures/contradiction.smt2")" = d29b67cb9d235ab7400f2eced5a740031294ed58
+          test "$(git hash-object "$h/fixtures/witness.smt2")" = c522874abf3f330c694c40eaa51a365839cdef83
+          bash "$h/harness.sh" inventory
+          export H="$h" S="$s" Q="$RUNNER_TEMP/rsrh-smt"
+          mkdir "$Q"
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          h,s,q = map(pathlib.Path,(os.environ['H'],os.environ['S'],os.environ['Q']))
+          for tool in ('z3','cvc5'):
+              for f in (s/'abortable_induction.smt2',s/'abortable_membership.smt2',h/'fixtures/contradiction.smt2',h/'fixtures/witness.smt2'):
+                  out=q/(tool+'-'+f.stem)
+                  subprocess.run(['bash',str(h/'harness.sh'),'run',tool,str(f),str(out),'60'],check=True)
+                  stdout=(out/'stdout.log').read_text()
+                  stderr=(out/'stderr.log').read_text()
+                  print(tool, f.name, repr(stdout), repr(stderr), flush=True)
+                  assert not stderr.strip(), (tool,f,stderr)
+                  if f.stem.startswith('abortable'):
+                      assert stdout.split() == ['unsat']*6+['sat']*2
+                  elif f.stem=='contradiction':
+                      assert stdout.strip()=='unsat'
+                  else:
+                      assert re.fullmatch(r'\s*sat\s*\(\(\s*x\s+7\s*\)\)\s*',stdout)
+              bad=q/(tool+'-malformed.smt2')
+              bad.write_text('(set-logic QF_LIA)\n(assert unknown_symbol)\n(check-sat)\n')
+              out=q/(tool+'-malformed')
+              proc=subprocess.run(['bash',str(h/'harness.sh'),'run',tool,str(bad),str(out),'30'])
+              stdout=(out/'stdout.log').read_text()
+              stderr=(out/'stderr.log').read_text()
+              print('malformed',tool,proc.returncode,repr(stdout),repr(stderr),flush=True)
+              assert proc.returncode != 0 or stderr.strip() or 'error' in stdout.lower()
+          print('RSRH_SMT_QUALIFIED: 36 expected status checks, two witnesses, two malformed controls')
+          PY
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/researcher-harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 12d010eab53142550415a097fbe63cef17178ea4
+          path: research-source
+          persist-credentials: false
+          sparse-checkout: docs/research/kernel-0/substrate-reduction
+      - name: Install exact upstream Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 420 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          sha256sum lean.tar.zst
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay actual proofs and bounded body-only controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          h="$PWD/tools/researcher-harness"
+          s="$PWD/research-source/docs/research/kernel-0/substrate-reduction/proofs"
+          test "$(git -C research-source rev-parse HEAD)" = 12d010eab53142550415a097fbe63cef17178ea4
+          test "$(git hash-object "$s/StaticTransitionGraph.lean")" = 99b47e5150da2b268ca43b3126df3e3d6db0ac04
+          test "$(git hash-object "$s/BoundedState.lean")" = 8222ae04296e539174bb462d3876e637eb7c804d
+          export H="$h" S="$s" Q="$RUNNER_TEMP/rsrh-lean"
+          mkdir "$Q"
+          python3 - <<'PY'
+          import os,pathlib,re,subprocess
+          h,s,q=map(pathlib.Path,(os.environ['H'],os.environ['S'],os.environ['Q']))
+          target='Kernel0.Substrate.StaticTransitionGraph.transferMaintainsSingleSelection'
+          # Parse only Lean's exact named #print axioms records. Unrecognized
+          # output or diagnostics do not establish proof acceptance.
+          def axioms(text,name):
+              rows=[]
+              for line in text.splitlines():
+                  m=re.fullmatch(r"'([^']+)' depends on axioms: \[(.*?)\]",line.strip())
+                  if m and m[1]==name:
+                      rows.append(set(filter(None,(x.strip() for x in m[2].split(',')))))
+                  elif line.strip()==f"'{name}' does not depend on any axioms":
+                      rows.append(set())
+              assert len(rows)==1,(name,text)
+              return rows[0]
+          def invoke(f,label):
+              out=q/label
+              p=subprocess.run(['bash',str(h/'harness.sh'),'run','lean',str(f),str(out),'120'])
+              stdout=(out/'stdout.log').read_text()
+              stderr=(out/'stderr.log').read_text()
+              print(label,p.returncode,stdout,stderr,flush=True)
+              return p.returncode,stdout,stderr
+          def clean(result,names):
+              rc,out,err=result
+              assert rc==0 and not err.strip() and not re.search(r'(?im)\b(?:warning|error):',out),result
+              sets={name:axioms(out,name) for name in names}
+              assert all(a <= {'propext','Quot.sound','Classical.choice'} for a in sets.values()),sets
+              return sets
+          prefix='Kernel0.Substrate.StaticTransitionGraph.'
+          original=s/'StaticTransitionGraph.lean'
+          names=[prefix+n for n in ('transferMaintainsSingleSelection','matchingEdgeFromSelectedNode','uniqueEdge','everyOfferHasExactEdge')]
+          baseline=clean(invoke(original,'static-original'),names)
+          clean(invoke(s/'BoundedState.lean','bounded-original'),['Kernel0.Substrate.BoundedState.parentIdentityIsDerived','Kernel0.Substrate.BoundedState.differentSurvivingRights'])
+          text=original.read_text()
+          start=text.index(' := by',text.index('theorem transferMaintainsSingleSelection'))+len(' := by')
+          end=text.index('\ntheorem matchingEdgeFromSelectedNode',start)
+          frozen_prefix,frozen_suffix=text[:start],text[end:]
+          def same_shell(candidate):
+              return candidate.startswith(frozen_prefix) and candidate.endswith(frozen_suffix)
+          def write(name,source):
+              f=q/(name+'.lean'); f.write_text(source); return f
+          assert same_shell(text)
+          altered=text[:text.index('theorem transferMaintainsSingleSelection')]+ 'theorem transferMaintainsSingleSelection : True := by trivial\n'+text[end:]
+          assert not same_shell(altered)
+          clean(invoke(write('altered-valid',altered),'altered-run'),names)
+          print('CONTROL valid altered statement compiled but rejected by exact frozen shell')
+          missing=text[:text.index('theorem transferMaintainsSingleSelection')]+text[end:]
+          assert not same_shell(missing)
+          assert invoke(write('missing-target',missing),'missing-run')[0]!=0
+          sorry=frozen_prefix+'\n  sorry\n'+frozen_suffix
+          assert same_shell(sorry)
+          rc,out,err=invoke(write('sorry',sorry),'sorry-run')
+          assert rc==0 and 'sorryAx' in axioms(out,target)
+          assert 'sorryAx' not in baseline[target]
+          print('CONTROL sorry proof rejected by axiom inspection')
+          # A trusted control introduces an extra axiom through an intermediate
+          # theorem. This is intentionally outside the frozen shell.
+          extra=text.replace('theorem transferMaintainsSingleSelection', 'axiom addedAxiom : False\n\ntheorem intermediateFalse : False := addedAxiom\n\ntheorem transferMaintainsSingleSelection',1)
+          a=extra.index(' := by',extra.index('theorem transferMaintainsSingleSelection'))+len(' := by')
+          b=extra.index('\ntheorem matchingEdgeFromSelectedNode',a)
+          extra=extra[:a]+'\n  exact False.elim intermediateFalse\n'+extra[b:]
+          assert not same_shell(extra)
+          rc,out,err=invoke(write('extra-axiom',extra),'extra-run')
+          assert rc==0
+          observed=axioms(out,target)
+          assert prefix+'addedAxiom' in observed and not observed <= baseline[target]
+          print('CONTROL transitive extra axiom rejected')
+          print('RSRH_LEAN_QUALIFIED: original proofs, frozen statement shell, missing target, sorryAx, transitive axiom controls')
+          PY
