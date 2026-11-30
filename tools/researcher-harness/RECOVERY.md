@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Checkpoint and Recovery
-version: 0.7.0
+version: 0.8.3
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -26,7 +26,7 @@ Preserve research progress and external execution separately. Use the existing r
 
 At a material transition or before handoff, verify the actual durable destination, then record only what is needed to resume: current question and scope, exact accepted artifact revision/path (and blob identity where consequential), evidence/assurance limits, outstanding obligation or blocker, existing request/run handles and next action. Keep historical decisions distinct from current ones. Preserve the selected reviewed context or its exact approved private destination if necessary; do not publish private context or merely assert that a working-tree file is durable. Read the actual remote destination after publication, and read back the Work Notes update; if one write fails, record that specific missing checkpoint and do not claim a complete handoff.
 
-Recovery begins from the existing owning Work Notes issue, not from a chat summary alone. Read the referenced Git revision and content, current governing sources, applicable related-work notices and any actual external execution status. Do not redo completed work solely because the chat context or local workspace is gone. Reconcile material changes before continuing. Private operational details stay with the authorized owner. This is a procedural research checkpoint convention using existing owners; automated general Git publication, revision-checked Work Notes section updates and arbitrary researcher-session restoration are not implemented by this adapter.
+Recovery begins from the existing owning Work Notes issue, not from a chat summary alone. Read the referenced Git revision and content, current governing sources, applicable related-work notices and any actual external execution status. Do not redo completed work solely because the chat context or local workspace is gone. Reconcile material changes before continuing. Private operational details stay with the authorized owner. This is a procedural research checkpoint convention using existing owners; instrument recovery does not perform general publication. The separate P3 prototype below now supports one bounded controller-side publication route; revision-checked Work Notes section updates and arbitrary researcher-session restoration remain unimplemented.
 
 ## Instrument checkpoint
 
@@ -80,3 +80,26 @@ Goal: one controller-side request for a meaningful research checkpoint, with a c
 For a pointer append, use a compact deterministic identity based on the owning issue, destination and exact commit, and retain the returned comment ID. A repeated identity with different body or competing newer state is a conflict, not a new checkpoint. Existing Work Notes issue bodies have no exposed compare-and-swap token in the current connector; do not overwrite a shared body to simulate revision safety. A serialized append and exact readback is the first candidate route. A missing response or incomplete collection cannot prove that an append did not occur. Advisory issue leases are not proof of fencing against stale remote writes.
 
 **Initial implementation boundary:** current GitHub connector exposes expected-head ref update, exact file/commit reads and draft PR creation; Work Notes exposes append and comment readback, but not a combined checkpoint operation. Reuse those operations through the existing authorized controller or connector composition; no credentials, new service, automatic dispatch or cross-store atomicity assumed. Native Codex shell Git authentication previously failed; do not make it a required path. Qualify the smallest complete operation on an isolated, approved checkpoint with positive readback and interrupted-write controls before offering it to the researcher. A mock or coordinator-only tool composition does not qualify the actual receiving session. Active WNRSRH-3 is unchanged. 
+
+
+## P3 implemented slice — v0.8.3
+
+[checkpoint.mjs](checkpoint.mjs) exports `checkpoint(request, approved, io, mode)` and a connector adapter. This is a trusted controller operation for an already-materialized commit, not a remote file uploader or permission service. The independently selected approved intent binds repository, branch, issue UUID, exact base/target/tree and sorted complete regular-file change inventory (before/after mode and blob, null for absence). The caller supplies a concise task-relevant resume string and resolves authority, sensitive content and serialization outside the function. Initial scope: existing ref, direct single-parent commit, exact final head, at most 64 regular-file changes, complete recursive Git trees and Work Notes comment collection. Divergence, unsupported types, incomplete reads and mismatches block. No automatic PR creation, rebase, force, merge, credential access, model launch or issue-body replacement.
+
+The adapter calls the existing GitHub and Work Notes connectors, not a new service. In a trusted controller with these exact interfaces, use the reviewed pinned module (qualification revision `5c7419fcac43ff1b1d0f4e0b704922333212ad92`, code blob `9ecab4c6ac57cd197ad72f75eb2fe95b9f4ac9c9`). Node module import or a reviewed, exact-blob-pinned Code Mode load is sufficient; never execute arbitrary mutable remote code. The actual Chat tool composition was qualified using the latter. Example interface (caller constructs independently verified request/approval and configuration; no account identifier or secret in source):
+
+```js
+const io = connectorAdapter(tools, {
+  repository: approved.repository,
+  branch: approved.branch,
+  issueId: approved.issueId,
+  linkId: selectedAuthorizedConnection
+});
+const result = await checkpoint(request, approved, io, "start");
+```
+
+The adapter configuration must be resolved from the same authorized intent. Do not give execution credentials or caller settings to the worker. `start` is only for a known fresh attempt; after any uncertain outcome use `recover` (read-only). The function retains exact intent and receipt comments and independently reads the actual ref and immutable tree. If a successful write reply is lost, exact readback can settle it. If no matching intent/receipt can be read, absence alone does not authorize repeating the write. `resume-pointer` is a controller-only recovery action when it has affirmative evidence that no pointer write was attempted or explicitly reconciled the uncertain attempt. There is no automatic retry from an unknown Git or tracker write. A later head even if descended from the intended commit requires reconciliation; this slice does not decide whether a historical receipt is the latest position. A final head observation is not a lease or atomic proof of future state. Non-forced direct-child publication narrows stale-writer risk; connector expected-head behavior is not claimed to be a backend CAS. The caller must serialize; no enforcement across concurrent sessions or authenticated admission.
+
+Run deterministic controls using `node tools/researcher-harness/checkpoint.test.mjs`. The exact test function ran in Code Mode (21/21); native Node and CI replay of this test file not yet run. Live isolated publication with deliberately discarded successful ref and receipt responses and separate fresh read-only recovery passed on the revised build. See [verification](VERIFICATION.md#serialized-research-checkpoint-qualification--2026-11-30). Main retains code and tests; isolated qualification ref may be retired only after ordinary authority/custody checks.
+
+Remaining integration: make this operation directly reachable from the receiving research session or existing controller; qualify local artifact/commit transfer, approved draft-PR route, concurrent-writer controls and partial write adjudication there. The worker can already submit a short request through Work Notes; the full one-call researcher experience, automation and inference savings are not established. The active WNRSRH-3 assignment was not changed.

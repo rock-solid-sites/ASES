@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.8.1
+version: 0.8.3
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -25,7 +25,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.8.1, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.8.3, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -87,7 +87,7 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 ## Checkpoint and recovery
 
-[Checkpoint and recovery](RECOVERY.md) uses existing Git evidence and Work Notes resume records. The read-only public instrument recovery adapter recovered an actual completed request with lost local handles and unavailable live log, without another instrument execution. General research checkpoint publication remains procedural, not an automated cross-system transaction.
+[Checkpoint and recovery](RECOVERY.md) uses existing Git evidence and Work Notes resume records. The read-only public instrument recovery adapter recovered an actual completed request with lost local handles and unavailable live log, without another instrument execution. The [P3 serialized checkpoint operation](RECOVERY.md#p3-implemented-slice--v083) qualifies a bounded controller-side Git publication and Work Notes readback/recovery route for an already-materialized commit. Not a cross-system transaction; receiving-session integration remains open.
 
 ## Session preparation and handoff
 
@@ -111,6 +111,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access, broader research checkpoint publication automation only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
 
 License: repository [LICENSE](../../LICENSE).
