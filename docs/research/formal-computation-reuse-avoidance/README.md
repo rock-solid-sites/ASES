@@ -6,7 +6,7 @@ document_type: Research Charter
 status: Experimental
 authority: Derived
 canonical_repository: ases
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 ---
 
 # Formal Computation, Reuse and Avoidance
@@ -37,6 +37,10 @@ This research branch extends the earlier Universal Caching & Computation Reuse s
 - Add topic-specific research documents and runnable experiments here when substantive work warrants them. Keep existing owner artifacts in place; link pinned originals rather than copy or move them. No empty placeholder directories or parallel test lab.
 - Human research direction: Projektor ASES-25; topic graph node `ases-concept-formal-computation-reuse-avoidance`. Execution/reconciliation: WNASES-32. Public technical findings belong on main; private archive source locators remain in authorized records.
 - Related: [comparative implementation research](../Comparative%20Implementation%20Research%20and%20Upstream%20Contribution%20Proposal%202026-11-25.md), [state-model applicability](../../methodology/State-Model%20Applicability%20and%20Reuse%20Method.md), [testing and assurance source map](../Testing%20and%20Assurance%20Source%20Map.md). Independent Rust Safety Foundations remains independently owned.
+
+## Related individual ASES project — Researcher Harness
+
+The [Researcher Harness charter](../../../tools/researcher-harness/PROJECT.md) records the 2026-11-30 promotion to a separate ASES project. Computation avoidance and evidence reuse provide research inputs; the harness provides a practical research-workflow evaluation context. Neither project subsumes the other. The frontier-interface design remains an antecedent here; implementation and qualification are owned by the harness.
 
 ## Operational baseline versus open research
 
