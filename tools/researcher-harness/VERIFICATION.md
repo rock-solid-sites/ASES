@@ -55,3 +55,46 @@ Chat-only development, Go 1.23.2 and Git 2.47.3, trusted temporary local real Gi
 Scope: local Go console extension and thin compatibility bridge to the existing experimental Knowledge Index. Inspected actual upstream `indexer.py` blob `2047d41916f833fd6701eaec634287f9639b4585` and its documented query/schema/digest contract. GitHub DNS resolution still fails in the Chat container. No full ASES checkout, actual upstream module invocation or live research-index build was possible. The bridge test uses a local query-contract fixture (not the actual upstream module) and real SQLite FTS5 (3.46.1); its behavior and database-byte preservation passed. The Go tests use real temporary Git repositories; all five suites (including existing 15 named negative subtests) passed in 0.351s. Go 1.23.2 build and vet passed. New checks cover same-content excerpt selection, mutable revision rejection, digest mismatch, foreign/missing path, no matching bounded excerpt, universal-newline normalization and invalid export. In a local end-to-end smoke test, FTS5 query contract -> JSON export -> actual Go discovery CLI -> coordinator-selected evidence -> actual preflight CLI yielded matching excerpts and no execution authority; same export against a changed commit produced blocked status and no excerpt. The smoke used synthetic evidence and manually selected candidate, not a research retrieval quality benchmark.
 
 Published exact locally tested blobs at [618bf6d5](https://github.com/rock-solid-sites/ASES/commit/618bf6d5d20f8b3b0b8735930c94836ce546d37b): console.go `317986a5cec5b8e6aff24a21a6d34e443bd20987`, discovery_test.go `6657e0b01f2e6361f3dd8187dc927b6914196fbb`, index_bridge.py `8e4e6930d25a19851deb3ba79a7a4e1faeccd78f`, test_index_bridge.py `a4015970e39dd387ac04e02d104d0a4372cca158`. Initial connector publication corrupted the regex via JavaScript replacement interpolation; readback caught it and [0ae4c3c5](https://github.com/rock-solid-sites/ASES/commit/0ae4c3c5abcf069d901c972a4cba03ac7521200b) restored the exact tested blob. Do not use the intermediate revision. Original one-file Go build/prepare invocation preserved. No third-party Go dependency, new index, service, model dispatch, funding or external experiment. Outstanding: run against the real pinned ASES checkout and upstream indexer; independently qualify evidence retrieval adequacy, semantic/relationship integration, actual Lean and controller capabilities. 
+
+## Actual research and upstream integration replay — 2026-11-30
+
+Operator corrected the previous assumption that inability to clone in Chat precludes real research testing. Native Git failed at name resolution (`git ls-remote https://github.com/rock-solid-sites/ASES.git HEAD`, exit 128, "Could not resolve host: github.com"). The local environment reports package-only network mode; the authorized GitHub connector and raw read-only skill retrieval work. No network policy, DNS, credential, or account changes were made. Use connector retrieval and byte-verified transfer to disposable local storage for bounded tests; do not interpret failed native Git as failed repository access. Direct native remote transport and automated whole-repository materialization are not qualified. No workaround attempts to bypass the network restriction.
+
+### Input custody
+
+Exact complete files fetched from the connector, transferred locally and verified with `git hash-object`:
+
+| Source pin | File (relative to ASES root) | Git blob |
+| --- | --- | --- |
+| `12d010eab53142550415a097fbe63cef17178ea4` | docs/research/kernel-0/substrate-reduction/Combined-event-level-realization.md | f172290d8dbc94af15e0e4e60c70bcfc74f778fc |
+| same | docs/research/kernel-0/substrate-reduction/Selective-reset-evidence.md | 20da5854554f7502b8094aa93246a7b0cecd3d9f |
+| same | docs/research/kernel-0/substrate-reduction/Local-phase-discriminator.md | 4abc5b02cca65040d81cf12de4208b79b8927ac8 |
+| `0b3edeca3089b9454018f40d7d9508a0d22f70e7` | scripts/knowledge_index/indexer.py | 2047d41916f833fd6701eaec634287f9639b4585 |
+| same | scripts/knowledge_index/registry.py | 2500c0aa025b48edb72b27795233b487b49d4987 |
+| same | scripts/knowledge_index/identities.json | b9037869f200c3cdb55f8e04fedfc4f380390726 |
+| `2c6e19f55a86feaa0a97d6c361a690102489c581` | skills/current/README.md | 0779fcd874c57bc9aad0c0d8d4ee43735a10c538 |
+| same | skills/current/workflow-orchestration/SKILL.md | da9e3973ab32dcc4fb92b3777e906505f4265fcd |
+
+The prior locally tested v0.3 Go sources, bridge and tests still existed in the Chat scratch container and matched the published blobs above. A disposable partial Git repository combined these byte-identical sources at local commit `5fa29ca2bbf9116a739074147970e2c5b61ee901`. This is **not** the upstream commit, complete tree, or remote checkpoint. The original source pins above establish provenance. No duplicate research documents or scratch Git objects need retaining.
+
+### Actual execution
+
+Run the unmodified upstream indexer with the three exact Markdown paths as repeatable `--include`, `--require-registry` and `--default-visibility public`, writing a disposable SQLite database. Result: **3 nodes, 3 candidate observed metadata edges, 9 unresolved-reference diagnostics** (other dependency documents deliberately not included). Edges: Combined -> Selective; Local-phase -> Combined; Local-phase -> Selective, all depends_on, candidate/observed; no semantic validity promotion. The actual bridge imported the real indexer query function, exported the public hits, and the actual compiled Go console verified their digests against local Git.
+
+| Literal query | Observed candidate |
+| --- | --- |
+| clockless publication | Local-phase-discriminator.md, 17–21 (prospective blocked scope, not the combined result) |
+| wrong term | Selective-reset-evidence.md, 17–21 (introductory, not the actual counterexecution) |
+| physical destination | Local-phase-discriminator.md, 17–21 (not the destination control) |
+| global clock processor | Combined-event-level-realization.md, 20–24 (event result and physical qualification) |
+| dual rail OR transition | Selective-reset-evidence.md, 39–43 (actual logical counterexample) |
+| destination skew | Local-phase-discriminator.md, 31–35 (prospective physical controls) |
+| actual destination | Local-phase-discriminator.md, 25–29 (observation setup) |
+
+Each query returned one candidate, untruncated, with the expected published blob. Broad lexical input missed decisive passages; multiple targeted queries plus coordinator inspection were needed. This is a real limitation of the current all-term FTS search and earliest-best-line selection, not a general retrieval-quality benchmark. Do not auto-accept or silently equate a prospective test with measured evidence.
+
+The preflight used the targeted finding/counterexample/control ranges above plus Local-phase 19–23 and 38–46 to preserve explicit lack of admission and physical-vs-model limits. Result: mechanically-checked, not-authorized-by-console, zero issues, five exact excerpts totaling 6721 UTF-8 bytes, real workflow-orchestration and index blob receipts. Every excerpt was compared against Git object bytes. This was an actual integration replay with a historical source/skill snapshot, not a live handoff, complete original fixture run at its upstream commit, or current skill-selection qualification.
+
+Negative control: append a local marker to Combined and commit only in the disposable repo (`48508fdd52ce9a6805701f94ee665c844b13201e`); same actual index export at that revision returned blocked, "index content differs from selected commit; refresh or select correct revision", empty text. Returned to the clean replay commit. All five Go suites reran successfully (0.348s); bridge unittest passed (0.012s). No Lean/SMT, model worker, CI, new empirical research or remote dispatch. Full original checkout replay and larger-corpus/relationship-guided retrieval remain open.
+
+**Practical procedure for subsequent Chat work:** inspect the actual intended environment before assuming clone access; retrieve selected exact public source pins via the existing GitHub connector, verify local bytes against returned blob identities, run native tools on the bounded subset, preserve source pins separately from local replay commit, and verify retained evidence through the connector. Use the existing read-only skill dispatcher for current governing sources; historical skill copies here are test data only. Prefer real research data for integration verification; synthetic fixtures remain useful for isolated negative controls, not a substitute for real integration. 
