@@ -1,6 +1,6 @@
 ---
 title: Minimum observer pause for a split publication
-version: 0.1.0
+version: 0.2.0
 program: EDASES
 layer: Research
 document_type: Research Finding
@@ -42,6 +42,14 @@ If the owner can choose any strict order without other dependencies, among the u
 
 Under full common real-time observation of every surface, each pair has both directions and at most one surface can remain open across distinct switches. Under weaker typed observations some dependencies vanish. Typed historical results can remain available under their own immutable bindings, since they do not enter `D` as current reads.
 
+## Pause before an unknown switch order
+
+The per-order optimum assumes the owner can bind the pause plan to the actual install order. If the order is chosen later by independent effect paths, require one plan to cover all allowed orders. Take the union of their inversion graphs. A fixed pause set is safe exactly when it is a vertex cover of that union. Every uncovered edge is realized by at least one admissible order and hence has the same two-read counterexample. A cover contains a safe cover for each realized order, which gives sufficiency.
+
+If the install order can be any linear extension of a known partial order P, an observer edge i→j can be inverted exactly when P does not already require j before i. In that case adding i before j creates no directed cycle, so some admissible completion realizes the inversion. This constructs the union graph without treating a source-side intended order as guaranteed. If the admissible schedules have other correlations, use the actual condition that the inversion can occur.
+
+For three surfaces a, b and c with observation edges a→b, b→c and c→a, each particular strict install order gives one or two inverted edges. In either case one paused observer can cover them. If any order may occur and the pause plan must be selected first, all three inversion edges are possible and the union is a triangle. Two observers must pause. Receiving a diagnostic report of the first switch afterwards does not provide the earlier certainty. Adaptive pause is a legitimate alternative only if the guard can close the required observer before the raw change becomes a consequential current observation.
+
 ## A fixed publication cut adds constraints
 
 Now expose the exact publication event at `p` and require current reads ordered around it to agree with that cut. If a freely readable surface changes before `p`, new can be observed too early. If it changes after `p`, old can be observed too late. For every independently interposable comparison to the seal, a surface that switches at `tᵢ ≠ p` must pause across the disagreeing interval or derive its current result from the protected publication. In the full pause model this is an individual requirement, not an edge that can be covered by pausing another ordinary reader. For a subset of observers that can compare with `p`, impose this requirement only for their actual comparison directions and also cover remaining pair inversions. The vertex-cover answer without the seal is not a valid justification for exposing mutable raw fields beside an exact publication receipt.
@@ -50,4 +58,4 @@ This is why an immutable selection can lower exclusion. Observers that follow th
 
 **Cheapest falsifier.** Choose one uncovered new-before-old comparison and insert its two reads between the corresponding switches, or insert one read in a raw switch's disagreement interval with the observable publication. For positive coverage show a surviving open surface can return correctly during installation while paused surfaces resume with the new result. The requirement that paused uses eventually reopen is separate from safety.
 
-**Assurance.** The cover, ordering and fixed-cut arguments are hand proofs for one successful change and the stipulated observation model. They do not settle overlapping publications, arbitrary partial observations, live multiread snapshots, or availability under permanent pause. Those profiles need their own composition and progress proofs.
+**Assurance.** The cover, ordering, unknown-order and fixed-cut arguments are hand proofs for one successful change and the stipulated observation model. They do not settle overlapping publications, arbitrary partial observations, live multiread snapshots, or availability under permanent pause. Those profiles need their own composition and progress proofs.
