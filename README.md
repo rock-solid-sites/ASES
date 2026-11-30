@@ -64,7 +64,7 @@ Current research investigates questions including:
 
 This repository contains research, methodology and implementation planning.
 
-- [Researcher Harness](tools/researcher-harness/README.md): experimental tooling connecting research context, native deterministic instruments and bounded worker handoffs; independently scoped tool subproject.
+- [Researcher Harness](tools/researcher-harness/PROJECT.md): individual ASES project connecting coordinator-side research preparation, scoped evidence, deterministic instruments, verified checkpoints and bounded worker handoffs. [Experimental tool and usage](tools/researcher-harness/README.md).
 Canonical documentation is organised by abstraction level rather than implementation status.
 
 New contributors should begin with:
