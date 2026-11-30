@@ -1,6 +1,6 @@
 ---
 title: Local phase and publication discriminator
-version: 0.1.0
+version: 0.1.1
 program: EDASES
 layer: Research
 document_type: Research Protocol
@@ -11,12 +11,14 @@ depends_on:
   - docs/research/kernel-0/substrate-reduction/Combined-event-level-realization.md
   - docs/research/kernel-0/substrate-reduction/Event-driven-boundary.md
   - docs/research/kernel-0/substrate-reduction/Selective-reset-evidence.md
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 ---
 
 # Local phase and publication discriminator
 
 **Disposition — BLOCKED for execution.** This is a prospective discriminator, without an admitted candidate or authorization. The parent decision is whether any physical clockless local boundary can preserve the bounded deterministic effect law while eliminating the shared edge as a source of whole capture, whole publication and relevant ordering. A generic clockless circuit demonstration would not settle that decision.
+
+The [NAND Y discriminator plan](NAND-Y-discriminator-plan.md) narrows this comparison to named storage, feedback, port and join paths with a proposed receiver-only delay control. The [candidate control contract](NAND-pair-holder-control-contract.md) states the scoped composition and the implementation obligations still open. The leaf and pair stages remain blocked for execution.
 
 ## Why the existing results do not settle the decision
 

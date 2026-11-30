@@ -1,6 +1,6 @@
 ---
 title: Candidate-specific NAND Y discriminator and admission boundary
-version: 0.1.0
+version: 0.1.1
 program: EDASES
 layer: Research
 document_type: Research Protocol
@@ -53,6 +53,7 @@ Each row below binds the cause and evidence. `R` means actual protected result a
 | Positive whole and repetition | Lane 0 `pair(3)` from `00`, then the same `pair(3)`, then lane 3 `pair(0)`. | Two distinct `11` commits and a later `00` commit. Read coherent whole images. |
 | Actual Y port skew | Withhold one or both Y read inputs after storage self-retains, while delivering corresponding X signals. Where an interposer adds a separate in-flight state, observe actual P inputs. | No declared whole pair before those inputs are ready for the protected observer. If R has only outcome plus no pair claim, guard the delayed reader until its own capture. Release the hold and require correct positive continuation. |
 | Stale Y receipt | First resolve `00→11`. Put a dedicated interposer on `E_Y→JY`, select old 1 when both its inputs already agree. Hold the actual `JY=1` after source `E_Y↓`. Offer `pair(0)`. Then let the fall reach the join and deliver legitimate new completion. | No next capture or other consequential reuse under the proposed strict rearm until corresponding low. The intentionally weakened source-only rule can combine old Y with fresh X and admit `01`. In the robust case require one later `00` commit. |
+| Stale input to the Y release guard | On `Y:0→1→0→1`, hold the first set's `lowU` high at the release consumer while clear uses the separate `lowV` path. On the last set let the port reach the expected value while its new sustaining feedback is still old. | Correct closure excludes the first set's witness from authorizing the last release. Wait for terminal withdrawal and fresh qualification, then require proper retention and the bound result. This differs from a stale completed `E_Y` on the outgoing join. |
 | Dormant read generator and late old grant | For the shared-enable negative, after a valid read of Y=1 hold only the zero gate's active enable past return-to-spacer, then change Y. If using a read/write control interface, delay an old grant at its effective port while delivering a new grant. | Require actual generator/guard retirement or demonstrate that the delayed branch cannot be consequential by a protected one-hot route. Neither source one-hot nor apparent spacer suffices. |
 | Denial | Submit the whole `pair(3)` from unprivileged lane 3. | One attributed deny, `00` retained, no physical command asserted for the denied write. |
 | Executor loss on each side of capture | Leave lane 0 incomplete and stop it before capture, then use lane 3. In a second run stop lane 0 after capture while Y is held and before actual completion. | A partial offer cannot pin the domain. A captured offer can settle without further sender cooperation. Require a later positive on the other legitimate lane and allow the lost requester's response to be unavailable. |

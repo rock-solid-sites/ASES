@@ -1,6 +1,6 @@
 ---
 title: Control contract for the NAND pair-holder candidate
-version: 0.1.0
+version: 0.1.1
 program: EDASES
 layer: Research
 document_type: Research Report
@@ -30,7 +30,7 @@ For each bit `i`, the installed value and the port input rails must agree with t
 | Idle | Actual set and clear inputs are inactive. The last qualified bit is self-retaining and at the actual protected read-data inputs. Prior input, monitor, and receipt traffic is harmless. The receipt receiver is ready only after having consumed its own preceding return transition or completing initialization. |
 | Installing | Exactly one selected physical input is asserted. The other cannot become active. The endpoint holds the commanded value and cannot rely on a future executor signal. The read generators are closed for authoritative access. |
 | Driven and qualified | The active command has actually been accepted, the selected NAND feedback is sustained at the receiving gate, and actual read inputs have settled. The endpoint asserts one phase-owned receipt, holding it through holder acceptance of the current result. |
-| Retiring | After protected result acceptance the holder orders release. The endpoint verifies current storage remains self-retaining and both command pins are back to inactive. It retires old drive/monitor consequences before returning the receipt. The corresponding return is consumed at the same consequential receiver that consumed the positive receipt. |
+| Retiring | After protected result acceptance the holder orders release. The endpoint verifies current storage remains self-retaining and both command pins are back to inactive. It retires old drive/monitor consequences before returning the receipt. In a level-sensing implementation this includes a [prior low witness at the opposite release guard](Receiver-pin-sense-for-Y.md#alternating-polarities-can-skip-closure-on-a-monitor). The corresponding return is consumed at the same consequential receiver that consumed the positive receipt. |
 
 Do not combine separate, independently delayed copies of receipts in opposite directions without a [fork coverage proof](Pair-holder-completion-join.md). The simplest paper model has one receive-and-retire state machine at each of `JX` and `JY`. That machine accepts a high in its current phase, observes the subsequent low at the same receiving boundary, and preserves an immutable indication of each completed step for the current local controller transition. An appropriately qualified stateful C-element is another possible implementation. The logic-level contract does not certify the gates that implement either receiver.
 

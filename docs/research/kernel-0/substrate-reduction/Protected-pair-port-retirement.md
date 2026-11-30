@@ -1,6 +1,6 @@
 ---
 title: Retirement and snapshot capture at the protected pair port
-version: 0.2.0
+version: 0.3.0
 program: EDASES
 layer: Research
 document_type: Research Report
@@ -55,6 +55,8 @@ Once that cut is closed, the holder can release the shared read/write interlock.
 ## Publication versus later read readiness
 
 When the reference permits temporary read unavailability, publication needs the actual authoritative current pair and attributed result at the **publishing** boundary. It can precede readiness at another read consumer that has no entitled old use and stays closed until it can obtain the correct selected image. For example the holder may publish at `R`, then copy the pair only on the next protected read. The read's acceptance becomes a second cut with its own sink completion and currentness rule. A stale open or an old ``ready`` signal at that consumer violates the premise. If `R` itself presents a pair as the confirmed effect, its actual data inputs belong in the publication completion set. A passive mirror and a protected outcome consumer impose different constraints.
+
+For the separately routed enable candidate there is a useful intermediate option. Let `R` accept the verified storage state independently of P, and leave one outstanding data propagation from this install to P. The previous P data was fully settled, and while a read can run the new selected data input can only first stay low and then rise to its needed value, or already be a stable high for an unchanged bit. Route `g_b` only to the new selected rail, with the old receiver retired. The NAND output of that rail stays at spacer until both the actual enable and data reach the gate. The unselected rail remains at spacer. Thus read acceptance is a new acknowledged whole observation, and publication need not wait for those P branches merely to make a read possible later. The storage feedback and attributed outcome still have to be complete at R. Retain the old no-pending-data invariant before another conflicting install, and do not permit write/data reversals during an admitted port use. Otherwise a prematurely armed gate can pass a pending old excursion as a receipt, losing the monotone one-install argument. This variant moves some port waiting past the result. It supplies neither an unconditional read at publication nor a proof that several delayed installations can share the same raw branches.
 
 ## Discriminating cases
 

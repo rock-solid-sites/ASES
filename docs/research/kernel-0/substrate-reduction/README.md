@@ -42,4 +42,18 @@ Research into eliminating computation, authoritative information and physical as
 - [When can an earlier decision survive until the effect?](Stable-decisions-without-revalidation.md) gives the maximal region for exact reuse of a reply and relative operation, including permanently missing rights.
 - [Can fixed structure realize the entire finite transition law?](Fixed-transition-structure.md) gives an exact static-route construction and scopes scaling without general programmability.
 
+## Physical refinement continuation
+
+The [composed NAND candidate](NAND-pair-holder-control-contract.md) specifies the restricted independent-profile pair law, actual endpoint events and one protected read/write handoff. The next unadmitted decision is the [NAND Y leaf discriminator](NAND-Y-discriminator-plan.md). It separates receiving feedback, presentation at the protected read input, and retirement at the consequential acknowledgment join. Move to a whole-pair test only after the leaf path and its instrumentation can answer the scoped question.
+
+| Question | Conditional result and limit |
+| --- | --- |
+| Can the Y command release without a fixed guard time? | [Explicit NAND feedback](Feedback-qualified-Y-storage.md) supplies a causal retaining cut in a stable-gate model. [Receiver-pin sensing](Receiver-pin-sense-for-Y.md) replaces branch delay bounds with actual voltage, loading, phase and stability obligations. [Relative timing](Pair-holder-relative-timing.md) and the [direct-control timer](Timed-direct-control-Y-candidate.md) offer bounded alternatives, including a startup collision requiring qualification. |
+| Can the ACK reset and target-data wire go away? | [Changed binary cells](Transition-acknowledged-changed-cells.md) use local value transitions and terminal receipts in the ordered-channel model. A global toggle can alias across an omitted write. The [four-phase join analysis](Pair-holder-completion-join.md) isolates the state or equivalent qualification needed when one output indicates both directions. |
+| Can observation and retirement proceed separately? | [Protected port retirement](Protected-pair-port-retirement.md) distinguishes spacer from disabled generation. Routing only the selected enable removes the dormant fork check. A protected snapshot preserves a capture cut while later writes continue. [Read/write handoff](Protected-read-write-handoff.md) requires effective exclusion at sinks even with filtered arbiter grants. |
+| Can Y be eliminated as a separate mutable destination? | [Immutable selection](Pair-publication-by-immutable-selection.md) gives a value-name alternative when a separate actuator or unguarded raw Y output is outside the contract. Actual selection, coherent observation and fresh attribution still need evidence. |
+| What else defeats positive progress or recovery? | The [dependency criterion](Pair-holder-completion-dependencies.md) rejects completion cycles and requester-owned release. [Recovery evidence](Pair-holder-recovery-evidence.md) bounds the additional distinctions required by stronger reset and delayed-delivery promises. |
+
+These are source-based deductions and candidate preparations. Consequential closure, actual isolation, component behavior and exact implementation correspondence remain open. Evidence for a clockless physical realization awaits selection and admission of a concrete fixture and controller.
+
 WNASES-36 carries the operational position. Retained proofs and counterexamples live here. Arguments have the assumptions stated in each report. Physical trials have their own admission and evidence requirements.
