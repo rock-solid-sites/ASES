@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.8.0
+version: 0.8.1
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -17,6 +17,7 @@ related_documents:
   - tools/researcher-harness/INSTRUMENTS.md
   - tools/researcher-harness/RECOVERY.md
   - tools/researcher-harness/DECISION.md
+  - tools/researcher-harness/READINESS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
 last_updated: 2026-11-30
@@ -24,7 +25,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.8.0, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.8.1, reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -67,6 +68,10 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 ## Next-decision preparation
 
 [Decision-specific preparation](DECISION.md) extends the reviewed context with selected candidate mechanisms, primary-source receipts, exact prior research excerpts, counterexamples and the next unresolved comparison. The first actual NAND decision packet is under `trials/substrate-continuation-02/`. Its lightweight Node/Git checker does not rebuild the Go console or invoke instruments; it reports source identity, required tool identity and optional metadata collection shape, not research authority. The provisional PR143 remains explicitly unmerged. Receiving-session readiness is separate.
+
+## Machine-generated readiness receipts
+
+[Readiness receipt capture and reuse](READINESS.md) preserves the actual local decision-checker outcome and source/workspace/executable identities. A second role can check unchanged identities against an independently retained receipt digest without repeating the checker. Keep raw operational evidence at the authorized private destination and confirm connector access and authority separately. The active v0.8 trial remains pinned; do not change its conditions during execution.
 
 ## Local context and preparation console
 
