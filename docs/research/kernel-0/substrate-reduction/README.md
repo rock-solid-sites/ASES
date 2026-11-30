@@ -21,6 +21,12 @@ Research into eliminating computation, authoritative information and physical as
 
 [Logical completion for the pair holder](Logical-completion-for-the-pair-holder.md) gives a realization-neutral contract and compares one terminal receipt with a positive receipt followed by retirement. [Value labels for terminal receipts](Value-labels-for-terminal-receipts.md) identifies when the installed value can replace separate phase-label state.
 
+- [Releasing separate supports after one publication](Releasing-supports-after-publication.md) constructs a common publication with separate retirement times and gives a two-direction interference test for early release.
+- [Retained bindings for delayed prefix snapshots](Retained-prefix-snapshot-bindings.md) counts exact binding information when retained current contents reconstruct old prefixes.
+- [Minimum observer pause for a split publication](Minimum-observer-pause-for-a-split-publication.md) gives exact pause bounds in the single-change model and distinguishes them from an independently fixed publication cut.
+
+[Combining current authority and historical results](../Combining-current-authority-and-historical-results.md) tests these distinctions against Work Unit continuity and constructs one protected owner selection without conflating fresh authority and old receipts.
+
 The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
 
 The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.

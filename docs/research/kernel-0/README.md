@@ -10,6 +10,8 @@ The [September reasoning-session decision record](Kernel-0-Reasoning-Session-Dec
 
 [Substrate reduction findings and proofs](substrate-reduction/README.md) extend the bounded direct RTL and protected ingress evidence, beginning with the assumptions supplied by synchronous timing.
 
+The [December foundational continuation](substrate-reduction/README.md) compares one logical publication with independent retirement of its supports, bounds the retained information for delayed prefix reads, and characterizes when current observers must pause during a split installation. [Combining current authority and historical results](Combining-current-authority-and-historical-results.md) gives a joint information bound and a single protected owner-selection construction for a bounded Work Unit profile.
+
 ## Experimental findings
 
 The owner experiments give executable witnesses for local handover, content continuity and reply-level isolation. The distributed protocols give conditional proofs about gates, voters and holders. The containment studies identify family-wide counterexamples to inferring authority from structurally valid trees. None selects an engine implementation. The relevant result depends on what the consumer can observe and which restrictions must survive loss.
