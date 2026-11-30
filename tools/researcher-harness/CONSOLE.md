@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.4.0
+version: 0.5.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -13,6 +13,7 @@ depends_on:
 related_documents:
   - tools/researcher-harness/VERIFICATION.md
   - tools/researcher-harness/TOPICS.md
+  - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - scripts/knowledge_index/README.md
 last_updated: 2026-11-30
@@ -56,6 +57,10 @@ python3 -m unittest -v test_index_bridge.py
 
 The initial synthetic contract test was followed by a successful actual upstream indexer and real research-data replay in Chat. The three research files, actual indexer and identity registry, and skill snapshot were fetched at pinned source revisions through the GitHub connector, transferred into a disposable partial repository and byte-verified. Actual query, discovery, preflight and stale-source negative checks passed. Native Git remote access is unavailable in the package-only Chat container; use the connector route rather than substituting synthetic research. The replay commit is local, not the original remote commit; complete checkout and broader retrieval-quality qualification remain open. See [verification](VERIFICATION.md#actual-research-and-upstream-integration-replay--2026-11-30).
 
+## Review the selected evidence
+
+For substantial research preparation, the [evidence review adapter](REVIEW.md) reruns actual preflight, inspects source metadata and comparison identities, surfaces selected graph warnings and pending related work, and records explicit applicability decisions bound to the inspection digest. It does not establish source completeness or actual scientific/policy authority. Historical/context-only entries are separated from reviewed evidence. The actual real-data reviewed-context replay passed; next qualify the real intended researcher workspace and current source selection.
+
 ## Packet semantics
 
 The minimal JSON input contains question, outcome, stop, destination, full commit checkpoint, full commit skill baseline, selected skill names with coordinator-declared read-apply disposition, evidence ranges with full commit/path, evidence kind and applicability, checks, capabilities, authority and assumptions. See [example packet](fixtures/clockless-context.json). This is one experimental representation for a substantial research task, not a new universal ASES handoff format. It is for researcher preparation, not independent reviewer context selection. The existing task-scoped method controls source admission and disclosure.
@@ -70,5 +75,5 @@ Exit 0 means mechanically-checked, not readiness or scientific acceptance; exit 
 
 A small Go standard-library program wraps native Git rather than rewriting the Knowledge Index, changing the existing Bash tool runner, or creating a daemon or persistent state. Go is available in the test environment and in the project's approved language set; the compiled command is independently runnable. State-model assessment: not applicable to this read-only transformation (no durable lifecycle or authority transition). Trust the local Git environment, executable, object store and coordinator-provided packet; no untrusted repository or partial clone, remote authentication, confidentiality filter or hostile filesystem guarantee. Use an offline, authorized workspace; the program requests no fetch and sets no-lazy-fetch, no prompt and no optional locks, but is not network confinement. Each Git invocation is time-limited, not an aggregate job deadline. JSON decoding rejects unknown fields/trailing documents and caps bytes; duplicate member names are interpreted by Go's decoder and not independently rejected. This is not an untrusted public-input API.
 
-Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); the complete selected graph-to-preflight path has passed with real data; qualify the actual intended workspace and broader corpus; add explicit applicability/supersession review, improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
+Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); the complete selected graph-to-preflight path has passed with real data; qualify the actual intended workspace and broader corpus; initial applicability/supersession review passed on selected actual data; improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
 
