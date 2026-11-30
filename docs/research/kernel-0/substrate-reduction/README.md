@@ -27,6 +27,8 @@ The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.
 
 [Receipt logic for the NAND Y endpoint](NAND-endpoint-receipt-cone.md) derives a conditional three-gate receipt and exposes stale data copies on its dormant product. [Threshold feedback at the command observer](NAND-command-observer-thresholds.md) compares a wide hysteresis shortcut with separate bounded threshold regions.
 
+[Stateful qualification paths for NAND Y](NAND-Y-stateful-qualification.md) combines the actual feedback and port observations into one qualified data value, binds it to the current command, and identifies the static state-holding contract.
+
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.
