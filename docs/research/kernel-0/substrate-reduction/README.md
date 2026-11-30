@@ -23,6 +23,8 @@ The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.
 
 [Phase ownership at the NAND pair holder](NAND-pair-holder-phase-refinement.md) binds the receipt counts to actual receiver events, same-value commands and protected result acceptance. [Deferred pair port settlement](Deferred-pair-port-settlement.md) gives a false retirement trace for two queued data changes and a per-bit barrier for the optional early publication variant.
 
+[Logical controller for the NAND pair holder](NAND-pair-holder-logical-controller.md) maps the baseline to the actual command, witness, join and read boundaries. It gives a command receiver that can reuse the active control's return for release and a counterexample to independent active and idle flags.
+
 - [What does synchronous timing supply to Kernel-0?](Timing-obligations.md) derives contract-relative capture and publication conditions and an exact replay criterion for prescribed local event orders.
 - [Which timing obligations can a local event boundary carry?](Event-driven-boundary.md) constructs clockless event-level refinement under a local completion and exclusion contract.
 - [When can publication leave readers running?](Publication-without-pausing-readers.md) gives a pinless immutable-selection construction and a sharp tag bound for mutable snapshots.
