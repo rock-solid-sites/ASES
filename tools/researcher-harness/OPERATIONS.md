@@ -1,3 +1,20 @@
+---
+title: Researcher Harness — Operation Card
+version: 0.1.0
+program: ASES
+layer: Implementation
+document_type: Guide
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - tools/researcher-harness/PROJECT.md
+related_documents:
+  - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
+  - skills/current/README.md
+last_updated: 2026-11-30
+---
+
 # Researcher operation card
 
 This is a compact interface convention for the current local and manually supervised baseline. It is not a new startup requirement, model launcher, RPC protocol or authorization mechanism.
