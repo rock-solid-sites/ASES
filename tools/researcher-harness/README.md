@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.3.0
+version: 0.4.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -11,6 +11,7 @@ depends_on:
   - tools/researcher-harness/PROJECT.md
 related_documents:
   - tools/researcher-harness/CONSOLE.md
+  - tools/researcher-harness/TOPICS.md
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
@@ -19,7 +20,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.3.0, local baseline, index discovery adapter and preparation console only; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.4.0, local baseline, topic/relationship and index discovery adapters, and preparation console only; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -61,7 +62,7 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 ## Local context and preparation console
 
-[Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; synthetic real-Git tests passed, actual ASES-clone replay remains open. The console now connects the existing experimental Knowledge Index query interface to pinned Git excerpts, rejects mismatched indexed content, and produces candidate ranges for coordinator review. This is lexical discovery and read-only preparation, not semantic evidence acceptance, readiness authority or execution.
+[Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; synthetic real-Git tests passed, actual ASES-clone replay remains open. The console now connects the existing experimental Knowledge Index query interface to pinned Git excerpts, rejects mismatched indexed content, and produces candidate ranges for coordinator review. This is lexical discovery and read-only preparation, not semantic evidence acceptance, readiness authority or execution. [Topic and relationship navigation](TOPICS.md) now adds existing Projektor topic, backlink and issue-link records, related-work notices, and one-hop public Knowledge Index relationship discovery. No new graph or authority store. Live connector snapshots and actual research graph replay are qualified within the documented local scope.
 
 ## Session preparation and handoff
 
@@ -85,6 +86,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-Qualify the actual frontier session against real Lean/SMT tools; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+Refine scoped passage selection and explicit applicability/supersession review, then qualify the actual frontier session against real Lean/SMT tools; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
 
 License: repository [LICENSE](../../LICENSE).
