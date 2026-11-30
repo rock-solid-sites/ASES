@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.3.0
+version: 0.4.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -12,6 +12,7 @@ depends_on:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
 related_documents:
   - tools/researcher-harness/VERIFICATION.md
+  - tools/researcher-harness/TOPICS.md
   - tools/researcher-harness/OPERATIONS.md
   - scripts/knowledge_index/README.md
 last_updated: 2026-11-30
@@ -46,7 +47,7 @@ Set `ASES_COMMIT` to the exact full locally available 40-hex commit, not main or
 
 The Go console verifies each hit against Git objects at the selected commit, including the indexer's UTF-8/universal-newline digest convention (not a commit hash), checks the exact repository path, and proposes a bounded lexical excerpt (at most five lines before shrinking for the byte limit). It returns the exact blob, line range, text and per-hit status or reason. Changed content, foreign paths, missing files, and unsupported/unmatched content cannot supply candidate excerpts. The original title and ID are index metadata, not verified semantic identity. The digest establishes normalized content correspondence, not indexing history, provenance authority or scientific validity. Discovery's exit 0 means the report was produced; inspect individual statuses and truncation even when there are no usable candidates. Query terms and excerpts are not semantic retrieval or completeness guarantees.
 
-Copy only accepted candidate locations into the existing preflight packet's Evidence entries, with explicitly reviewed Kind and Applicability. Inspect surrounding passages, conflicting evidence and supersession where needed. The console does not auto-accept discoveries. Topic/graph/archival source selection remains manual through existing owners; no new database, private connector, automatic policy selection or execution authority.
+Copy only accepted candidate locations into the existing preflight packet's Evidence entries, with explicitly reviewed Kind and Applicability. Inspect surrounding passages, conflicting evidence and supersession where needed. The console does not auto-accept discoveries. [Topic and relationship navigation](TOPICS.md) adds native Projektor connector snapshot projection and an existing public graph-neighborhood bridge. Coordinator selects and resolves pointers; archival source selection remains with existing owners. No new database, connector authentication path, automatic policy selection or execution authority.
 
 ```sh
 cd tools/researcher-harness
@@ -69,5 +70,5 @@ Exit 0 means mechanically-checked, not readiness or scientific acceptance; exit 
 
 A small Go standard-library program wraps native Git rather than rewriting the Knowledge Index, changing the existing Bash tool runner, or creating a daemon or persistent state. Go is available in the test environment and in the project's approved language set; the compiled command is independently runnable. State-model assessment: not applicable to this read-only transformation (no durable lifecycle or authority transition). Trust the local Git environment, executable, object store and coordinator-provided packet; no untrusted repository or partial clone, remote authentication, confidentiality filter or hostile filesystem guarantee. Use an offline, authorized workspace; the program requests no fetch and sets no-lazy-fetch, no prompt and no optional locks, but is not network confinement. Each Git invocation is time-limited, not an aggregate job deadline. JSON decoding rejects unknown fields/trailing documents and caps bytes; duplicate member names are interpreted by Go's decoder and not independently rejected. This is not an untrusted public-input API.
 
-Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); connect source-backed topic/relationship discovery where useful without copying graph data; add explicit applicability/supersession review, improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
+Next bounded work: replay the full original ASES fixture in the intended workspace (the bounded real-source and actual-indexer integration already passed); qualify the graph export through the complete existing Go discovery/preflight path and actual intended workspace; add explicit applicability/supersession review, improve skill selection completeness without duplicating policy, and qualify local mathematical tools. Keep checkpoint automation, tracker mutation, actual proof statement equivalence and delegation separately qualified. No new model, provider, service or experiment follows from this tool.
 
