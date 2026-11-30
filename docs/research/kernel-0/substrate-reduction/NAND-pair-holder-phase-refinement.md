@@ -59,6 +59,12 @@ For each changed Y command, the previous accepted target at the actual W guard g
 
 For a same-value commit, the old continuously settled W and P levels may supply data under the restored idle invariant. Freshness comes from the current capture, command arrival and receipt lifecycle. Two consecutive copies of the same authorized offer therefore produce two locally accepted results even though the bit levels never change. A denied offer with the same target has its own exact denial result and no command or receipt. Retiring the endpoint channels alone does not retire the result consumer.
 
+### When one accepted W transition also closes its transport
+
+At one actual W guard, start from a qualified value and empty sensor and W paths. Let each value-changing command emit exactly one qualified transition on each sensor path. The stateful cell emits once after both have arrived, and its guard receives that one transition. By then all three paths have delivered the last event permitted for this change. Hold the new input levels through command withdrawal and initialize the next phase from the guard's accepted value. Induction gives one accepted W transition per value-changing command and none for a stutter or denial. No separate neutral round trip on the value-bearing W path is needed in this model. The command and `J_i` still require their own return, and a packet that can reassert an old W polarity after withdrawal violates the premise.
+
+This simplification applies only to the guard that actually consumed W. If `W` also feeds another independently delayed readiness input, consuming W at the release guard leaves that second branch unresolved. Starting from 0, take a set whose W high reaches both guards. Then clear and deliver its W low only to the release guard. If that sole observation rearms a readiness guard using the second branch, the next set sees a stale 1 there while its current sustaining feedback is delayed. Either include the second branch in phase closure or make its readiness a projection of the accepted guard state with a protected receipt. A fork that cannot affect any decision or write is outside this obligation. This fixes the observable distinction between retirement of the single selected W path and a claim that all copies have retired.
+
 ## Short counterexamples for the guard mapping
 
 | Omitted condition | Counterprefix and decision |
