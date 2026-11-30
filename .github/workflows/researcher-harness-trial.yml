@@ -1,0 +1,71 @@
+name: Researcher Harness trial preparation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/researcher-harness/trials/substrate-continuation-01/packet.json'
+      - '.github/workflows/researcher-harness-trial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Prepare actual source-pinned reviewed context
+        shell: bash
+        run: |
+          set -euo pipefail
+          export H="$PWD/tools/researcher-harness"
+          export P="$PWD/tools/researcher-harness/trials/substrate-continuation-01/packet.json"
+          export D="$RUNNER_TEMP/rsrh-trial"
+          mkdir "$D"
+          # Fetch exact selected Git objects through native Git on Actions, before
+          # entering the existing console's no-lazy-fetch read-only checks.
+          python3 - <<'PY'
+          import json, os, subprocess
+          p=json.load(open(os.environ['P']))
+          for x in p['Evidence']:
+              subprocess.run(['git','show',x['Revision']+':'+x['Path']],stdout=subprocess.DEVNULL,check=True)
+              subprocess.run(['git','show',p['SkillRevision']+':'+x['Path']],stdout=subprocess.DEVNULL,check=True)
+          for path in ['skills/current/README.md']+['skills/current/'+s['Name']+'/SKILL.md' for s in p['Skills']]:
+              subprocess.run(['git','show',p['SkillRevision']+':'+path],stdout=subprocess.DEVNULL,check=True)
+          PY
+          go version
+          go build -o "$D/console" "$H/console.go"
+          "$D/console" . "$P" > "$D/preflight.json"
+          python3 scripts/knowledge_index/indexer.py . "$D/index.sqlite" --default-visibility public --require-registry \
+            --include "docs/research/kernel-0/substrate-reduction/Combined-event-level-realization.md" \
+            --include "docs/research/kernel-0/substrate-reduction/Selective-reset-evidence.md" \
+            --include "docs/research/kernel-0/substrate-reduction/Local-phase-discriminator.md"
+          python3 "$H/evidence_review.py" "$D/console" . "$P" 0868940c74ca26ea2f57a420f43361685b3500f9 --index "$D/index.sqlite" > "$D/inspection.json"
+          python3 - <<'PY'
+          import os,json,pathlib
+          d=pathlib.Path(os.environ['D'])
+          x=json.loads((d/'inspection.json').read_text()); v=x['Inspection']
+          p=json.load(open(os.environ['P']))
+          expected=['scoped','scoped','scoped','prospective']
+          assert not v['Issues'] and not v['GraphWarnings'] and not v['PendingNotices'], v
+          assert len(v['Evidence'])==4
+          assert all(g['Nodes'] and all(n['DigestMatches'] for n in g['Nodes']) for g in v['GraphCoverage'])
+          decisions={}
+          for n,e in enumerate(v['Evidence']):
+              assert e['AllowedUses']==[expected[n]] and e['Evidence']['Path']==p['Evidence'][n]['Path']
+              decisions[e['ID']]={'Use':expected[n],'Reason':p['Evidence'][n]['Applicability']}
+          (d/'decisions.json').write_text(json.dumps({'InspectionSHA256':x['InspectionSHA256'],'Scope':'Coordinator reviewed the four pinned ranges and their unchanged baseline blobs. Selected three-document public graph only; live topic notice disposition is recorded separately in the packet, no private navigation exported. Not complete supersession coverage.','Evidence':decisions,'GraphWarnings':{},'PendingNotices':{}}))
+          PY
+          python3 "$H/evidence_review.py" "$D/console" . "$P" 0868940c74ca26ea2f57a420f43361685b3500f9 --index "$D/index.sqlite" --decisions "$D/decisions.json" > "$D/context.json"
+          python3 - <<'PY'
+          import json,os,pathlib,hashlib
+          d=pathlib.Path(os.environ['D']); x=json.loads((d/'context.json').read_text())
+          assert x['Preparation']=='coordinator-review-recorded' and x['Execution']=='not-authorized-by-console' and not x['Issues']
+          assert len(x['Context']['Evidence'])==4
+          print('RSRH_TRIAL_CONTEXT '+json.dumps(x,ensure_ascii=False,separators=(',',':')))
+          print('RSRH_TRIAL_PREPARED '+x['InspectionSHA256'])
+          PY
