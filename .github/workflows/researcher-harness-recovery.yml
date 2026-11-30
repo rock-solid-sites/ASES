@@ -1,0 +1,40 @@
+name: Researcher Harness recovery qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/researcher-harness-recovery.yml'
+      - 'tools/researcher-harness/recovery.mjs'
+      - 'tools/researcher-harness/test_recovery.mjs'
+      - 'tools/researcher-harness/qualification/receipts/issue-141-checkpoint.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Read existing provider records without dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/rsrh-existing"
+          mkdir "$d"
+          repo="repos/rock-solid-sites/ASES"
+          gh api "$repo/issues/141" > "$d/issue.json"
+          gh api "$repo/actions/runs?head_sha=13db5dcad675ca7ff768676e1a0209aa73f93dd6&per_page=100" > "$d/runs.json"
+          gh api "$repo/actions/runs/46363158710/jobs?per_page=100" > "$d/jobs.json"
+          gh api "$repo/actions/jobs/141662696328/logs" > "$d/job.log"
+      - name: Recover existing request with lost handles and absent logs
+        run: |
+          node tools/researcher-harness/test_recovery.mjs "$PWD" "$RUNNER_TEMP/rsrh-existing"
+          node tools/researcher-harness/recovery.mjs tools/researcher-harness/qualification/receipts/issue-141-checkpoint.json "$RUNNER_TEMP/rsrh-existing/issue.json" "$RUNNER_TEMP/rsrh-existing/runs.json" "$RUNNER_TEMP/rsrh-existing/jobs.json" - "$PWD"
