@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.4.0
+version: 0.5.0
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -12,6 +12,7 @@ depends_on:
 related_documents:
   - tools/researcher-harness/CONSOLE.md
   - tools/researcher-harness/TOPICS.md
+  - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/ENVIRONMENT.md
   - tools/researcher-harness/VERIFICATION.md
@@ -20,7 +21,7 @@ last_updated: 2026-11-30
 
 # Researcher Harness
 
-**Status:** experimental v0.4.0, local baseline, topic/relationship and index discovery adapters, and preparation console only; not an unattended execution controller or a security boundary.
+**Status:** experimental v0.5.0, local baseline, topic/relationship and index discovery adapters, and reviewed preparation console; not an unattended execution controller or a security boundary.
 
 An individual ASES project connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -64,6 +65,10 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 [Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; real-source partial checkout replay and the complete selected topic-to-preflight path passed, original full ASES-clone replay remains open. The console now connects the existing experimental Knowledge Index query interface to pinned Git excerpts, rejects mismatched indexed content, and produces candidate ranges for coordinator review. This is lexical discovery and read-only preparation, not semantic evidence acceptance, readiness authority or execution. [Topic and relationship navigation](TOPICS.md) now adds existing Projektor topic, backlink and issue-link records, related-work notices, and one-hop public Knowledge Index relationship discovery. No new graph or authority store. Live connector snapshots, fresh actual upstream index construction and the full selected graph-to-preflight path are qualified within the documented local replay scope. Prefer real research data and actual versions/routes for nondestructive tests; retain isolated synthetic cases for deliberate controls only.
 
+## Evidence review
+
+[Evidence applicability and supersession review](REVIEW.md) connects actual preflight, documentation metadata, selected graph and topic records, comparison-revision checks and explicit coordinator judgments into a reviewed context. Real-data replay passed; review is not scientific acceptance, independent assurance or execution permission.
+
 ## Session preparation and handoff
 
 - [Environment and qualification](ENVIRONMENT.md): installation prerequisites, known controls, what is not tested.
@@ -86,6 +91,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-Refine scoped passage selection and explicit applicability/supersession review, then qualify the actual frontier session against real Lean/SMT tools; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; next instrument priority is actual frontier session Lean/SMT qualification; prove/check one known statement, reject a valid-but-altered statement and disallowed axioms, then qualify a no-inference round trip through the existing controller before the first authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred.
 
 License: repository [LICENSE](../../LICENSE).
