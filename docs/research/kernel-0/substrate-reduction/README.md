@@ -17,7 +17,11 @@ last_updated: 2026-11-30
 
 Research into eliminating computation, authoritative information and physical assumptions below the provisional Kernel-0 semantics. The current Evidence Packet and Engine Vision govern adequacy. The pinned direct RTL and protected ingress results are bounded realization evidence. [Engine Architecture and Experiment History](../../../historical/Engine%20Architecture%20and%20Experiment%20History.md) records the supersession of the August Versus/Rust architecture.
 
-[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the synthesis and the physical verification frontier. The [proposed local-phase discriminator](Local-phase-discriminator.md) records the bounded comparison awaiting admission. The [destination-acknowledged pair holder](Destination-acknowledged-pair-holder.md) narrows it to destination settlement and reuse of untagged completion paths under explicit event assumptions.
+[Combined bounded realization and residual assumptions](Combined-event-level-realization.md) gives the earlier synthesis. The [destination-acknowledged pair holder](Destination-acknowledged-pair-holder.md) analyzes settlement at the consequential destination and reuse of untagged receipt paths.
+
+[Logical completion for the pair holder](Logical-completion-for-the-pair-holder.md) gives a realization-neutral contract and compares one terminal receipt with a positive receipt followed by retirement. [Value labels for terminal receipts](Value-labels-for-terminal-receipts.md) identifies when the installed value can replace separate phase-label state.
+
+The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
 
 The [receiver-qualified NAND Y release decision](NAND-receiver-release-decision.md) selects the causal two-pin feedback contract for the leaf under its stated event assumptions, and compares it with directional timing and a guarded timed macro. The physical sensor, fixture and experiment remain unqualified.
 
