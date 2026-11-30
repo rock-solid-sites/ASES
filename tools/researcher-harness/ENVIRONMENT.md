@@ -1,3 +1,19 @@
+---
+title: Researcher Harness — Environment and Qualification
+version: 0.1.0
+program: ASES
+layer: Implementation
+document_type: Guide
+status: Experimental
+authority: Derived
+canonical_repository: ases
+depends_on:
+  - tools/researcher-harness/PROJECT.md
+related_documents:
+  - tools/researcher-harness/VERIFICATION.md
+last_updated: 2026-11-30
+---
+
 # Environment and qualification
 
 ## Pinned baseline
