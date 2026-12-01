@@ -1,0 +1,17 @@
+# Operator-mediated debugging loop — 2026-12-01
+
+Status: dated evidence, not a model score or new architecture requirement.
+
+## Observation and attribution
+
+Operator reports a recurring failure across prior debugging sessions: repeated requests to execute shell commands or manually edit configuration are usually ineffective and persist too long. The operator is not a developer and normally must explicitly interrupt the approach, request a reassessment, and restore the standard evidence-driven debugging process. Prior cases not independently enumerated in this entry; frequency is operator-reported, not a measured success rate.
+
+Current directly observed example: private VPS MCP connection, Work Notes WNVPSBOOT-4, 2026-12-01. DeepSeek V4.1 Flash in OpenCode 2.4.3 on existing Debian VPS produced a locally verified backend and tunnel setup handoff; exact model variant not independently established here. ChatGPT GPT-6.2 coordination then repeatedly requested operator-run configuration, verification and journal commands. The user supplied doctor PASS, service exit 1 and failed health/readiness; these discriminate the client-runtime boundary but do not establish the root cause. Repeated plugin creation attempts returned setup rate-limit and unreachable errors. After explicit user intervention the coordinator inspected existing owned plugin source and created a private plugin using the established package route. Registration success verified; live connection still unverified. VPS agent diagnosis reassigned via WNVPSBOOT-4; not a claim of execution or repair. The tool/harness fault is not evidence of an intrinsic model defect. The observed agent coordination failure is independently visible in this conversation; historical recurrence is operator report.
+
+## Failure semantics and operational interpretation
+
+Agent-driven investigation is the default. The first genuinely human-only credential/consent action can be appropriate. A succession of operator-executed diagnostic or configuration commands is a warning that task ownership or tool selection is wrong; before requesting another such command, reassess the observed boundary, available authenticated tools, existing worker/connector and prior working route. Separate a human-only action from ordinary technical execution. Route ordinary debugging to an authorized agent or tool, check smallest discriminating tests, and stop retries adding no evidence. If no executor is available, state that exact blocker and provide an agent-ready handoff rather than turning the operator into a shell relay. Batch truly unavoidable human steps and state why each is necessary. This is a behavioral reassessment trigger, not a fixed command count, blanket ban on user actions, or proof of mechanical enforcement.
+
+## Evidence quality
+
+Current incident: direct conversational observation plus operator-provided output and worker-reported local tests, independently verified private plugin creation; earlier recurrence operator report. No quantitative failure frequency, comparative model ranking, or diagnosed tunnel-runtime root cause. Related existing Failure Matrix repeated actions without progress and plugin/tools-absent boundaries; current workflow-orchestration and custom-mcp-connector skills already require bounded evidence-driven investigation. Preserve distinction between legitimate long-running agent work and prolonged ineffective human-mediated debugging.
