@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Baseline Verification Record
-version: 0.1.0
+version: 0.1.1
 program: ASES
 layer: Research
 document_type: Research Record
@@ -10,7 +10,7 @@ canonical_repository: ases
 related_documents:
   - tools/researcher-harness/PROJECT.md
   - tools/researcher-harness/ENVIRONMENT.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Initial verification — 2026-11-29
@@ -258,3 +258,7 @@ Limits: trusted caller-selected approval and adapter, single serialized writer, 
 ## Scope-application correction and procedural refinement — 2026-11-30
 
 Operator clarified that the physical substrate trust boundary is already established, not a research obligation to electrically qualify. Sol's retrospective and exact decision packet/assignment inspection support a scope-application and checkpoint-drift diagnosis, not absent governing context. See the [capability evidence and correction](../../docs/research/registry/model-feedback-codex-substrate-continuation-2026-11-30.md#research-scope-application-and-checkpoint-drift--2026-11-30) and [operation card v0.8.4](OPERATIONS.md#research-relevance-and-abstraction-boundaries). The procedure applies parent-decision relevance at material abstraction changes and resumes; no per-deduction reporting ritual or mechanical enforcement. P3 code and qualification remain unchanged. No new model invocation, proof run, physical investigation, or measured efficiency result. The broader Agent/Role/Model/Console methodology remains a pending proposal, not adoption through this record.
+
+## P3 native Node replay — 2026-12-01
+
+[GitHub Actions run 46623235147, job 142558144889](https://github.com/rock-solid-sites/ASES/actions/runs/46623235147/job/142558144889) completed successfully on Ubuntu 24.04, Node 22.23.5. Source checkout `e1baa65c7d4ed4307269084f3d6fd055251172bb`; workflow checked exact checkpoint.mjs blob `9ecab4c6ac57cd197ad72f75eb2fe95b9f4ac9c9` and checkpoint.test.mjs blob `c1c14c5b4097b8aa21ac5c3dc9bc9ebe938073ed`. All 21 existing deterministic controls passed, including recovery without duplicate mutations and rejection of approval, inventory, head, receipt and observation conflicts. Temporary replay workflow commit `2cd5ec538ffc761efc1fde482f2951eddc7e9415`; no new production workflow or implementation, no live connector mutations or model calls. This closes native replay only; the earlier live controller-side publication evidence remains separate. Actual researcher-session invocation and checkpoint-and-continue behavior remain unqualified. WNRSRH-4 retains the next bounded integration task.

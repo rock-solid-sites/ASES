@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Checkpoint and Recovery
-version: 0.8.3
+version: 0.8.4
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -15,7 +15,7 @@ related_documents:
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - tools/researcher-harness/VERIFICATION.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Checkpoint and recovery
@@ -100,6 +100,6 @@ const result = await checkpoint(request, approved, io, "start");
 
 The adapter configuration must be resolved from the same authorized intent. Do not give execution credentials or caller settings to the worker. `start` is only for a known fresh attempt; after any uncertain outcome use `recover` (read-only). The function retains exact intent and receipt comments and independently reads the actual ref and immutable tree. If a successful write reply is lost, exact readback can settle it. If no matching intent/receipt can be read, absence alone does not authorize repeating the write. `resume-pointer` is a controller-only recovery action when it has affirmative evidence that no pointer write was attempted or explicitly reconciled the uncertain attempt. There is no automatic retry from an unknown Git or tracker write. A later head even if descended from the intended commit requires reconciliation; this slice does not decide whether a historical receipt is the latest position. A final head observation is not a lease or atomic proof of future state. Non-forced direct-child publication narrows stale-writer risk; connector expected-head behavior is not claimed to be a backend CAS. The caller must serialize; no enforcement across concurrent sessions or authenticated admission.
 
-Run deterministic controls using `node tools/researcher-harness/checkpoint.test.mjs`. The exact test function ran in Code Mode (21/21); native Node and CI replay of this test file not yet run. Live isolated publication with deliberately discarded successful ref and receipt responses and separate fresh read-only recovery passed on the revised build. See [verification](VERIFICATION.md#serialized-research-checkpoint-qualification--2026-11-30). Main retains code and tests; isolated qualification ref may be retired only after ordinary authority/custody checks.
+Run deterministic controls using `node tools/researcher-harness/checkpoint.test.mjs`. The exact test function passed in Code Mode and native Node 22.23.5 on Ubuntu 24.04 (21/21 each); [native CI replay](https://github.com/rock-solid-sites/ASES/actions/runs/46623235147/job/142558144889) verified the exact retained code and test blobs. Native replay used deterministic controls, not live connector writes. Live isolated publication with deliberately discarded successful ref and receipt responses and separate fresh read-only recovery passed on the revised build. See [verification](VERIFICATION.md#serialized-research-checkpoint-qualification--2026-11-30). Main retains code and tests; isolated qualification ref may be retired only after ordinary authority/custody checks.
 
 Remaining integration: make this operation directly reachable from the receiving research session or existing controller; qualify local artifact/commit transfer, approved draft-PR route, concurrent-writer controls and partial write adjudication there. The worker can already submit a short request through Work Notes; the full one-call researcher experience, automation and inference savings are not established. The active WNRSRH-3 assignment was not changed.
