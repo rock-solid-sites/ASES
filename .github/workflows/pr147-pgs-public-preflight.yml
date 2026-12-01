@@ -24,15 +24,38 @@ jobs:
               print("PREFLIGHT=SECRET_ABSENT_OR_INVALID_FORMAT")
               raise SystemExit(1)
           print("PREFLIGHT=SECRET_PRESENT")
-          def get(path):
+          print("PLAN_KEY_PREFIX_MATCH=" + str(key.startswith("pgsk_")))
+          def get(path, authenticated=True):
+              label = path + (" AUTH" if authenticated else " PUBLIC")
+              headers = {"Accept": "application/json"}
+              if authenticated:
+                  headers["Authorization"] = "Bearer " + key
               try:
-                  req = urllib.request.Request("https://api.pgsgrove.com/v1/" + path, headers={"Authorization": "Bearer " + key})
+                  req = urllib.request.Request("https://api.pgsgrove.com/v1/" + path, headers=headers)
                   with urllib.request.urlopen(req, timeout=20) as r:
-                      print(path + " HTTP " + str(r.status))
+                      print(label + " HTTP " + str(r.status))
                       return json.load(r)
-              except Exception as e:
-                  print(path + " FAILED " + type(e).__name__ + " " + str(getattr(e, "code", "")))
+              except urllib.error.HTTPError as e:
+                  print(label + " HTTP " + str(e.code))
+                  body = e.read(16384)
+                  ct = e.headers.get("Content-Type", "").lower()
+                  print(label + " CONTENT_CLASS=" + ("JSON" if "json" in ct else "HTML" if "html" in ct else "OTHER"))
+                  print(label + " PROVIDER_REQUEST_ID_PRESENT=" + str(e.headers.get("x-request-id", "").startswith("req_pgs_")))
+                  print(label + " CLOUDFLARE_HEADER_PRESENT=" + str(bool(e.headers.get("cf-ray"))))
+                  print(label + " CLOUDFLARE_CHALLENGE=" + str(e.headers.get("cf-mitigated", "").lower() == "challenge"))
+                  try:
+                      obj = json.loads(body)
+                      err = obj.get("error", {}) if isinstance(obj, dict) else {}
+                      code = err.get("code", "") if isinstance(err, dict) else ""
+                      known = {"invalid_api_key", "authentication_error", "permission_denied", "access_denied", "insufficient_quota", "rate_limit_exceeded", "model_not_found", "forbidden"}
+                      print(label + " ERROR_CLASS=" + (code if isinstance(code, str) and code in known else "UNCLASSIFIED"))
+                  except Exception:
+                      print(label + " ERROR_CLASS=NON_JSON")
                   return None
+              except Exception as e:
+                  print(label + " FAILED " + type(e).__name__)
+                  return None
+          public_catalog = get("models", False)
           catalog = get("models")
           ids = {x.get("id") for x in catalog.get("data", []) if isinstance(x, dict)} if isinstance(catalog, dict) else set()
           expected = {"deepseek-v4.1-flash-1017", "mimo-v2.6-flash", "glm-5.3-flash"}
