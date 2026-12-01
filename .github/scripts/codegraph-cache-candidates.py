@@ -306,19 +306,30 @@ class Tests(unittest.TestCase):
         self.assertEqual(protection({"protected":[{"repository":"a/b","commit":"a"*40,"reason":"active research"}]}),{("a/b","a"*40):True})
         with self.assertRaises(ValueError): protection({"protected":[{"repository":"a/b","commit":"a"*40,"reason":""}]})
 
+def approved_cli():
+    """Use the exact same approved release authority as the executing runner."""
+    obj = json.loads(Path(".github/codegraph-release.json").read_text())
+    v = obj.get("version")
+    if (obj.get("schema") != 1 or obj.get("repository") != "colbymchenry/codegraph" or
+        obj.get("platform") != "linux-x64" or obj.get("tag") != "v"+str(v) or
+        not isinstance(v, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v) or
+        stable(v) is None or not isinstance(obj.get("sha256"), str) or
+        not re.fullmatch(r"[a-f0-9]{64}", obj["sha256"])):
+        raise ValueError("Approved CLI release manifest not verified")
+    return v
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
+        # Check the actual approved manifest, not a second hardcoded runtime pin.
+        approved_cli()
         unittest.main(argv=[sys.argv[0]])
     elif len(sys.argv) == 2:
         path = Path(sys.argv[1])
-        source = Path(".github/scripts/codegraph-public-explore.sh").read_text()
-        matches = re.findall(r'^cli_version="([^"]+)"$', source, re.M)
-        if len(matches) != 1:
-            raise SystemExit("Adopted CLI version not verified")
+        current_cli = approved_cli()
         token = os.environ["GH_TOKEN"]
         report = json.loads(path.read_text())
         registry = protection(json.loads(Path(".github/codegraph-cache-retention.json").read_text()))
-        result = classify(report, PublicAPI(token), matches[0], registry, dt.datetime.now(dt.timezone.utc))
+        result = classify(report, PublicAPI(token), current_cli, registry, dt.datetime.now(dt.timezone.utc))
         path.write_text(json.dumps(result, indent=2)+"\n")
         print("Candidates: {}; protected: {}; incomplete upstream checks: {}; API calls: {}".format(
             result["candidate_count"], result["protected_count"], result["incomplete_upstream_checks"], result["api_calls"]))
