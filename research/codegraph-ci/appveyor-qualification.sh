@@ -24,7 +24,9 @@ mkdir "$root/evidence"
   python3 --version
 } | tee "$root/evidence/runner.txt"
 # Exact approved bytes, not a claim that AppVeyor reverified signer attestation.
-export CODEGRAPH_BIN="$(timeout 180s env -u GH_TOKEN -u GITHUB_TOKEN bash .github/scripts/install-codegraph-release.sh "$root/engine" approved-digest-only)"
+CODEGRAPH_BIN="$(timeout 180s env -u GH_TOKEN -u GITHUB_TOKEN bash .github/scripts/install-codegraph-release.sh "$root/engine" approved-digest-only)"
+[[ -x "$CODEGRAPH_BIN" ]] || { echo "Approved engine unavailable" >&2; exit 69; }
+export CODEGRAPH_BIN
 du -sb "$root/engine/bundle" > "$root/evidence/engine-size.txt"
 export B2_CACHE_ENABLED=false
 export CODEGRAPH_PORTABLE_MODE=export
