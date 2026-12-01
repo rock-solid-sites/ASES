@@ -1,0 +1,115 @@
+name: Portable CI interop actual Peritus qualification
+on:
+  push:
+    branches: [experiment/ci-interop-20261201]
+    paths: ['.github/workflows/portable-ci-interop.yml']
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  restore-appveyor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 696580767812dc4c9ada1f061b16fdf32be5f715
+          persist-credentials: false
+      - name: Retrieve exact AppVeyor job artifact and verify bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/interop"
+          mkdir -p "$p/appveyor" "$p/evidence"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --max-time 180 --max-filesize 65473315 \
+            'https://ci.appveyor.com/api/buildjobs/mfbfhmq4cv7va49s/artifacts/codegraph-ci-result.tar.gz' -o "$p/transport.tar.gz"
+          test "$(wc -c < "$p/transport.tar.gz")" -eq 65473315
+          printf '%s  %s\n' 948f810cb25358f7980e3f2dde7a5ec1583482d91ae1e80f0625ae290491edc9 "$p/transport.tar.gz" | sha256sum -c -
+          python3 - "$p" <<'PY'
+          import hashlib,json,sys,tarfile
+          from pathlib import Path,PurePosixPath
+          p=Path(sys.argv[1])
+          with tarfile.open(p/'transport.tar.gz','r:gz') as t:
+              seen=set(); total=0
+              for m in t:
+                  q=PurePosixPath(m.name)
+                  assert not q.is_absolute() and '..' not in q.parts and '\\' not in m.name
+                  assert m.isdir() or m.isfile()
+                  assert q not in seen
+                  seen.add(q);total+=m.size
+                  assert total<=200*1024*1024
+                  assert not q.parts or q.parts[0] in {'results','peritus.tar.gz','runner.txt','engine-size.txt','qualification.log','resource-time.txt'}
+              t.extractall(p/'appveyor',filter='data')
+          a=p/'appveyor/peritus.tar.gz'
+          with a.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert digest=='3051d59723e9c02b7fe1017d28757055955fae29a310fb6e5cf49d15cffe2f79'
+          r=json.loads((p/'appveyor/results/portable-archive-receipt.json').read_text())
+          assert r['sha256']==digest and r['bytes']==a.stat().st_size
+          assert r['repository']=='Corvidae-Coding-Projects/Project-Peritus' and r['commit']=='9af00845b71a4ee793ecc2f9b5d05adb749a009d'
+          with tarfile.open(a,'r:gz') as t:
+              manifest=json.load(t.extractfile('.codegraph-b2-manifest.json'))
+              db=t.getmember('.codegraph/codegraph.db')
+              assert hashlib.file_digest(t.extractfile(db),'sha256').hexdigest()==manifest['database_sha256']
+              assert not any(m.name.endswith('-wal') and m.size for m in t)
+              assert manifest['producer']['release_authority_commit']=='696580767812dc4c9ada1f061b16fdf32be5f715'
+              assert manifest['repository']==r['repository'] and manifest['commit']==r['commit']
+              assert manifest['producer']['release_manifest_sha256']==hashlib.sha256(Path('.github/codegraph-release.json').read_bytes()).hexdigest()
+          (p/'evidence/transfer-receipt.json').write_text(json.dumps({'provider':'appveyor','build':55200313,'job':'mfbfhmq4cv7va49s','transport_bytes':65473315,'transport_sha256':'948f810cb25358f7980e3f2dde7a5ec1583482d91ae1e80f0625ae290491edc9','archive_bytes':a.stat().st_size,'archive_sha256':digest,'database_bytes':db.size,'manifest':manifest},indent=2)+'\n')
+          print((p/'evidence/transfer-receipt.json').read_text())
+          PY
+      - name: Install verified engine and restore only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/interop"
+          engine="$(bash .github/scripts/install-codegraph-release.sh "$p/engine")"
+          export CODEGRAPH_BIN="$engine" B2_CACHE_ENABLED=false CODEGRAPH_PORTABLE_MODE=restore
+          export CODEGRAPH_PORTABLE_ARCHIVE="$p/appveyor/peritus.tar.gz"
+          export CODEGRAPH_PORTABLE_SHA256=3051d59723e9c02b7fe1017d28757055955fae29a310fb6e5cf49d15cffe2f79
+          export CODEGRAPH_RESULT_DIR="$p/evidence/restored"
+          /usr/bin/time -v -o "$p/evidence/restore-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$p/evidence/restore.log" 2>&1 || { tail -60 "$p/evidence/restore.log"; exit 1; }
+          grep -Fq 'Restored verified CodeGraph index' "$p/evidence/restore.log"
+          ! grep -Fq 'Building CodeGraph index' "$p/evidence/restore.log"
+          cat "$p/evidence/restore-time.txt"
+      - name: Compare actual producer and consumer operation outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/interop"
+          python3 - "$p" <<'PY'
+          import json,sys,shutil
+          from pathlib import Path
+          p=Path(sys.argv[1]); a=p/'appveyor/results'; b=p/'evidence/restored'
+          producer=json.loads((a/'receipts.json').read_text()); consumer=json.loads((b/'receipts.json').read_text())
+          assert len(producer)==len(consumer)==20
+          count=0
+          def normalize_status(x):
+              x=json.loads(x)
+              for k in ('projectPath','indexPath'): x.pop(k,None)
+              return x
+          for x,y in zip(producer,consumer):
+              assert x['status']==y['status']=='ok'
+              assert (a/x['stderr']).read_bytes()==(b/y['stderr']).read_bytes()
+              if x['op']=='status':
+                  assert normalize_status((a/x['stdout']).read_bytes())==normalize_status((b/y['stdout']).read_bytes())
+                  x.pop('stdout_bytes');y.pop('stdout_bytes')
+              else:
+                  assert (a/x['stdout']).read_bytes()==(b/y['stdout']).read_bytes(), x['op']
+                  count+=1
+              assert x==y,x['op']
+          assert count==19
+          assert normalize_status((a/'index-status.json').read_bytes())==normalize_status((b/'index-status.json').read_bytes())
+          shutil.copytree(a,p/'evidence/appveyor-results')
+          for name in ('runner.txt','engine-size.txt','qualification.log','resource-time.txt'): shutil.copyfile(p/'appveyor'/name,p/'evidence'/('appveyor-'+name))
+          print('PASS: 20 operation receipts, 19 non-status stdout, 20 stderr, status normalized only for paths, index status')
+          (p/'evidence/parity.txt').write_text('PASS: 20 operation receipts, 19 non-status stdout, 20 stderr, normalized status/index-status; actual AppVeyor artifact restored on GitHub Actions, no rebuild\n')
+          PY
+      - name: Retain cross-provider qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appveyor-actions-peritus-interop
+          path: ${{ runner.temp }}/interop/evidence
+          retention-days: 14
