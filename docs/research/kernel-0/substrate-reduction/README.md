@@ -10,7 +10,7 @@ canonical_repository: ases
 depends_on:
   - docs/research/kernel-0/Kernel-0-Evidence-Packet.md
   - docs/research/historical-idea-recovery/RESEARCH-QUESTIONS.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Kernel-0 foundational substrate reduction
@@ -37,6 +37,8 @@ Research into eliminating computation, authoritative information and physical as
 - [Independent progress and joint acquisition](Independent-progress-and-joint-acquisition.md) gives the exact fixed-support boundary for two progress promises under irrevocable admission. [Optimistic staging](Progress-with-optimistically-staged-effects.md) gives a separate retry bound and an unbounded-invalidation counterhistory.
 - [Cost of local order witnesses](Cost-of-local-order-witnesses.md) distinguishes the minimum new compared pairs from the larger witnesses that a tree-shaped proof can require.
 - [When can retries reuse the effect rule?](When-can-retries-reuse-the-effect-rule.md) gives a criterion that includes intervening work, exact replies and actual effects.
+- [Reading through an in-place transform](Reading-through-an-in-place-transform.md) gives the optimal frozen-witness size for coherent whole reads of a linear transform and the projection-sensitive extension.
+- [Publishing through a common visible effect](../Publishing-through-a-common-visible-effect.md) gives a common-switch criterion over independent irreversible parts. The [continuing work branch](../README.md#continuing-work-and-independent-effect-owners) connects it to accepted obligations, delayed effects, and continuity after executor loss.
 
 The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
 
