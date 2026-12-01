@@ -1,0 +1,102 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "diagnostics/codegraph-ci-20261201"'
+    - when: never
+stages: [qualification]
+peritus:
+  stage: qualification
+  image: ubuntu:24.04
+  tags: [saas-linux-small-amd64]
+  timeout: 15 minutes
+  variables:
+    GIT_STRATEGY: none
+    DEBIAN_FRONTEND: noninteractive
+  script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git curl jq python3 ca-certificates time
+    - |
+      set -eu
+      root="$CI_PROJECT_DIR/codegraph-qualification"
+      mkdir -p "$root/evidence" "$root/worker"
+      sha=696580767812dc4c9ada1f061b16fdf32be5f715
+      git -C "$root/worker" init -q
+      git -C "$root/worker" fetch -q --depth=1 https://github.com/rock-solid-sites/ASES.git "$sha"
+      git -C "$root/worker" checkout -q --detach FETCH_HEAD
+      test "$(git -C "$root/worker" rev-parse HEAD)" = "$sha"
+      cd "$root/worker"
+      {
+        echo "worker_commit=$sha"
+        echo "pipeline_id=$CI_PIPELINE_ID job_id=$CI_JOB_ID"
+        uname -srmo
+        nproc
+        free -b
+        df -k "$root"
+        python3 --version
+        cat /sys/fs/cgroup/memory.max 2>/dev/null || true
+      } | tee "$root/evidence/runner.txt"
+      CODEGRAPH_BIN="$(bash .github/scripts/install-codegraph-release.sh "$root/engine" approved-digest-only)"
+      test -x "$CODEGRAPH_BIN"
+      export CODEGRAPH_BIN B2_CACHE_ENABLED=false
+      export CODEGRAPH_PORTABLE_MODE=export
+      export CODEGRAPH_PORTABLE_ARCHIVE="$root/evidence/peritus.tar.gz"
+      export CODEGRAPH_RESULT_DIR="$root/evidence/fresh"
+      /usr/bin/time -v -o "$root/evidence/fresh-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$root/evidence/fresh.log" 2>&1 || { tail -60 "$root/evidence/fresh.log"; exit 1; }
+      cat "$root/evidence/fresh-time.txt"
+      grep -F 'PASS: Peritus five definitions' "$root/evidence/fresh.log"
+      curl -fsSL --proto '=https' --max-time 180 --max-filesize 65473315 'https://ci.appveyor.com/api/buildjobs/mfbfhmq4cv7va49s/artifacts/codegraph-ci-result.tar.gz' -o "$root/appveyor.tar.gz"
+      test "$(wc -c < "$root/appveyor.tar.gz")" -eq 65473315
+      printf '%s  %s\n' 948f810cb25358f7980e3f2dde7a5ec1583482d91ae1e80f0625ae290491edc9 "$root/appveyor.tar.gz" | sha256sum -c -
+      python3 - "$root" <<'PY'
+      import sys,tarfile,hashlib,json
+      from pathlib import Path,PurePosixPath
+      p=Path(sys.argv[1]); dst=p/'appveyor'
+      dst.mkdir()
+      with tarfile.open(p/'appveyor.tar.gz','r:gz') as t:
+          seen=set(); total=0
+          for m in t:
+              q=PurePosixPath(m.name)
+              assert not q.is_absolute() and '..' not in q.parts and (m.isdir() or m.isfile())
+              assert q not in seen
+              seen.add(q);total+=m.size
+              assert total<=200*1024*1024
+              assert not q.parts or q.parts[0] in {'results','peritus.tar.gz','runner.txt','engine-size.txt','qualification.log','resource-time.txt'}
+          t.extractall(dst,filter='data')
+      with (dst/'peritus.tar.gz').open('rb') as f:
+          assert hashlib.file_digest(f,'sha256').hexdigest()=='3051d59723e9c02b7fe1017d28757055955fae29a310fb6e5cf49d15cffe2f79'
+      PY
+      export CODEGRAPH_PORTABLE_MODE=restore
+      export CODEGRAPH_PORTABLE_ARCHIVE="$root/appveyor/peritus.tar.gz"
+      export CODEGRAPH_PORTABLE_SHA256=3051d59723e9c02b7fe1017d28757055955fae29a310fb6e5cf49d15cffe2f79
+      export CODEGRAPH_RESULT_DIR="$root/evidence/restored"
+      /usr/bin/time -v -o "$root/evidence/restore-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$root/evidence/restore.log" 2>&1 || { tail -60 "$root/evidence/restore.log"; exit 1; }
+      grep -Fq 'Restored verified CodeGraph index' "$root/evidence/restore.log"
+      ! grep -Fq 'Building CodeGraph index' "$root/evidence/restore.log"
+      cat "$root/evidence/restore-time.txt"
+      python3 - "$root" <<'PY'
+      import json,sys
+      from pathlib import Path
+      p=Path(sys.argv[1]); a=p/'appveyor/results'; b=p/'evidence/restored'
+      x=json.loads((a/'receipts.json').read_text()); y=json.loads((b/'receipts.json').read_text())
+      assert len(x)==len(y)==20
+      def norm(z):
+          z=json.loads(z)
+          for k in ('projectPath','indexPath'):z.pop(k,None)
+          return z
+      for i,j in zip(x,y):
+          assert i['status']==j['status']=='ok'
+          assert (a/i['stderr']).read_bytes()==(b/j['stderr']).read_bytes()
+          if i['op']=='status':
+              assert norm((a/i['stdout']).read_bytes())==norm((b/j['stdout']).read_bytes())
+              i.pop('stdout_bytes'); j.pop('stdout_bytes')
+          else: assert (a/i['stdout']).read_bytes()==(b/j['stdout']).read_bytes(),i['op']
+          assert i==j,i['op']
+      assert norm((a/'index-status.json').read_bytes())==norm((b/'index-status.json').read_bytes())
+      print('PASS: actual AppVeyor archive restored on GitLab; 20 receipts, 19 stdout, 20 stderr, path-normalized status')
+      (p/'evidence/parity.txt').write_text('PASS: actual AppVeyor archive restored on GitLab; 20 receipts, 19 stdout, 20 stderr, path-normalized status\n')
+      PY
+      sha256sum "$root/evidence/peritus.tar.gz"
+      echo GITLAB_CODEGRAPH_QUALIFICATION=pass
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - codegraph-qualification/evidence/
