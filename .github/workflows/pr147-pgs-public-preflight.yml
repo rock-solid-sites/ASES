@@ -12,59 +12,35 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Read-only credential and entitlement preflight
+      - name: Operator-authorized single chat completion test
         env:
           PGS2_API_KEY: ${{ secrets.PGS2_API_KEY }}
         shell: bash
         run: |
-          python3 - <<'PY'
-          import os, urllib.request, urllib.error, json
-          key = os.environ.get("PGS2_API_KEY", "")
-          if not key or key != key.strip():
-              print("PREFLIGHT=SECRET_ABSENT_OR_INVALID_FORMAT")
-              raise SystemExit(1)
-          print("PREFLIGHT=SECRET_PRESENT")
-          print("PLAN_KEY_PREFIX_MATCH=" + str(key.startswith("pgsk_")))
-          def get(path, authenticated=True):
-              label = path + (" AUTH" if authenticated else " PUBLIC")
-              headers = {"Accept": "application/json"}
-              if authenticated:
-                  headers["Authorization"] = "Bearer " + key
-              try:
-                  req = urllib.request.Request("https://api.pgsgrove.com/v1/" + path, headers=headers)
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      print(label + " HTTP " + str(r.status))
-                      return json.load(r)
-              except urllib.error.HTTPError as e:
-                  print(label + " HTTP " + str(e.code))
-                  body = e.read(16384)
-                  ct = e.headers.get("Content-Type", "").lower()
-                  print(label + " CONTENT_CLASS=" + ("JSON" if "json" in ct else "HTML" if "html" in ct else "OTHER"))
-                  print(label + " PROVIDER_REQUEST_ID_PRESENT=" + str(e.headers.get("x-request-id", "").startswith("req_pgs_")))
-                  print(label + " CLOUDFLARE_HEADER_PRESENT=" + str(bool(e.headers.get("cf-ray"))))
-                  print(label + " CLOUDFLARE_CHALLENGE=" + str(e.headers.get("cf-mitigated", "").lower() == "challenge"))
-                  try:
-                      obj = json.loads(body)
-                      err = obj.get("error", {}) if isinstance(obj, dict) else {}
-                      code = err.get("code", "") if isinstance(err, dict) else ""
-                      known = {"invalid_api_key", "authentication_error", "permission_denied", "access_denied", "insufficient_quota", "rate_limit_exceeded", "model_not_found", "forbidden"}
-                      print(label + " ERROR_CLASS=" + (code if isinstance(code, str) and code in known else "UNCLASSIFIED"))
-                  except Exception:
-                      print(label + " ERROR_CLASS=NON_JSON")
-                  return None
-              except Exception as e:
-                  print(label + " FAILED " + type(e).__name__)
-                  return None
-          public_catalog = get("models", False)
-          catalog = get("models")
-          ids = {x.get("id") for x in catalog.get("data", []) if isinstance(x, dict)} if isinstance(catalog, dict) else set()
-          expected = {"deepseek-v4.1-flash-1017", "mimo-v2.6-flash", "glm-5.3-flash"}
-          print("PREFLIGHT_CATALOG=" + str(expected <= ids))
-          usage = get("usage")
-          print("PREFLIGHT_USAGE_RESPONSE=" + str(isinstance(usage, dict)))
-          # No response bodies, account identifiers, usage values or secrets in public logs.
-          # Entitlement and disabled paid overflow still require independent confirmation.
-          if not expected <= ids or not isinstance(usage, dict):
-              raise SystemExit(1)
-          print("PREFLIGHT_READ_ONLY_ENDPOINTS_OK; NO_INFERENCE; ENTITLEMENT_NOT_YET_VERIFIED")
+          if [ -z "$PGS2_API_KEY" ]; then echo SECRET_ABSENT; exit 1; fi
+          case "$PGS2_API_KEY" in pgsk_plan_*) echo PLAN_KEY_PREFIX_MATCH=true;; *) echo PLAN_KEY_PREFIX_MATCH=false;; esac
+          f=$(mktemp)
+          trap 'rm -f "$f"' EXIT
+          code=$(curl --silent --show-error --max-time 45 --output "$f" --write-out '%{http_code}' https://api.pgsgrove.com/v1/chat/completions \
+            -H "Authorization: Bearer $PGS2_API_KEY" \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"Hello, Grove!"}]}')
+          printf 'HTTP_STATUS=%s\n' "$code"
+          python3 - "$f" <<'PY'
+          import sys,json
+          try:
+              d=json.load(open(sys.argv[1]))
+          except Exception:
+              print("RESPONSE_CLASS=NON_JSON")
+              sys.exit(1)
+          if isinstance(d,dict) and isinstance(d.get("choices"),list) and d["choices"]:
+              msg=d["choices"][0].get("message",{})
+              print("COMPLETION_PRESENT="+str(bool(msg.get("content"))))
+          else:
+              e=d.get("error",{}) if isinstance(d,dict) else {}
+              allowed={"invalid_api_key","authentication_error","permission_denied","access_denied","insufficient_quota","plan_allowance_exhausted","rate_limit_exceeded","model_not_found","forbidden","subscription_expired","trial_expired"}
+              for k in ("type","code"):
+                  v=e.get(k) if isinstance(e,dict) else None
+                  print("ERROR_"+k.upper()+"="+(v if isinstance(v,str) and v in allowed else "UNCLASSIFIED"))
           PY
+          test "$code" = 200
