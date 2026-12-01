@@ -1,0 +1,110 @@
+{
+  "requests": [
+    {
+      "op": "explore",
+      "question": "Map the current repository as implemented, with source paths and key symbols. Identify workspace crates and entry points; trace the production developer run from CLI/UI through orchestration, model calls, tool/effect execution, checks, review, fix and settlement; distinguish generic substrate from product paths. Locate actual memory/context/grounding, authority/sandbox, durable state/recovery, policy/kernel and verification mechanisms, including any remaining formal proof code or replacement validation mechanisms. Identify active versus disconnected/legacy components using callers and dependencies; report limits of the index and primary files for follow-up. Describe the current implementation only, without external comparisons or assuming documented claims are enforced."
+    },
+    {
+      "op": "explore",
+      "question": "ProductRunService ProductRunner DeveloperLoop AgentDriver OrchestratorDriver: locate their definitions, direct callers, entry methods and the links between the interactive coding run and these drivers.",
+      "max_files": 20
+    },
+    {
+      "op": "query",
+      "symbol": "ProductRunService",
+      "kind": "struct",
+      "limit": 100
+    },
+    {
+      "op": "query",
+      "symbol": "ProductRunner",
+      "kind": "struct",
+      "limit": 100
+    },
+    {
+      "op": "query",
+      "symbol": "DeveloperLoop",
+      "kind": "struct",
+      "limit": 100
+    },
+    {
+      "op": "query",
+      "symbol": "AgentDriver",
+      "kind": "struct",
+      "limit": 100
+    },
+    {
+      "op": "query",
+      "symbol": "OrchestratorDriver",
+      "kind": "struct",
+      "limit": 100
+    },
+    {
+      "op": "node",
+      "file": "crates/app/peritus-daemon/src/product_run/execution/launch.rs",
+      "offset": 95,
+      "limit": 50
+    },
+    {
+      "op": "node",
+      "file": "crates/app/peritus-product-runner/src/local_context/driver.rs",
+      "offset": 50,
+      "limit": 49
+    },
+    {
+      "op": "callers",
+      "symbol": "ProductRunner::run",
+      "limit": 100
+    },
+    {
+      "op": "callees",
+      "symbol": "ProductRunService::spawn",
+      "limit": 100
+    },
+    {
+      "op": "context",
+      "question": "C5 model providers: locate ModelProvider trait, concrete provider adapters, configuration, credential and model selection, streaming transport and retry boundaries in the current implementation.",
+      "max_nodes": 40,
+      "no_code": true
+    },
+    {
+      "op": "query",
+      "symbol": "ModelProvider",
+      "kind": "trait",
+      "limit": 100
+    },
+    {
+      "op": "implementations",
+      "symbol": "ModelProvider",
+      "depth": 2
+    },
+    {
+      "op": "files",
+      "filter": "crates/model",
+      "pattern": "**/*.rs"
+    },
+    {
+      "op": "impact",
+      "symbol": "ModelProvider",
+      "depth": 2
+    },
+    {
+      "op": "affected",
+      "paths": [
+        "crates/model/peritus-provider-core/src/adapter.rs"
+      ],
+      "depth": 5
+    },
+    {
+      "op": "cycles"
+    },
+    {
+      "op": "status"
+    },
+    {
+      "op": "node",
+      "symbol": "AgentDriver",
+      "file": "crates/orchestration/peritus-agent/src/runtime/driver.rs"
+    }
+  ]
+}

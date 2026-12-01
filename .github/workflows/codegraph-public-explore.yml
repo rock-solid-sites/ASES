@@ -1,21 +1,20 @@
-# A small, disposable CodeGraph research runner. Public repositories and results only.
 name: CodeGraph public repository exploration
-
 on:
   issues:
     types: [opened]
   pull_request:
     paths:
       - '.github/workflows/codegraph-public-explore.yml'
-      - '.github/scripts/codegraph-public-explore.sh'
-      - '.github/scripts/test-codegraph-b2-cache.sh'
+      - '.github/codegraph-release.json'
+      - '.github/scripts/*codegraph*'
   push:
-    branches:
-      - 'experiment/**'
+    branches: ['experiment/**']
     paths:
       - '.github/workflows/codegraph-public-explore.yml'
-      - '.github/scripts/codegraph-public-explore.sh'
-      - '.github/scripts/test-codegraph-b2-cache.sh'
+      - '.github/codegraph-release.json'
+      - '.github/scripts/*codegraph*'
+  schedule:
+    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       repository:
@@ -24,19 +23,16 @@ on:
         required: true
         default: rock-solid-sites/ASES
       revision:
-        description: Optional refs/heads/..., refs/tags/... or full commit SHA
+        description: Optional explicit branch, tag or commit
         type: string
         required: false
         default: ''
       question:
-        description: Question for CodeGraph to explore
+        description: Plain question or codegraph-v1 structured body
         type: string
         required: true
-
 permissions:
   contents: read
-  issues: write
-
 jobs:
   branch-test:
     if: >-
@@ -48,30 +44,42 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: read
+      attestations: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install pinned CodeGraph CLI
+      - name: Release maintenance regression checks
         run: |
-          npm install --prefix "$RUNNER_TEMP/codegraph" --no-audit --no-fund @colbymchenry/codegraph@1.6.2
-          echo "CODEGRAPH_BIN=$RUNNER_TEMP/codegraph/node_modules/.bin/codegraph" >> "$GITHUB_ENV"
-      - name: Test B2 cache hit, invalidation and corruption handling without credentials
-        run: bash .github/scripts/test-codegraph-b2-cache.sh
-      - name: Analyze public source without B2 credentials
-        shell: bash
+          node --test .github/scripts/test-codegraph-release-check.cjs
+          python3 .github/scripts/check-codegraph-release-authority.py
+      - name: Install exact verified release
         env:
-          B2_CACHE_ENABLED: 'false'
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          question='Show the source and callers of configureProfile in fork/opencode-src/packages/llm/src/providers/openai-compatible.ts'
-          bash .github/scripts/codegraph-public-explore.sh "$GITHUB_REPOSITORY" "$question" | tee "$RUNNER_TEMP/codegraph-answer.md"
-          grep -Fq '**Source Code**' "$RUNNER_TEMP/codegraph-answer.md"
-          grep -Fq 'fork/opencode-src/packages/llm/src/providers/openai-compatible.ts' "$RUNNER_TEMP/codegraph-answer.md"
-
+          engine="$(bash .github/scripts/install-codegraph-release.sh "$RUNNER_TEMP/codegraph")"
+          echo "CODEGRAPH_BIN=$engine" >> "$GITHUB_ENV"
+      - name: Preserve B2 and ref security regression gates
+        run: bash .github/scripts/test-codegraph-b2-cache.sh
+      - name: Qualify actual suspended Peritus research
+        env:
+          CODEGRAPH_RESULT_DIR: ${{ runner.temp }}/codegraph-peritus-results
+        run: |
+          du -sb "$RUNNER_TEMP/codegraph/bundle" > "$RUNNER_TEMP/peritus-engine-size.txt"
+          /usr/bin/time -v -o "$RUNNER_TEMP/peritus-resource-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$RUNNER_TEMP/peritus-qualification.log" 2>&1 || { tail -60 "$RUNNER_TEMP/peritus-qualification.log"; exit 1; }
+          cat "$RUNNER_TEMP/peritus-resource-time.txt" "$RUNNER_TEMP/peritus-engine-size.txt"
+          grep '^RESOURCE_BYTES ' "$RUNNER_TEMP/peritus-qualification.log"
+      - name: Retain complete Peritus evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codegraph-peritus-qualification
+          path: |
+            ${{ runner.temp }}/codegraph-peritus-results
+            ${{ runner.temp }}/peritus-qualification.log
+            ${{ runner.temp }}/peritus-resource-time.txt
+            ${{ runner.temp }}/peritus-engine-size.txt
+          retention-days: 14
   explore:
     if: >-
       github.ref == 'refs/heads/main' &&
@@ -81,27 +89,32 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     environment: codegraph-b2
-    env:
-      REQUEST_REPO: ${{ github.event_name == 'issues' && github.event.issue.title || inputs.repository || 'rock-solid-sites/ASES' }}
-      REQUEST_REVISION: ${{ inputs.revision || '' }}
-      REQUEST_QUESTION: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.question }}
-      B2_CACHE_ENABLED: 'true'
-      B2_BUCKET: ${{ vars.B2_BUCKET }}
-      B2_REGION: ${{ vars.B2_REGION }}
-      B2_ENDPOINT: ${{ vars.B2_ENDPOINT }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APP_KEY }}
     permissions:
       contents: read
       issues: write
+      attestations: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Restore or build and archive the public CodeGraph index
+      - name: Install exact verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          engine="$(bash .github/scripts/install-codegraph-release.sh "$RUNNER_TEMP/codegraph")"
+          echo "CODEGRAPH_BIN=$engine" >> "$GITHUB_ENV"
+      - name: Restore or build and query pinned public index
+        env:
+          REQUEST_REPO: ${{ github.event_name == 'issues' && github.event.issue.title || inputs.repository || 'rock-solid-sites/ASES' }}
+          REQUEST_REVISION: ${{ inputs.revision || '' }}
+          REQUEST_QUESTION: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.question }}
+          CODEGRAPH_RESULT_DIR: ${{ runner.temp }}/codegraph-results
+          B2_CACHE_ENABLED: 'true'
+          B2_BUCKET: ${{ vars.B2_BUCKET }}
+          B2_REGION: ${{ vars.B2_REGION }}
+          B2_ENDPOINT: ${{ vars.B2_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APP_KEY }}
         shell: bash
         run: |
           set -euo pipefail
@@ -109,22 +122,53 @@ jobs:
             bash .github/scripts/codegraph-public-explore.sh --issue-title "$REQUEST_REPO" "$REQUEST_QUESTION"
           else
             bash .github/scripts/codegraph-public-explore.sh "$REQUEST_REPO" "$REQUEST_QUESTION" "$REQUEST_REVISION"
-          fi | tee "$RUNNER_TEMP/codegraph-answer.md"
-      - name: Return answer to the requesting issue
+          fi > "$RUNNER_TEMP/codegraph-answer.md"
+      - name: Publish complete result artifact
+        id: result-artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codegraph-result-${{ github.run_id }}
+          path: ${{ runner.temp }}/codegraph-results
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Return answer to requesting issue
         if: always() && github.event_name == 'issues'
         uses: actions/github-script@v7
+        env:
+          JOB_STATUS: ${{ job.status }}
+          ARTIFACT_ID: ${{ steps.result-artifact.outputs.artifact-id }}
         with:
           script: |
             const fs = require('fs');
-            const file = `${process.env.RUNNER_TEMP}/codegraph-answer.md`;
-            const run = `${process.env.GITHUB_SERVER_URL}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const result = fs.existsSync(file)
-              ? fs.readFileSync(file, 'utf8')
-              : 'CodeGraph did not return a result. See the job log for the failure.';
-            const limit = 40000;
-            const answer = result.length > limit ? `${result.slice(0, limit)}\n\n[Response truncated]` : result;
-            await github.rest.issues.createComment({
-              ...context.repo,
-              issue_number: context.issue.number,
-              body: `${answer}\n\n[GitHub Actions run](${run})`,
-            });
+            const file = process.env.RUNNER_TEMP + '/codegraph-answer.md';
+            const run = process.env.GITHUB_SERVER_URL + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
+            const result = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : 'No result produced; inspect workflow failure.';
+            const answer = Array.from(result).length > 40000 ? 'Result preview exceeds comment limit. Retrieve the complete run artifact; no partial JSON is published.' : result;
+            const artifact = process.env.ARTIFACT_ID ? '\nFull artifact ID: ' + process.env.ARTIFACT_ID + ' — codegraph-result-' + context.runId + ' (14 days).' : '\nNo complete artifact published.';
+            await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,
+              body:'**Job status:** '+process.env.JOB_STATUS+'\n\n'+answer+'\n\n[GitHub Actions run]('+run+')'+artifact});
+  release-check:
+    concurrency:
+      group: codegraph-release-check-main
+      cancel-in-progress: false
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'issues' && github.event.issue.user.login == 'rock-solid-sites' &&
+        github.event.issue.title == '[codegraph-release-check]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare upstream stable release with approved exact release
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const release = require('./.github/scripts/codegraph-release-check.cjs');
+            await release.check({github,context,core,approved:release.readApproved()});

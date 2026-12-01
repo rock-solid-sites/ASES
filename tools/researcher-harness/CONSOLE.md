@@ -10,6 +10,7 @@ canonical_repository: ases
 depends_on:
   - tools/researcher-harness/PROJECT.md
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - tools/researcher-harness/VERIFICATION.md
   - tools/researcher-harness/TOPICS.md

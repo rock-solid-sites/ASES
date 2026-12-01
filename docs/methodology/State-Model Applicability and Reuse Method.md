@@ -9,6 +9,7 @@ authority: Canonical
 canonical_repository: ases
 depends_on:
   - docs/methodology/ASES Bounded Project Build Method.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - docs/methodology/Implementation Realization and Assurance Selection Method.md
   - VSDD Adaptation Profile — State-Based Specifications (historical Library draft, 2026-08-29)

@@ -9,6 +9,7 @@ authority: Derived
 canonical_repository: ases
 depends_on:
   - tools/researcher-harness/PROJECT.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
   - skills/current/README.md

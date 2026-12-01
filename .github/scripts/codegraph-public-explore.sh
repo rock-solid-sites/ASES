@@ -18,15 +18,18 @@ else
   question="$2"
   revision="${3:-}"
 fi
-cli_version="1.6.2"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+release_manifest="$script_dir/../codegraph-release.json"
+cli_version="$(jq -er .version "$release_manifest")"
+expected_extraction="$(jq -er .extraction "$release_manifest")"
 cache_enabled="${B2_CACHE_ENABLED:-false}"
 
 if [[ ! "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ || "${repo%%/*}" == . || "${repo%%/*}" == .. || "${repo#*/}" == . || "${repo#*/}" == .. ]]; then
   echo 'Invalid repository: use owner/repository' >&2
   exit 1
 fi
-if [[ -z "${question//[[:space:]]/}" || ${#question} -gt 2000 ]]; then
-  echo 'Question must contain 1-2000 characters' >&2
+if [[ -z "${question//[[:space:]]/}" || ${#question} -gt 24000 ]]; then
+  echo 'Invalid request body' >&2
   exit 1
 fi
 
@@ -60,9 +63,18 @@ temp_root="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/codegraph-public-explore-${RANDOM}-${
 source_dir="$temp_root/source"
 archive="$temp_root/index.tar.gz"
 manifest="$temp_root/manifest.json"
-engine="${CODEGRAPH_BIN:-$temp_root/codegraph/node_modules/.bin/codegraph}"
-mkdir -p "$source_dir" "$(dirname "$engine")"
+engine="${CODEGRAPH_BIN:-}"
+mkdir -p "$source_dir" "$temp_root/home" "$temp_root/tmp"
 trap 'rm -rf "$temp_root"' EXIT
+result_dir="${CODEGRAPH_RESULT_DIR:-$temp_root/results}"
+mkdir -p "$result_dir"
+printf '%s' "$question" | python3 "$script_dir/codegraph-request.py" parse "$temp_root/plan.json"
+if [[ -z "$engine" ]]; then
+  engine="$(bash "$script_dir/install-codegraph-release.sh" "$temp_root/codegraph")"
+fi
+cg() {
+  env -i PATH="$PATH" HOME="$temp_root/home" TMPDIR="$temp_root/tmp" LANG=C.UTF-8 NO_COLOR=1 CODEGRAPH_NO_DAEMON=1 CODEGRAPH_NO_WATCH=1 CODEGRAPH_TELEMETRY=0 "$engine" "$@"
+}
 
 # No checkout credentials or credential helper: the target must be public.
 public_git() {
@@ -109,10 +121,7 @@ if [[ ! "$commit" =~ ^[0-9a-f]{40}$ || "$(git -C "$source_dir" rev-parse --verif
   exit 1
 fi
 
-if [[ ! -x "$engine" ]]; then
-  npm install --prefix "$temp_root/codegraph" --no-audit --no-fund "@colbymchenry/codegraph@$cli_version"
-fi
-if [[ "$("$engine" --version)" != "$cli_version" ]]; then
+if [[ ! -x "$engine" || "$(cg --version)" != "$cli_version" ]]; then
   echo "Unexpected CodeGraph CLI version; expected $cli_version" >&2
   exit 1
 fi
@@ -184,15 +193,15 @@ PY
         exit 1
       }
 
-    status_json="$("$engine" status --json "$source_dir")"
-    jq -e --arg version "$cli_version" --arg extraction "$(jq -r '.extraction_version' "$manifest")" \
+    status_json="$(cg status --json "$source_dir")"
+    jq -e --arg version "$cli_version" --arg extraction "$expected_extraction" \
       '.initialized == true and .index.state == "complete" and .index.reindexRecommended == false and .index.builtWithVersion == $version and (.index.builtWithExtractionVersion | tostring) == $extraction' \
       <<<"$status_json" >/dev/null || {
         echo 'Restored CodeGraph index is incomplete or incompatible; refusing to query it' >&2
         exit 1
       }
     database_hash="$(sha256sum "$source_dir/.codegraph/codegraph.db" | cut -d ' ' -f 1)"
-    if [[ "$database_hash" != "$(jq -r '.database_sha256' "$manifest")" ]]; then
+    if [[ "$(jq -r '.extraction_version' "$manifest")" != "$expected_extraction" || "$database_hash" != "$(jq -r '.database_sha256' "$manifest")" ]]; then
       echo 'Restored CodeGraph database checksum does not match its manifest' >&2
       exit 1
     fi
@@ -203,13 +212,13 @@ fi
 
 if [[ "$cache_hit" != true ]]; then
   echo "Building CodeGraph index for $repo at $commit"
-  "$engine" init --yes "$source_dir" > "$temp_root/codegraph-index.log" 2>&1 || {
+  cg init --yes "$source_dir" > "$temp_root/codegraph-index.log" 2>&1 || {
     tail -n 60 "$temp_root/codegraph-index.log" >&2
     exit 1
   }
-  status_json="$("$engine" status --json "$source_dir")"
-  jq -e --arg version "$cli_version" \
-    '.initialized == true and .index.state == "complete" and .index.reindexRecommended == false and .index.builtWithVersion == $version and (.index.builtWithExtractionVersion | type == "number")' \
+  status_json="$(cg status --json "$source_dir")"
+  jq -e --arg version "$cli_version" --arg extraction "$expected_extraction" \
+    '.initialized == true and .index.state == "complete" and .index.reindexRecommended == false and .index.builtWithVersion == $version and (.index.builtWithExtractionVersion | tostring) == $extraction' \
     <<<"$status_json" >/dev/null || {
       echo 'Fresh CodeGraph index is incomplete or incompatible' >&2
       exit 1
@@ -226,7 +235,19 @@ PY
 
 printf '**Repository:** `%s`  \n**Requested revision:** `%s`  \n**Commit:** `%s`  \n**CodeGraph:** `%s`  \n**Index:** `%s`\n\n' \
   "$repo" "${revision:-default HEAD}" "$commit" "$cli_version" "$([[ "$cache_hit" == true ]] && echo restored || echo fresh)" > "$temp_root/codegraph-answer.md"
-(cd "$source_dir" && "$engine" explore "$question") >> "$temp_root/codegraph-answer.md"
+printf '%s\n' "$status_json" > "$result_dir/index-status.json"
+cp "$release_manifest" "$result_dir/release.json"
+cp "$temp_root/codegraph-answer.md" "$result_dir/provenance.md"
+query_rc=0
+python3 "$script_dir/codegraph-request.py" run "$temp_root/plan.json" "$engine" "$source_dir" "$result_dir" "$temp_root/home" || query_rc=$?
+if [[ -f "$result_dir/preview.md" ]]; then
+  cat "$result_dir/preview.md" >> "$temp_root/codegraph-answer.md"
+fi
+if [[ "$query_rc" -ne 0 ]]; then
+  cat "$temp_root/codegraph-answer.md"
+  echo 'One or more research operations failed; inspect receipts and diagnostics.' >&2
+  exit "$query_rc"
+fi
 
 if [[ "$cache_enabled" == 'true' && "$cache_hit" != true ]]; then
   database_hash="$(sha256sum "$source_dir/.codegraph/codegraph.db" | cut -d ' ' -f 1)"
@@ -254,6 +275,7 @@ EOF
 fi
 
 echo '--- Resource evidence ---'
+printf 'RESOURCE_BYTES source=%s index=%s\n' "$(du -sb "$source_dir" | cut -f1)" "$(du -sb "$source_dir/.codegraph" | cut -f1)"
 du -sh "$source_dir/.codegraph"
 wc -c "$temp_root/codegraph-answer.md"
-head -c 40000 "$temp_root/codegraph-answer.md"
+cat "$temp_root/codegraph-answer.md"

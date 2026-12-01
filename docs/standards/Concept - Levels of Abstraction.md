@@ -44,8 +44,6 @@ This document defines the abstraction hierarchy used throughout the project and 
 
 The purpose of the hierarchy is to ensure that research, methodology, architecture and implementation remain conceptually distinct while maintaining clear relationships between them.
 
-**ASES local application:** The [strategic relevance and continuation policy](../methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) applies the existing highest-sufficient-level principle to the selection of questions and to recovery after local branch closure. This is a pointer to ASES methodology, not a new validated EDASES research finding or a change to the shared hierarchy.
-
 The Abstraction Hierarchy
 
 The project consists of five distinct abstraction levels.

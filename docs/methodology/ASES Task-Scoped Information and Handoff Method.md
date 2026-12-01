@@ -61,7 +61,7 @@ Deliver the smallest reliable view containing:
 
 | Obligation | What its consumer needs |
 | --- | --- |
-| **Target and outcome** | Parent objective, assigned role and current relevant question or requested transition, exact scope and observable stop/completion condition |
+| **Target and outcome** | Parent objective, assigned role and current relevant question, requested transition or finding, exact target/scope and observable stop/completion condition |
 | **Applicable meaning** | Current relevant rules, settled decisions, necessary project facts, trusted boundaries and explicit unresolved assumptions; project material scope into question selection as well as claim and operation limits |
 | **Authority and limits** | Permitted operations, access/secret boundaries, escalation/stop conditions, and verified caller-side execution authorization when dispatch is intended |
 | **Evidence obligation** | Cheapest relevant falsifying check, what result counts as evidence and which claims remain untested |
@@ -69,7 +69,7 @@ Deliver the smallest reliable view containing:
 
 These are **semantic obligations, not required headings, JSON keys or separate files**. A simple task may use a few lines of prose with direct links. A complex or cross-role task may use an explicitly structured packet. Only introduce machine-readable records, a context resolver or additional persistent storage when recurring empirical failures justify the overhead.
 
-A model route, provider account, subscription entitlement, purchased-credit budget, promotional balance or free-tier allowance is a **separately authorized caller-side fact**. Never infer cost or substitute a model from its provider name or catalog. Use the current [agent-launch skill](../../skills/current/agent-launch/SKILL.md) for an actual launch; this methodology does not grant spending permission. A task packet should not ask the receiving agent to choose or verify its own model or manage the caller's entitlement or resource telemetry. Deliver the role-relevant view and separate caller-only dispatch/monitoring settings, unless a resource constraint is intrinsic to the work. The [Agent, Role, Model and Console definitions](AI%20Orchestration%20Guide.md#agent-role-and-model) govern identity and responsibility, not a mandatory record schema.
+A model route, provider account, subscription entitlement, purchased-credit budget, promotional balance or free-tier allowance is a **separately authorized caller-side fact**. Never infer cost or substitute a model from its provider name or catalog. Use the current [agent-launch skill](../../skills/current/agent-launch/SKILL.md) for an actual launch; this methodology does not grant spending permission. A task packet should not ask the receiving agent to choose or establish the verified identity of its own model or manage the caller's entitlement or resource telemetry. Where relevant, retain receiver-reported observations as unverified attribution, not a substitute for caller-side provenance. Deliver the role-relevant view and separate caller-only dispatch/monitoring settings, unless a resource constraint is intrinsic to the work. The [Agent, Role, Model and Console definitions](AI%20Orchestration%20Guide.md#agent-role-and-model) govern identity and responsibility, not a mandatory record schema.
 
 ### Research continuation and relevance
 

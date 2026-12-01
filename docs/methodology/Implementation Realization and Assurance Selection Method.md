@@ -9,6 +9,7 @@ authority: Canonical
 canonical_repository: ases
 depends_on:
   - docs/methodology/ASES Bounded Project Build Method.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - docs/research/kernel-0/Kernel-0-Reasoning-Session-Decision-Record.md
   - docs/methodology/State-Model Applicability and Reuse Method.md
