@@ -43,7 +43,7 @@ jobs:
           out="$RUNNER_TEMP/evidence"
           git rev-parse HEAD | tee "$out/source-sha.txt"
           "$ENGINE" --version | tee "$out/version.txt"
-          rg -n --glob '*.rs' '(^|[[:space:]])(struct|enum|trait|type) (ProductRunService|ProductRunner|DeveloperLoop|AgentDriver|OrchestratorDriver)([[:space:]<{;(]|$)' crates | tee "$out/source-definitions.txt"
+          git grep -n -E '(^|[[:space:]])(struct|enum|trait|type) (ProductRunService|ProductRunner|DeveloperLoop|AgentDriver|OrchestratorDriver)([[:space:]<{;(]|$)' -- 'crates/**/*.rs' | tee "$out/source-definitions.txt"
           time "$ENGINE" init --yes "$PWD" > "$out/index.log" 2>&1
           "$ENGINE" status --json "$PWD" | tee "$out/status.json"
           jq -e --arg v "$CG_VERSION" '.initialized == true and .index.state == "complete" and .index.builtWithVersion == $v and .index.reindexRecommended == false' "$out/status.json"
