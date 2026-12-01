@@ -53,6 +53,7 @@ jobs:
         run: |
           node --test .github/scripts/test-codegraph-release-check.cjs
           python3 .github/scripts/check-codegraph-release-authority.py
+          bash -n research/codegraph-ci/appveyor-qualification.sh
       - name: Install exact verified release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,6 +70,15 @@ jobs:
           /usr/bin/time -v -o "$RUNNER_TEMP/peritus-resource-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$RUNNER_TEMP/peritus-qualification.log" 2>&1 || { tail -60 "$RUNNER_TEMP/peritus-qualification.log"; exit 1; }
           cat "$RUNNER_TEMP/peritus-resource-time.txt" "$RUNNER_TEMP/peritus-engine-size.txt"
           grep '^RESOURCE_BYTES ' "$RUNNER_TEMP/peritus-qualification.log"
+      - name: Qualify portable archive export and restore on actual Peritus
+        run: bash .github/scripts/qualify-codegraph-portable.sh "$RUNNER_TEMP/peritus-portable"
+      - name: Retain portable qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codegraph-peritus-portable
+          path: ${{ runner.temp }}/peritus-portable
+          retention-days: 14
       - name: Retain complete Peritus evidence
         if: always()
         uses: actions/upload-artifact@v4

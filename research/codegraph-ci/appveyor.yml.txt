@@ -1,0 +1,12 @@
+# Manual-only project settings template, NOT a root auto-trigger configuration.
+version: 1.0.{build}
+image: Ubuntu2404
+build: off
+skip_tags: true
+environment:
+  ASES_EXPECTED_WORKER_SHA: REPLACE_WITH_VERIFIED_FULL_ASES_COMMIT
+test_script:
+- bash research/codegraph-ci/appveyor-qualification.sh "$ASES_EXPECTED_WORKER_SHA"
+artifacts:
+- path: codegraph-ci-result.tar.gz
+  name: codegraph-portable-peritus

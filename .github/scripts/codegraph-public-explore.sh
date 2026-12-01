@@ -23,6 +23,22 @@ release_manifest="$script_dir/../codegraph-release.json"
 cli_version="$(jq -er .version "$release_manifest")"
 expected_extraction="$(jq -er .extraction "$release_manifest")"
 cache_enabled="${B2_CACHE_ENABLED:-false}"
+portable_mode="${CODEGRAPH_PORTABLE_MODE:-}"
+portable_path="${CODEGRAPH_PORTABLE_ARCHIVE:-}"
+portable_sha="${CODEGRAPH_PORTABLE_SHA256:-}"
+# Trusted executor environment only, never accepted from an issue/request body.
+case "$portable_mode" in
+  '') [[ -z "$portable_path$portable_sha" ]] || { echo 'Portable archive mode required' >&2; exit 1; } ;;
+  export|restore)
+    [[ "$cache_enabled" == false && "$portable_path" == /* ]] || { echo 'Portable archive mode requires B2 disabled and absolute archive path' >&2; exit 1; }
+    git -C "$script_dir" show HEAD:.github/codegraph-release.json | cmp - "$release_manifest" || { echo 'Portable archive release manifest differs from checked-out authority' >&2; exit 1; }
+    if [[ "$portable_mode" == export ]]; then
+      [[ -z "$portable_sha" && ! -e "$portable_path" && ! -L "$portable_path" && -d "$(dirname "$portable_path")" ]] || { echo 'Portable export destination unavailable or already exists' >&2; exit 1; }
+    else
+      [[ "$portable_sha" =~ ^[a-f0-9]{64}$ && -f "$portable_path" && ! -L "$portable_path" ]] || { echo 'Portable restore requires an existing regular archive and exact SHA-256' >&2; exit 1; }
+    fi ;;
+  *) echo 'Invalid portable archive mode' >&2; exit 1 ;;
+esac
 
 if [[ ! "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ || "${repo%%/*}" == . || "${repo%%/*}" == .. || "${repo#*/}" == . || "${repo#*/}" == .. ]]; then
   echo 'Invalid repository: use owner/repository' >&2
@@ -129,6 +145,7 @@ fi
 cache_key="codegraph/v1/${repo}/${commit}/codegraph-${cli_version}-linux-x64"
 archive_key="${cache_key}.tar.gz"
 cache_hit=false
+cache_object_exists=false
 
 if [[ "$cache_enabled" == 'true' ]]; then
   aws_args=(--endpoint-url "$B2_ENDPOINT" --region "$B2_REGION")
@@ -161,9 +178,17 @@ if [[ "$cache_enabled" == 'true' ]]; then
       exit 1
     }
     aws s3api get-object --bucket "$B2_BUCKET" --key "$archive_key" "${aws_args[@]}" "$archive" >/dev/null
+  fi
+elif [[ "$portable_mode" == restore ]]; then
+  cp -- "$portable_path" "$archive"
+  expected_archive_hash="$portable_sha"
+  cache_object_exists=true
+fi
+
+if [[ "$cache_object_exists" == true ]]; then
     archive_hash="$(sha256sum "$archive" | cut -d ' ' -f 1)"
     if [[ "$archive_hash" != "$expected_archive_hash" ]]; then
-      echo 'Backblaze snapshot checksum does not match object metadata' >&2
+      echo 'Snapshot checksum does not match object metadata or supplied digest' >&2
       exit 1
     fi
     tar -tzf "$archive" > "$temp_root/archive-files.txt"
@@ -193,6 +218,14 @@ PY
         exit 1
       }
 
+    if [[ "$portable_mode" == restore ]]; then
+      [[ -f "$source_dir/.codegraph/codegraph.db" && ! -s "$source_dir/.codegraph/codegraph.db-wal" ]] || { echo 'Portable archive database missing or WAL nonempty' >&2; exit 1; }
+      [[ "$(sha256sum "$source_dir/.codegraph/codegraph.db" | cut -d ' ' -f 1)" == "$(jq -r .database_sha256 "$manifest")" ]] || { echo 'Portable archive database checksum mismatch before engine access' >&2; exit 1; }
+      jq -e --arg digest "$(jq -r .sha256 "$release_manifest")" \
+        --arg manifest_sha "$(sha256sum "$release_manifest" | cut -d ' ' -f 1)" \
+        --arg version "$cli_version" --argjson extraction "$expected_extraction" \
+        '.producer.release_bundle_sha256 == $digest and .producer.release_manifest_sha256 == $manifest_sha and .producer.release_version == $version and .producer.cli_version == $version and .producer.extraction_version == $extraction and .producer.platform == "linux-x64" and (.producer.release_authority_commit | test("^[a-f0-9]{40}$"))' "$manifest" >/dev/null || { echo 'Portable archive producer release identity mismatch' >&2; exit 1; }
+    fi
     status_json="$(cg status --json "$source_dir")"
     jq -e --arg version "$cli_version" --arg extraction "$expected_extraction" \
       '.initialized == true and .index.state == "complete" and .index.reindexRecommended == false and .index.builtWithVersion == $version and (.index.builtWithExtractionVersion | tostring) == $extraction' \
@@ -207,7 +240,6 @@ PY
     fi
     cache_hit=true
     echo "Restored verified CodeGraph index for $repo at $commit"
-  fi
 fi
 
 if [[ "$cache_hit" != true ]]; then
@@ -249,7 +281,21 @@ if [[ "$query_rc" -ne 0 ]]; then
   exit "$query_rc"
 fi
 
-if [[ "$cache_enabled" == 'true' && "$cache_hit" != true ]]; then
+if [[ ( "$cache_enabled" == 'true' || "$portable_mode" == export ) && "$cache_hit" != true ]]; then
+  if [[ "$portable_mode" == export ]]; then
+    python3 - "$source_dir/.codegraph/codegraph.db" <<'PY'
+import sqlite3, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+with sqlite3.connect(p) as db:
+    checkpoint = db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+    if checkpoint[0] != 0 or db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+        raise SystemExit("Portable archive database not closed/healthy")
+wal = Path(str(p) + "-wal")
+if wal.exists() and wal.stat().st_size:
+    raise SystemExit("Portable archive WAL not empty")
+PY
+  fi
   database_hash="$(sha256sum "$source_dir/.codegraph/codegraph.db" | cut -d ' ' -f 1)"
   extraction_version="$(jq -r '.index.builtWithExtractionVersion' <<<"$status_json")"
   cat > "$manifest" <<EOF
@@ -266,12 +312,36 @@ if [[ "$cache_enabled" == 'true' && "$cache_hit" != true ]]; then
   "edge_count": $(jq -r '.edgeCount' <<<"$status_json")
 }
 EOF
+  if [[ "$portable_mode" == export ]]; then
+    authority="$(git -C "$script_dir" rev-parse --verify HEAD)"
+    jq --arg authority "$authority" \
+      --arg manifest_sha "$(sha256sum "$release_manifest" | cut -d ' ' -f 1)" \
+      --arg digest "$(jq -r .sha256 "$release_manifest")" \
+      --arg version "$cli_version" --argjson extraction "$expected_extraction" \
+      '.producer={release_authority_commit:$authority,release_manifest_sha256:$manifest_sha,release_bundle_sha256:$digest,release_version:$version,extraction_version:$extraction,platform:"linux-x64",cli_version:$version}' \
+      "$manifest" > "$temp_root/producer.json"
+    mv "$temp_root/producer.json" "$manifest"
+  fi
   cp "$manifest" "$source_dir/.codegraph-b2-manifest.json"
   tar -czf "$archive" -C "$source_dir" .codegraph .codegraph-b2-manifest.json
   archive_hash="$(sha256sum "$archive" | cut -d ' ' -f 1)"
-  aws s3api put-object --bucket "$B2_BUCKET" --key "$archive_key" --body "$archive" \
-    --metadata "sha256=$archive_hash" "${aws_args[@]}" >/dev/null
-  echo "Stored verified CodeGraph index ($archive_hash; $(wc -c < "$archive" | tr -d ' ') compressed bytes)"
+  if [[ "$portable_mode" == export ]]; then
+    export_tmp="$(mktemp "$(dirname "$portable_path")/.codegraph-export.XXXXXXXX")"
+    cp -- "$archive" "$export_tmp"
+    if ! ln -T -- "$export_tmp" "$portable_path"; then
+      rm -f -- "$export_tmp"
+      echo 'Portable archive publication collision' >&2; exit 1
+    fi
+    rm -f -- "$export_tmp"
+    jq -n --arg sha256 "$archive_hash" --arg repository "$repo" --arg commit "$commit" \
+      --argjson bytes "$(wc -c < "$archive")" \
+      '{sha256:$sha256,repository:$repository,commit:$commit,bytes:$bytes}' > "$result_dir/portable-archive-receipt.json"
+    echo "Exported verified CodeGraph index ($archive_hash; $(wc -c < "$archive" | tr -d ' ') compressed bytes)"
+  else
+    aws s3api put-object --bucket "$B2_BUCKET" --key "$archive_key" --body "$archive" \
+      --metadata "sha256=$archive_hash" "${aws_args[@]}" >/dev/null
+    echo "Stored verified CodeGraph index ($archive_hash; $(wc -c < "$archive" | tr -d ' ') compressed bytes)"
+  fi
 fi
 
 echo '--- Resource evidence ---'
