@@ -134,13 +134,16 @@ jobs:
             const file = process.env.RUNNER_TEMP + '/codegraph-answer.md';
             const run = process.env.GITHUB_SERVER_URL + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
             const result = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : 'No result produced; inspect workflow failure.';
-            const chars = Array.from(result);
-            const answer = chars.length > 40000 ? chars.slice(0,40000).join('') + '\n\n[Comment preview shortened; retrieve full artifact.]' : result;
+            const answer = Array.from(result).length > 40000 ? 'Result preview exceeds comment limit. Retrieve the complete run artifact; no partial JSON is published.' : result;
             const artifact = process.env.ARTIFACT_ID ? '\nFull artifact ID: ' + process.env.ARTIFACT_ID + ' — codegraph-result-' + context.runId + ' (14 days).' : '\nNo complete artifact published.';
             await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,
               body:'**Job status:** '+process.env.JOB_STATUS+'\n\n'+answer+'\n\n[GitHub Actions run]('+run+')'+artifact});
   release-check:
-    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'issues' && github.event.issue.user.login == 'rock-solid-sites' &&
+        github.event.issue.title == '[codegraph-release-check]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -158,11 +161,15 @@ jobs:
             const upstream = (await github.rest.repos.getLatestRelease({owner:'colbymchenry',repo:'codegraph'})).data;
             const asset = upstream.assets.find(x=>x.name===approved.asset);
             const digest = 'sha256:'+approved.sha256;
-            if(upstream.tag_name===approved.tag && asset?.digest===digest) {
-              core.info('Approved release matches upstream stable release and asset digest.');
-              return;
+            const matching = upstream.tag_name===approved.tag && asset?.digest===digest;
+            const status = 'Approved: '+approved.tag+' / '+digest+'\nUpstream: '+upstream.tag_name+' / '+(asset?.digest??'asset unavailable')+
+              '\n'+(matching?'Approved release matches upstream stable release and asset digest.':'Release review required; the approved engine has not changed.')+'\nRelease: '+upstream.html_url;
+            core.info(status);
+            if(context.eventName==='issues'){
+              await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,body:status});
             }
-            const title='CodeGraph upstream release review: '+approved.tag+' → '+upstream.tag_name;
+            if(matching) return;
+            const title='CodeGraph upstream release review: '+approved.tag+' → '+upstream.tag_name+' ('+(asset?.digest?.slice(7,19)??'no digest')+')';
             const issues=await github.paginate(github.rest.issues.listForRepo,{...context.repo,state:'all',per_page:100});
             if(issues.some(i=>!i.pull_request && i.title===title && i.user?.login==='github-actions[bot]')) {
               core.info('Existing release review issue; no duplicate.');

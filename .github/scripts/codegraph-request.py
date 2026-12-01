@@ -180,7 +180,7 @@ def execute(plan,engine,source,out,home):
            "LANG":"C.UTF-8","NO_COLOR":"1","CODEGRAPH_NO_DAEMON":"1",
            "CODEGRAPH_NO_WATCH":"1","CODEGRAPH_TELEMETRY":"0"}
     receipts, previews = [], []
-    limit = min(30000,28000//len(plan))
+    limit = min(28000,24000//len(plan))
     for i,item in enumerate(plan,1):
         name=f"{i:02d}-{item['op']}"
         output=out/(name+(".json" if item["json"] else ".txt"))
