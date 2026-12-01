@@ -1,6 +1,6 @@
 ---
 title: Independent progress and joint acquisition
-version: 0.1.0
+version: 0.2.0
 program: EDASES
 layer: Research
 document_type: Research Finding
@@ -64,6 +64,18 @@ In this profile the two promises are jointly attainable for all requests exactly
 
 The criterion is a limitation on the conjunction of these particular progress promises. A system with crossing supports can still preserve exact safety and both positive finite runs separately. It can also retain a weaker progress promise such as eventual joint service after a finite interfering prefix, or allow revocation with actual closure. Restricting the trace family, admitting partial ownership with a changed effect contract, or introducing shared locks that make otherwise disjoint work dependent requires a separate comparison with the original promises.
 
+## Mixing irrevocable and revocable admissions
+
+Now permit some types to be revocable. Give the owner a qualified way to retire each of their granted uses in finite service, without cooperation from a lost executor, release of another held scope, or loss of any accepted effect. This is an assumption about actual guarded closure. A pending cancellation message or a terminal status at the scheduler alone supplies no such operation. Other admissions remain irrevocable.
+
+In this stronger primitive profile, the exact obstruction is a target type with two **disjoint irrevocable** conflicting types. Necessity repeats the alternating-holder argument with this pair, so the available revocations never apply. For sufficiency, absence of such a pair means any pending target has at most one actually admitted irrevocable blocker, because simultaneous holders have disjoint supports.
+
+Use the following protected service discipline. At each admission opportunity, choose the oldest complete request with no currently held irrevocable conflict. Protect that choice against new conflicting grants for a finite service segment. Retire the revocable holders still blocking it, using their guaranteed closure, then grant the chosen request. Leave temporary retirement activity under protected custody and apply fair service to this finite segment. Reassess pending requests at each segment end and each terminal release before new grants. Finite service segments do not create permanent shared blocking. In particular a pending request behind an indefinitely held irrevocable blocker does not reserve any of its other scopes while waiting.
+
+For a target whose incompatible irrevocable holders all finish, wait for its possible one current blocker to finish. There is a service opportunity before another blocker can be granted; the target has no irrevocable conflict at that check. Choosing a different request on that opportunity can preempt the target only if the chosen request is older. There are finitely many such older requests, each can be granted once, and any that newly holds a conflicting irrevocable support must also finish under the premise. The target therefore eventually gets a finite grant segment. The same discipline admits work disjoint from an indefinitely held scope, subject to its own finite blockers. Thus a conflict graph with crossing supports can meet both promises when the right blockers have a qualified revocation operation.
+
+The condition is weaker than making every holder revocable. For a given target, even one of the two alternating blocker types being revocable defeats that particular counterexample. Conversely the proof cannot count a holder as revocable when retirement may wait indefinitely for the very authority or resource the joint request is trying to gain. Such a late effect needs its own closure and progress proof.
+
 **Cheapest falsifier.** Alternate two nonrevocable one-scope holders so the other admission always precedes each release. Require the policy to explain either a true joint opportunity or which independent admission it can legitimately defer. The positive control stops the stream, delivers all terminal releases, and serves A with both scopes.
 
-**Assurance.** The impossibility is a hand deduction from the two progress clauses and the stated effect semantics. It is independent of physical duration, particular schedulers and how reservation state is encoded. No run or formal proof execution was used.
+**Assurance.** The impossibility and constructive policies are hand deductions from the two progress clauses and the stated effect semantics. The positive mixed case relies on the separately qualified retirement and admission service. No run or formal proof execution was used.
