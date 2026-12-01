@@ -1,0 +1,47 @@
+name: PR147 Phoenix Grove public route preflight
+on:
+  push:
+    branches:
+      - experiment/pr147-pgs-public-preflight-20261201
+    paths:
+      - .github/workflows/pr147-pgs-public-preflight.yml
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read-only credential and entitlement preflight
+        env:
+          PGS2_API_KEY: ${{ secrets.PGS2_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.error, json
+          key = os.environ.get("PGS2_API_KEY", "")
+          if not key or key != key.strip():
+              print("PREFLIGHT=SECRET_ABSENT_OR_INVALID_FORMAT")
+              raise SystemExit(1)
+          print("PREFLIGHT=SECRET_PRESENT")
+          def get(path):
+              try:
+                  req = urllib.request.Request("https://api.pgsgrove.com/v1/" + path, headers={"Authorization": "Bearer " + key})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      print(path + " HTTP " + str(r.status))
+                      return json.load(r)
+              except Exception as e:
+                  print(path + " FAILED " + type(e).__name__ + " " + str(getattr(e, "code", "")))
+                  return None
+          catalog = get("models")
+          ids = {x.get("id") for x in catalog.get("data", []) if isinstance(x, dict)} if isinstance(catalog, dict) else set()
+          expected = {"deepseek-v4.1-flash-1017", "mimo-v2.6-flash", "glm-5.3-flash"}
+          print("PREFLIGHT_CATALOG=" + str(expected <= ids))
+          usage = get("usage")
+          print("PREFLIGHT_USAGE_RESPONSE=" + str(isinstance(usage, dict)))
+          # No response bodies, account identifiers, usage values or secrets in public logs.
+          # Entitlement and disabled paid overflow still require independent confirmation.
+          if not expected <= ids or not isinstance(usage, dict):
+              raise SystemExit(1)
+          print("PREFLIGHT_READ_ONLY_ENDPOINTS_OK; NO_INFERENCE; ENTITLEMENT_NOT_YET_VERIFIED")
+          PY
