@@ -61,8 +61,7 @@ PY
 chmod +x "$root/bin/git" "$root/bin/aws"
 
 if [[ -z "${CODEGRAPH_BIN:-}" || ! -x "$CODEGRAPH_BIN" ]]; then
-  npm_config_cache="$root/npm-cache" npm install --prefix "$root/codegraph" --no-audit --no-fund @colbymchenry/codegraph@1.6.2 >/dev/null
-  CODEGRAPH_BIN="$root/codegraph/node_modules/.bin/codegraph"
+  CODEGRAPH_BIN="$(bash .github/scripts/install-codegraph-release.sh "$root/codegraph")"
 fi
 export CODEGRAPH_BIN
 export FIXTURE_REPO="$root/fixture"
