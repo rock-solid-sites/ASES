@@ -38,6 +38,7 @@ Research into eliminating computation, authoritative information and physical as
 - [Cost of local order witnesses](Cost-of-local-order-witnesses.md) distinguishes the minimum new compared pairs from the larger witnesses that a tree-shaped proof can require.
 - [When can retries reuse the effect rule?](When-can-retries-reuse-the-effect-rule.md) gives a criterion that includes intervening work, exact replies and actual effects.
 - [Reading through an in-place transform](Reading-through-an-in-place-transform.md) gives the optimal frozen-witness size for coherent whole reads of a linear transform and the projection-sensitive extension.
+- [Write order and evidence for configured swaps](Write-order-and-evidence-for-configured-swaps.md) bounds one fixed schedule's witness and compares configured write orders. [Sampling an installation in reverse](Sampling-an-in-place-install-in-reverse.md) gives the exact tagged image class for qualified local sampling.
 - [Publishing through a common visible effect](../Publishing-through-a-common-visible-effect.md) gives a common-switch criterion over independent irreversible parts. The [continuing work branch](../README.md#continuing-work-and-independent-effect-owners) connects it to accepted obligations, delayed effects, and continuity after executor loss.
 
 The following candidate reports and [local-phase discriminator](Local-phase-discriminator.md) preserve the historical physical exploration and its conditional counterexamples. Electrical qualification is outside the Kernel-0 research scope.
