@@ -1,0 +1,92 @@
+name: CodeGraph Peritus query qualification
+on:
+  push:
+    branches: [experiment/codegraph-peritus-query-qualification-20261201]
+    paths: [.github/workflows/codegraph-peritus-query-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.6.2', '1.6.7']
+    env:
+      CG_VERSION: ${{ matrix.version }}
+      CODEGRAPH_NO_DAEMON: '1'
+      CODEGRAPH_NO_WATCH: '1'
+      CODEGRAPH_TELEMETRY: '0'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin source and install engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/peritus" "$RUNNER_TEMP/evidence"
+          git -C "$RUNNER_TEMP/peritus" init -q
+          git -C "$RUNNER_TEMP/peritus" fetch --depth=1 https://github.com/Corvidae-Coding-Projects/Project-Peritus.git 9af00845b71a4ee793ecc2f9b5d05adb749a009d
+          git -C "$RUNNER_TEMP/peritus" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/peritus" rev-parse HEAD)" = 9af00845b71a4ee793ecc2f9b5d05adb749a009d
+          npm install --prefix "$RUNNER_TEMP/engine" --no-audit --no-fund "@colbymchenry/codegraph@$CG_VERSION"
+          engine="$RUNNER_TEMP/engine/node_modules/.bin/codegraph"
+          test "$("$engine" --version)" = "$CG_VERSION"
+          echo "ENGINE=$engine" >> "$GITHUB_ENV"
+      - name: Fresh index and source truth
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/peritus"
+          out="$RUNNER_TEMP/evidence"
+          git rev-parse HEAD | tee "$out/source-sha.txt"
+          "$ENGINE" --version | tee "$out/version.txt"
+          rg -n --glob '*.rs' '(^|[[:space:]])(struct|enum|trait|type) (ProductRunService|ProductRunner|DeveloperLoop|AgentDriver|OrchestratorDriver)([[:space:]<{;(]|$)' crates | tee "$out/source-definitions.txt"
+          time "$ENGINE" init --yes "$PWD" > "$out/index.log" 2>&1
+          "$ENGINE" status --json "$PWD" | tee "$out/status.json"
+          jq -e --arg v "$CG_VERSION" '.initialized == true and .index.state == "complete" and .index.builtWithVersion == $v and .index.reindexRecommended == false' "$out/status.json"
+          python3 -c 'import sqlite3; db=sqlite3.connect("file:.codegraph/codegraph.db?mode=ro",uri=True); assert db.execute("pragma quick_check").fetchone()[0]=="ok"'
+      - name: Identical queries and narrow controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/peritus"
+          out="$RUNNER_TEMP/evidence"
+          capture() {
+            local name="$1"; shift
+            local rc=0
+            "$ENGINE" "$@" > "$out/$name.txt" 2> "$out/$name.stderr" || rc=$?
+            printf '%s\t%s\t%s\n' "$name" "$rc" "$(wc -c < "$out/$name.txt")" | tee -a "$out/command-results.tsv"
+          }
+          capture broad explore 'Map the current repository as implemented, with source paths and key symbols. Identify workspace crates and entry points; trace the production developer run from CLI/UI through orchestration, model calls, tool/effect execution, checks, review, fix and settlement; distinguish generic substrate from product paths. Locate actual memory/context/grounding, authority/sandbox, durable state/recovery, policy/kernel and verification mechanisms, including any remaining formal proof code or replacement validation mechanisms. Identify active versus disconnected/legacy components using callers and dependencies; report limits of the index and primary files for follow-up. Describe the current implementation only, without external comparisons or assuming documented claims are enforced.'
+          capture original-multi explore 'ProductRunService ProductRunner DeveloperLoop AgentDriver OrchestratorDriver: locate their definitions, direct callers, entry methods and the links between the interactive coding run and these drivers.'
+          capture names-only explore 'ProductRunService ProductRunner DeveloperLoop AgentDriver OrchestratorDriver'
+          for sym in ProductRunService ProductRunner DeveloperLoop AgentDriver OrchestratorDriver; do
+            capture "explore-$sym" explore "$sym"
+            capture "query-$sym" query "$sym" --json
+            capture "node-$sym" node "$sym"
+            capture "callers-$sym" callers "$sym" --json
+            capture "callees-$sym" callees "$sym" --json
+          done
+          capture negative query 'PeritusNonexistentQualificationSymbol7e59' --json
+          capture files files --json
+          capture explore-help explore --help
+          for f in broad original-multi names-only explore-ProductRunService explore-ProductRunner explore-DeveloperLoop explore-AgentDriver explore-OrchestratorDriver; do
+            echo "=== $f ==="
+            grep -E '^(Found |\*\*\x60[^ ]+|\*\*Not shown|[-] \.\.\. and [0-9]+ more files)' "$out/$f.txt" | head -n 60 || true
+          done
+          echo '=== Exact query results (bounded log preview; full outputs in artifact) ==='
+          for sym in ProductRunService ProductRunner DeveloperLoop AgentDriver OrchestratorDriver; do
+            echo "=== $sym ==="
+            head -c 4000 "$out/query-$sym.txt"; echo
+          done
+          echo '=== Negative ==='
+          head -c 2000 "$out/negative.txt"; echo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: peritus-codegraph-${{ matrix.version }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 14
