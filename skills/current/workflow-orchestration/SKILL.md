@@ -1,13 +1,15 @@
 ---
 name: workflow-orchestration
-version: 1.0.10
+version: 1.0.11
 description: Coordinate project work and substantive discussions; select the smallest evidence-driven execution loop and preserve recoverable progress.
 status: current
 ---
 
 # ASES workflow orchestration
 
-Inspect current evidence and identify the smallest unresolved question. Choose targeted recon when the mechanism is unknown; independent parallel tests for separable hypotheses; synthesis for conflicts; implementation when requirements are sufficiently settled; and verification against observable claims. Do not require a ritual sequence or create agents to increase agent count.
+Inspect current evidence and identify the smallest relevant unresolved question. Choose targeted recon when the mechanism is unknown; independent parallel tests for separable hypotheses; synthesis for conflicts; implementation when requirements are sufficiently settled; and verification against observable claims. Do not require a ritual sequence or create agents to increase agent count.
+
+**Agent roles and research direction:** Apply the [AI Orchestration Guide's agent/role/console definitions](../../../docs/methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) and [strategic relevance and continuation policy](../../../docs/methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation). Preserve the parent objective, role, applicable trust boundary and actual authority. Strategy resolves or escalates conceptual issues; researchers/builders resolve practical obstacles and exercise local scientific/engineering judgment; orchestration coordinates execution and resources. At material abstraction changes, branch closure, blockage or resume, reassess the next question's relevance. A completed or blocked branch does not end a broader assignment with useful independent work. Keep caller-side execution settings and usage outside worker task views unless relevant to the assigned responsibility. Do not create a reporting ritual or invent work to consume an allowance.
 
 **Experiments and scope expansion:** Apply the [canonical experiment and decision admission procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission) before launching a new investigation: establish the parent decision, qualify necessity from existing evidence, freeze the bounded registration, classify independent review need and obtain exact-revision authority. Routine verification and already admitted matrix slots inherit existing approval; stop or transfer when the decision is resolved. Do not turn this into a new per-test review or mandatory form.
 

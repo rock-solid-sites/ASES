@@ -1,6 +1,6 @@
 ---
 title: ASES Task-Scoped Information and Handoff Method
-version: 1.1.10
+version: 1.1.11
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -21,7 +21,7 @@ related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
   - research/agent-information-topology/greenfield-task-context/TASK-VIEW-CONTRACT.md
   - research/agent-information-topology/greenfield-task-context/comparison/RESULTS-2026-11-20.md
-last_updated: 2026-11-29
+last_updated: 2026-12-01
 ---
 
 # ASES Task-Scoped Information and Handoff Method
@@ -61,15 +61,19 @@ Deliver the smallest reliable view containing:
 
 | Obligation | What its consumer needs |
 | --- | --- |
-| **Target and outcome** | Requested transition or finding, exact target/scope and an observable stop/completion condition |
-| **Applicable meaning** | Current relevant rules, settled decisions, necessary project facts and explicit unresolved assumptions |
+| **Target and outcome** | Parent objective, assigned role and current relevant question, requested transition or finding, exact target/scope and observable stop/completion condition |
+| **Applicable meaning** | Current relevant rules, settled decisions, necessary project facts, trusted boundaries and explicit unresolved assumptions; project material scope into question selection as well as claim and operation limits |
 | **Authority and limits** | Permitted operations, access/secret boundaries, escalation/stop conditions, and verified caller-side execution authorization when dispatch is intended |
 | **Evidence obligation** | Cheapest relevant falsifying check, what result counts as evidence and which claims remain untested |
 | **Durable destination** | Intended final home of retained artifacts and evidence; distinct temporary workspace and disposition where used; existing execution record for blockers and current position |
 
 These are **semantic obligations, not required headings, JSON keys or separate files**. A simple task may use a few lines of prose with direct links. A complex or cross-role task may use an explicitly structured packet. Only introduce machine-readable records, a context resolver or additional persistent storage when recurring empirical failures justify the overhead.
 
-A model route, provider account, subscription entitlement, purchased-credit budget, promotional balance or free-tier allowance is a **separately authorized caller-side fact**. Never infer cost or substitute a model from its provider name or catalog. Use the current [agent-launch skill](../../skills/current/agent-launch/SKILL.md) for an actual launch; this methodology does not grant spending permission. A task packet should not ask the receiving agent to choose its own model.
+A model route, provider account, subscription entitlement, purchased-credit budget, promotional balance or free-tier allowance is a **separately authorized caller-side fact**. Never infer cost or substitute a model from its provider name or catalog. Use the current [agent-launch skill](../../skills/current/agent-launch/SKILL.md) for an actual launch; this methodology does not grant spending permission. A task packet should not ask the receiving agent to choose or establish the verified identity of its own model or manage the caller's entitlement or resource telemetry. Where relevant, retain receiver-reported observations as unverified attribution, not a substitute for caller-side provenance. Deliver the role-relevant view and separate caller-only dispatch/monitoring settings, unless a resource constraint is intrinsic to the work. The [Agent, Role, Model and Console definitions](AI%20Orchestration%20Guide.md#agent-role-and-model) govern identity and responsibility, not a mandatory record schema.
+
+### Research continuation and relevance
+
+Apply the [strategic relevance and continuation policy](AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) at preparation, material changes of question/abstraction and resume. Supply the parent objective and relevant trust boundary, distinguish an independent successor from a blocked dependency, and preserve the next question's material relevance when not obvious. A source pin or readiness receipt does not prove that the receiver applied its governing meaning. A local claim limit or branch closure must not become a global completion criterion. The coordinator and receiving Agent reassess scope rather than inherit a stale checkpoint's next action. Ordinary reasoning need not generate a new experiment record or reporting loop; preserve applicable experiment admission.
 
 ## Provenance and handoff
 
@@ -77,7 +81,7 @@ Preserve a **small receipt when material** to authority, overrides, independence
 
 A producer's claim crossing to another agent carries **claim, basis/source, confidence, cheapest falsifier and WHAT-NOT-TESTED**. Reviewers receive the artifact and independent claim, not necessarily the builder's whole process packet; use the applicable clean-room review rules. The coordinator retains acceptance authority. Research findings become traceable observations until formally approved as methodology.
 
-Checkpoint the current position in the existing work record: completed verified work, current blocker, next transition and supporting commits/tests. **No universal session-start or session-end file is required** to preserve state.
+Checkpoint the current position in the existing work record: completed verified work, scoped blocker or branch disposition, next relevant transition and supporting commits/tests. Preserve the parent objective and enough context to continue across compatible model or execution replacement. Record actual engine/route and execution provenance separately as needed for attribution; recovery of the Agent's work position does not establish continuity of hidden model state or formal reviewer independence. **No universal session-start or session-end file is required** to preserve state.
 
 ### Destination-first execution and recovery
 

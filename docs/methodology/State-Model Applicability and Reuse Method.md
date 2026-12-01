@@ -1,6 +1,6 @@
 ---
 title: State-Model Applicability and Reuse Method
-version: 2026-11-24.1
+version: 2026-12-01.1
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -9,6 +9,7 @@ authority: Canonical
 canonical_repository: ases
 depends_on:
   - docs/methodology/ASES Bounded Project Build Method.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - docs/methodology/Implementation Realization and Assurance Selection Method.md
   - VSDD Adaptation Profile — State-Based Specifications (historical Library draft, 2026-08-29)
@@ -17,7 +18,7 @@ consumed_by:
   - project behavioral specifications
   - project verification architectures
   - project conformance suites
-last_updated: 2026-11-24
+last_updated: 2026-12-01
 ---
 
 # State-Model Applicability and Reuse Method
@@ -78,6 +79,8 @@ Model suitability is assessed during behavior specification. Verification method
 Assess modeling by its ability to expose forbidden behavior, identity/ownership changes, recovery conditions and testable claims, not by whether it fits an already selected technology. A model that is applicable does not imply a specific language, deployment design or architectural family. Conversely, the absence of useful state transitions must not be obscured by forcing a state-machine implementation.
 
 A terminal-state claim is limited to properties the model and its external verification can actually establish. Do not infer that a process or physical resource is settled from a state name alone.
+
+A state model should represent the distinctions needed to establish the in-scope guarantees at the chosen abstraction. Use the [strategic relevance and continuation policy](AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) to decide whether deeper modeling can change the parent decision. State explicit trusted logical contracts and verify the composition above them; do not turn unrelated internal behavior of a trusted component into a proof obligation. This does not remove required model adequacy, conformance or relevant boundary testing.
 
 ## Governing principle
 

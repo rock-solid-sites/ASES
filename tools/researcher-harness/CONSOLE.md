@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.5.1
+version: 0.5.2
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -10,16 +10,19 @@ canonical_repository: ases
 depends_on:
   - tools/researcher-harness/PROJECT.md
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
+  - docs/methodology/AI Orchestration Guide.md
 related_documents:
   - tools/researcher-harness/VERIFICATION.md
   - tools/researcher-harness/TOPICS.md
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - scripts/knowledge_index/README.md
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 
 # Local context and preparation console
+
+This implementation guide describes one experimental Research Console realization. The [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console) and [role-specific specialization](../../docs/methodology/AI%20Orchestration%20Guide.md#role-specific-consoles) are defined in the ASES methodology. Console capabilities do not constitute model or Agent identity, authority, or evidence of automatic enforcement.
 
 The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision. Apply the current [research relevance procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) during preparation and resume: identify the parent objective, in-scope question and trusted boundaries. This is coordinator/researcher judgment, not a new mandatory JSON field or a claim that the mechanical preflight checks semantic scope.
 
