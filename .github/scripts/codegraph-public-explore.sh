@@ -275,6 +275,7 @@ EOF
 fi
 
 echo '--- Resource evidence ---'
+printf 'RESOURCE_BYTES source=%s index=%s\n' "$(du -sb "$source_dir" | cut -f1)" "$(du -sb "$source_dir/.codegraph" | cut -f1)"
 du -sh "$source_dir/.codegraph"
 wc -c "$temp_root/codegraph-answer.md"
 cat "$temp_root/codegraph-answer.md"
