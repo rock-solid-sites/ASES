@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Checkpoint and Recovery
-version: 0.8.4
+version: 0.8.6
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -26,7 +26,7 @@ Preserve research progress and external execution separately. Use the existing r
 
 At a material transition or before handoff, verify the actual durable destination, then record only what is needed to resume: current question and scope, exact accepted artifact revision/path (and blob identity where consequential), evidence/assurance limits, outstanding obligation or blocker, existing request/run handles and next action. Keep historical decisions distinct from current ones. Preserve the selected reviewed context or its exact approved private destination if necessary; do not publish private context or merely assert that a working-tree file is durable. Read the actual remote destination after publication, and read back the Work Notes update; if one write fails, record that specific missing checkpoint and do not claim a complete handoff.
 
-Recovery begins from the existing owning Work Notes issue, not from a chat summary alone. Read the referenced Git revision and content, current governing sources, applicable related-work notices and any actual external execution status. Do not redo completed work solely because the chat context or local workspace is gone. Reconcile material changes before continuing. Private operational details stay with the authorized owner. This is a procedural research checkpoint convention using existing owners; instrument recovery does not perform general publication. The separate P3 prototype below now supports one bounded controller-side publication route; revision-checked Work Notes section updates and arbitrary researcher-session restoration remain unimplemented.
+Recover from the owning Work Notes issue. Read the referenced Git revision and content, current governing sources, applicable related-work notices and any actual external execution status. Reconcile material changes and use the verified work to resume the question. Keep private operational details with the authorized owner. Use the [Codex Cloud checkpoint operation](#save-and-continue-from-codex-cloud) to publish exact Git artifacts and restore the recorded research position.
 
 ## Instrument checkpoint
 
@@ -102,4 +102,45 @@ The adapter configuration must be resolved from the same authorized intent. Do n
 
 Run deterministic controls using `node tools/researcher-harness/checkpoint.test.mjs`. The exact test function passed in Code Mode and native Node 22.23.5 on Ubuntu 24.04 (21/21 each); [native CI replay](https://github.com/rock-solid-sites/ASES/actions/runs/46623235147/job/142558144889) verified the exact retained code and test blobs. Native replay used deterministic controls, not live connector writes. Live isolated publication with deliberately discarded successful ref and receipt responses and separate fresh read-only recovery passed on the revised build. See [verification](VERIFICATION.md#serialized-research-checkpoint-qualification--2026-11-30). Main retains code and tests; isolated qualification ref may be retired only after ordinary authority/custody checks.
 
-Remaining integration: make this operation directly reachable from the receiving research session or existing controller; qualify local artifact/commit transfer, approved draft-PR route, concurrent-writer controls and partial write adjudication there. The worker can already submit a short request through Work Notes; the full one-call researcher experience, automation and inference savings are not established. The active WNRSRH-3 assignment was not changed.
+### Save and continue from Codex Cloud
+
+[The receiving adapter](checkpoint-console.mjs) invokes P3 in the researcher's existing Code Mode session, using native Git and the installed GitHub and Work Notes connectors. It sends one approved Git commit to a separate transfer ref. P3 verifies the immutable commit, exact parent and changed-file inventory before updating the checkpoint ref. P3 checks the ref and Work Notes records again before returning a verified receipt. The [live qualification](VERIFICATION.md#receiving-researcher-checkpoint-and-continue--2026-12-01) exercised two successive saves and an interrupted invocation.
+
+The caller supplies `scope` with the authorized GitHub `repository`, existing checkpoint `branch`, distinct existing `transferBranch`, Work Notes `issueId` and exact allowed `paths`. It separately supplies `approval` with the exact expected `base` and approved `commit`, plus `runtime` with the authorized GitHub `linkId` and trusted local Git `worktree` for a save. Use one serialized writer. Start both refs at the approved base for the first save. The transfer ref is visible to the repository's readers as soon as Git transfers the approved commit, so its artifact and commit metadata must be suitable for that audience. Work Notes holds the research position.
+
+The researcher sends `{ commit, position }`. Use short `question`, `reasoning` and `next` text and include `rejected` when a relevant alternative would otherwise be reconsidered. Keep the parent objective, material scope or assumptions, and evidence references where they affect the next decision. The serialized position fits the existing 2,000-character Work Notes resume limit. The exact Git commit supplies the artifacts and ignores any uncommitted workspace changes. A new save takes the last verified checkpoint as its expected parent.
+
+In Code Mode, load the two approved Git blobs from a trusted checkout. The qualification used the following pins. Select subsequent approved revisions independently of the request and its artifacts.
+
+```js
+async function loadPinned(blob, names) {
+  const result = await tools.exec_command({
+    workdir: trustedCodeCheckout,
+    cmd: [
+      "set -euo pipefail",
+      `test "$(git --no-replace-objects cat-file blob ${blob} | git hash-object --stdin)" = ${blob}`,
+      `git --no-replace-objects cat-file blob ${blob}`,
+    ].join("\n"),
+    max_output_tokens: 8000,
+  });
+  if (result.exit_code !== 0) throw Error("Approved checkpoint code unavailable");
+  return Function(result.output.replace(/^export /gm, "") + "\nreturn {" + names + "}")();
+}
+
+const [p3, consoleCheckpoint] = await Promise.all([
+  loadPinned("9ecab4c6ac57cd197ad72f75eb2fe95b9f4ac9c9", "checkpoint,connectorAdapter"),
+  loadPinned("42104728d03abd4ca5d822b126818739c0d6c666", "researcherCheckpoint,codexCheckpointIO"),
+]);
+const io = consoleCheckpoint.codexCheckpointIO(tools, scope, p3.connectorAdapter, runtime);
+text(await consoleCheckpoint.researcherCheckpoint({ scope, approval, request, mode }, io, p3.checkpoint));
+```
+
+| Caller-selected mode | Request | Result and next action |
+| --- | --- | --- |
+| `start` | Exact approved commit and position | Use for a known fresh save. Complete returns the commit, tree and Work Notes receipt ID. Continue the research assignment from the active question. |
+| `recover` | Exact approved commit only | Use after interruption or uncertain outcome. Fresh Git and Work Notes reads recover the verified receipt and position or report the exact unresolved phase. A verified intent can supply the position while its pointer is unsettled. |
+| `resume-pointer` | Exact approved commit only | Caller operation after affirmative evidence or explicit reconciliation that permits the outstanding append. It uses P3's existing pointer recovery. |
+
+Recovering the recorded position requires the approved base and target, the owning Work Notes issue and live Git observations. The original request body and researcher worktree are unnecessary for this read. If transfer settled before any intent was retained, the last verified checkpoint remains the durable position. A partial receipt preserves available observations for reconciliation. Caller judgment governs any further mutation after an uncertain write. The caller also owns execution termination and its reason. Research completion follows the assignment's scientific criteria and authority.
+
+This adapter is a bounded JavaScript integration with the existing P3 module and the Code Mode runtime. It reuses Git object transfer and P3's publication and recovery state. Its assurance relies on the caller-approved inputs, the trusted workspace and connectors, and serialization of writes. Qualification covered one receiving Codex Cloud assignment with both connectors and authenticated Git.

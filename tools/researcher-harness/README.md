@@ -1,6 +1,6 @@
 ---
 title: ASES Researcher Harness — Navigation
-version: 0.8.5
+version: 0.8.6
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -26,7 +26,7 @@ last_updated: 2026-12-01
 
 # Researcher Harness
 
-**Status:** experimental v0.8.5 (documentation and methodology reconciliation; P3 code unchanged), reviewed preparation console, candidate-specific decision extension, topic/relationship discovery, bounded public instrument requests and checkpoint recovery; not an unattended execution controller or a security boundary.
+Experimental v0.8.6 adds the qualified Codex Cloud save-and-continue route to the reviewed preparation console, candidate-specific decision preparation, topic discovery and bounded public instruments.
 
 An individual ASES project implementing an experimental Research Console, a role-specific specialization of the [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console), connecting existing research, deterministic computation and bounded delegation. Reduce scarce frontier inference spent on setup, formalization, verification, harness construction and orchestration, while retaining scientific ownership with the researcher.
 
@@ -88,7 +88,7 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 ## Checkpoint and recovery
 
-[Checkpoint and recovery](RECOVERY.md) uses existing Git evidence and Work Notes resume records. The read-only public instrument recovery adapter recovered an actual completed request with lost local handles and unavailable live log, without another instrument execution. The [P3 serialized checkpoint operation](RECOVERY.md#p3-implemented-slice--v083) qualifies a bounded controller-side Git publication and Work Notes readback/recovery route for an already-materialized commit. Not a cross-system transaction; receiving-session integration remains open.
+[Save and continue from Codex Cloud](RECOVERY.md#save-and-continue-from-codex-cloud) transfers an exact local commit to the existing P3 operation and returns a verified Git and Work Notes receipt. A fresh invocation can restore the recorded research position. The [live qualification](VERIFICATION.md#receiving-researcher-checkpoint-and-continue--2026-12-01) includes two successive saves and recovery after interruption. [Public instrument recovery](RECOVERY.md#recover-without-redispatch) retrieves an existing request's result from provider records or a retained Git receipt.
 
 ## Session preparation and handoff
 
@@ -112,6 +112,6 @@ Initially these are affordances and procedural checks, not authorization, isolat
 
 ## Next bounded work
 
-The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed; the bounded Lean/SMT qualification and actual Chat connector request/result round trip passed. The initial durable instrument checkpoint and interrupted collection replay passed. Next qualify actual frontier caller access to the checkpoint operation, broader publication paths only where needed, and statement-preserving candidate-proof checking before any authorized proof-worker task. Reuse existing experiment admission and provider controls. Keep public plugin investigation and larger multi-host scheduling deferred. P1/P2 relevance refinement awaits a subsequent field check; P3 remains controller-qualified, not yet integrated into the receiving session; P4 candidate-specific statement-preserving formalization, P5 actual receiving-host receipt reuse and P6 targeted logical evidence/delegation remain distinct work. The [ASES methodology](../../docs/methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) governs Agent, Role, Model and Console and strategic relevance; this implementation guide supplies evidence and operating details, not independent definitions or adoption of every mechanism.
+The initial evidence review and complete selected reviewed-context path passed. Qualify actual current-source handoff and refine semantic passage selection as needed. The bounded Lean/SMT qualification, actual Chat connector request/result round trip, instrument recovery and the Codex Cloud P3 save-and-continue route passed. Qualify broader publication paths where needed and keep public plugin investigation and larger multi-host scheduling deferred. P1/P2 relevance refinement awaits a subsequent field check. P4 candidate-specific statement-preserving proof checking, P5 receiving-host reuse of instrument receipts and P6 targeted logical evidence and delegation remain distinct work. Reuse existing experiment admission and provider controls. The [ASES methodology](../../docs/methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) governs Agent, Role, Model and Console and strategic relevance.
 
 License: repository [LICENSE](../../LICENSE).

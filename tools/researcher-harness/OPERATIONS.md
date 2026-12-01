@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.8.5
+version: 0.8.6
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -33,7 +33,7 @@ For an already qualified public deterministic operation, use [the instrument req
 
 ## Checkpoint and recovery
 
-At material transitions verify the accepted artifact at its durable destination and retain the active question, exact source/artifact references, pending obligations and existing execution handles in the owning Work Notes record. Read it back. For an already identified public instrument request, [read-only recovery](RECOVERY.md) can recover the exact result from provider records or the retained Git receipt; it never launches another job. Unknown submission or execution is not permission to retry. A bounded controller-side [checkpoint operation](RECOVERY.md#p3-implemented-slice--v083) is qualified in Chat; direct receiving-session invocation remains open.
+At material transitions use [save and continue](RECOVERY.md#save-and-continue-from-codex-cloud) when the caller has established the qualified Codex Cloud route and exact checkpoint scope. Retain the active question, current reasoning, material rejected alternatives and next obligation with the verified Git artifact. Continue the assignment after the receipt or reconcile the reported partial state. For a known public instrument request, [read-only recovery](RECOVERY.md#recover-without-redispatch) can retrieve the exact result from provider records or the retained Git receipt.
 
 ## Manual handoff format
 
