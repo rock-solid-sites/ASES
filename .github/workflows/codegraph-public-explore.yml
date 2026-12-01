@@ -53,6 +53,7 @@ jobs:
         run: |
           node --test .github/scripts/test-codegraph-release-check.cjs
           python3 .github/scripts/check-codegraph-release-authority.py
+          bash -n research/codegraph-ci/appveyor-qualification.sh
       - name: Install exact verified release
         env:
           GH_TOKEN: ${{ github.token }}

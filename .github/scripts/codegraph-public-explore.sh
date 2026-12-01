@@ -31,6 +31,7 @@ case "$portable_mode" in
   '') [[ -z "$portable_path$portable_sha" ]] || { echo 'Portable archive mode required' >&2; exit 1; } ;;
   export|restore)
     [[ "$cache_enabled" == false && "$portable_path" == /* ]] || { echo 'Portable archive mode requires B2 disabled and absolute archive path' >&2; exit 1; }
+    git -C "$script_dir" show HEAD:.github/codegraph-release.json | cmp - "$release_manifest" || { echo 'Portable archive release manifest differs from checked-out authority' >&2; exit 1; }
     if [[ "$portable_mode" == export ]]; then
       [[ -z "$portable_sha" && ! -e "$portable_path" && ! -L "$portable_path" && -d "$(dirname "$portable_path")" ]] || { echo 'Portable export destination unavailable or already exists' >&2; exit 1; }
     else
@@ -218,6 +219,8 @@ PY
       }
 
     if [[ "$portable_mode" == restore ]]; then
+      [[ -f "$source_dir/.codegraph/codegraph.db" && ! -s "$source_dir/.codegraph/codegraph.db-wal" ]] || { echo 'Portable archive database missing or WAL nonempty' >&2; exit 1; }
+      [[ "$(sha256sum "$source_dir/.codegraph/codegraph.db" | cut -d ' ' -f 1)" == "$(jq -r .database_sha256 "$manifest")" ]] || { echo 'Portable archive database checksum mismatch before engine access' >&2; exit 1; }
       jq -e --arg digest "$(jq -r .sha256 "$release_manifest")" \
         --arg manifest_sha "$(sha256sum "$release_manifest" | cut -d ' ' -f 1)" \
         --arg version "$cli_version" --argjson extraction "$expected_extraction" \
@@ -325,7 +328,7 @@ EOF
   if [[ "$portable_mode" == export ]]; then
     export_tmp="$(mktemp "$(dirname "$portable_path")/.codegraph-export.XXXXXXXX")"
     cp -- "$archive" "$export_tmp"
-    if ! ln -- "$export_tmp" "$portable_path"; then
+    if ! ln -T -- "$export_tmp" "$portable_path"; then
       rm -f -- "$export_tmp"
       echo 'Portable archive publication collision' >&2; exit 1
     fi

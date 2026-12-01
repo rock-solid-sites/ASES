@@ -9,6 +9,12 @@ export CODEGRAPH_PORTABLE_MODE=export
 export CODEGRAPH_RESULT_DIR="$root/fresh"
 unset CODEGRAPH_PORTABLE_SHA256
 /usr/bin/time -v -o "$root/fresh-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$root/fresh.log"
+# Verify the credential-free installer route on a separate exact bundle.
+# Signer attestation was already verified in the qualification job's default install.
+second_engine="$(mktemp -d "${RUNNER_TEMP:-/tmp}/codegraph-portable-engine.XXXXXXXX")"
+trap 'rm -rf -- "$second_engine"' EXIT
+CODEGRAPH_BIN="$(env -u GH_TOKEN -u GITHUB_TOKEN bash .github/scripts/install-codegraph-release.sh "$second_engine" approved-digest-only)"
+export CODEGRAPH_BIN
 export CODEGRAPH_PORTABLE_MODE=restore
 export CODEGRAPH_PORTABLE_SHA256="$(jq -er .sha256 "$root/fresh/portable-archive-receipt.json")"
 export CODEGRAPH_RESULT_DIR="$root/restored"
@@ -39,4 +45,38 @@ fi
 grep -Fq 'checksum does not match object metadata or supplied digest' "$root/rejected.log"
 ! grep -Fq 'Building CodeGraph index' "$root/rejected.log"
 echo 'PASS: mismatched portable digest rejected with no fresh fallback'
+# Negative control: intact archive hash but incompatible producer identity.
+python3 - "$CODEGRAPH_PORTABLE_ARCHIVE" "$root/wrong-producer.tar.gz" <<'PY'
+import io,json,tarfile,sys
+with tarfile.open(sys.argv[1],"r:gz") as source, tarfile.open(sys.argv[2],"w:gz") as dest:
+    for member in source:
+        if member.name==".codegraph-b2-manifest.json":
+            data=json.load(source.extractfile(member))
+            data["producer"]["release_bundle_sha256"]="0"*64
+            raw=json.dumps(data).encode()
+            member.size=len(raw)
+            dest.addfile(member,io.BytesIO(raw))
+        else:
+            dest.addfile(member, source.extractfile(member) if member.isfile() else None)
+PY
+good_archive="$CODEGRAPH_PORTABLE_ARCHIVE"
+export CODEGRAPH_PORTABLE_ARCHIVE="$root/wrong-producer.tar.gz"
+export CODEGRAPH_PORTABLE_SHA256="$(sha256sum "$CODEGRAPH_PORTABLE_ARCHIVE" | cut -d ' ' -f 1)"
+export CODEGRAPH_RESULT_DIR="$root/rejected-producer"
+if bash .github/scripts/qualify-codegraph-peritus.sh > "$root/rejected-producer.log" 2>&1; then
+  echo 'Wrong producer identity accepted' >&2; exit 1
+fi
+grep -Fq 'Portable archive producer release identity mismatch' "$root/rejected-producer.log"
+! grep -Fq 'Building CodeGraph index' "$root/rejected-producer.log"
+rm -f "$CODEGRAPH_PORTABLE_ARCHIVE"
+export CODEGRAPH_PORTABLE_ARCHIVE="$good_archive"
+export CODEGRAPH_PORTABLE_MODE=export
+unset CODEGRAPH_PORTABLE_SHA256
+before="$(sha256sum "$good_archive")"
+if bash .github/scripts/qualify-codegraph-peritus.sh > "$root/rejected-overwrite.log" 2>&1; then
+  echo 'Existing export accepted' >&2; exit 1
+fi
+grep -Fq 'Portable export destination unavailable or already exists' "$root/rejected-overwrite.log"
+[[ "$before" == "$(sha256sum "$good_archive")" ]]
+echo 'PASS: wrong producer rejected and existing archive protected from overwrite'
 cat "$root/fresh-time.txt" "$root/restored-time.txt"
