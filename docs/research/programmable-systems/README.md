@@ -1,6 +1,6 @@
 ---
 title: Programmable Systems — Historical and Conceptual Review
-version: 2026-12-02.1
+version: 2026-12-02.2
 program: EDASES
 layer: Research
 document_type: Research Record
@@ -23,7 +23,21 @@ This is a provisional literature map and analytical record, not an exhaustive su
 
 Governing source readbacks (main, blob identities): Documentation Standard 7fea3041e0c0d3649e3cb3f1f8f1ccb2e6fbd9b1; Taxonomy 902418cc47bb6e5ded6bbe26ef86aad86fdfe9a4; Task-Scoped Information and Handoff Method 1c352be545af84237def314c7a28d13100e83a9e. These are blob identities, not commit IDs.
 
-## Historical seed chronology
+## Current Phase 1 scope — operator correction, 2026-12-02
+
+The operator clarified that the intended historical review is primarily **2000 onward**, using the earlier SOAP–MCP comparison as the model. Pre-2000 material is background only when directly necessary to explain a modern mechanism or documented trade-off. The broad first-pass chronology below is retained as a superseded exploration, not the active reading queue. Do not spend further research on early machinery, universal computation or general computing history merely for completeness.
+
+Organize the work around concrete problems and modern systems that addressed them. For each comparison recover the motivating problem, original mechanism, practical deployment and limitations, subsequent alternatives, evidence of adoption or displacement where available, and transferable lessons. Distinguish documented historical continuity from functional analogy; do not infer that one protocol or technology replaced another just because it appeared later. Seek negative evidence and conditions under which the earlier solution remained preferable.
+
+Initial candidate comparison families (provisional, not prescribed architecture):
+- Service description, discovery and composition: SOAP/WSDL/UDDI and WS-CDL/BPEL; REST/OpenAPI, JSON-RPC, gRPC and MCP. The [2004 W3C Web Services Architecture](https://www.w3.org/TR/2004/NOTE-ws-arch-20040211/) and [WS-CDL draft](https://www.w3.org/TR/2004/WD-ws-cdl-10-20041012/) explicitly distinguish discovery, static descriptions and ordered interactions. Investigate which problems were solved and where advertised capabilities fell short of actual semantics.
+- Programmable operations and reconciliation: infrastructure-as-code, Kubernetes controllers/custom resources, and event-driven automation. [Kubernetes custom resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) documents the desired-state/controller mechanism. Compare declarative goals with explicit imperative operations, including convergence, drift and authority.
+- Reliable composition and continuation: workflow engines, queues and durable execution, including BPEL, BPMN, Temporal and comparable systems. [Temporal's durable execution documentation](https://docs.temporal.io/durable-execution) describes history-based replay; investigate the boundary between workflow replay and external effect certainty.
+- Authority and enforceable constraints: object-capability systems, policy-as-code, admission controls, schemas and stateful contracts. [OPA documentation](https://www.openpolicyagent.org/docs) explicitly separates policy decisions from enforcement; investigate bypass, mediation, stateful legality, delegation and concurrency rather than treating a policy engine as enforcement by itself.
+
+First priority is a focused comparative review of service descriptions/discovery and programmable execution/control, following concrete relevance rather than completing every candidate family. The above sources are seed documentation/standards extracts, not completed historical comparisons. No change to Phase 2 or Phase 3, and no implementation or architecture adoption.
+
+## Historical seed chronology — superseded broad exploratory pass
 
 Each entry separates observed source claims from interpretation. A source marked abstract/index is a locator and initial evidence only, not a complete reading. The final column proposes research relevance/limitations, not claims by the author. Dates are illustrative rather than assertions of priority.
 
@@ -67,7 +81,7 @@ Candidate dimensions for comparing concrete systems: representation (declarative
 
 Example for intuition only (no design decision): an operation to schedule a collection job may be well-formed yet not be permitted in the present state (duplicate active job, invalid dependency, quota). An operator can be advised not to do so, a validator can reject the proposal, or an effect owner can make the transition unavailable. These are not equivalent claims: only the final enforcement boundary, if complete and correctly implemented, can support exclusion of the illegal transition. The VPS service is not needed to test the abstract distinction.
 
-## Unresolved coverage and next reading
+## Earlier coverage gaps and reading queue — superseded by current Phase 1 scope
 
 First pass is uneven: several sources are abstract/index only; earliest machinery accounts and control history rely on retrospectives. Do not promote the seed chronology to a completed literature review. Deepen original sources and track counterexamples and documented influence rather than drawing a single linear lineage.
 
