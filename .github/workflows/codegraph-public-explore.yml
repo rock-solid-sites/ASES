@@ -49,6 +49,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Release maintenance regression checks
+        run: |
+          node --test .github/scripts/test-codegraph-release-check.cjs
+          python3 .github/scripts/check-codegraph-release-authority.py
       - name: Install exact verified release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,7 +64,11 @@ jobs:
       - name: Qualify actual suspended Peritus research
         env:
           CODEGRAPH_RESULT_DIR: ${{ runner.temp }}/codegraph-peritus-results
-        run: bash .github/scripts/qualify-codegraph-peritus.sh > "$RUNNER_TEMP/peritus-qualification.log" 2>&1 || { tail -60 "$RUNNER_TEMP/peritus-qualification.log"; exit 1; }
+        run: |
+          du -sb "$RUNNER_TEMP/codegraph/bundle" > "$RUNNER_TEMP/peritus-engine-size.txt"
+          /usr/bin/time -v -o "$RUNNER_TEMP/peritus-resource-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$RUNNER_TEMP/peritus-qualification.log" 2>&1 || { tail -60 "$RUNNER_TEMP/peritus-qualification.log"; exit 1; }
+          cat "$RUNNER_TEMP/peritus-resource-time.txt" "$RUNNER_TEMP/peritus-engine-size.txt"
+          grep '^RESOURCE_BYTES ' "$RUNNER_TEMP/peritus-qualification.log"
       - name: Retain complete Peritus evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,6 +77,8 @@ jobs:
           path: |
             ${{ runner.temp }}/codegraph-peritus-results
             ${{ runner.temp }}/peritus-qualification.log
+            ${{ runner.temp }}/peritus-resource-time.txt
+            ${{ runner.temp }}/peritus-engine-size.txt
           retention-days: 14
   explore:
     if: >-
@@ -139,6 +149,9 @@ jobs:
             await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,
               body:'**Job status:** '+process.env.JOB_STATUS+'\n\n'+answer+'\n\n[GitHub Actions run]('+run+')'+artifact});
   release-check:
+    concurrency:
+      group: codegraph-release-check-main
+      cancel-in-progress: false
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' ||
@@ -157,22 +170,5 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const approved = JSON.parse(require('fs').readFileSync('.github/codegraph-release.json','utf8'));
-            const upstream = (await github.rest.repos.getLatestRelease({owner:'colbymchenry',repo:'codegraph'})).data;
-            const asset = upstream.assets.find(x=>x.name===approved.asset);
-            const digest = 'sha256:'+approved.sha256;
-            const matching = upstream.tag_name===approved.tag && asset?.digest===digest;
-            const status = 'Approved: '+approved.tag+' / '+digest+'\nUpstream: '+upstream.tag_name+' / '+(asset?.digest??'asset unavailable')+
-              '\n'+(matching?'Approved release matches upstream stable release and asset digest.':'Release review required; the approved engine has not changed.')+'\nRelease: '+upstream.html_url;
-            core.info(status);
-            if(context.eventName==='issues'){
-              await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,body:status});
-            }
-            if(matching) return;
-            const title='CodeGraph upstream release review: '+approved.tag+' → '+upstream.tag_name+' ('+(asset?.digest?.slice(7,19)??'no digest')+')';
-            const issues=await github.paginate(github.rest.issues.listForRepo,{...context.repo,state:'all',per_page:100});
-            if(issues.some(i=>!i.pull_request && i.title===title && i.user?.login==='github-actions[bot]')) {
-              core.info('Existing release review issue; no duplicate.');
-              return;
-            }
-            await github.rest.issues.create({...context.repo,title,body:'Approved: '+approved.tag+' / '+digest+'\nUpstream: '+upstream.tag_name+' / '+(asset?.digest??'asset unavailable')+'\nRelease: '+upstream.html_url+'\nQualify exact bundle on actual Peritus research, verify cache/dispatch, update shared manifest and dependent recipe. Do not auto-adopt or delete caches.'});
+            const release = require('./.github/scripts/codegraph-release-check.cjs');
+            await release.check({github,context,core,approved:release.readApproved()});
