@@ -1,0 +1,29 @@
+name: Researcher checkpoint native replay
+on:
+  push:
+    branches: [test/researcher-p3-native-20261201]
+    paths: [.github/workflows/researcher-p3-native-replay.yml]
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e1baa65c7d4ed4307269084f3d6fd055251172bb
+          persist-credentials: false
+          sparse-checkout: tools/researcher-harness
+      - name: Run exact existing P3 deterministic controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e1baa65c7d4ed4307269084f3d6fd055251172bb
+          test "$(git hash-object tools/researcher-harness/checkpoint.mjs)" = 9ecab4c6ac57cd197ad72f75eb2fe95b9f4ac9c9
+          test "$(git hash-object tools/researcher-harness/checkpoint.test.mjs)" = c1c14c5b4097b8aa21ac5c3dc9bc9ebe938073ed
+          node --version
+          node tools/researcher-harness/checkpoint.test.mjs | tee "$RUNNER_TEMP/p3.log"
+          test "$(grep -c '^PASS ' "$RUNNER_TEMP/p3.log")" = 21
+          ! grep -q '^FAIL ' "$RUNNER_TEMP/p3.log"
+          echo 'P3_NATIVE_REPLAY_PASS: 21/21 existing controls; no live writes or model calls'
