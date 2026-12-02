@@ -1,30 +1,30 @@
 # ASES documentation inventory (declared status; not an approval)
 
-**Generated from the checked-out ASES source tree.** Source revision: \`a13fed5f94cac58d3a67ac92cb83c5060f495ece\`. Generated classifications and metadata are **observations, not freshness or authority verification**. In particular, a document marked Active can still contain obsolete procedures.
+**Generated from the checked-out ASES source tree.** Source revision: \`2a1982c7d1f634deb5dcaa68c8b986005eab4e75\`. Generated classifications and metadata are **observations, not freshness or authority verification**. In particular, a document marked Active can still contain obsolete procedures.
 
 Use the [canonical documentation standard](standards/Documentation%20Standard.md) and [task-scoped information method](methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md) for ownership and authority. [Current operational skills](../skills/current/README.md) are a separate selective-dispatch surface. Experimental [knowledge-index work](../scripts/knowledge_index/README.md) is not a canonical document registry.
 
-Inventory: 393 in-scope Markdown/MDX files, 68 declared active/current, 41 of those lack a declared version; 48 have metadata/route warnings. Diagnostics require review before a document can be certified current.
+Inventory: 564 in-scope Markdown/MDX files, 70 declared active/current, 42 of those lack a declared version; 49 have metadata/route warnings. Diagnostics require review before a document can be certified current.
 
 ## Declared active/current documents
 
 | Source | Declared authority | Version | Diagnostics |
 | --- | --- | --- | --- |
-| [ASES Repository Agent Entry Adapter](../AGENTS.md) | Derived | 1.0.4 | — |
+| [ASES Repository Agent Entry Adapter](../AGENTS.md) | Derived | 1.0.5 | — |
 | [Conceptual Architecture](../ARCHITECTURE.md) | Canonical | 2026-11-24.1 | — |
 | [Project Orientation](../ORIENTATION.md) | Derived | 2026-11-24.2 | — |
 | [Repository Overview](../README.md) | Derived | 2026-11-24.1 | — |
-| [ASES Documentation Navigation and Authority Index](../docs/README.md) | Derived | 1.0.38 | — |
-| [Execution Engine Vision](../docs/architecture/Execution%20Engine%20Vision.md) | Canonical | 2026-11-24.1 | — |
+| [ASES Documentation Navigation and Authority Index](../docs/README.md) | Derived | 1.0.41 | — |
+| [Execution Engine Vision](../docs/architecture/Execution%20Engine%20Vision.md) | Canonical | 2026-12-01.1 | — |
 | [ASES Task-Scoped Information Architecture Decision](../docs/architecture/Task-Scoped%20Information%20Architecture%20Decision%202026-11-21.md) | Canonical | 1.0.0 | — |
-| [AI Orchestration Guide](../docs/methodology/AI%20Orchestration%20Guide.md) | Canonical | 2026-11-26.1 | — |
+| [AI Orchestration Guide](../docs/methodology/AI%20Orchestration%20Guide.md) | Canonical | 2026-12-01.1 | — |
 | [ASES Bounded Project Build Method](../docs/methodology/ASES%20Bounded%20Project%20Build%20Method.md) | Canonical | 2026-11-24.2 | — |
-| [ASES Task-Scoped Information and Handoff Method](../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md) | Canonical | 1.1.7 | — |
+| [ASES Task-Scoped Information and Handoff Method](../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md) | Canonical | 1.1.11 | — |
 | [Clean Room Execution Guide](../docs/methodology/Clean%20Room%20Execution%20Guide.md) | Derived | 2026-11-24.1 | — |
-| [Constraint-Driven Realization and Assurance Selection Method](../docs/methodology/Implementation%20Realization%20and%20Assurance%20Selection%20Method.md) | Canonical | 2026-11-24.1 | — |
+| [Constraint-Driven Realization and Assurance Selection Method](../docs/methodology/Implementation%20Realization%20and%20Assurance%20Selection%20Method.md) | Canonical | 2026-12-01.1 | — |
 | [Software Customization and Upstream Compatibility Method](../docs/methodology/Software%20Customization%20and%20Upstream%20Compatibility%20Method.md) | Canonical | 2026-11-24.1 | — |
-| [State-Model Applicability and Reuse Method](../docs/methodology/State-Model%20Applicability%20and%20Reuse%20Method.md) | Canonical | 2026-11-24.1 | — |
-| [Methodology to Requirements Mapping Specification](../docs/requirements/Methodology%20to%20Requirements%20Mapping%20Specification.md) | Canonical | 2026-11-24.1 | — |
+| [State-Model Applicability and Reuse Method](../docs/methodology/State-Model%20Applicability%20and%20Reuse%20Method.md) | Canonical | 2026-12-01.1 | — |
+| [Methodology to Requirements Mapping Specification](../docs/requirements/Methodology%20to%20Requirements%20Mapping%20Specification.md) | Canonical | 2026-12-01.1 | — |
 | [EDASES Review Methodology](../docs/research/EDASES%20Review%20Methodology.md) | Canonical | unversioned | declared-active entry lacks explicit version |
 | [Project: Identifier-First Tool Calling for Token- and Resource-Efficient AI Agents](../docs/research/Identifier-First%20Tool%20Calling.md) | Canonical | unversioned | declared-active entry lacks explicit version |
 | [Projektor MCP Registration Failure and Recovery — EDASES Case 2026-11-06](../docs/research/Projektor%20MCP%20Registration%20Failure%20Case%202026-11-06.md) | Derived | unversioned | declared-active entry lacks explicit version |
@@ -38,6 +38,7 @@ Inventory: 393 in-scope Markdown/MDX files, 68 declared active/current, 41 of th
 | [Session Handoff Addendum — Agent Reconstruction Failure Analysis](../docs/research/handoff-failure-analysis.md) | Finding | unversioned | declared-active entry lacks explicit version |
 | [Harness Evaluation: Microsoft Agent Framework](../docs/research/harness-evaluations/Microsoft-Agent-Framework.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [Harness Evaluation: Microsoft AutoGen](../docs/research/harness-evaluations/Microsoft-AutoGen.md) | Derived | unversioned | declared-active entry lacks explicit version |
+| [Historical Idea Recovery and Knowledge Organization](../docs/research/historical-idea-recovery/README.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [Kernel-0 Evidence Packet](../docs/research/kernel-0/Kernel-0-Evidence-Packet.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [Strategy-to-Builder Integration Packet Method - Derivation](../docs/research/pre-build-compilation/Strategy-to-Builder%20Integration%20Packet%20Method%20-%20Derivation.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [AI Evaluation Protocol](../docs/research/protocols/AI%20Evaluation%20Protocol.md) | Canonical | unversioned | declared-active entry lacks explicit version |
@@ -71,13 +72,14 @@ Inventory: 393 in-scope Markdown/MDX files, 68 declared active/current, 41 of th
 | [Corpus 530 Live Model Comparison — Tests A-D Report (real-model A/B, 24+12+4)](../research/capability-schema-validation/corpus-530/report.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [5pp Tolerance — Real-Model Minimal vs Full (530)](../research/capability-schema-validation/corpus-530/tolerance.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [README](../skills/current/README.md) | UNVERIFIED | unversioned | declared-active entry lacks explicit version |
-| [SKILL](../skills/current/agent-launch/SKILL.md) | UNVERIFIED | 1.0.7 | nonstandard status metadata: current |
-| [SKILL](../skills/current/codegraph-repository-research/SKILL.md) | UNVERIFIED | 1.2.2 | nonstandard status metadata: current |
-| [SKILL](../skills/current/compact-prompt/SKILL.md) | UNVERIFIED | 1.2.0 | nonstandard status metadata: current |
+| [SKILL](../skills/current/agent-launch/SKILL.md) | UNVERIFIED | 1.0.9 | nonstandard status metadata: current |
+| [SKILL](../skills/current/codegraph-repository-research/SKILL.md) | UNVERIFIED | 2.0.0 | nonstandard status metadata: current |
+| [SKILL](../skills/current/compact-prompt/SKILL.md) | UNVERIFIED | 1.2.2 | nonstandard status metadata: current |
 | [SKILL](../skills/current/compile-build/SKILL.md) | UNVERIFIED | 1.0.2 | nonstandard status metadata: current |
 | [SKILL](../skills/current/custom-mcp-connector/SKILL.md) | UNVERIFIED | 1.0.1 | nonstandard status metadata: current |
-| [SKILL](../skills/current/review-launch/SKILL.md) | UNVERIFIED | 1.1.0 | nonstandard status metadata: current |
-| [SKILL](../skills/current/workflow-orchestration/SKILL.md) | UNVERIFIED | 1.0.8 | nonstandard status metadata: current |
+| [SKILL](../skills/current/review-launch/SKILL.md) | UNVERIFIED | 1.1.3 | nonstandard status metadata: current |
+| [SKILL](../skills/current/workflow-orchestration/SKILL.md) | UNVERIFIED | 1.0.11 | nonstandard status metadata: current |
+| [ASES Researcher Harness — Project Charter](../tools/researcher-harness/PROJECT.md) | Canonical | 1.0.3 | — |
 
 ## Coverage and exceptions
 
