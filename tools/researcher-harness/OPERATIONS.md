@@ -22,7 +22,7 @@ This is a compact interface convention for the current local and manually superv
 
 ## Select the cheapest adequate operation
 
-- Existing answer: inspect relevant source-pinned research, counterexamples and assumptions before recomputing. For prose use Git and the existing experimental [Knowledge Index](../../scripts/knowledge_index/README.md). For public source-code structure use the [current CodeGraph procedure](../../skills/current/codegraph-actions-repository-research/SKILL.md) where actual authorized access and CI allowance permit. Never place restricted content in public issues.
+- Existing answer: inspect relevant source-pinned research, counterexamples and assumptions before recomputing. For prose use Git and the existing experimental [Knowledge Index](../../scripts/knowledge_index/README.md). For public source-code structure use the [current CodeGraph procedure](../../skills/current/codegraph-repository-research/SKILL.md) where actual authorized access and CI allowance permit. Never place restricted content in public issues.
 - Local computation: use Lean tactics/checks, SMT, enumeration and existing deterministic fixtures. Use `harness.sh` for standalone tool receipts or the existing native project command for more complex imports.
 - Independent proof/formalization or fixture preparation: send a bounded request to the already authorized controller. Do not select or launch a different model, access credentials or build a dispatch service. Preparation is not empirical execution.
 - Unresolved scientific issue: retain it for frontier reasoning. Do not spend expensive inference on routine worker repair, tool installation, polling or transport failure.

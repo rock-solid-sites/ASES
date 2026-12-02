@@ -72,7 +72,7 @@ Inventory: 393 in-scope Markdown/MDX files, 68 declared active/current, 41 of th
 | [5pp Tolerance — Real-Model Minimal vs Full (530)](../research/capability-schema-validation/corpus-530/tolerance.md) | Derived | unversioned | declared-active entry lacks explicit version |
 | [README](../skills/current/README.md) | UNVERIFIED | unversioned | declared-active entry lacks explicit version |
 | [SKILL](../skills/current/agent-launch/SKILL.md) | UNVERIFIED | 1.0.7 | nonstandard status metadata: current |
-| [SKILL](../skills/current/codegraph-actions-repository-research/SKILL.md) | UNVERIFIED | 1.2.2 | nonstandard status metadata: current |
+| [SKILL](../skills/current/codegraph-repository-research/SKILL.md) | UNVERIFIED | 1.2.2 | nonstandard status metadata: current |
 | [SKILL](../skills/current/compact-prompt/SKILL.md) | UNVERIFIED | 1.2.0 | nonstandard status metadata: current |
 | [SKILL](../skills/current/compile-build/SKILL.md) | UNVERIFIED | 1.0.2 | nonstandard status metadata: current |
 | [SKILL](../skills/current/custom-mcp-connector/SKILL.md) | UNVERIFIED | 1.0.1 | nonstandard status metadata: current |

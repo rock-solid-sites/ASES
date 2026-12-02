@@ -5,7 +5,7 @@ Owner direction (2026-12-01): provider-neutral CI-first execution using verified
 
 ## Reuse and boundary
 
-The existing ASES CodeGraph request grammar, native operations, source checkout, release manifest, validation and artifact receipts are common execution logic, not GitHub provider policy. The existing Actions/B2 entry point remains the qualified production route. Portable mode is an explicit executor-side input, not an additional research operation or a way for a public issue to select arbitrary paths/storage. WU-10 and WU-11 establish bounded VPS/e2 canary operation; WU-11's compatible-layout test is not a real CI-to-CI transfer. Do not schedule full Peritus fresh indexing on TierHive under current memory caps.
+The existing ASES CodeGraph request grammar, native operations, source checkout, release manifest, validation and artifact receipts are common execution logic, not GitHub provider policy. For current agent-facing invocation, use the [repository research skill](../../skills/current/codegraph-repository-research/SKILL.md) and [Cloud SSH runbook](CODEX-CLOUD.md). Provider qualification is independent of provider selection. Portable mode is an explicit executor-side input, not an additional research operation or a way for a public issue to select arbitrary paths/storage. WU-10 and WU-11 establish bounded VPS/e2 canary operation; WU-11's compatible-layout test is not a real CI-to-CI transfer. Do not schedule full Peritus fresh indexing on TierHive under current memory caps.
 
 The minimal integration relation is already present in [ASES-20's source reconciliation](../../docs/research/Resource%20Solver%20Specification%20Reconciliation%202026-11-02.md), not a new allocator or universal gateway:
 
