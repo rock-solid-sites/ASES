@@ -1,6 +1,6 @@
 ---
 name: compact-prompt
-version: 1.2.3
+version: 1.2.4
 description: Select current task-relevant ASES prompting and preparation methodology before drafting any agent handoff, launch brief, Work Unit packet, or autonomous engineering assignment.
 status: current
 ---
@@ -27,7 +27,7 @@ The [earlier prompting variants and reasoning record](../../../docs/historical/S
 
 **Canonical cross-task information method:** `docs/methodology/ASES Task-Scoped Information and Handoff Method.md` governs source admission, authority/override resolution and evidence transfer across agents. Apply it **when task context spans several governing sources, competing instructions, exceptions or role boundaries**. For a trivial single-source edit, this skill and the exact target ordinarily suffice; do not make reading the full methodology a universal startup ritual. The method defines information obligations, not mandatory files or a graph service.
 
-**Credential enrollment or delivery:** When the task requires adding, renewing or transferring a secret, retrieve the [canonical Secret Enrollment and Delivery Policy](../../../docs/methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md). Reuse verified authentication, prepare a single secret-free local command with hidden input, and verify the scoped binding without exposing the value. This is task-specific, not an additional universal startup read.
+**Credential enrollment or delivery:** When the task requires adding, renewing or transferring a secret, retrieve the [canonical Secret Enrollment and Delivery Policy](../../../docs/methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md). Reuse working credentials and broad trusted-development access; prefer the simplest effective delivery mechanism. For genuinely required human input, use a single local hidden-input interaction or native credential-entry UI. Do not reopen accepted scope or invent extra precautions. This is task-specific, not an additional universal startup read.
 
 ## Compilation checks
 
