@@ -1,6 +1,6 @@
 ---
 name: compact-prompt
-version: 1.2.2
+version: 1.2.3
 description: Select current task-relevant ASES prompting and preparation methodology before drafting any agent handoff, launch brief, Work Unit packet, or autonomous engineering assignment.
 status: current
 ---
@@ -26,6 +26,8 @@ The [earlier prompting variants and reasoning record](../../../docs/historical/S
 **Experimental assignments:** Apply the [canonical experiment and decision admission procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission) when preparing a new decision-oriented or exploratory experiment. Freeze the smallest registration and bind any review excerpt to its full revision. A prompt is not admission authority; routine authorized checks do not require a fresh experimental packet.
 
 **Canonical cross-task information method:** `docs/methodology/ASES Task-Scoped Information and Handoff Method.md` governs source admission, authority/override resolution and evidence transfer across agents. Apply it **when task context spans several governing sources, competing instructions, exceptions or role boundaries**. For a trivial single-source edit, this skill and the exact target ordinarily suffice; do not make reading the full methodology a universal startup ritual. The method defines information obligations, not mandatory files or a graph service.
+
+**Credential enrollment or delivery:** When the task requires adding, renewing or transferring a secret, retrieve the [canonical Secret Enrollment and Delivery Policy](../../../docs/methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md). Reuse verified authentication, prepare a single secret-free local command with hidden input, and verify the scoped binding without exposing the value. This is task-specific, not an additional universal startup read.
 
 ## Compilation checks
 
