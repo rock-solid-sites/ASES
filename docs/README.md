@@ -1,6 +1,6 @@
 ---
 title: ASES Documentation Navigation and Authority Index
-version: 1.0.41
+version: 1.0.42
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -34,6 +34,7 @@ last_updated: 2026-12-02
 | Upstream customization | [Software Customization and Upstream Compatibility Method](methodology/Software%20Customization%20and%20Upstream%20Compatibility%20Method.md) | Preserve upstream compatibility, use the smallest supported local difference |
 | Review methods | [AI Orchestration Guide: review modes and provenance](methodology/AI%20Orchestration%20Guide.md#review-modes-and-provenance) and [Clean Room Execution Guide](methodology/Clean%20Room%20Execution%20Guide.md) | Distinct exploratory and conformance modes; verified review provenance and isolation |
 | Operational agent tasks | [Current skills index](../skills/current/README.md) | Selectively retrieved task-specific prompting, orchestration, launch and review instructions |
+| Secret enrollment and delivery | [ASES Secret Enrollment and Delivery Policy](methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md) | Single-command hidden local input, scoped credential custody and verified handoff |
 | Execution authorization | [Current agent-launch skill](../skills/current/agent-launch/SKILL.md) | Exact provider/model/account/funding route; no unauthorized fallback |
 | Research evidence | [Agent information topology research](../research/agent-information-topology/greenfield-task-context/README.md) | Accepted decision's evidence; remains non-normative |
 
