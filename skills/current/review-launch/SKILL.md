@@ -1,6 +1,6 @@
 ---
 name: review-launch
-version: 1.1.3
+version: 1.1.4
 description: Launch independent AI reviews with the smallest verified execution route, fixed source revision, explicit model and durable evidence.
 status: current
 ---
@@ -11,6 +11,14 @@ status: current
 `rock-solid-sites/ases-plugins/docs/INDEPENDENT-REVIEWER-WORKING-RECIPE.md` on `main`.
 Separate Phoenix Grove provider configuration (**route evidence, not unlimited spend authorization**): `rock-solid-sites/ases-plugins/.github/reviewers/phoenix-grove.env.example`.
 Historical route detail: `rock-solid-sites/ASES/docs/methodology/Agent Model Launch Routes.md` (dated; do not assume the old VPS is available).
+
+## Standard Phoenix Grove panel (operator convention, 2026-12-02)
+
+"Run Phoenix Grove reviewers" means one independent bounded review each by `deepseek-v4.1-flash-1017`, `mimo-v2.6-flash`, and `glm-5.3-flash` on the requested target, under the existing approved included allowance. This is scoped operator authorization, not permission for purchased credits, paid overflow, automatic retries or fallback. Do not ask the operator to repeat the configuration or model list.
+
+For source-only reviews, follow the current recipe's **Standard Phoenix Grove panel** section: direct single-message Phoenix Grove chat-completions requests, preferably on TierHive VPS, via VPS Control from ChatGPT or existing authorized SSH/local execution from Codex/other agents. Verify allowance and exact route once per panel, pin the smallest sufficient packet, dispatch separately acknowledged jobs, reconcile actual inventory before any retry after an ambiguous acknowledgement, and retain validated reports/receipts. This route is demonstrated by all three completed reviews in WNASES-59; it does not require GitHub Actions or Codex as a reviewer harness. For tool-dependent reviews use the appropriate isolated qualified route. Do not bypass a platform rejection. Read the recipe for credential-safe launch details; never send secrets through model context.
+
+Report elapsed process time, completion and substantive findings by default; keep provider token counts in machine/accounting evidence rather than routine operator summaries. Compare actual elapsed times with task/route differences in mind. No new inference merely to test launch readiness.
 
 ## Mandatory model/billing admission
 
@@ -26,13 +34,13 @@ Apply [review modes and provenance](../../../docs/methodology/AI%20Orchestration
 
 ## Select the execution class
 
-- **Bounded, read-only review:** GitHub Actions with a pinned repository commit/diff, one authorized model, a restrictive effective permission configuration, bounded CLI execution, validated nonempty report, and GitHub run summary. Use the existing working recipe, not a newly invented launcher. Run independent reviewers in isolated jobs; no automatic paid retries or silent model substitution.
+- **Bounded, read-only review:** use the standard Phoenix Grove VPS source-only route above when requested. For other approved reviewers, or separately authorized alternatives, use the verified GitHub Actions route with a pinned source revision, exact model, restrictive effective permissions, bounded execution and validated report. Independent requests/jobs must not receive peer reports; no automatic paid retries or silent model substitution.
 - **Deep source/runtime investigation:** GitHub Codespaces, Modal, or another approved disposable environment when the agent needs to inspect a whole codebase, repeatedly run tests or reproduce a site/app bug. Keep source pinned, permissions appropriate to the target and effects bounded. Preserve verified checkpoints/commits and independent verification evidence. This is a placement guideline, **not** a claim that a generic deep-investigation launcher is deployed.
 
 ## Review execution
 
 1. Specify the question, source repository, exact commit, relevant tests, desired independence and approved model/provider. Do not provide previous reviewers' verdicts as undisclosed anchors.
-2. Before launching, read the current reviewer recipe and verify the selected workflow, available secret, runner, CLI, capability limits, and model route. Do not claim the three Phoenix Grove models work based solely on the older DeepSeek connectivity probe: the operator separately confirmed all three produced reviews on 2026-11-17; cite actual run evidence when available.
+2. Before launching, read the current reviewer recipe and verify only the selected route's actual prerequisites (credential binding, host/launcher, capability limits and funding); no unrelated CI or CLI checks for direct source-only requests. Do not claim the three Phoenix Grove models work based solely on the older DeepSeek connectivity probe: the operator separately confirmed all three produced reviews on 2026-11-17; cite actual run evidence when available.
 3. Read-only reviews must not run untrusted code or expose secrets to a model by default. Distinguish a prompt saying "do not use tools" from enforced deny-all permissions.
 4. Bound runtime; classify zero-byte success, timeout, explicit errors and quota exhaustion as failed review. Keep partial/incomplete output separate from verified findings.
 5. Preserve source SHA, model, workflow run, prompt/context hash where available, raw report, findings with falsifying tests, and honest limitations. Cost or provider token accounting is `unknown` unless verified. Apply [model capability evidence intake](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#model-capability-evidence-intake) when review feedback arrives, including failed and inconclusive reviews; preserve the verified registry receipt or pending intake.
