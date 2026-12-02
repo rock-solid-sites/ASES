@@ -1,6 +1,6 @@
 ---
 name: workflow-orchestration
-version: 1.0.12
+version: 1.0.13
 description: Coordinate project work and substantive discussions; select the smallest evidence-driven execution loop and preserve recoverable progress.
 status: current
 ---
@@ -15,7 +15,7 @@ Inspect current evidence and identify the smallest relevant unresolved question.
 
 Choose execution environment according to task: bounded GitHub Actions work units, Codespaces/Modal for longer exploratory work when available and authorized. Parallelize only separable questions; sequence dependent work. Isolate shared files, worktrees, databases, browser/session identities, deployed resources and provider quotas, or sequence the checks when isolation is unavailable. Compare results with acceptance and distinguish observed, inferred, contradicted and not-tested claims; route only the remaining blocker to the next mode. Apply the [canonical destination-first handoff method](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#destination-first-execution-and-recovery): establish final artifact home/status and disposable workspace before work, push and verify short recoverable checkpoints during development-agent execution (approximately five minutes or meaningful transitions), update relevant authoritative sources each substantive Chat coordination turn instead of using a timed commit cadence, and verify retained useful results on the appropriate repository's main branch separately from disposable branch progress. Persist verified test evidence and work-unit position; investigate stale progress with corroborating signals rather than killing a healthy worker solely for unchanged terminal text.
 
-**Credential enrollment or delivery:** When the task requires adding, renewing or transferring a secret, retrieve the [canonical Secret Enrollment and Delivery Policy](../../../docs/methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md). Reuse verified authentication, prepare a single secret-free local command with hidden input, and verify the scoped binding without exposing the value. This is task-specific, not an additional universal startup read.
+**Credential enrollment or delivery:** When the task requires adding, renewing or transferring a secret, retrieve the [canonical Secret Enrollment and Delivery Policy](../../../docs/methodology/ASES%20Secret%20Enrollment%20and%20Delivery%20Policy.md). Reuse working credentials and broad trusted-development access; prefer the simplest effective delivery mechanism. For genuinely required human input, use a single local hidden-input interaction or native credential-entry UI. Do not reopen accepted scope or invent extra precautions. This is task-specific, not an additional universal startup read.
 
 **ChatGPT mode selection:** Stay in Chat unless the operator explicitly requests Work mode. Do not proactively suggest or initiate a mode switch for long, complex or connector-based work. Continue using authorized Chat tools; report concrete unavailable capabilities instead. See the canonical task-scoped method for the operator preference and rationale.
 
