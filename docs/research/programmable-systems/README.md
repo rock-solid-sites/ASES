@@ -1,6 +1,6 @@
 ---
 title: Programmable Systems — Historical and Conceptual Review
-version: 2026-12-02.2
+version: 2026-12-02.3
 program: EDASES
 layer: Research
 document_type: Research Record
@@ -36,6 +36,28 @@ Initial candidate comparison families (provisional, not prescribed architecture)
 - Authority and enforceable constraints: object-capability systems, policy-as-code, admission controls, schemas and stateful contracts. [OPA documentation](https://www.openpolicyagent.org/docs) explicitly separates policy decisions from enforcement; investigate bypass, mediation, stateful legality, delegation and concurrency rather than treating a policy engine as enforcement by itself.
 
 First priority is a focused comparative review of service descriptions/discovery and programmable execution/control, following concrete relevance rather than completing every candidate family. The above sources are seed documentation/standards extracts, not completed historical comparisons. No change to Phase 2 or Phase 3, and no implementation or architecture adoption.
+
+## Priority and role distinction — operator clarification 2026-12-02
+
+Operator identifies supervisory control theory (SCT) as the most interesting theoretical branch. For AI development, Builder and Researcher have fixed governing environments to constrain behaviour; Orchestrators have programmable environments to adapt to changing project conditions. This does not imply a worker cannot program within its assigned task, that a fixed configuration demonstrates confinement, or that orchestration programmability grants authority to alter its own trust boundary. Capability-based protection overlaps extensive existing ASES research; composition already has active research owners. Reconcile rather than restart or duplicate. The earlier modern-precedents scope remains in force; SCT's pre-2000 foundations are justified only as necessary context.
+
+### SCT focused source intake
+
+- [Supervisory Control of Software Systems (2004)](https://ieeexplore.ieee.org/document/1315611/): primary paper indexed abstract explicitly describes applying SCT to software. Full text fetch failed; do not attribute detailed results yet.
+- [Wonham and Cai, Supervisory Control of Discrete-Event Systems (2019)](https://link.springer.com/book/10.1007/978-3-319-77452-7): book description, reference for formal foundations.
+- [Survey on compositional algorithms for verification and synthesis in supervisory control (2023)](https://link.springer.com/article/10.1007/s10626-023-00378-8), inspected abstract and introduction §§1–2: interacting finite-state components, abstractions preserving selected properties, state-space explosion, compositional verification vs synthesis. Different abstraction equivalences support different properties; not every synthesis approach preserves maximal permissiveness. This is a direct research intersection with selective verification and composition, not automatic transfer of proofs.
+- [Offline supervisory control synthesis: taxonomy and recent developments (2024)](https://link.springer.com/article/10.1007/s10626-024-00408-z), inspected partial-observation and conclusion sections: advances include intermittent observation loss, decentralized synthesis, delays, robust control and industrial model-based controller generation. Authors also report scarce real-life studies and a connection to web-service composition needing further exploration. Follow referenced primary studies rather than infer ASES applicability from survey claims.
+- [Online control of discrete-event systems: a survey (2022)](https://www.sciencedirect.com/science/article/pii/S1367578822000931): indexed abstract; full-text fetch rate-limited. Candidate source on limited-lookahead and online policies.
+
+Provisional interpretation: separate the controlled plant/environment, actual event/effect, observation, desired behaviour and enforcing supervisor. Controllability concerns which events can be disabled; observability concerns what can be distinguished; nonblockingness preserves a possible marked completion from each reachable state, not inevitable completion or absence of infinite legal loops; maximal permissiveness seeks the largest admissible behaviour under a defined model/specification and existence assumptions, not unlimited agent discretion. Localization and compositional synthesis are different from unverified independent local policies. No inference that Observer is the formal supervisor or that the Orchestrator should be the trust root.
+
+Open questions: distinguish static admission from history-dependent transition control; investigate uncontrollable events, missing observations, adversarial observation and effect uncertainty; compare maximal permissiveness against one-legal-move designs (local restriction may be appropriate under a stronger specification); distinguish nonblocking, liveness/fairness, starvation and pathological legal repetition; investigate supervisor adaptation under independently immutable or authorized constraints; evaluate model fidelity and open-ended state/operation spaces as limits on applying finite-state theory. No theorem, experiment or architecture adopted.
+
+### Initial ASES intersection map (not completed Phase 2)
+
+Public source readbacks (blob SHA, not commit): [Paseo Role Capability Matrix](../Paseo%20Role%20Capability%20Matrix.md) d33701e0f1e098b8ef863b5174d7cf76e85e4ed6, historical Draft/Experimental, current applicability note limits claims to selected tested denials and positive controls, not full OS confinement; [permission enforcement reviewed](../agent-tooling-and-permission-enforcement-reviewed.md) aaad4db74180afa86be0fc87f9acddfc77de3b83, historical Experimental, distinguishes direct denial, artifact immutability and authority isolation (partial evidence only); [Identifier-First Tool Calling](../Identifier-First%20Tool%20Calling.md) 4b98d5b72d9111b85976a035b66a5651a89ee834, current reconciliation separates operation identity, schema revision, authority, invocation and actual effect, and records negative strict-intent compression evidence; [Formal Computation source map](../formal-computation-reuse-avoidance/SOURCE-MAP.md) 9533b4d24a4a1b65ee82411e603c3da35622cff2, Experimental/Derived, separates component assumptions and shared effects, validity, permission and measured reuse benefit. Comparative implementation and Kernel/Work Unit research remain separately owned; no new implementation or experimental assignment.
+
+Topic-register leads and exact private archive pointers retained in WNASES-57. The original RCP/authoritative RPC/Lexicon discussions remain to be read and acronym meaning must not be inferred. Instruction conformance, pathological behaviour, permitted operations, Observer/Orchestrator supervision and structural constraints require original source reconciliation. This is a navigational bridge to existing work, not formal promotion or novelty claim. Next focused review: 2004 software control paper, modern online/partial-observation and compositional synthesis, then reconcile existing role/control research against formal assumptions and counterexamples. No experimental run or independent review in this checkpoint.
 
 ## Historical seed chronology — superseded broad exploratory pass
 
