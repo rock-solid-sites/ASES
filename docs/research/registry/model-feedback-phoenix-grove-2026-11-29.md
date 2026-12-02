@@ -1,6 +1,6 @@
 ---
 title: "Model feedback: Phoenix Grove reviewer set (deepseek-v4.1-flash-1017, mimo-v2.6-flash, glm-5.3-flash), 2026-11-29"
-version: 0.1.1
+version: 0.1.2
 program: ASES
 layer: Research
 document_type: Research Record
@@ -11,7 +11,7 @@ depends_on:
   - AI Capability Registry Specification
 related_documents:
   - docs/research/kernel-0/independent-review-2026-11-29/INDEPENDENT-REVIEW-2026-11-29.md
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 ---
 
 # Model Feedback: Phoenix Grove reviewer set (2026-11-29)
@@ -102,3 +102,18 @@ All six HTTP responses returned 200 and matching model IDs. Provider-reported to
 All three second-attempt reports independently hash-verified against retained receipts; all recommended conditional adoption. Coordinator compared findings against exact source: DeepSeek incorrectly described the old role list as surviving in parallel; MiMo overlooked the retained experiment-admission paragraph; GLM miscounted the changed paths (14 rather than 15). Useful findings included participant identity criterion, Console/task-view boundary, ownership and metadata omissions, exact target restoration and role/authority clarity. No model ranking or validated effectiveness estimate follows. Private raw reports, manifests, receipts and detailed disposition retained under WNRSRH-5 (runs 46568457858 and 46570100719). Public corrected draft `1f4b2e6986b863f4e4bf3c480951933e68a09cc9` remains non-operative pending adoption.
 
 Operational lesson: apply the existing compact-prompt/task-scoped rules and working recipe, not additional generic qualification requirements. These observations concern the coordinator's actual choices and reviewer outputs, not hidden model knowledge. No further model invocation or new experiment.
+
+
+## Follow-up: semantic coherence and creative naming panel — 2026-12-02
+
+One independent, identical, frozen provisional terminology packet (SHA-256 `dda1b0898df1f6d014264e1827febce2862dffed7ad0ea4956124d05f2780702`), three direct single-message requests to Phoenix Grove /v1/chat/completions from the authorized TierHive VPS, one per exact model, 12,000 completion cap, no tools, peer output, model substitution or repeat. Reviewed supplied source-derived definitions rather than the full governing documents. The second and third dispatches used native credential injection and separately acknowledged jobs; input and generation envelope remained unchanged. The panel combined adversarial vocabulary review with creative product naming (five candidates with rationale and ambiguity per model). This is one observed task, not a replicated experiment or an intrinsic model ranking.
+
+| Model | Input / completion / total tokens (provider-reported) | Report bytes | Outcome and observed contribution |
+| --- | ---: | ---: | --- |
+| mimo-v2.6-flash | 2,883 / 4,209 / 7,092 | 10,060 | Stop; particularly useful distinction between telemetry observations and verified facts, proposed explicit freshness and authority parameters; five concrete naming metaphors and reasoned preferred option. |
+| deepseek-v4.1-flash-1017 | 2,884 / 2,085 / 4,969 | 9,865 | Stop; explicit job/trigger/run/attempt relationship, historical alias cutover, continuity and authority concerns; five naming metaphors and reasoned preferred option. |
+| glm-5.3-flash | 2,807 / 1,915 / 4,722 | 9,208 | Stop; explicit job/run/attempt/operation distinction, status/state and feasibility/qualification/admission contrasts, naming grammar and definition-versus-policy concerns; five naming candidates and reasoned preferred option. |
+
+All three HTTP 200, exact returned model IDs, finish_reason stop, nonempty substantive reports. All independently recommended conditional provisional adoption rather than a new research prerequisite. All converged on clarifying Run/Attempt and authority-related language; creative candidates overlap but show different metaphor choices, not demonstrated originality or trademark availability. Naming quality and actual steering effectiveness are unvalidated; the raw suggestions and critiques require human/strategy disposition. Some recommendations conflict with existing task-scoped, Console or continuity concepts (e.g. fixed universal vocabulary tiers, treating a management product as a Console subclass, or making a checkpoint the sole continuity unit); do not count them as accepted findings.
+
+Transport observation: initial batch tool error obscured a successful MiMo dispatch; a subsequent actual job inventory recovered it. No DeepSeek/GLM launch was observed in that batch. Native credential delivery initially lost shell quoting; a fixed non-secret host-local launcher and individually acknowledged job submissions completed both. The exact original tool-side rejection cause remains unknown. This is controller/credential-delivery evidence, not a model failure. Billed cost and internal served builds unknown; no blanket conclusions from provider-reported reasoning-token details. All three remote report hashes independently matched receipts. Private packet, reports, exact naming rationale and receipts retained under WNASES-59; evidence revision `852c9ab6494c3f96c2c1fdeebca7e0fece2a5714` in the existing authorized private review repository. No adoption, implementation or further model call.
