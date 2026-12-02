@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "as_of_utc": "2026-11-28",
+  "as_of_utc": "2026-12-02",
   "purpose": "ASES burst compute opportunity registry",
   "policy": {
     "minimum_ram_gb": 6,
@@ -22,7 +22,8 @@
       "credit_type_separate_from_general_cpu": true,
       "record_gpu_notebook_quotas": true
     },
-    "active_scope": "signup credits and newly discovered free compute allowances only; exclude paid-credit discounts, matching deposits and fixed-term sales; preserve history"
+    "active_scope": "signup credits and newly discovered free compute allowances only; exclude paid-credit discounts, matching deposits and fixed-term sales; preserve history",
+    "lifecycle_tracking": "Acquisition deadline/status, credit terms/actual expiry, and signup status tracked independently. Expired acquisition offers historical only; preserve source evidence and credit terms. Unknown deadline is not evergreen. Prioritize 6GB+; 4GB exceptional."
   },
   "providers": [
     {
@@ -959,6 +960,50 @@
       },
       "official_url": "https://community.fly.io/t/introducing-the-free-plan/29145",
       "last_verified_at": "2026-11-28"
+    },
+    {
+      "id": "sandscale",
+      "name": "Sandscale",
+      "category": "developer_sandbox",
+      "official_url": "https://sandscale.dev/pricing",
+      "last_verified_at": "2026-12-02",
+      "account": {
+        "status": "unknown",
+        "verification": "not_checked",
+        "credits_remaining_usd": null
+      },
+      "billing": {
+        "hourly_cpu_available": true,
+        "stopped_instance_billed": null,
+        "storage_extra": null,
+        "network_extra": null
+      },
+      "reliability": {
+        "operating_history_verified": false,
+        "cpu_fair_use_verified": false
+      }
+    },
+    {
+      "id": "prized",
+      "name": "Prized",
+      "category": "developer_sandbox",
+      "official_url": "https://prized.dev/pricing",
+      "last_verified_at": "2026-12-02",
+      "account": {
+        "status": "unknown",
+        "verification": "not_checked",
+        "credits_remaining_usd": null
+      },
+      "billing": {
+        "hourly_cpu_available": true,
+        "stopped_instance_billed": null,
+        "storage_extra": null,
+        "network_extra": null
+      },
+      "reliability": {
+        "operating_history_verified": false,
+        "cpu_fair_use_verified": false
+      }
     }
   ],
   "compute_offerings": [
@@ -1105,7 +1150,17 @@
         "https://aws.amazon.com/free/free-tier-faqs/"
       ],
       "evidence_level": "official_faq_nov20_2026_not_account_verified",
-      "alert_state": "baseline_no_alert"
+      "alert_state": "baseline_no_alert",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "6 months Free plan; Paid-plan FAQ indicates remaining credits up to 12 months; confirm individual credit ledger",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "azure-200-30d",
@@ -1127,7 +1182,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "30 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "gcp-300-90d",
@@ -1152,7 +1217,17 @@
       "alert_state": "notified_or_baseline",
       "deposit_type": "actual_upfront_deposit_not_card_authorization",
       "deposit_refundability_evidence": "user_confirmed_nonrefundable_test_amount_distinction; refundability of unused account balance not separately verified",
-      "deposit_creditable_to_usage": null
+      "deposit_creditable_to_usage": null,
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "90 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "oci-300-30d",
@@ -1174,7 +1249,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "30 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "ibm-200-30d",
@@ -1196,7 +1281,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "30 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "akamai-100-60d",
@@ -1218,7 +1313,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "60 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "alibaba-ecs-90-90d",
@@ -1240,7 +1345,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "90 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "do-5-90d",
@@ -1262,7 +1377,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "90 days",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "vultr-agent-rush-2026",
@@ -1288,7 +1413,7 @@
         "https://that.promo/vultr-agent-rush-hackathon"
       ],
       "evidence_level": "official event confirms $200 and required stack; secondary source reports new-account-only gift code",
-      "alert_state": "do_not_notify_until_payment_eligibility_changes",
+      "alert_state": "historical_expired",
       "account_eligibility_evidence": "secondary_source_only; official confirmation pending",
       "redemption_method": "gift code reportedly shared at kickoff; unverified official",
       "required_stack": [
@@ -1305,7 +1430,17 @@
       "credit_usage_window": "event Nov 3-8 claimed by secondary source; formal credit expiration unverified",
       "account_specific_fit": "Not currently accessible: signup blocked by card verification rejecting Revolut and Wise as prepaid",
       "exclusion_reason": "Onsite component Salt Lake City Nov 8; travel/accommodation not covered; user explicitly delisted",
-      "onsite_required": "user_reported; official event page confirms onsite phase but does not clearly establish mandatory attendance for every participant"
+      "onsite_required": "user_reported; official event page confirms onsite phase but does not clearly establish mandatory attendance for every participant",
+      "acquisition": {
+        "deadline_utc": "2026-11-03T15:00:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "blocked"
     },
     {
       "id": "ibm-flexvsi-2026",
@@ -1327,7 +1462,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "3 months",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "ibm-regional-vpc-70-2026",
@@ -1357,7 +1502,17 @@
         "https://www.ibm.com/jp-ja/products/offers-and-discounts"
       ],
       "evidence_level": "official_global_and_localized_pages_conflict_rechecked_2026-11-20",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "oci-always-free-arm",
@@ -1379,7 +1534,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "ongoing",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "tencent-coupon-center",
@@ -1401,7 +1566,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "varies",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "vultr-general-signup",
@@ -1427,7 +1602,17 @@
       "account_specific_fit": "Not currently accessible: signup blocked by card verification rejecting Revolut and Wise as prepaid",
       "deposit_type": "actual_upfront_deposit_not_card_authorization",
       "deposit_refundability_evidence": "user_confirmed_nonrefundable_test_amount_distinction; refundability of unused account balance not separately verified",
-      "deposit_creditable_to_usage": null
+      "deposit_creditable_to_usage": null,
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "blocked"
     },
     {
       "id": "aws-activate-founders",
@@ -1449,7 +1634,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "varies",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "microsoft-for-startups",
@@ -1471,7 +1666,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "varies",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "google-for-startups",
@@ -1493,7 +1698,17 @@
       "redemption_deadline_utc": null,
       "source_urls": [],
       "evidence_level": "monitoring_baseline_not_freshly_verified",
-      "alert_state": "notified_or_baseline"
+      "alert_state": "notified_or_baseline",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "varies",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "amd-ai-league-2026",
@@ -1520,7 +1735,17 @@
       ],
       "evidence_level": "official_event_page; credit expiry and country eligibility not established",
       "alert_state": "tracked_no_cpu_credit_notification",
-      "account_specific_fit": "Useful GPU experiment resource, not interchangeable with 8GB CPU VM credit"
+      "account_specific_fit": "Useful GPU experiment resource, not interchangeable with 8GB CPU VM credit",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "ibm-vpc1000-2026",
@@ -1555,7 +1780,17 @@
         "Subscription",
         "Enterprise Savings Plan"
       ],
-      "compute_hourly_usd": null
+      "compute_hourly_usd": null,
+      "acquisition": {
+        "deadline_utc": "2026-12-31T23:59:59Z",
+        "status": "deadline_recorded",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "120 days after redemption",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "daytona-200-free-compute-2026",
@@ -1582,7 +1817,17 @@
       ],
       "evidence_level": "official_pricing_and_billing; account balance unverified",
       "alert_state": "new_discovery",
-      "account_specific_fit": "Potentially valuable for ephemeral ASES tests; user's Daytona account known but entitlement not checked"
+      "account_specific_fit": "Potentially valuable for ephemeral ASES tests; user's Daytona account known but entitlement not checked",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "modal-starter-30-monthly-2026",
@@ -1607,7 +1852,17 @@
       ],
       "evidence_level": "official_current_pricing",
       "alert_state": "suppress_evergreen_existing_account",
-      "account_specific_fit": "Existing account; no repeated notifications for standard Starter allowance. Alert only on new material offers or changes."
+      "account_specific_fit": "Existing account; no repeated notifications for standard Starter allowance. Alert only on new material offers or changes.",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "monthly_reset",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "signed_up"
     },
     {
       "id": "scaleway-founders-1000-eur",
@@ -1632,7 +1887,17 @@
       ],
       "evidence_level": "official_program_page",
       "alert_state": "do_not_notify_until_eligible",
-      "account_specific_fit": "Eligibility not established"
+      "account_specific_fit": "Eligibility not established",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "12 months after award",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "litekeep-black150-2026",
@@ -1657,8 +1922,18 @@
         "https://litekeep.com/pricing/"
       ],
       "evidence_level": "provider_official_not_independently_verified",
-      "alert_state": "candidate_risk_gated",
-      "provider_id": "litekeep"
+      "alert_state": "historical_expired",
+      "provider_id": "litekeep",
+      "acquisition": {
+        "deadline_utc": "2026-12-01T00:00:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "litekeep-topup10-2026",
@@ -1683,7 +1958,17 @@
       ],
       "evidence_level": "provider_official_not_checkout_verified",
       "alert_state": "not_priority_due_to_small_bonus_and_risk",
-      "provider_id": "litekeep"
+      "provider_id": "litekeep",
+      "acquisition": {
+        "deadline_utc": "2027-10-28T00:00:00Z",
+        "status": "deadline_recorded",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "zenlayer-bf2026-topup-50",
@@ -1708,7 +1993,17 @@
         "https://lowendtalk.com/discussion/222905/black-friday-zenlayer-la-64gb-960gb-ssd-10gbps-68-20-mo-all-in-top-up-100-get-150"
       ],
       "evidence_level": "official_promotion_page_verified_2026-11-08_no_checkout",
-      "alert_state": "new_conditional_lead"
+      "alert_state": "new_conditional_lead",
+      "acquisition": {
+        "deadline_utc": "2026-12-02",
+        "status": "deadline_recorded",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "never (official claim for bonus balance)",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "sandbase-free-e2b-sandbox-2026",
@@ -1733,7 +2028,17 @@
         "https://blog.sandbase.ai/one-key-agent-stack-openrouter-sandbox/"
       ],
       "evidence_level": "vendor_article_2026-11-07_no_independent_test",
-      "alert_state": "conditional_research_only"
+      "alert_state": "conditional_research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown; vendor says pricing announced before change",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "blaxel-payg-up-to-200-2026",
@@ -1758,7 +2063,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": null,
       "evidence_level": "official_provider_page_no_account_verification",
-      "alert_state": "research_only"
+      "alert_state": "research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "e2b-hobby-100-one-time-2026",
@@ -1783,7 +2098,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": null,
       "evidence_level": "official_provider_page_no_account_verification",
-      "alert_state": "research_only"
+      "alert_state": "research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "e2b-research-20000-2026",
@@ -1807,7 +2132,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": null,
       "evidence_level": "official_provider_page_no_account_verification",
-      "alert_state": "research_only"
+      "alert_state": "research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "prepaid-host-prebf-2026",
@@ -1833,7 +2168,17 @@
       "region_restrictions": "Frankfurt Germany",
       "redemption_deadline_utc": "2026-11-26T22:59:00Z",
       "evidence_level": "official_provider_page_and_provider_post_no_checkout",
-      "alert_state": "conditional_low_stock_no_commitment_recommended"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-26T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable_fixed_term_service",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "vm6-bf2026-epyc-vps",
@@ -1858,7 +2203,17 @@
       "region_restrictions": "Norwich UK",
       "redemption_deadline_utc": "2026-11-30T23:59:00Z",
       "evidence_level": "official_provider_page_and_provider_community_post_conflict_not_checkout_verified",
-      "alert_state": "research_only_until_renewal_conflict_and_cpu_policy_verified"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T23:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable_fixed_term_service",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "dataforest-black-week-2026",
@@ -1884,7 +2239,17 @@
       "region_restrictions": "Frankfurt Germany",
       "redemption_deadline_utc": "2026-11-30T22:59:00Z",
       "evidence_level": "official_provider_page_no_checkout",
-      "alert_state": "material_new_terms"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "avoro-black-week-2026",
@@ -1908,7 +2273,17 @@
       "region_restrictions": "Frankfurt Germany",
       "redemption_deadline_utc": "2026-11-30T22:59:00Z",
       "evidence_level": "official_provider_page_no_checkout",
-      "alert_state": "research_only"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable_fixed_term_service",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "hostpro-bf2026-20pct",
@@ -1932,7 +2307,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": "2026-11-30T23:59:00Z",
       "evidence_level": "official_provider_announcement_no_checkout",
-      "alert_state": "research_only"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T23:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "alibaba-double11-2026",
@@ -1957,7 +2342,17 @@
       "region_restrictions": "Mainland China campaign; international eligibility unknown",
       "redemption_deadline_utc": "2026-11-30T15:59:00Z",
       "evidence_level": "official_china_campaign_and_developer_community_not_checkout_verified",
-      "alert_state": "research_only"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T15:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable_fixed_term_service",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "zenyx-bf2026-vps",
@@ -1981,7 +2376,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": "2026-11-30T22:59:00Z",
       "evidence_level": "provider_official_page_not_checkout_verified",
-      "alert_state": "research_only_not_hourly"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "nvhcloud-bf2026-first-month",
@@ -2005,7 +2410,17 @@
       "region_restrictions": null,
       "redemption_deadline_utc": "2026-11-30T22:59:00Z",
       "evidence_level": "provider_official_page_not_checkout_verified",
-      "alert_state": "research_only_not_hourly"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "not_applicable",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "tudcloud-bf2026-topup",
@@ -2029,7 +2444,17 @@
       "region_restrictions": "Hong Kong and Seattle listed, 6GB+ stock temporarily unavailable",
       "redemption_deadline_utc": "2026-11-30T23:59:00Z",
       "evidence_level": "official_provider_page_no_checkout_verification",
-      "alert_state": "research_only_not_actionable"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T23:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "unknown",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "dataforest-bw2026-credit",
@@ -2055,7 +2480,17 @@
       "region_restrictions": "Frankfurt Germany; signup geography unverified",
       "redemption_deadline_utc": "2026-11-30T22:59:00Z",
       "evidence_level": "official_provider_page_no_checkout",
-      "alert_state": "material_new_offer"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T22:59:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "90 days from redemption",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "digitalocean-secret-ai-100-2026",
@@ -2079,7 +2514,17 @@
       "region_restrictions": "sanctions exclusions",
       "redemption_deadline_utc": "2027-01-17T23:59:00Z",
       "evidence_level": "official_terms_no_checkout",
-      "alert_state": "research_only"
+      "alert_state": "research_only",
+      "acquisition": {
+        "deadline_utc": "2027-01-17T23:59:00Z",
+        "status": "deadline_recorded",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "90 days capped Jan17 2027",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "freestyle-free-vm-2026",
@@ -2104,7 +2549,17 @@
         "https://www.freestyle.sh/pricing"
       ],
       "evidence_level": "official_public_terms",
-      "alert_state": "new_conditional"
+      "alert_state": "new_conditional",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "monthly reset",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "novita-sandbox-welcome-100-2026",
@@ -2129,7 +2584,17 @@
         "https://novita.ai/es/agent-sandbox"
       ],
       "evidence_level": "official_public_terms",
-      "alert_state": "new_conditional"
+      "alert_state": "new_conditional",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "flyio-free-plan-2026-11",
@@ -2154,7 +2619,17 @@
         "https://fly.io/changelog/"
       ],
       "evidence_level": "official_public_terms",
-      "alert_state": "new_conditional"
+      "alert_state": "new_conditional",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "monthly reset",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     },
     {
       "id": "flyio-hacksgiving-2026",
@@ -2178,7 +2653,85 @@
         "https://fly.io/hacksgiving/"
       ],
       "evidence_level": "official_event",
-      "alert_state": "new_deadline"
+      "alert_state": "historical_expired",
+      "acquisition": {
+        "deadline_utc": "2026-11-30T08:00:00Z",
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
+    },
+    {
+      "id": "sandscale-free-monthly",
+      "provider_id": "sandscale",
+      "type": "monthly_free_allowance",
+      "advertised_value": 100,
+      "value_unit": "vcpu_hours_monthly",
+      "details": "100 awake vCPU-hours/month; 2 vCPU and 4 GiB maximum per box, 8 GiB aggregate, 3 concurrent, 4h session, 5GB storage, no overage. Prior 8 GiB per box claim incorrect under current terms. US region; signup card and Albania eligibility unknown.",
+      "source_urls": [
+        "https://sandscale.dev/pricing"
+      ],
+      "credit_expiry": "monthly reset",
+      "first_seen_at": "2026-11-30",
+      "last_checked_at": "2026-12-02",
+      "status": "official_advertised_not_checkout_verified",
+      "eligible_existing_account": null,
+      "requires_new_account": null,
+      "minimum_spend_usd": 0,
+      "deposit_refundable": null,
+      "eligible_cpu_vm": true,
+      "region_restrictions": null,
+      "redemption_deadline_utc": null,
+      "evidence_level": "official_public_pricing",
+      "alert_state": "secondary_4gb_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": "monthly reset",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
+    },
+    {
+      "id": "prized-welcome-30",
+      "provider_id": "prized",
+      "type": "signup_credit",
+      "advertised_value": 30,
+      "value_unit": "USD",
+      "details": "$30 new account no card; API/CLI sandboxes limited to 2 vCPU/4GB, 60 minutes, 10 concurrent; $0.131/h (~229h). Dev boxes separately advertised at $0.068/h for 8GB; welcome credit eligibility for that size unverified. Expiry unknown.",
+      "source_urls": [
+        "https://prized.dev/pricing"
+      ],
+      "credit_expiry": null,
+      "first_seen_at": "2026-11-30",
+      "last_checked_at": "2026-12-02",
+      "status": "official_advertised_not_checkout_verified",
+      "eligible_existing_account": null,
+      "requires_new_account": true,
+      "minimum_spend_usd": 0,
+      "deposit_refundable": null,
+      "eligible_cpu_vm": true,
+      "region_restrictions": null,
+      "redemption_deadline_utc": null,
+      "evidence_level": "official_public_pricing",
+      "alert_state": "secondary_4gb_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-02"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     }
   ],
   "account_inventory": {
@@ -2431,6 +2984,28 @@
         "flyio-hacksgiving-2026"
       ],
       "summary": "Signup-only monitoring scope; Freestyle recurring VM allowance, Novita conditional $100 welcome credit, Fly.io Nov23 free plan and remote event discovered."
+    },
+    {
+      "at": "2026-12-02",
+      "kind": "lifecycle_reconciliation",
+      "entity_ids": [
+        "sandscale-free-monthly",
+        "prized-welcome-30",
+        "vultr-agent-rush-2026",
+        "litekeep-black150-2026",
+        "prepaid-host-prebf-2026",
+        "vm6-bf2026-epyc-vps",
+        "dataforest-black-week-2026",
+        "avoro-black-week-2026",
+        "hostpro-bf2026-20pct",
+        "alibaba-double11-2026",
+        "zenyx-bf2026-vps",
+        "nvhcloud-bf2026-first-month",
+        "tudcloud-bf2026-topup",
+        "dataforest-bw2026-credit",
+        "flyio-hacksgiving-2026"
+      ],
+      "summary": "Persist Nov30 discoveries, correct Sandscale per-box RAM from official pricing, record independent lifecycle fields for all promotions and mark elapsed recorded deadlines historical. No new signup inferred."
     }
   ],
   "source_policy": {
