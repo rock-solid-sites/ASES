@@ -1,6 +1,6 @@
 ---
 name: review-launch
-version: 1.1.4
+version: 1.1.5
 description: Launch independent AI reviews with the smallest verified execution route, fixed source revision, explicit model and durable evidence.
 status: current
 ---
@@ -17,6 +17,8 @@ Historical route detail: `rock-solid-sites/ASES/docs/methodology/Agent Model Lau
 "Run Phoenix Grove reviewers" means one independent bounded review each by `deepseek-v4.1-flash-1017`, `mimo-v2.6-flash`, and `glm-5.3-flash` on the requested target, under the existing approved included allowance. This is scoped operator authorization, not permission for purchased credits, paid overflow, automatic retries or fallback. Do not ask the operator to repeat the configuration or model list.
 
 For source-only reviews, follow the current recipe's **Standard Phoenix Grove panel** section: direct single-message Phoenix Grove chat-completions requests, preferably on TierHive VPS, via VPS Control from ChatGPT or existing authorized SSH/local execution from Codex/other agents. Verify allowance and exact route once per panel, pin the smallest sufficient packet, dispatch separately acknowledged jobs, reconcile actual inventory before any retry after an ambiguous acknowledgement, and retain validated reports/receipts. This route is demonstrated by all three completed reviews in WNASES-59; it does not require GitHub Actions or Codex as a reviewer harness. For tool-dependent reviews use the appropriate isolated qualified route. Do not bypass a platform rejection. Read the recipe for credential-safe launch details; never send secrets through model context.
+
+Do not impose a reviewer completion-token cap. Omit the parameter where supported; if required, use the provider's verified maximum rather than an arbitrary lower value. Let reviewers finish. Only a specific operator-authorized resource constraint justifies a lower cap. Funding, paid-overflow and execution safety rules remain unchanged.
 
 Report elapsed process time, completion and substantive findings by default; keep provider token counts in machine/accounting evidence rather than routine operator summaries. Compare actual elapsed times with task/route differences in mind. No new inference merely to test launch readiness.
 
