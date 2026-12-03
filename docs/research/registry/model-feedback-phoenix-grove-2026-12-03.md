@@ -1,0 +1,7 @@
+# Phoenix Grove — 2026-12-03 review feedback
+
+Source-only exploratory design review of a private internal storage application (WNIDRIVE-2; private source and raw reports retained in owning repository). Identical 200749-byte source/test packet, independently supplied to three model families. All three exact model IDs returned substantive final reports with HTTP 200 and terminal stop. Elapsed successful request times: glm-5.3-flash 38.834s, deepseek-v4.1-flash-1017 100.915s, mimo-v2.6-flash 159.589s. Not a controlled capability ranking: differing output limits/transport and cached input; costs unknown. No live tests performed.
+
+Caller-imposed 6000 completion limit truncated DeepSeek and prevented MiMo from returning a final report. MiMo nonstreaming recovery timed out at caller's 480s cutoff with zero response bytes; streaming without artificial output cap or curl max-time completed. These are execution/allowance observations, not evidence of intrinsic model failure. User directed removal of artificial reviewer completion allowances; updated review-launch v1.1.5 and reviewer working recipe on main. No provider substitution.
+
+All three identified reuse/partition and recovery issues. DeepSeek and MiMo correctly differentiated shared retained quota from a genuinely separate operational reserve; GLM's contrary claim was disproved by source and existing test assertions. Some suggestions were speculative or unnecessary; all findings subject to implementation qualification. Exact reports and receipts retained privately, not copied into public registry.
