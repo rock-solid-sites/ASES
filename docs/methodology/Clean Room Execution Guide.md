@@ -1,6 +1,6 @@
 ---
 title: Clean Room Execution Guide
-version: 2026-11-24.1
+version: 2026-12-04.1
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -19,7 +19,7 @@ related_documents:
   - AI Capability Registry
 
 supersedes: []
-last_updated: 2026-11-24
+last_updated: 2026-12-04
 ---
 
 # Clean Room Execution Guide
@@ -57,7 +57,7 @@ A clean room execution should satisfy the following principles:
 * isolated reasoning;
 * preserved outputs.
 
-The objective is to maximise independent analysis.
+The objective is to maximise independent analysis. For independent review, use at least three distinct eligible model families per question in normal circumstances, each with the exact same frozen prompt and document/artifact packet and fresh one-shot context. Distinct questions require distinct complete panels; different inputs across models are not diversity and violate the testing process. See review-launch for exceptions, verified provenance and completion requirements.
 
 ---
 
@@ -71,7 +71,7 @@ Every clean room execution should define:
 * any evaluation criteria;
 * any constraints.
 
-Only task-defining material should be available to the reviewing model. For frozen-claim review this means the artifact, concrete claim, minimal canonical definitions/specification and assumptions. Zero process-history context does not mean zero task-defining context. Prefer structural isolation over instructions to ignore visible information; document any residual exposure.
+Only task-defining material should be available to the reviewing model. For frozen-claim review this means the artifact, concrete claim, minimal canonical definitions/specification and assumptions; never include a preferred solution as guidance for implementation judgment. Preferred outcomes may orient brainstorming, which is not review. Zero process-history context does not mean zero task-defining context. Prefer structural isolation over instructions to ignore visible information; document any residual exposure.
 
 ---
 
@@ -79,7 +79,7 @@ Only task-defining material should be available to the reviewing model. For froz
 
 The reviewing model should not have access to:
 
-* previous review results;
+* previous review results, except minimal identical historical context indispensable to a question relying on specific earlier decisions;
 * conclusions from other reviewers;
 * repository history beyond supplied material;
 * human interpretations not included in the prompt.
@@ -107,10 +107,10 @@ The implementation mechanism is less important than preserving contextual indepe
 
 If the preferred execution mechanism fails:
 
-1. Report the failure.
-2. Preserve any completed work.
-3. Classify the observed failure and what remains unknown; make only a bounded retry if authorized and informative.
-4. Escalate a material unresolved blocker; do not invent an explanation or silently change model, funding, host or isolation.
+1. Inspect actual job/transport state; preserve completed work and meaningful failed evidence.
+2. Classify the observed failure and what remains unknown. Unusual elapsed time or silence is a signal to inspect progress, not to kill or restart. Use limits only to guard an actual problem.
+3. Recover missing work within existing authority and evidence, with the same model and frozen inputs in a fresh context if a new invocation is justified; do not duplicate live work.
+4. Escalate only material unresolved blockers; do not invent an explanation or silently change model, funding, host or isolation. Collect all requested valid reports before synthesis, or explicitly disclose an incomplete panel.
 
 Do not silently substitute an execution that violates clean room isolation.
 

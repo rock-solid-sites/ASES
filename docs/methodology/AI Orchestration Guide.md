@@ -1,6 +1,6 @@
 ---
 title: AI Orchestration Guide
-version: 2026-12-01.1
+version: 2026-12-04.1
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -32,7 +32,7 @@ related_documents:
   - docs/historical/Harness Setup and Permission Design History.md
 
 supersedes: []
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # AI Orchestration Guide
@@ -276,14 +276,16 @@ Successful adversarial review strengthens rather than delays progress.
 
 Choose the **review domain** (implementation, conceptual/ontology, security, necessity, abstraction or another relevant lens) independently of the **review mode**:
 
-- **Exploratory design review:** challenge a still-fluid proposal, hidden assumptions, conceptual boundaries, unnecessary elements and alternative decompositions. Iterative critique and accumulated design context may be useful.
-- **Post-build conformance/falsification:** test a frozen claim or invariant using the artifact, governing definitions/specification and explicit assumptions. Do not anchor reviewers with the builder's reasoning, prior defects, peer conclusions or expected weak points. Use structurally fresh contexts and withhold peer outputs until independent findings exist; see the [Clean Room Execution Guide](Clean%20Room%20Execution%20Guide.md).
+- **Exploratory design review:** challenge a still-fluid proposal, hidden assumptions, conceptual boundaries, unnecessary elements and alternative decompositions. Iterative critique and accumulated design context may be useful for design generation; an independent review of each question still uses a fresh identical-packet panel.
+- **Post-build conformance/falsification:** test a frozen claim or invariant using the artifact, governing definitions/specification and explicit assumptions. Do not anchor reviewers with the builder's reasoning, preferred solutions, prior defects, peer conclusions or expected weak points. Previous reviewer conclusions are permissible only as indispensable historical context for a question relying on specific earlier decisions; include that minimal context identically for all members. Never expose current-panel peer outputs before independent completion. Use structurally fresh contexts and withhold peer outputs until independent findings exist; see the [Clean Room Execution Guide](Clean%20Room%20Execution%20Guide.md).
 
 Formal independent review evidence in either mode requires verified provenance from a model family different from the artifact-producing family. This reduces correlated blind spots, but family difference alone does not establish contextual independence or correctness. Same-family task acceptance and mechanical verification remain useful and must not be counted as formal independent judgment. The caller determines eligibility using actual dispatch provenance; unknown provenance is unverified, and reviewers do not self-identify. Synthesize independent outputs against evidence, not votes.
 
+**Model-diverse independent review is a per-question obligation.** Normally a minimum of three distinct eligible model families each reviews the exact same frozen prompt and artifact/document packet in a fresh one-shot clean room. Different questions, lenses, prompts, sources or revisions distributed across models are different reviews, not model diversity; counting them as one panel is a direct violation of the testing process. Three questions with three models require nine independent reviews, one full panel per question. Complete each panel before the next question by default. Exceptions require a specific documented operator-authorized reason and disclosure of lost assurance; partial/nonconforming panels are not completed reviews. Mechanical verification, routine acceptance, brainstorming and other tasks do not substitute for independent review. A preferred solution belongs in brainstorming, never an implementation-judgment packet. The coordinator follows the default five-step preparation, recovery, validation, evidence synthesis and delivery procedure in review-launch. Preserve disproved allegations: absence of confirmed obvious defects after adversarial challenge can be a desirable signal, not proof; unsupported allegations are not defects.
+
 A conceptual review asks whether the right entities, distinctions, boundaries, ownership, lifecycle and relationships are represented. Use the smallest applicable canonical neighborhood. Exploratory critique may challenge canonical meaning; conformance uses the established definitions as the comparison baseline. Findings do not silently redefine them or grant mutation authority. This is a review lens, not adoption of the historical proposed specialist role or a requirement for a separate agent.
 
-The [historical skill and review design record](../historical/Skill%20and%20Review%20Design%20History.md) preserves the two-mode derivation, rejected single-mode approach and benchmarking questions. Panel size and model strengths are empirical routing questions, not fixed policy. Current launch mechanics and funding/permission gates live in the [review-launch skill](../../skills/current/review-launch/SKILL.md).
+The [historical skill and review design record](../historical/Skill%20and%20Review%20Design%20History.md) preserves the two-mode derivation, rejected single-mode approach and benchmarking questions. The normal minimum panel size of three distinct eligible families per question is an operator-established testing requirement; model selection and any additional reviewers remain empirical routing decisions. Current launch mechanics and funding/permission gates live in the [review-launch skill](../../skills/current/review-launch/SKILL.md).
 
 ---
 
@@ -308,7 +310,7 @@ Validation determines readiness.
 
 # Escalation
 
-**Recover routine execution failures before escalating.** A failed run is evidence to investigate, not by itself a reason to end the turn or request operator intervention. Inspect the failure and actual external state, isolate the failing boundary, make the smallest justified correction and rerun when feasible within existing authority and resource limits. Preserve meaningful failed evidence; do not weaken the test, erase a material finding, retry an operation with uncertain side effects, silently substitute a route, or exceed an authorized attempt or spending limit. Bound retries by evidence and available resources. Return control for a decision or modification only when further useful progress requires operator involvement; if a genuine blocker, unavailable capability or execution/turn limit prevents completion, report the precise unresolved state and recoverable next action. Report material results and acceptance failures, but do not make a recovered incidental failure a separate operator task. Apply the [current workflow orchestration skill](../../skills/current/workflow-orchestration/SKILL.md) for the operational procedure; project-specific safety and approval boundaries remain applicable.
+**Recover routine execution failures before escalating.** A failed run is evidence to investigate, not by itself a reason to end the turn or request operator intervention. Inspect the failure and actual external state, isolate the failing boundary, make the smallest justified correction and rerun when feasible within existing authority and resource limits. Preserve meaningful failed evidence; do not weaken the test, erase a material finding, retry an operation with uncertain side effects, silently substitute a route, or exceed an authorized attempt or spending limit. Recover by evidence and available authorized resources. Use execution limits only to guard a concrete problem; unusually long elapsed time or silence triggers inspection, not termination or restart by itself. Return control for a decision or modification only when further useful progress requires operator involvement; if a genuine blocker, unavailable capability or execution/turn limit prevents completion, report the precise unresolved state and recoverable next action. Report material results and acceptance failures, but do not make a recovered incidental failure a separate operator task. Apply the [current workflow orchestration skill](../../skills/current/workflow-orchestration/SKILL.md) for the operational procedure; project-specific safety and approval boundaries remain applicable.
 
 When disagreement cannot be resolved:
 
