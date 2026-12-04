@@ -1,6 +1,6 @@
 ---
 name: agent-launch
-version: 1.0.11
+version: 1.0.12
 description: Resolve and verify ASES agent execution routes across GitHub Actions, Codespaces, Modal, and authorized model providers before launching.
 status: current
 ---
@@ -8,6 +8,14 @@ status: current
 # Agent launch and route selection
 
 Resolve **controller**, **execution host**, **launcher**, **target provider/model**, **permissions**, **source revision**, **authorized funding and any justified resource/time safeguards** and **durable result location** before launch. For retained artifacts, establish the final home/status separately from any temporary workspace and its disposition; apply the [canonical destination-first handoff method](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#destination-first-execution-and-recovery). Model identity belongs in trusted caller-side settings, not in the recipient's self-identification prompt. Never silently substitute models or execution hosts.
+
+## Mandatory live model and reasoning preflight (all providers)
+
+Before **every launch or resumed turn that can invoke a model**, query the live model catalog for the exact authenticated account/endpoint and the selected model's supported reasoning efforts or variants, using the actual launch environment and provider-native discovery where available. Repeat this even for consecutive launches of the same model; cached names, historical receipts, local defaults, general CLI flags, and successful authentication are not substitutes. Record the discovery time, requested and observed model ID, requested and supported effort/variant, provider/account route and funding authorization in the launch receipt. A catalog entry is not evidence of billing eligibility or available quota.
+
+Use one configurable launcher per distinct provider/transport, not one per model. Model ID and reasoning effort/variant are explicit caller inputs, independently of the execution host. Validate exact IDs against current discovery, then validate the effort against that specific model. If a model exposes no configurable effort, record that as explicitly verified and use the provider's documented non-configurable behavior only when authorized. Unknown capability, stale/unavailable catalog, absent model, unsupported effort, unknown funding or unexpected route means stop before inference. Do not silently choose a default, downgrade effort, switch provider, or retry with another model. If the provider exposes no authoritative live per-model effort metadata, the route remains unqualified for configurable effort; report that limitation rather than guessing. After admission, compare the provider's actual returned model and effort when exposed against the request; discrepancy or unknown admission must be investigated without automatic resubmission.
+
+This applies to Codex Cloud and local Codex, OpenCode Go and any separately approved OpenCode route, Phoenix Grove, Antigravity, and all future providers. For Codex Cloud 0.172.0 the current Cloud terminal picker can discover models and per-model effort choices on the authenticated subscription route; the legacy cloud task list is not the current catalog. A launch adapter must check both live menus and the staged selection before sending the prompt, and confirm the effective model after submission. The canonical VPS implementation lives in the vps-bootstrap repository; no browser or API-key fallback. Keep provider-specific transport details behind the adapter and preserve the existing cost/authorization and execution-host requirements. This is a normative dispatch requirement, not a claim that every adapter is mechanically qualified today.
 
 ## ChatGPT coordination launch convention (active)
 
