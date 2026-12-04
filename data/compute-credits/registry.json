@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "as_of_utc": "2026-12-02",
+  "as_of_utc": "2026-12-04",
   "purpose": "ASES burst compute opportunity registry",
   "policy": {
     "minimum_ram_gb": 6,
@@ -1004,6 +1004,17 @@
         "operating_history_verified": false,
         "cpu_fair_use_verified": false
       }
+    },
+    {
+      "id": "isorun",
+      "name": "Isorun",
+      "category": "developer_sandbox",
+      "official_url": "https://docs.isorun.ai/getting-started/pricing",
+      "last_verified_at": "2026-12-04",
+      "account": {
+        "status": "unknown",
+        "verification": "not_checked"
+      }
     }
   ],
   "compute_offerings": [
@@ -1993,11 +2004,11 @@
         "https://lowendtalk.com/discussion/222905/black-friday-zenlayer-la-64gb-960gb-ssd-10gbps-68-20-mo-all-in-top-up-100-get-150"
       ],
       "evidence_level": "official_promotion_page_verified_2026-11-08_no_checkout",
-      "alert_state": "new_conditional_lead",
+      "alert_state": "historical_expired",
       "acquisition": {
         "deadline_utc": "2026-12-02",
-        "status": "deadline_recorded",
-        "status_as_of": "2026-12-02"
+        "status": "expired_by_recorded_deadline",
+        "status_as_of": "2026-12-04"
       },
       "credit_lifecycle": {
         "terms": "never (official claim for bonus balance)",
@@ -2732,6 +2743,74 @@
         "actual_expiry_utc": null
       },
       "signup_status": "unknown"
+    },
+    {
+      "id": "isorun-welcome-50",
+      "provider_id": "isorun",
+      "type": "signup_credit",
+      "advertised_value": 50,
+      "value_unit": "USD",
+      "details": "Every new account $50, no card to start. Published 4 vCPU/8 GiB $0.22/h (227h), 8 vCPU/16 GiB $0.44/h (113h), per second, no active runtime charge while hibernated, destroy stops billing. Actual beta quotas, Albania, credit expiry, storage/network charges and overage controls unverified. Conditional candidate, not confirmed actionable.",
+      "source_urls": [
+        "https://docs.isorun.ai/getting-started/pricing"
+      ],
+      "credit_expiry": null,
+      "first_seen_at": "2026-12-04",
+      "last_checked_at": "2026-12-04",
+      "status": "official_conditional_eligibility_unverified",
+      "eligible_existing_account": false,
+      "requires_new_account": true,
+      "minimum_spend_usd": 0,
+      "deposit_refundable": null,
+      "eligible_cpu_vm": true,
+      "region_restrictions": "Albania unverified",
+      "redemption_deadline_utc": null,
+      "evidence_level": "official_public_terms_no_checkout",
+      "alert_state": "conditional_research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-04"
+      },
+      "credit_lifecycle": {
+        "terms": null,
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
+    },
+    {
+      "id": "ovhcloud-first-project-uk-175",
+      "provider_id": "ovhcloud",
+      "type": "signup_credit",
+      "advertised_value": 175,
+      "value_unit": "GBP",
+      "details": "English UK-denominated documentation updated Nov 5: eligible first Public Cloud project activation with validated payment method; existing OVH account eligible if no previous project or trial. £175 not generalized to Albania; actual deposit, hourly rates and billing region unknown. Conditional regional candidate.",
+      "source_urls": [
+        "https://docs.ovhcloud.com/en/guides/public-cloud/cross-functional/create-a-public-cloud-project"
+      ],
+      "credit_expiry": "one month from project activation",
+      "first_seen_at": "2026-12-04",
+      "last_checked_at": "2026-12-04",
+      "status": "official_conditional_eligibility_unverified",
+      "eligible_existing_account": true,
+      "requires_new_account": false,
+      "minimum_spend_usd": null,
+      "deposit_refundable": null,
+      "eligible_cpu_vm": true,
+      "region_restrictions": "Albania unverified",
+      "redemption_deadline_utc": null,
+      "evidence_level": "official_public_terms_no_checkout",
+      "alert_state": "conditional_research_only",
+      "acquisition": {
+        "deadline_utc": null,
+        "status": "deadline_unknown",
+        "status_as_of": "2026-12-04"
+      },
+      "credit_lifecycle": {
+        "terms": "one month from project activation",
+        "actual_expiry_utc": null
+      },
+      "signup_status": "unknown"
     }
   ],
   "account_inventory": {
@@ -3006,6 +3085,16 @@
         "flyio-hacksgiving-2026"
       ],
       "summary": "Persist Nov30 discoveries, correct Sandscale per-box RAM from official pricing, record independent lifecycle fields for all promotions and mark elapsed recorded deadlines historical. No new signup inferred."
+    },
+    {
+      "at": "2026-12-04",
+      "kind": "candidate_evidence_and_expiry",
+      "entity_ids": [
+        "isorun-welcome-50",
+        "ovhcloud-first-project-uk-175",
+        "zenlayer-bf2026-topup-50"
+      ],
+      "summary": "K0 primary-source validation; conditional leads retained, no checkout verification; elapsed excluded topup deadline recorded."
     }
   ],
   "source_policy": {
