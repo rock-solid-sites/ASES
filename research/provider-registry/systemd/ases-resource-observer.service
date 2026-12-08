@@ -1,0 +1,15 @@
+[Unit]
+Description=ASES Resource Solver read-only provider observations
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /opt/ases-resource-observer/live_observation_v0.py --bindings /root/.config/ases/resource-solver/bindings.json --state-dir /root/.local/state/ases/resource-solver/observations
+TimeoutStartSec=90
+Nice=10
+MemoryMax=512M
+NoNewPrivileges=true

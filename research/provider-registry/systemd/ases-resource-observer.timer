@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh ASES provider observations every four hours
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=4h
+AccuracySec=1min
+Unit=ases-resource-observer.service
+
+[Install]
+WantedBy=timers.target
