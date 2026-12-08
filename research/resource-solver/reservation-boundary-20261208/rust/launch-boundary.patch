@@ -1,0 +1,83 @@
+--- a/resource-control/src/lib.rs
++++ b/resource-control/src/lib.rs
+@@ -119,7 +119,7 @@
+     }
+     fn fresh(&self, at: i64) -> bool {
+         self.ttl_seconds > 0 && at >= self.observed_at &&
+-            at.saturating_sub(self.observed_at) <= self.ttl_seconds
++            at.saturating_sub(self.observed_at) < self.ttl_seconds
+     }
+     fn covers_forecast(&self,at:i64,wall_seconds:u64)->bool{
+         if self.period_start.is_some_and(|start|at<start) {return false;}
+@@ -152,7 +152,7 @@
+     }
+     fn fresh(&self, at: i64) -> bool {
+         self.ttl_seconds > 0 && at >= self.observed_at &&
+-        at.saturating_sub(self.observed_at) <= self.ttl_seconds
++        at.saturating_sub(self.observed_at) < self.ttl_seconds
+     }
+ }
+ #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+@@ -650,7 +650,7 @@
+         if version!=expected_catalog || version!=current {
+             return Err(Error::Conflict("catalog changed since reservation".into()));
+         }
+-        if expiry<at {return Err(Error::Conflict("reservation expired".into()));}
++        if expiry<=at {return Err(Error::Conflict("reservation expired".into()));}
+         let mut stmt=tx.prepare("SELECT meter_id FROM claims WHERE job_id=?1")?;
+         let meters:Vec<String>=stmt.query_map([job],|r|r.get(0))?.collect::<rusqlite::Result<_>>()?;
+         drop(stmt);
+@@ -798,7 +798,7 @@
+         }
+         if ack.is_none() {return Err(Error::Conflict("launch authorization missing".into()));}
+         let expiry:i64=tx.query_row("SELECT expires_at FROM jobs WHERE id=?1",[job],|r|r.get(0))?;
+-        if expiry<at {return Err(Error::Conflict("authorization expired".into()));}
++        if expiry<=at {return Err(Error::Conflict("authorization expired".into()));}
+         if expected_catalog!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
+         let p:Proposal=serde_json::from_str(&proposal.ok_or_else(||Error::Conflict("launch proposal missing".into()))?)?;
+         Self::validate_launch_current(&tx,&p,version,at)?;
+@@ -913,22 +913,12 @@
+             tx.commit()?;return Ok("RUNNING_REPLAY".into());
+         }
+         if state!="AUTHORIZED" {return Err(Error::Conflict(format!("launch forbidden from state {state}")));}
+-        if expiry<at {return Err(Error::Conflict("authorization expired".into()));}
++        if expiry<=at {return Err(Error::Conflict("authorization expired".into()));}
+         let (proposal,version):(String,i64)=tx.query_row(
+             "SELECT proposal,catalog_version FROM jobs WHERE id=?1",[job],
+             |r|Ok((r.get(0)?,r.get(1)?)))?;
+         let p:Proposal=serde_json::from_str(&proposal)?;
+-        let current:i64=tx.query_row("SELECT value FROM meta WHERE key='catalog_version'",[],|r|r.get(0))?;
+-        if current!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
+-        if !Self::env(&tx,&p.environment_id)?.fresh(at) {
+-            return Err(Error::Conflict("environment observation stale at launch".into()));
+-        }
+-        for claim in &p.claims {
+-            if !Self::meter(&tx,&claim.meter_id)?.fresh(at) ||
+-               Self::balance(&tx,&claim.meter_id,at)?.available<0 {
+-                return Err(Error::Conflict("resource overconsumed or stale at launch".into()));
+-            }
+-        }
++        Self::validate_launch_current(&tx,&p,version,at)?;
+         tx.execute("UPDATE jobs SET state='RUNNING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
+         Self::log(&tx,&format!("{job}:launch:{launch_id}"),Some(job),"MOCK_LAUNCH",at,
+                   json!({"launch_id":launch_id,"external_provider_launch":false}))?;
+@@ -1061,7 +1051,7 @@
+     }
+     pub fn expire_unlaunched(&mut self,at:i64)->Result<usize>{
+         let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+-        let mut stmt=tx.prepare("SELECT id FROM jobs WHERE state IN ('RESERVED','AUTHORIZED') AND expires_at<?1")?;
++        let mut stmt=tx.prepare("SELECT id FROM jobs WHERE state IN ('RESERVED','AUTHORIZED') AND expires_at<=?1")?;
+         let jobs:Vec<String>=stmt.query_map([at],|r|r.get(0))?.collect::<rusqlite::Result<_>>()?;
+         drop(stmt);
+         for job in &jobs {
+--- a/resource-control/src/catalog.rs
++++ b/resource-control/src/catalog.rs
+@@ -37,7 +37,7 @@
+     }
+     pub fn fresh(&self,at:i64)->bool{
+         self.ttl_seconds>0 && at>=self.observed_at &&
+-            at.saturating_sub(self.observed_at)<=self.ttl_seconds
++            at.saturating_sub(self.observed_at)<self.ttl_seconds
+     }
+ }
+ #[derive(Clone, Debug, Serialize, Deserialize)]
