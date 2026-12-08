@@ -57,3 +57,7 @@ CodeGraph is already selected and used in our structural analysis workflow after
 The current phase is organization and planning. Prior suggested CodeGraph, Kernel-0, multi-donor composition, and graph-assisted-review comparisons are deferred research directions, not immediate experiments. Formal models and pilot designs may be considered after the planning phase and separate authorization. Do not rerun existing work or choose experiment cases now. 
 
 No new test dispatch or implementation selection is implied by this charter. Preserve required durable intermediate records and evidence custody; do not eliminate them merely because fusion is possible.
+
+## Project-derived performance investigation (2026-12-08)
+
+[Performance investigation and specialization plan](PERFORMANCE-INVESTIGATION-AND-SPECIALIZATION.md) records the two research tracks and selected practical workloads; planning only.

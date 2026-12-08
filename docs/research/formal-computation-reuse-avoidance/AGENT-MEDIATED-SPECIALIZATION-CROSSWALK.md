@@ -50,3 +50,7 @@ These are literature leads reviewed at abstract/excerpt/project level, not compl
 5. Establish whether a smaller representation is sufficient for each demanded computation before choosing an optimization. If normal deterministic tools already supply necessary work/validation, reject redundant agent reasoning or tooling.
 
 No experiment case selected, no run commissioned, no new model inference or production change. When EDASES planning completes and operator authorizes trials, use the existing admission method and owner-controlled records; no parallel lab.
+
+## Project-derived test planning (2026-12-08)
+
+[Performance investigation and specialization plan](PERFORMANCE-INVESTIGATION-AND-SPECIALIZATION.md) records later candidate selection and the parallel methodology extraction; existing evidence retains its scope. No dispatch.
