@@ -1,0 +1,37 @@
+[
+  {
+    "mutation": "future_dated",
+    "test": "test_future_observation",
+    "detected": true,
+    "exit": 1,
+    "output": "F\n======================================================================\nFAIL: test_future_observation (test_launch_boundary.Boundary.test_future_observation)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 40, in test_future_observation\n    self.assertFalse(self.quote(self.t,{\"future\":1})[\"eligible\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "mutation": "inclusive_expiry",
+    "test": "test_ttl_exact_boundary",
+    "detected": true,
+    "exit": 1,
+    "output": "F\n======================================================================\nFAIL: test_ttl_exact_boundary (test_launch_boundary.Boundary.test_ttl_exact_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 44, in test_ttl_exact_boundary\n    self.assertFalse(self.quote(self.t+10)[\"eligible\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "mutation": "stale_after_ack",
+    "test": "test_stale_after_ack",
+    "detected": true,
+    "exit": 1,
+    "output": "F\n======================================================================\nFAIL: test_stale_after_ack (test_launch_boundary.Boundary.test_stale_after_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 47, in test_stale_after_ack\n    self.reject(token,self.t+10)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 30, in reject\n    with self.assertRaises(Rejected):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: Rejected not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "mutation": "changed_price",
+    "test": "test_changed_price_after_ack",
+    "detected": true,
+    "exit": 1,
+    "output": "F\n======================================================================\nFAIL: test_changed_price_after_ack (test_launch_boundary.Boundary.test_changed_price_after_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 61, in test_changed_price_after_ack\n    self.reject(token,self.t+1)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 30, in reject\n    with self.assertRaises(Rejected):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: Rejected not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "mutation": "late_debit",
+    "test": "test_late_external_debit_after_ack",
+    "detected": true,
+    "exit": 1,
+    "output": "F\n======================================================================\nFAIL: test_late_external_debit_after_ack (test_launch_boundary.Boundary.test_late_external_debit_after_ack)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 65, in test_late_external_debit_after_ack\n    self.reject(token,self.t+1)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpfni_11tw/test_launch_boundary.py\", line 30, in reject\n    with self.assertRaises(Rejected):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: Rejected not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=1)\n"
+  }
+]

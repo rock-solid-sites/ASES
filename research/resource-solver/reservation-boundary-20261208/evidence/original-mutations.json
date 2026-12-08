@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "mutants": [
+    {
+      "id": "ignore_reserved_capacity",
+      "test": "test_control.ResourceTests.test_two_simultaneous_jobs_cannot_reserve_more_than_allowance",
+      "killed": true,
+      "returncode": 1,
+      "failure_excerpt": "test_two_simultaneous_jobs_cannot_reserve_more_than_allowance (test_control.ResourceTests.test_two_simultaneous_jobs_cannot_reserve_more_than_allowance) ... FAIL\n\n======================================================================\nFAIL: test_two_simultaneous_jobs_cannot_reserve_more_than_allowance (test_control.ResourceTests.test_two_simultaneous_jobs_cannot_reserve_more_than_allowance)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 546, in test_two_simultaneous_jobs_cannot_reserve_more_than_allowance\n    self.assertIn([\"cpu\",\"INSUFFICIENT\"],q2[\"issues\"])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['cpu', 'INSUFFICIENT'] not found in []\n\n----------------------------------------------------------------------\nRan 1 test in 0.013s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "ignore_free_only_launch_guard",
+      "test": "test_control.ResourceTests.test_empty_claims_fail_prevent_unbounded_agent_launch",
+      "killed": true,
+      "returncode": 1,
+      "failure_excerpt": "test_empty_claims_fail_prevent_unbounded_agent_launch (test_control.ResourceTests.test_empty_claims_fail_prevent_unbounded_agent_launch) ... FAIL\n\n======================================================================\nFAIL: test_empty_claims_fail_prevent_unbounded_agent_launch (test_control.ResourceTests.test_empty_claims_fail_prevent_unbounded_agent_launch)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 128, in test_empty_claims_fail_prevent_unbounded_agent_launch\n    self.assertRejected(\"NO_RESOURCE_CLAIMS\",lambda:self.c.reserve(\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        job_id=\"j1\",attempt_id=\"a1\",quote=q,account=\"acct\",now=self.now))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 58, in assertRejected\n    with self.assertRaises(Rejected) as cm:fn()\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: Rejected not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.012s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "disable_overrun_freeze",
+      "test": "test_control.ResourceTests.test_longer_execution_records_real_overrun_and_freezes",
+      "killed": true,
+      "returncode": 1,
+      "failure_excerpt": "test_longer_execution_records_real_overrun_and_freezes (test_control.ResourceTests.test_longer_execution_records_real_overrun_and_freezes) ... FAIL\n\n======================================================================\nFAIL: test_longer_execution_records_real_overrun_and_freezes (test_control.ResourceTests.test_longer_execution_records_real_overrun_and_freezes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 73, in test_longer_execution_records_real_overrun_and_freezes\n    self.assertEqual(r[\"overruns\"],[{\"bucket_id\":\"cpu\",\"overrun\":15}])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != [{'bucket_id': 'cpu', 'overrun': 15}]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n{'bucket_id': 'cpu', 'overrun': 15}\n\n- []\n+ [{'bucket_id': 'cpu', 'overrun': 15}]\n\n----------------------------------------------------------------------\nRan 1 test in 0.018s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "id": "disable_quote_binding",
+      "test": "test_control.ResourceTests.test_quote_claim_tampering_rejected",
+      "killed": true,
+      "returncode": 1,
+      "failure_excerpt": "test_quote_claim_tampering_rejected (test_control.ResourceTests.test_quote_claim_tampering_rejected) ... FAIL\n\n======================================================================\nFAIL: test_quote_claim_tampering_rejected (test_control.ResourceTests.test_quote_claim_tampering_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 209, in test_quote_claim_tampering_rejected\n    self.assertRejected(\"QUOTE_MISMATCH\",lambda:self.c.reserve(\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        job_id=\"j1\",attempt_id=\"a1\",quote=changed,account=\"acct\",now=self.now))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpf2baqh99/test_control.py\", line 58, in assertRejected\n    with self.assertRaises(Rejected) as cm:fn()\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: Rejected not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.010s\n\nFAILED (failures=1)\n"
+    }
+  ]
+}

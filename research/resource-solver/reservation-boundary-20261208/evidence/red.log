@@ -1,0 +1,93 @@
+test_changed_price_after_ack (test_launch_boundary.Boundary.test_changed_price_after_ack) ... FAIL
+test_fresh_unchanged_launch (test_launch_boundary.Boundary.test_fresh_unchanged_launch) ... ok
+test_future_observation (test_launch_boundary.Boundary.test_future_observation) ... FAIL
+test_harmless_refresh_does_not_revoke (test_launch_boundary.Boundary.test_harmless_refresh_does_not_revoke) ... ok
+test_late_external_debit_after_ack (test_launch_boundary.Boundary.test_late_external_debit_after_ack) ... FAIL
+test_shrink_after_ack (test_launch_boundary.Boundary.test_shrink_after_ack) ... FAIL
+test_stale_after_ack (test_launch_boundary.Boundary.test_stale_after_ack) ... FAIL
+test_ttl_exact_boundary (test_launch_boundary.Boundary.test_ttl_exact_boundary) ... FAIL
+test_unknown_price_after_ack (test_launch_boundary.Boundary.test_unknown_price_after_ack) ... FAIL
+test_unrelated_bucket_change_does_not_revoke (test_launch_boundary.Boundary.test_unrelated_bucket_change_does_not_revoke) ... ok
+
+======================================================================
+FAIL: test_changed_price_after_ack (test_launch_boundary.Boundary.test_changed_price_after_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 61, in test_changed_price_after_ack
+    self.reject(token,self.t+1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 30, in reject
+    with self.assertRaises(Rejected):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_future_observation (test_launch_boundary.Boundary.test_future_observation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 40, in test_future_observation
+    self.assertFalse(self.quote(self.t,{"future":1})["eligible"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_late_external_debit_after_ack (test_launch_boundary.Boundary.test_late_external_debit_after_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 65, in test_late_external_debit_after_ack
+    self.reject(token,self.t+1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 30, in reject
+    with self.assertRaises(Rejected):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_shrink_after_ack (test_launch_boundary.Boundary.test_shrink_after_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 53, in test_shrink_after_ack
+    self.reject(token,self.t+1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 30, in reject
+    with self.assertRaises(Rejected):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_stale_after_ack (test_launch_boundary.Boundary.test_stale_after_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 47, in test_stale_after_ack
+    self.reject(token,self.t+10)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 30, in reject
+    with self.assertRaises(Rejected):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_ttl_exact_boundary (test_launch_boundary.Boundary.test_ttl_exact_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 44, in test_ttl_exact_boundary
+    self.assertFalse(self.quote(self.t+10)["eligible"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_unknown_price_after_ack (test_launch_boundary.Boundary.test_unknown_price_after_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 57, in test_unknown_price_after_ack
+    self.reject(token,self.t+1)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/root/work/ases-reservation-replay-20261208/research/resource_control_v01/test_launch_boundary.py", line 30, in reject
+    with self.assertRaises(Rejected):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: Rejected not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.141s
+
+FAILED (failures=7)

@@ -1,0 +1,51 @@
+--- a/research/resource_control_v01/control.py
++++ b/research/resource_control_v01/control.py
+@@ -158,7 +158,13 @@
+ 
+     @staticmethod
+     def _fresh(b, now):
+-        return b["ttl_seconds"] > 0 and b["refreshed_at"] + b["ttl_seconds"] >= now
++        return b["ttl_seconds"] > 0 and b["refreshed_at"] <= now < b["refreshed_at"] + b["ttl_seconds"]
++
++    @staticmethod
++    def _launch_terms(b):
++        # Stable meter identity and economic terms, not a global revision:
++        # unrelated reservations and like-for-like evidence refreshes may proceed.
++        return {k:b[k] for k in ("account","provider","product","period","unit","kind","price_micros","overage")}
+ 
+     def register_bucket(self, *, bucket_id, account, provider, product, period, unit,
+                         allowance, price_micros=0, overage="BLOCK", ttl_seconds=3600,
+@@ -313,7 +319,8 @@
+                     canonical(quote["estimate"]),attempt_id,"RESERVED",stamp+reservation_ttl,utc_now()))
+             for bid,n in claims.items():
+                 c.execute("INSERT INTO claims(job_id,bucket_id,quantity) VALUES(?,?,?)",(job_id,bid,n))
+-            self._event(c,"RESERVED","controller",{"claims":claims,"account":account},job_id)
++            self._event(c,"RESERVED","controller",{"claims":claims,"account":account,
++                        "launch_terms":{bid:self._launch_terms(rows[bid]) for bid in claims}},job_id)
+             self._bump(c)
+             return {"job_id":job_id,"attempt_id":attempt_id,"state":"RESERVED"}
+ 
+@@ -365,6 +372,23 @@
+                 raise Rejected("UNAUTHORIZED")
+             if stamp >= j["auth_expires"] or stamp>=j["reservation_expires"]:
+                 raise Rejected("EXPIRED")
++            # Revalidate within the same transaction as the durable launch intent.
++            # This is a mock-controller check, not proof of provider-side enforcement.
++            reservations=c.execute("SELECT payload FROM events WHERE job_id=? AND kind='RESERVED'",(job_id,)).fetchall()
++            if len(reservations)!=1:raise Rejected("MISSING_RESERVATION_TERMS")
++            payload=json.loads(reservations[0]["payload"])
++            terms=payload.get("launch_terms")
++            claims=c.execute("SELECT bucket_id,quantity FROM claims WHERE job_id=?",(job_id,)).fetchall()
++            if not claims or not isinstance(terms,dict) or set(terms)!={x["bucket_id"] for x in claims}:
++                raise Rejected("MISSING_RESERVATION_TERMS")
++            for claim in claims:
++                b=c.execute("SELECT * FROM buckets WHERE id=?",(claim["bucket_id"],)).fetchone()
++                if b is None or b["frozen"] or not self._fresh(b,stamp) or b["price_micros"] is None:
++                    raise Rejected("LAUNCH_BUCKET_INELIGIBLE")
++                if terms[claim["bucket_id"]]!=self._launch_terms(b):
++                    raise Rejected("LAUNCH_TERMS_CHANGED")
++                if self._capacity(b)<0 or b["reserved"]<claim["quantity"]:
++                    raise Rejected("LAUNCH_CAPACITY_REVOKED")
+             c.execute("UPDATE jobs SET state='LAUNCH_PENDING' WHERE id=?",(job_id,))
+             self._event(c,"LAUNCH_PENDING","controller",{"attempt_id":j["attempt_id"]},job_id)
+             return {"job_id":job_id,"attempt_id":j["attempt_id"],"state":"LAUNCH_PENDING"}
