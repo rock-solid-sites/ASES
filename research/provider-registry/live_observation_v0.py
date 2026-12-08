@@ -11,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from capacity_observation_v1 import read_codex, local_capacity
 
 UTC = dt.timezone.utc
 GH = "https://api.github.com"
@@ -136,6 +137,23 @@ def modal_probe(secrets):
     row["http_status"]=None
     return [row]
 
+def codex_probe():
+    data,status=read_codex()
+    account=data["account"] if data else "unverified-local-account"
+    row=observation("codex",account,"quota_windows","codex app-server account/rateLimits/read",200 if data else None,data)
+    row["status"]=status
+    row["http_status"]=None
+    return [row]
+
+def guest_probe():
+    try:
+        data=local_capacity()
+        row=observation("vps","configured-guest","guest_capacity","/proc/meminfo; statvfs /; cpu_count; getloadavg",200,data)
+    except (OSError,ValueError):
+        row=observation("vps","configured-guest","guest_capacity","/proc/meminfo; statvfs /; cpu_count; getloadavg",None,None)
+    row["http_status"]=None
+    return [row]
+
 def save_snapshot(root, data):
     root.mkdir(mode=0o700,parents=True,exist_ok=True)
     if root.is_symlink() or root.stat().st_mode & 0o077: raise PermissionError("private directory required")
@@ -181,7 +199,8 @@ def collect(root, inventory_path, bindings_path):
     def gl(): return gitlab_probe(secret(config.get("gitlab")))
     def cf(): return cloudflare_probe(secret(config.get("cloudflare")))
     def mo(): return modal_probe({k:secret(config.get("modal",{}).get(k)) for k in ("MODAL_TOKEN_ID","MODAL_TOKEN_SECRET")})
-    tasks=[(gh,(binding,)) for binding in config.get("github",[])]+[(gl,()),(cf,()),(mo,())]
+    tasks=[(gh,(binding,)) for binding in config.get("github",[])]+[(gl,()),(cf,()),(mo,()),(guest_probe,())]
+    if config.get("monitor_codex_local",False): tasks.append((codex_probe,()))
     rows=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for future in [pool.submit(fn,*args) for fn,args in tasks]: rows.extend(future.result())
