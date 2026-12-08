@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local read-only interface, not an authorization decision.
+exec /usr/bin/python3 /opt/ases-resource-observer/availability_query_v1.py \
+    --state-dir /root/.local/state/ases/resource-solver/observations \
+    --bindings /root/.config/ases/resource-solver/bindings.json "$@"

@@ -1,6 +1,9 @@
 """Read-only, non-authorizing provider observations. Python standard library."""
 import argparse
 import concurrent.futures
+import contextlib
+import fcntl
+import time
 import datetime as dt
 import json
 import os
@@ -154,10 +157,27 @@ def guest_probe():
     row["http_status"]=None
     return [row]
 
+@contextlib.contextmanager
+def collection_lock(root, timeout=5):
+    root.mkdir(mode=0o700,parents=True,exist_ok=True)
+    if root.is_symlink() or root.stat().st_mode & 0o077: raise PermissionError("private directory required")
+    fd=os.open(root/".collection.lock",os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+    try:
+        deadline=time.monotonic()+timeout
+        while True:
+            try:
+                fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);break
+            except BlockingIOError:
+                if time.monotonic()>=deadline:raise TimeoutError("collection busy")
+                time.sleep(.05)
+        yield
+    finally:
+        os.close(fd)
+
 def save_snapshot(root, data):
     root.mkdir(mode=0o700,parents=True,exist_ok=True)
     if root.is_symlink() or root.stat().st_mode & 0o077: raise PermissionError("private directory required")
-    name=dt.datetime.now(UTC).strftime("%Y%m%dT%H%M%S")+"-"+uuid.uuid4().hex+".json"
+    name=dt.datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%f")+"-"+uuid.uuid4().hex+".json"
     path=root/name
     fd,tmp=tempfile.mkstemp(dir=root,prefix=".pending-")
     try:
@@ -216,5 +236,6 @@ if __name__=="__main__":
     p.add_argument("--inventory",type=Path,default=Path(__file__).with_name("known_accounts_v1.json"))
     p.add_argument("--bindings",type=Path,required=True)
     a=p.parse_args()
-    try: collect(a.state_dir,a.inventory,a.bindings)
+    try:
+        with collection_lock(a.state_dir):collect(a.state_dir,a.inventory,a.bindings)
     except Exception as e: raise SystemExit("collection failed: "+type(e).__name__) from None

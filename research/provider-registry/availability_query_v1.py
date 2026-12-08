@@ -1,0 +1,146 @@
+"""Local, read-only availability interface. Not a scheduler or admission gate."""
+import argparse
+import datetime as dt
+import json
+import math
+import re
+from pathlib import Path
+from live_observation_v0 import save_snapshot, codex_probe, guest_probe, collection_lock
+from capacity_observation_v1 import iso, percent
+
+UTC=dt.timezone.utc
+TTL={"codex":120,"vps":15}
+USAGE_TTL=4*3600
+REFRESHABLE={"codex","vps"}
+KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove"}
+FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
+
+def result(provider,state,account=None,bound=False,**extra):
+    return {"schema_version":1,"provider":provider,"state":state,"account":account,
+            "account_bound":bound,"admission_authority":False,"reservable":False,**extra}
+
+def as_time(value):
+    normalized=iso(value)
+    return dt.datetime.fromisoformat(normalized) if normalized else None
+
+def evaluate(provider,rows,now,expected_account=None):
+    def out(state,account=None,**kwargs):
+        return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
+    rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
+    kind={"codex":"quota_windows","vps":"guest_capacity"}.get(provider)
+    if kind:rows=[r for r in rows if r.get("kind")==kind]
+    if not rows:return out("unknown")
+    accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
+    if not accounts:
+        states={r.get("status") for r in rows}
+        return out(next(iter(states)) if len(states)==1 and states<=FAILURES else "unavailable")
+    if expected_account is not None:
+        if expected_account not in accounts:return out("account_mismatch")
+        account=expected_account
+    elif len(accounts)!=1:
+        return out("ambiguous",account_count=len(accounts))
+    else:account=next(iter(accounts))
+    selected=[r for r in rows if r.get("account")==account]
+    if not kind:
+        # Identity/entitlement/billing are different observations, not capacity.
+        observed=[r for r in selected if r.get("status")=="observed"]
+        if not observed:return out("unknown",account)
+        times=[as_time(r.get("observed_at")) for r in observed]
+        if any(t is None or t>now for t in times):return out("invalid",account)
+        if all((now-t).total_seconds()>=USAGE_TTL for t in times):return out("stale",account)
+        return out("usage_only",account,kinds=sorted({r.get("kind","unknown") for r in observed}),
+                   denied_kinds=sorted({r.get("kind","unknown") for r in selected if r.get("status")!="observed"}))
+    if len(selected)!=1:return out("invalid",account)
+    row=selected[0]; observed=as_time(row.get("observed_at"))
+    if observed is None or observed>now:return out("invalid",account)
+    ttl=TTL[provider]; age=(now-observed).total_seconds()
+    meta={"observed_at":observed.isoformat(),"age_seconds":age,"ttl_seconds":ttl}
+    if age>=ttl:return out("stale",account,**meta)
+    data=row.get("data")
+    if not isinstance(data,dict):return out("invalid",account,**meta)
+    if provider=="codex":
+        if data.get("account")!=account:return out("invalid",account,**meta)
+        windows=data.get("windows")
+        if not isinstance(windows,list) or not windows:return out("invalid",account,**meta)
+        meters=set(); clean=[]
+        for w in windows:
+            if not isinstance(w,dict):return out("invalid",account,**meta)
+            name=w.get("meter"); p=w.get("remaining_percent"); reset=as_time(w.get("resets_at"))
+            if not isinstance(name,str) or not name or name in meters or w.get("unit")!="percent_of_window" or not percent(p) or reset is None:
+                return out("invalid",account,**meta)
+            meters.add(name)
+            if reset<=now:return out("stale",account,**meta)
+            clean.append({"meter":name,"unit":"percent_of_window","remaining_percent":p,"resets_at":reset.isoformat()})
+        flags={"ordinary_usage_allowed":data.get("ordinary_usage_allowed"),"spend_control_reached":data.get("spend_control_reached")}
+        if flags["ordinary_usage_allowed"] is False or flags["spend_control_reached"] is True:state="blocked"
+        elif flags["ordinary_usage_allowed"] is not True or flags["spend_control_reached"] is not False:state="unknown"
+        elif any(w["remaining_percent"]==0 for w in clean):state="exhausted"
+        else:state="observed_headroom"
+        return out(state,account,windows=clean,**flags,**meta)
+    clean={}
+    for k in ("memory","disk"):
+        x=data.get(k)
+        if not isinstance(x,dict):return out("invalid",account,**meta)
+        total=x.get("total_bytes"); avail=x.get("available_bytes")
+        if type(total) is not int or type(avail) is not int or total<=0 or not 0<=avail<=total:return out("invalid",account,**meta)
+        clean[k]={"total_bytes":total,"available_bytes":avail}
+    cpu=data.get("cpu")
+    if not isinstance(cpu,dict) or type(cpu.get("logical_count")) is not int or cpu["logical_count"]<=0:return out("invalid",account,**meta)
+    load=cpu.get("load_1_5_15")
+    if not isinstance(load,list) or len(load)!=3 or any(type(x) not in (int,float) or not math.isfinite(x) or x<0 for x in load):return out("invalid",account,**meta)
+    clean["cpu"]={"logical_count":cpu["logical_count"],"load_1_5_15":load}
+    return out("observed_headroom" if all(x["available_bytes"]>0 for x in (clean["memory"],clean["disk"])) else "exhausted",account,guest=clean,**meta)
+
+def latest_rows(root,provider):
+    if not root.exists():return [],None
+    if root.is_symlink() or root.stat().st_mode&0o077:raise PermissionError("private state required")
+    # Publication names carry UTC time. Modification times can change after publication.
+    paths=list(root.glob("*.json"))
+    if any(not re.fullmatch(r"[0-9]{8}T[0-9]{6}(?:\.[0-9]{6})?-[0-9a-f]{32}\.json",p.name) for p in paths):
+        raise ValueError("unqualified snapshot name")
+    paths.sort(key=lambda p:p.name,reverse=True)
+    for path in paths:
+        if path.is_symlink() or not path.is_file() or path.stat().st_mode&0o077 or path.stat().st_size>8_000_000:
+            raise ValueError("unqualified snapshot")
+        try:doc=json.loads(path.read_text())
+        except (ValueError,OSError) as e:raise ValueError("invalid snapshot") from e
+        if not isinstance(doc,dict) or doc.get("version")!=0 or not isinstance(doc.get("observations"),list):raise ValueError("invalid snapshot")
+        scope=doc.get("scope")
+        if scope is not None:
+            if not isinstance(scope,list) or not scope or any(not isinstance(k,str) for k in scope):raise ValueError("invalid scope")
+            if provider not in scope:continue
+        # A full snapshot, or an explicit scoped refresh, supersedes old data even if absent.
+        if any(not isinstance(r,dict) for r in doc["observations"]):raise ValueError("invalid observation")
+        return [r for r in doc["observations"] if r.get("provider")==provider],path.name
+    return [],None
+
+def refresh_provider(root,bindings,provider):
+    if provider not in REFRESHABLE:raise ValueError("provider refresh not qualified")
+    if provider=="codex":
+        if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
+        cfg=json.loads(bindings.read_text())
+        if cfg.get("version")!=0 or cfg.get("monitor_codex_local") is not True:raise PermissionError("Codex opt-in required")
+    with collection_lock(root):
+        rows=(codex_probe if provider=="codex" else guest_probe)()
+        path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})
+        return rows,path.name
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--provider",required=True,choices=sorted(KNOWN))
+    p.add_argument("--account",help="Exact expected provider account ID; optional discovery mode")
+    p.add_argument("--state-dir",type=Path,required=True)
+    p.add_argument("--bindings",type=Path,required=True)
+    p.add_argument("--refresh",action="store_true")
+    a=p.parse_args()
+    try:
+        rows,ref=refresh_provider(a.state_dir,a.bindings,a.provider) if a.refresh else latest_rows(a.state_dir,a.provider)
+        value=evaluate(a.provider,rows,dt.datetime.now(UTC),a.account)
+        value["snapshot"]=ref
+    except (OSError,ValueError,TimeoutError):
+        value=result(a.provider,"refresh_unavailable" if a.refresh else "invalid")
+        value["snapshot"]=None
+    print(json.dumps(value,sort_keys=True))
+    return 0 if value["state"] in ("observed_headroom","usage_only") else 2
+
+if __name__=="__main__":raise SystemExit(main())
