@@ -1,0 +1,30 @@
+name: Resource Solver frozen and diverse search
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Targeted behavioral red and exact-reference comparison
+        run: |
+          set -euo pipefail
+          cd research/resource-solver
+          p=specification-first-20261209/planner
+          export PYTHONPATH="$PWD:$PWD/$p:$PWD/$p/delayed:$PWD/$p/frontier"
+          python3 --version
+          for m in omit-slot omit-credit omit-precedence double-count rank-only; do
+            set +e
+            python3 "$p/frontier/refinement/replay.py" --mutant "$m" > "$RUNNER_TEMP/$m.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$m.log"
+            test "$rc" -ne 0
+            grep -F "AssertionError: ('BEHAVIOR', '$m'" "$RUNNER_TEMP/$m.log"
+          done
+          python3 "$p/frontier/refinement/replay.py"
+          python3 -m unittest test_portfolio_v2 test_portfolio_oracle_v1 test_portfolio_snapshot_v1
