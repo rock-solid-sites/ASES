@@ -1,0 +1,44 @@
+name: Resource Solver incremental composition replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and qualify dependency-local interpreter
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=research/resource-solver/specification-first-20261209
+          ghc --version
+          mkdir -p "$RUNNER_TEMP/inc"
+          ghc -O2 -Wall -outputdir "$RUNNER_TEMP/inc" -main-is Incremental.main -o "$RUNNER_TEMP/inc/diagnostic" "$d/haskell/Main.hs" "$d/incremental/Incremental.hs"
+          cd "$d"
+          python3 pilot.py
+          for spec in 'amount:amount_again' 'clock:exact_expiry' 'provenance:provenance' 'remove:remove'; do
+            mutant=${spec%:*}
+            case_name=${spec#*:}
+            # Any earlier precisely named behavioral failure is retained, not a build error.
+            set +e
+            "$RUNNER_TEMP/inc/diagnostic" "mutate-$mutant" > "$RUNNER_TEMP/$mutant.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$mutant.log"
+            test "$rc" -ne 0
+            if [ "$mutant" = amount ]; then
+              grep -E 'BEHAVIOR (amount_only|amount_again|amount_restore_balance)' "$RUNNER_TEMP/$mutant.log"
+            else
+              grep -F "BEHAVIOR $case_name" "$RUNNER_TEMP/$mutant.log"
+            fi
+          done
+          "$RUNNER_TEMP/inc/diagnostic" test
+      - name: Interleaved complete diagnostic cost comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/inc/diagnostic" bench
