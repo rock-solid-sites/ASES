@@ -17,3 +17,5 @@ All three operator-selected models completed. Iceman succeeded on first retry (j
 ## Review adjudication
 
 [Three-report source-grounded adjudication](ADJUDICATION.md) corrects the evidence classifications and priorities in the frozen checkpoint. Original candidate, packet and reports retained.
+
+[Operator decision: functional completion before optimization](../FUNCTIONAL-FIRST.md) (2026-12-09) governs subsequent construction.
