@@ -1,0 +1,63 @@
+{
+  "without-index": [
+    "MATERIALIZE local",
+    "MATERIALIZE by_job",
+    "SCAN usage_events USING INDEX ix_usage_meter_time",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "SCAN by_job",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "MATERIALIZE ranked",
+    "CO-ROUTINE (subquery-8)",
+    "SCAN provider_reports USING INDEX ix_report_meter_time",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+    "SCAN (subquery-8)",
+    "MATERIALIZE recent",
+    "SCAN u USING INDEX ix_usage_meter_time",
+    "BLOOM FILTER ON ranked (rank=? AND meter_id=?)",
+    "SEARCH ranked USING AUTOMATIC PARTIAL COVERING INDEX (rank=? AND meter_id=?)",
+    "MATERIALIZE reserved",
+    "SCAN c USING INDEX sqlite_autoindex_claims_1",
+    "SEARCH j USING INDEX sqlite_autoindex_jobs_1 (id=?)",
+    "SEARCH u USING AUTOMATIC COVERING INDEX (meter_id=? AND job_id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "SCAN m USING INDEX sqlite_autoindex_meters_1",
+    "SEARCH local USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN",
+    "BLOOM FILTER ON ranked (rank=? AND meter_id=?)",
+    "SEARCH ranked USING AUTOMATIC PARTIAL COVERING INDEX (rank=? AND meter_id=?) LEFT-JOIN",
+    "SEARCH recent USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN",
+    "SEARCH reserved USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN"
+  ],
+  "original-without-index": [
+    "SEARCH usage_events USING INDEX ix_usage_meter_time (meter_id=?)"
+  ],
+  "with-index": [
+    "MATERIALIZE local",
+    "MATERIALIZE by_job",
+    "SCAN usage_events USING INDEX ix_exp_usage_meter_job",
+    "SCAN by_job",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "MATERIALIZE ranked",
+    "CO-ROUTINE (subquery-8)",
+    "SCAN provider_reports USING INDEX ix_report_meter_time",
+    "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY",
+    "SCAN (subquery-8)",
+    "MATERIALIZE recent",
+    "SCAN u USING INDEX ix_usage_meter_time",
+    "BLOOM FILTER ON ranked (rank=? AND meter_id=?)",
+    "SEARCH ranked USING AUTOMATIC PARTIAL COVERING INDEX (rank=? AND meter_id=?)",
+    "MATERIALIZE reserved",
+    "SCAN c USING INDEX sqlite_autoindex_claims_1",
+    "SEARCH j USING INDEX sqlite_autoindex_jobs_1 (id=?)",
+    "SEARCH u USING AUTOMATIC COVERING INDEX (meter_id=? AND job_id=?) LEFT-JOIN",
+    "USE TEMP B-TREE FOR GROUP BY",
+    "SCAN m USING INDEX sqlite_autoindex_meters_1",
+    "SEARCH local USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN",
+    "BLOOM FILTER ON ranked (rank=? AND meter_id=?)",
+    "SEARCH ranked USING AUTOMATIC PARTIAL COVERING INDEX (rank=? AND meter_id=?) LEFT-JOIN",
+    "SEARCH recent USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN",
+    "SEARCH reserved USING AUTOMATIC COVERING INDEX (meter_id=?) LEFT-JOIN"
+  ],
+  "original-with-index": [
+    "SEARCH usage_events USING INDEX ix_exp_usage_meter_job (meter_id=? AND job_id=?)"
+  ]
+}
