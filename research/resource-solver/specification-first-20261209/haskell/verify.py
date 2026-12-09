@@ -23,7 +23,10 @@ def hs_claim(c):
             parts.append(json.dumps(value))
         else:
             parts.append("(" + str(value) + ")")
-    return "Claim " + " ".join(parts)
+    fields = ("cMeter","cOwner","cExpectedOwner","cPayer","cExpectedPayer",
+              "cCaller","cProject","cRoute","cFunding","cPrice","cObserved",
+              "cTTL","cUnit","cExpectedUnit","cBalance","cAmount")
+    return "Claim {" + ",".join(f"{k} = {v}" for k, v in zip(fields, parts, strict=True)) + "}"
 
 def input_rows(cases):
     return "".join("[" + ",".join(hs_claim(c) for c in bundle) + "]\n"
