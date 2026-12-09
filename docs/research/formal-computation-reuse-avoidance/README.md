@@ -61,3 +61,7 @@ No new test dispatch or implementation selection is implied by this charter. Pre
 ## Project-derived performance investigation (2026-12-08)
 
 [Performance investigation and specialization plan](PERFORMANCE-INVESTIGATION-AND-SPECIALIZATION.md) records the two research tracks and selected practical workloads; planning only.
+
+## Project-derived external-condition revalidation (2026-12-09)
+
+[Website certificate migration case](EXTERNAL-CONDITION-REVALIDATION.md) records a selective evidence-reuse application, initial synthetic qualification, and open generalization questions. It is research evidence, not a normative ASES or Kernel-0 change.
