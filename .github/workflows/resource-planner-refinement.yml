@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
           cd research/resource-solver
           p=specification-first-20261209/planner
-          export PYTHONPATH="$PWD:$PWD/$p:$PWD/$p/delayed:$PWD/$p/frontier"
+          export PYTHONPATH="$PWD/$p/frontier:$PWD:$PWD/$p:$PWD/$p/delayed"
           python3 --version
           for m in omit-slot omit-credit omit-precedence double-count rank-only; do
             set +e

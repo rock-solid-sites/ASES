@@ -40,6 +40,7 @@ class Refined(Search):
             for tid,f in self.fixed.items():
                 if tid==c.tid or tid in s.plan:
                     future=self.extend(future,f)
+        if not future.plan:return True
         # Check all remaining frozen slots, not just the candidate's interval:
         # an earlier chosen parent could itself conflict with a fixed placement.
         for e in self.env:
