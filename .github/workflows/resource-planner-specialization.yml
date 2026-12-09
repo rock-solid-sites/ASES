@@ -1,0 +1,26 @@
+name: Resource Solver portfolio specialization
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Discriminating qualification and original regression
+        run: |
+          set -euo pipefail
+          cd research/resource-solver
+          export PYTHONPATH="$PWD"
+          python3 --version
+          python3 specification-first-20261209/planner/verify.py
+          python3 -m unittest test_portfolio_v2 test_portfolio_oracle_v1 test_portfolio_snapshot_v1
+      - name: Interleaved end-to-end comparison
+        run: |
+          set -euo pipefail
+          cd research/resource-solver
+          export PYTHONPATH="$PWD"
+          python3 specification-first-20261209/planner/benchmark.py
