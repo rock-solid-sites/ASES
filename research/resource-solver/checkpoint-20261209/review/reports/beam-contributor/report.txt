@@ -1,0 +1,195 @@
+# Independent source-only conformance review — Resource Solver checkpoint 2026-12-09
+
+**Reviewer status:** This is a single source-only conformance review, not a conforming three-family independent panel, not execution authority, and not a certification. No code was executed; no files changed; no provider contacted. The packet is incomplete by design (no full issue history, no all CI logs, no private live state), so several checkpoint assertions cannot be independently verified from supplied bytes.
+
+## 1. Bottom line
+
+The checkpoint is directionally sound and materially better than an optimistic status report: it keeps the original specification authoritative, distinguishes evidence classes from completion percentages, retains failed/corrected boundary evidence, and does not falsely claim live admission. Its strongest supported content is the separation of advisory planning from dispatch, the explicit “not qualified” status for integrated/live admission, and the warning that composed synthetic evidence is not authenticated production evidence.
+
+However, several checkpoint claims are **interpretive or under-evidenced**, especially its retrospective process findings and its assertion that recent experiments lack task-scoped admission records. The checkpoint also slightly overstates the absence of integration in the Rust controller and under-specifies the exact next consumer-facing increment. The unresolved obligations that matter most to actual consumers are not the planner frontier; they are exact account/payer/meter/unit/period/project/route binding, scoped read-only state, authenticated attempt/receipt identity, and bypass-resistant launch boundaries.
+
+**Disposition (proposed):** `REUSE/USE_EVIDENCE` for retained component evidence; `IMPLEMENT/TRANSFER` for the consumer contract; `DEFER/DEFER` for further synthetic planner optimization; `BLOCKED/NOT_READY` for promotion of composed controlled admission; `REDUCE/REVISE` for checkpoint process assertions before they are used as audit findings.
+
+## 2. What was checked
+
+Primary authority: `docs/research/Resource Solver Specification Reconciliation 2026-11-02.md` (D01–D14, sections 3–9, R01–R12).
+
+Checkpoint under review: `research/resource-solver/checkpoint-20261209/RECONCILIATION.md`.
+
+Supporting artifacts reviewed:
+
+- `research/resource-solver/specification-first-20261209/DECOMPOSITION.md`
+- `research/provider-registry/LIVE-OBSERVATION-V0.md`
+- `research/resource-solver/reservation-boundary-20261208/RESULTS.md`
+- `research/resource-solver/reservation-boundary-20261208/rust/RESULTS.md`
+- `resource-control/src/lib.rs` (selected reservation/launch/accounting/scope paths)
+- `research/resource-solver/specification-first-20261209/transaction/RESULTS.md` and `transaction/composed_experiment.rs`
+- `research/resource-solver/specification-first-20261209/scope/RESULTS.md` and `scope/scope_experiment.rs`
+- `research/resource-solver/specification-first-20261209/reconciliation/adaptive/RESULTS.md`
+- `research/resource-solver/specification-first-20261209/planner/project-derived/RESULTS.md`
+- `research/resource-solver/specification-first-20261209/planner/frontier/refinement/RESULTS.md`
+- `skills/current/review-launch/SKILL.md`
+- `docs/methodology/ASES Task-Scoped Information and Handoff Method.md`
+
+## 3. Confirmed or well-supported findings
+
+### 3.1 The checkpoint correctly preserves original authority
+
+The checkpoint states that the original specification retains authority and that C01–C18 is a working mapping, not a replacement (`RECONCILIATION.md`, “Original [specification] … retains authority; [C01–18 decomposition] … working mapping, not a replacement”). This matches the spec’s authority rule: later research notes do not silently amend canonical policy (`specification ... 2026-11-02.md`, §2).
+
+### 3.2 The “no operational solver qualified” classification survives falsification attempts
+
+The checkpoint says: “No integrated operational Resource Solver has been qualified.” A plausible falsifier is the Rust controller, which contains one SQLite-backed `Store` with `reserve`, `acknowledge`, `begin_launch`, `observe_launch`, `observe_usage`, `provider_report`, `finalize`, and scoped views in `resource-control/src/lib.rs`. But those are research/test-only surfaces, not live provider integration, authenticated caller binding, or production deployment. The claim is therefore defensible if read as “no live/production-grade slice,” not “no integrated code exists.” I recommend tightening wording to avoid implying zero integration.
+
+### 3.3 The boundary evidence is real and retained
+
+`reservation-boundary-20261208/RESULTS.md` records 7 behavioral failures in the original pinned Python reference, 3 valid neighbors passing, then 10/10 boundary tests after correction, with 5 new guard mutations detected. The Rust comparison records 4 preregistered failures reproduced and corrected, 57/57 combined, while explicitly noting “Not run: full all-targets Rust suite, property generators, native subprocess launch, … independent reviewer panel.” The checkpoint’s “retain original fail/pass and corrected boundaries, no language ranking” is supported.
+
+### 3.4 The checkpoint correctly blocks promotion of composed admission
+
+The transaction experiment explicitly says it is a “local synthetic free-only experiment with trusted input facts and one existing SQLite authority,” with “No production mixed-account authorization, actual account qualification, grant authentication, paid/subscription caps, … gateway scope or attempt-bound attributed cross-account receipts” (`transaction/RESULTS.md`, “Limits and next boundary”). The scope experiment likewise says “Still a test-only trusted synthetic scope model, not an authenticated principal or real provider receipt system” and “composite wrapper is not connected to actual gateway” (`scope/RESULTS.md`). The checkpoint’s `BLOCK` posture is supported.
+
+### 3.5 The checkpoint correctly identifies planner evidence as synthetic
+
+The project-derived planner result states it uses a document-derived graph, “not observed chronology,” and “No claim of real VPS capacity, provider eligibility or current project status” (`planner/project-derived/RESULTS.md`). The frontier result states “No replacement of exact certification by discovery” and that all four globally dominated vectors are still feasible (`planner/frontier/refinement/RESULTS.md`). The checkpoint’s “Further synthetic tuning DEFER” is supported.
+
+## 4. Claims that are inadequately supported or should be revised
+
+### 4.1 “Advisory planning received disproportionate attention” is not quantified
+
+The checkpoint finding says advisory planning “received disproportionate attention after the original reservation-boundary question.” The packet shows many planner experiments, but it contains no time, issue-count, cost, or priority accounting that would establish disproportion. This is a prioritization judgment, not a measured defect.  
+**Disposition:** retain as coordinator opinion, label as unmeasured, or replace with a concrete inventory of experiment count/CI minutes.
+
+### 4.2 Process assertions about issue updates are not verifiable from supplied bytes
+
+The checkpoint asserts: “Earlier work issue updates were sometimes post hoc; several later plans preceded Work Notes entry.” The packet includes issue references but not the issue timeline or Work Notes history. This may be true, but it is not independently verifiable here.  
+**Disposition:** `REQUIRES_FURTHER_SOURCE` before using it as an audit finding; if retained, cite issue comment IDs/timestamps.
+
+### 4.3 “Recent plans do not establish admission records” may overreach
+
+The checkpoint says recent separate plans “record hypotheses/controls/limits, but do not establish these admission records.” The supplied result files do contain frozen plan hashes, executed source hashes, CI run IDs, controls, red variants, and stop/next boundaries. What is missing from the packet is the Work Notes admission record itself. Therefore the checkpoint cannot distinguish “no admission record exists” from “admission record not supplied.”  
+**Disposition:** `CANNOT_DETERMINE` from supplied bytes; recommend future checkpoints include exact admission record path/SHA and owner risk classification.
+
+### 4.4 “No conforming panel for this material sequence” is a self-report, not independent verification
+
+The checkpoint correctly says review is `NOT_RUN` for this checkpoint and that the recent chain lacks a conforming panel. That is consistent with `review-launch/SKILL.md` requiring at least three distinct eligible families and identical packets. But because no issue history or panel artifacts are supplied, this review cannot independently prove the absence of an earlier panel.  
+**Disposition:** treat as checkpoint self-report; verify against issue comments before final audit.
+
+### 4.5 The Rust controller is more integrated than “not integrated” implies
+
+The checkpoint repeatedly says “not integrated” for independent validation/admission. The Rust source shows an integrated local controller with durable reservation, ACK, one-use launch intent, mock launch replay, usage observation, provider reports, finalization, and scoped receipt experiments. The accurate distinction is not “not integrated” but “integrated only as a test-only, trusted-fixture, local SQLite controller; not integrated with authenticated principals, live providers, public gateway, or off-host recovery.”  
+**Disposition:** revise wording; this affects consumer expectations and priority ordering.
+
+### 4.6 The checkpoint’s priority order may underweight consumer contract work
+
+Priority 1 is an independent review panel; Priority 2 is consumer contract reconciliation. Under the task-scoped method, a consequential next choice should indeed have independent review. But implementation of already qualified, non-authoritative paths (scoped read-only availability, exact identity binding) is not automatically a new experiment and can proceed in parallel, provided it does not become a launch path. The checkpoint’s ordering risks implying that all consumer-facing work waits for the panel.  
+**Disposition:** recommend parallel tracks: (a) read-only consumer contract implementation; (b) review panel preparation/dispatch under approved routes only.
+
+## 5. Omissions and missed evidence
+
+### 5.1 Exact live-observation counts are not reflected
+
+`LIVE-OBSERVATION-V0.md` records: 13 successful observations, one denied observation, 83 full registry tests, Codex app-server live qualification, and explicit statements that `fresh()` is a helper rather than an enforcement gate and that an empty usage list is not proof of unused allowance. The checkpoint mentions partial live observation but not these exact counts or the important non-authority caveats.  
+**Why it matters:** consumers may otherwise overread “partial live read-only” as more authoritative than it is.
+
+### 5.2 The transaction experiment’s red-mutation evidence is stronger than summarized
+
+`transaction/RESULTS.md` records 7 new test methods, 64 total, and two red mutation runs that failed exactly as predicted (`omitted caller` and `inclusive expiry`). The checkpoint’s R03 line compresses this into “test-only A/B/C atomic claims, competing connections and denial unchanged.” It misses the explicit caveat that “shared projection is NOT independently validated merely because two predicates agree.” That caveat is critical to the checkpoint’s own “no independent join verification” claim.  
+**Disposition:** cite the caveat directly in future checkpoints.
+
+### 5.3 Scope experiment’s immutable attempt-binding evidence is central to R10/R12
+
+`scope/RESULTS.md` and `scope_experiment.rs` show that receipt requires an immutable `EXP_ATTEMPT_BINDING` snapshot; changing current route binding cannot replace retained launch evidence; loss of binding is detectable. This is directly relevant to R10 (separate evidence/outcome/decision) and R12 (bypass prevention). The checkpoint mentions “mock and native intent” but not this immutable-snapshot property.  
+**Disposition:** add to R10/R12 missing-qualification matrix.
+
+### 5.4 Adaptive reconciliation is not universally better
+
+`adaptive/RESULTS.md` shows adaptive loses to affected-only for all 3-meter cases and to plain bulk for dense 30/300-meter cases (15.2%/16.1% slower). The checkpoint does mention “sparse/mixed benefits, dense overhead,” but the exact loss cases are useful to prevent premature adoption.  
+**Disposition:** retain as a concrete “do not adopt yet” falsifier.
+
+### 5.5 Frontier diversity has a known exact-coverage gap
+
+`planner/frontier/refinement/RESULTS.md` records that only seed-4-33 misses two exact vectors (28/30) and returns four globally dominated vectors not recognized as such by discovered-only comparison. The checkpoint says “304 comparisons/5 red/30 regression, not complete frontier,” but does not name the one case that prevents an exact-coverage claim.  
+**Disposition:** name the gap in future checkpoints.
+
+### 5.6 Decomposition’s transactional boundary should be cited for consumer integration
+
+`DECOMPOSITION.md` states that C03/C05/C09/C10/C11 share a transactional consistency boundary when admitting a job, and C12 is an external effect boundary that cannot be fused into a fake atomic transaction with the provider. The checkpoint says “Conceptual obligations, not separate services,” but does not cite this boundary. For a consumer integration plan, this is the key architectural guard against overclaiming atomicity.  
+**Disposition:** cite in Priority 2/3.
+
+## 6. Contradictions and classification challenges
+
+| Checkpoint classification | Challenge | Result |
+|---|---|---|
+| “No new test/experiment” (header) vs Priority 1 independent review panel | A 3-family review panel is a decision-oriented investigation under the task-scoped method, not routine regression. | Not necessarily a contradiction, but the checkpoint should explicitly classify the panel as a review/admission event and record owner risk classification. |
+| “Independent validation … Qualified synthetic transaction, not integrated” | The Rust controller is locally integrated but not authenticated/live. | Revise to “integrated test-only controller; not authenticated/live/gateway-integrated.” |
+| “Discovery … Partial live read-only” | Live observations are non-authoritative and `fresh()` is not an enforcement gate. | Classification is correct; add exact counts and non-authority caveat. |
+| “ASES-7 … no conforming panel for this material sequence” | Cannot be independently verified from supplied bytes. | Treat as self-report; verify issue history. |
+| “Recent plans do not establish admission records” | Supplied result files contain frozen hashes and controls; Work Notes records are not supplied. | `CANNOT_DETERMINE`; recommend record inclusion. |
+| “Advisory planning … Qualified bounded references” | Planner evidence is synthetic and domain-limited. | Wording is mostly guarded by “bounded references”; keep “not operational.” |
+
+## 7. Which unresolved obligations matter to actual consumers
+
+Most consequential to Falsework/CHATWS-2 and other consumers:
+
+1. **Exact identity binding (R01/R13-related):** account, payer, meter, unit, period, project, route, and caller. Consumers cannot safely use a resource merely because a provider name or model catalog entry exists.
+2. **Scoped read-only state (R01/R10/R17):** freshness, TTL, account match, and `reservable=false` / `admission_authority=false`. The availability CLI already encodes this non-authority, which is good.
+3. **External effect boundary (R04/R12):** ACK follows durable commit; uncertain launch must be queried/reconciled rather than duplicated; no fake provider atomicity.
+4. **Overrun preservation (R05/R06):** actual excess usage must be recorded and liability preserved, not censored.
+5. **Evidence custody (R10/R11):** source/interpretation/decision/archive statuses must remain distinct; hash alone is not custody.
+6. **Bypass prevention (R12):** unsupported routes remain observations, not controlled jobs.
+
+Less consequential to immediate consumers:
+
+- Planner objective selection, diversity retention, and synthetic frontier coverage. These matter only after the core admission/evidence boundary is qualified.
+- Bulk/adaptive reconciliation performance. It is diagnostic and should not become a release gate.
+
+## 8. Smallest increment that could change the next consequential decision
+
+The cheapest product-relevant increment is **not** another planner experiment and not a broad provider sweep. It is a single, end-to-end synthetic slice that reuses the existing Rust/SQLite controller and exercises the original §8 lifecycle with exact authorities:
+
+- one symbolic account/payer/meter/unit/period/project/route binding;
+- `quote -> validate -> reserve -> acknowledge/authorize -> launch -> collect -> finalize -> reconcile -> archive`;
+- five core scenarios: 45/30, 45/60 overrun, 60 environment/30 agent-active, competing reservations, crash/replay between durable commit/ACK/external launch;
+- one authenticated-ish (test-only but attempt-bound) receipt and one bypass attempt that must be refused;
+- one late/out-of-band debit and one corrupt/missing archive.
+
+If this slice passes with exact authorities and evidence, the next decision can move from “retain evidence” toward “qualify one bounded real route.” If it fails, it will identify the actual integration gap without new architecture.
+
+The cheapest procedural increment is a preflighted, single-question review packet: exact source SHA, immutable packet hash, approved route/funding, three verified eligible families, and raw terminal receipts. This does not authorize dispatch; it only qualifies the review evidence.
+
+## 9. Prevention proposal
+
+**Goal:** prevent requirements and methodology drift without adding a new service, database, optimizer, language, or reviewer service.
+
+**Mechanism:** At every material checkpoint, include a compact three-column mapping in the existing work record:
+
+`requirement ID -> implementation surface/test -> qualification status -> authority status`
+
+with explicit states: `source-only`, `synthetic`, `local live read-only`, `controlled mock`, `authenticated/live`, `not run`.
+
+**Falsifier:** A future checkpoint is non-conforming if it claims “qualified,” “integrated,” or “admitted” without (a) exact source/test revision, (b) raw terminal evidence, (c) family provenance for any independent review, (d) a distinction between review verdict and dispatch authority, and (e) an explicit statement of what remains unqualified. The falsifier should fail the checkpoint even if all tests pass.
+
+**Valid neighbor:** Routine regression replay of an already frozen test matrix using the same packet and no new claim does not require a new review or admission round. Only new questions, material scope changes, new envelopes, or new authority claims trigger fresh admission.
+
+**Additional controls:**
+
+1. Separate “qualified” from “promoted” in all status tables.
+2. Preserve failed/red observations and corrected interpretations as separate artifacts, never overwrite.
+3. Do not convert diagnostic performance results into release gates.
+4. Do not infer financial exposure from availability or login success.
+5. Do not let a review verdict substitute for authenticated grants, atomic reservation, or bypass tests.
+6. Cite exact source/test/result paths in checkpoints rather than summarizing evidence classes alone.
+
+## 10. Recommended priorities
+
+1. **Revise checkpoint wording** where it overstates integration or process findings (§4, §6).
+2. **Run the smallest end-to-end synthetic slice** (§8) before any new planner or provider work.
+3. **Prepare the review panel properly** using `review-launch/SKILL.md`: preflight route/funding, one neutral question, identical packet, three verified eligible families, raw receipts; classify it as a decision-oriented review, not routine regression.
+4. **Advance consumer contract work in parallel** but only read-only/scoped surfaces: exact identity binding, availability query, freshness, and non-authority flags.
+5. **Keep composed admission blocked** until authenticated principal/attempt/receipt, gateway scope, atomic reservation/replay/stop, real funding cases, and bypass tests exist.
+6. **Defer planner optimization** until an actual project-operation case defines required/optional work, reviewer diversity, artifact/data/secret constraints, and real environment/funding scope.
+
+## 11. Limitations of this review
+
+This review used only the supplied checkpoint and selected artifacts. It did not inspect all historical sources, all CI logs, private account data, actual installed copies, or live state. Several checkpoint claims about issue workflow history cannot be determined from supplied bytes and are marked as such. This report is evidence for adjudication, not implementation or dispatch authority.

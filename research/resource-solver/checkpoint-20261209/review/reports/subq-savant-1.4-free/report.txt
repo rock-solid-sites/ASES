@@ -1,0 +1,186 @@
+# Independent source-only conformance review
+
+## Scope and packet limits
+
+I reviewed only the supplied bytes, without executing code, contacting providers, or inspecting live state. The packet is sufficient to test several crosswalk entries and the checkpoint’s central finding; it is not sufficient to verify the whole checkpoint.
+
+Not supplied: experiment registrations and plans, ASES issue bodies, the access module, the full `lib.rs`, the generated SQL, CI logs, installed skill copies, provider route/funding evidence, or private account data. Claims about those are therefore **undetermined here**, not automatically false.
+
+The checkpoint declares source cutoff `b7c98b60…`; the packet identifies the checkpoint source as `19a65762…`; the Rust excerpt is pinned to `ba0d9790…`. The checkpoint does not explain the relationship between these revisions. I do not treat that as a defect, but a conforming review packet should make the identity relationship explicit.
+
+## Overall assessment
+
+The central finding is well supported: the design is substantially specified, several components have useful bounded evidence, and no integrated operational Resource Solver has been qualified.
+
+I attempted to falsify that. The strongest counterexample is the composed transaction/scope sequence: reserve → ACK → mock launch → receipt → post-close overrun → replay → finalize, with scoped views. That is more integrated than a casual reading suggests. But it is explicitly mock-only, trusted-fixture, single-authority, and unauthenticated. It does not make “no integrated operational Resource Solver qualified” false. The word “operational” is doing real work there, and the checkpoint names the missing authorities.
+
+I found **no material defect in the four responsibility classifications**. I did find confirmed reconciliation defects, one high-consequence negative claim that the packet does not establish, and several claims I cannot determine.
+
+## Findings
+
+### Confirmed defects in the checkpoint document
+
+**F1. R05 does not map the original five acceptance scenarios.**
+
+The R05 row lists: “Shorter usage reserve 90 actual 60, overrun 90→120, environment 3600 vs agent 1800 seconds, parallel activity, missing partner unknown; composed late 20→25 after close/expiry.”
+
+The original specification §8 requires five specific scenarios: “**45 estimated / 30 actual**, **45 / 60 overrun**, **60 environment / 30 agent-active**, **two competing reservations**, and **crash/replay between durable commit, ACK and external launch**.”
+
+The checkpoint’s numbers may be real tests, but their provenance is not given, and a reader cannot tell which original scenario each addresses. The caveat “Original integrated five scenarios not evidenced as one slice” is correct, but it does not substitute for a per-scenario reconciliation. This is a confirmed crosswalk omission. Disposition: add a five-row matrix with exact test/artifact, status, and missing predicate for each.
+
+**F2. Stated Rust evidence limitations are dropped from the crosswalk.**
+
+`research/resource-solver/reservation-boundary-20261208/rust/RESULTS.md` says exactly: “Not run: full all-targets Rust suite, property generators, native subprocess launch, new mutation tests, independent reviewer panel, mixed-account positive cases, durable external stop/settlement, live admission integration.”
+
+`.../specification-first-20261209/transaction/RESULTS.md` and `scope/RESULTS.md` add: “Five other library tests filtered out; other targets and property generators not executed/run.”
+
+The checkpoint’s R03/R04 rows summarize pass counts but do not carry these exclusions forward. Since “Qualified synthetic transaction” is an evidence class, the excluded targets should travel with the claim. This is a confirmed omission of supplied evidence, not a claim that the tests are wrong.
+
+**F3. R09’s additive-CPU evidence is not marked superseded.**
+
+The R09 row says: “Synthetic hard additive capacity/slots; guest headroom observational.”
+
+The original specification D07 says: “Earlier 60 green SQLite tests of additive CPU do not validate the corrected model.”
+
+If additive-CPU tests remain in the existing-evidence column without a superseded label, the table can be read as qualifying R09. The missing column does say correct D07 is open, which limits the damage. Disposition: mark the additive tests “superseded for D07; retained only as historical control.”
+
+**F4. “Failed CI records” is not supported by the supplied results.**
+
+The R10 row says: “Typed events, mock attempts/receipts/scoped views, P6 tests, actual observations, hashes and failed CI records.”
+
+The supplied RESULTS describe workflow dispatch/registration 404s, not failed CI runs: project-derived says “First workflow dispatch returned 404 before registration”; refinement says “Initial workflow registration returned 404; resolved”; adaptive says “Initial registration 404 resolved.” A 404 before registration is an acquisition failure, not a failed CI record. Disposition: relabel as dispatch/registration failures, or cite an actual failed run ID. This is a confirmed overstatement from the supplied bytes.
+
+### Overlooked evidence
+
+**O1. Native/mock path asymmetry was a real defect pattern.**
+
+`rust/RESULTS.md` states: “The native path already checks account expiry and shifted forecast; the mock path did not.” The candidate corrected this by calling the same launch-current validator in mock as native. The checkpoint’s R04 row says “corrected TTL and launch-current recheck” but does not preserve the asymmetry that motivated it. That matters for R12: a mock-qualified control does not automatically transfer to native, and vice versa. This is useful evidence for why shared-path validation, not separate mock/native logic, is the right structure.
+
+**O2. The unknown-provider-coverage branch can overcount.**
+
+In the supplied `resource-control/src/lib.rs`:
+
+```rust
+(Some(reported), None) => checked_add(reported,local,"unknown report coverage")?,
+```
+
+The checkpoint calls this “unknown coverage conservative.” That is true for admission safety: it does not understate consumption. But it is not reconciled, and the original specification §5 warns: “Avoid double counting: provider reports may already include local jobs; reconcile using reporting windows/watermarks, not blindly subtract both provider-reported consumption and the same internal debits.” When coverage is unknown, `reported + local` can double count. The checkpoint should label this “conservative for capacity, potentially overcounting” and add a discriminating test with overlapping local and provider usage. This is an overlooked limitation of existing evidence, not a proven production defect.
+
+**O3. Replay labels conflate orthogonal state.**
+
+In `lib.rs`, `reserve` returns the existing state on replay (`status:state, replayed:true`), and `acknowledge` returns the literal `"AUTHORIZED_REPLAY"` even when the state is `CLOSED`:
+
+```rust
+if ["AUTHORIZED","RUNNING","CLOSED"].contains(&state.as_str()) && prior.as_deref()==Some(ack_id) {
+    tx.commit()?;return Ok("AUTHORIZED_REPLAY".into());
+}
+```
+
+This is useful evidence for R04/R10: replay is idempotent, but the returned label does not distinguish “already authorized” from “already closed.” Consumers should read state, not the string. The checkpoint does not mention it.
+
+**O4. Receipt timestamp is collector-supplied.**
+
+`scope/RESULTS.md` says: “The envelope’s immutable receipt timestamp is not a server arrival timestamp. Collector identity is authority, not part of provider receipt identity.” The checkpoint’s R10 “real authenticated second-source events” covers the general gap, but this specific limitation is worth retaining.
+
+### Asserted but not established
+
+**F5. The ASES-28 “conformance gap” is a hypothesis, not a demonstrated finding.**
+
+The checkpoint says:
+
+> “Recent separate plans record hypotheses/controls/limits, but do not establish these admission records; continued expansion from transaction to performance and then frontier research without fresh necessity review/stop is a conformance gap.”
+
+The method requires “necessity, decision dispositions, exact SHA256 registration and aggregate envelope, owner classification, independent review for material extensions…” But the plans and registrations are not in this packet. The RESULTS files cite frozen plan hashes (for example “Frozen plan 4a5472d…”, “Frozen plan ce10d00…”, “Frozen plan 3182005”), which shows plans exist; it does not show which required fields are absent.
+
+A negative claim about records needs a search citation or a per-record list of missing fields. Disposition: downgrade to “not established from supplied records; requires registration audit” until the records are checked. The checkpoint author may have inspected them; I cannot confirm or refute that from the bytes.
+
+**F6. “all 18 feasible cases recovered at narrow width with anticipation” is not directly supported by the supplied table.**
+
+`planner/frontier/refinement/RESULTS.md` gives the “baseline found / combined found (of 18)” column only at width 100: 17/18 versus 18/18. Its text says anticipation “fixes narrow-trap at width 1 … restoring mandatory a at 2 and fixed z at 0” and “Does not increase recovered vectors at wider widths.” That supports recovery of the narrow-trap case, not necessarily all 18 cases at width 1.
+
+Disposition: cite the exact case-level table or reword. If the raw data show 18/18 at width 1, the finding stands; the supplied bytes do not show it.
+
+**F7. The authority reading of “Proceed” is an interpretation, not a documented determination.**
+
+The checkpoint says the Dec9 direction and “Proceed” are “scope direction, not explicit owner-approved small-experiment risk classification or recorded review exception.”
+
+The method does require explicit owner-approved risk classification for the deterministic fast path. But the actual message/record is not supplied, and the checkpoint does not quote what reason, scope, or authority fields are missing. I do not disagree with the conservative reading; I disagree with stating it as settled without the record. Disposition: quote the record and list the missing required elements, or mark it as a conservative hypothesis.
+
+### Undetermined from the packet
+
+- R02 “780 original cases, 792 extension”; “22 gate tests”; R10 “P6 tests”; R11 archive/CI digest evidence; “source-pinned CI extracts/digests.” None are in the supplied bytes.
+- “Python checkpoint SIGKILL and mock provider”: the Python RESULTS confirms “checkpoint-qualified SIGKILL recovery and simultaneous reservation cases,” not the mock-provider part.
+- “environment 3600 vs agent 1800 seconds”: not supplied.
+- ASES-7 status `in_review`, ASES-13 `todo`, ASES-12/37 open: issue records not supplied.
+- “Recent separate Falsework conformance panel incomplete (two valid reports, third route refused…)”: not supplied.
+- “Issue comments record real protected cross-repo invocations and durable result recovery in other projects”: not supplied.
+- “Existing source/installed skill parity not verified”: the source skill is supplied at v1.2.0; the installed copy is not.
+- “C04 route ontology ASES-20 reconciled proposal”: issue not supplied.
+- “Cheap-rule incremental negative”: COMPACT-RESULTS not supplied.
+- “Bulk 300-meter synthetic snapshot ~9.87x … same-index ~8.48x”: the bulk RESULTS is not supplied; only adaptive is.
+
+### Claims I tested and found supported
+
+- “Python 95 original + 10 boundary”: Python RESULTS reports 95/95 baseline and 105/105 combined.
+- “Rust 48 control + 9 boundary”: Rust RESULTS reports original 48/48 and combined 57/57.
+- “scope suite 74 combined methods”: scope RESULTS reports 14 composition + 48 control + 9 launch + 3 access = 74.
+- “83 local tests” for the registry: LIVE-OBSERVATION reports “83 full registry tests.”
+- “Watermark, unknown coverage conservative, replay, decreasing reports”: `lib.rs` shows the watermark branch in `balance`, and `provider_report` rejects stale/decreasing reports and handles replay.
+- “137/139 exact vectors, four globally dominated … 304 comparisons/5 red/30 regression”: refinement RESULTS matches, except that the four dominated vectors are at width 100 (two at width 20).
+- “Mock attempt binding”: `scope_experiment.rs::bind_attempt` and `scope_tests.rs::model_receipt`; `composed_mock_only_and_receipt_guard`.
+- “Native launch refusal”: the transaction test asserts `begin_launch` errors; scope RESULTS says the ordinary release guard remains intact.
+- “Half-open TTL”: Rust RESULTS says the candidate “changes inclusive TTL/reservation expiry to half-open.” The supplied pinned `lib.rs` still shows the original `if expiry<at` in `begin_launch`, so the correction is a candidate patch, not the pinned baseline. The checkpoint’s retain section says “original fail/pass and corrected boundaries,” which is accurate; the R04 row should not imply the pinned source already has it.
+
+## Falsification of the four responsibility classifications
+
+- **Discovery/account-scoped state, “Partial live read-only”:** supported. LIVE-OBSERVATION records 13 successful observations and one denied, and explicitly says list calls are first-page, empty usage is not proof, and provider reports are not launch grants. No falsification.
+- **Advisory planning, “Qualified bounded references”:** supported. Planner results show exact parity and speed on synthetic/document-derived graphs; refinement says the exact reference shares constraints and metric computation. No falsification.
+- **Independent validation/mandatory admission, “Qualified synthetic transaction, not integrated”:** the composed mock sequence is the closest counterexample, but it lacks authenticated caller, real attempt/receipt namespace, gateway scope, and bypass boundary. In the operational/authority sense, “not integrated” survives. No material falsification.
+- **Operational accounting/evidence, “Qualified synthetic accounting/partial live observation”:** post-close overrun is recorded, provider reports are conservative, archive is local, and off-host restore is open. No falsification.
+
+R09 is the closest presentation risk because additive-CPU evidence could be mistaken for qualification; F3 addresses that.
+
+## Consumer-relevant obligations and the smallest next increment
+
+The consumers named are Falsework/CHATWS-2, ASES-13, ASES-38, ASES-20, ASES-12, and ASES-37. Ranked by consequence:
+
+1. **R04/C11/C12/C15** — durable ACK, one-use launch intent, uncertain external effect, stop/terminal receipt. A consumer cannot safely launch without these. The smallest increment is one mock test on the existing Rust controller: crash between `LAUNCH_INTENT` and `observe_launch`, reopen, prove query-before-retry with no duplicate, include a `DefinitelyNotCreated` valid neighbor, and record a cancellation/stop receipt. `begin_launch`’s `PendingObservation` path and `observe_launch` are the right implementation; no new service is required.
+2. **R01/R03/R10/C10/C13/C14** — exact account/payer/meter identity, atomic multi-meter claims, and receipt/event separation. The smallest increment: bind one receipt to an exact attempt/meter/owner/payer/unit/period and reject a changed envelope. The scope experiment already does this in mock; the next step is to connect it to the public/gateway read path or document why not.
+3. **R12** — bypass prevention. The smallest increment: a permission test showing a caller with direct meter write cannot bypass the authorized launch path, or an explicit statement that the current adapter remains observational. Native refusal is necessary but not the same as credential isolation.
+4. **R02/R08** — independent validation and funding authority. The smallest increment: a null/invalid price and free-only zero-claim admission pair, with a valid free neighbor and an unauthorized paid neighbor.
+5. **R05/R06/R11** — forecast/actual, delayed reports, restore. The smallest increment: a provider report with unknown coverage overlapping local usage, asserting no silent double count or an explicit conservative-overcount label; and one off-host restore check.
+6. **R07/R09/C18** — opaque limits, contention, refresh. These affect operational accuracy, not launch safety.
+
+The next consequential decision is whether to pause planner optimization and invest in admission/integration. The smallest evidence that could change it is not another planner benchmark:
+
+- **(a) Registration audit:** do the Dec8–9 extensions have the ASES-28 fields? If yes, the “conformance gap” claim collapses and only evidence gaps remain; if no, it is confirmed and the decision is a stop/necessity review.
+- **(b) Five-row §8 matrix:** which original scenarios already have component evidence, and which single predicate is missing? If four of five are covered and the remaining one is the launch/uncertain-effect boundary, that boundary should be the priority, not a broad review.
+- **(c) Consumer contract check with Falsework:** which thin-API operations are actually required next? If the consumer only needs a scoped read for now, blocking launch promotion is less urgent than the checkpoint’s ordering suggests.
+
+I would reorder the checkpoint’s priorities: do (a) and (b) before a three-family panel on the whole checkpoint. A panel on a broad checkpoint may lack a single falsifiable question; a panel on the specific “conformance gap” claim after the registration audit would be more discriminating. This is a prioritization disagreement, not a claim that the checkpoint’s review recommendation is wrong.
+
+## Prevention proposal
+
+I propose a compact **obligation-delta check** attached to the existing experiment registration and checkpoint record, not a new database or service:
+
+- Every registered experiment names one authoritative obligation ID (Rxx/Cxx/Dxx), the exact predicate it discriminates, the consumer decision it could change, and its stop rule. If it names no delta, it is routine verification and cannot later be cited as qualification.
+- Every checkpoint includes a **two-way sampled audit**: one row claimed qualified and one row claimed open. For each, check (i) the cited artifact actually tests the named predicate, (ii) the status is not stronger than the artifact, and (iii) a neighboring artifact that does not test it is not counted. Record **NOT RUN** (author states), **NOT SUPPLIED** (packet lacks the record), and **DISPROVED** (evidence shows failure) separately.
+- Every cited artifact gets a **revision identity block**: repository, SHA, baseline/candidate/test-only, and source versus installed copy. A candidate patch may not be cited as the pinned baseline.
+- Review questions are one falsifiable claim each, with exact packet SHA and a preflight of family provenance and funding. A route refusal is recorded as a missing slot, not replaced by a different question or model name.
+
+**Falsifier:** a later checkpoint cites an experiment for an obligation it did not test, or a panel with unverified family provenance is counted as conforming, or a “NOT SUPPLIED” record is reported as “DISPROVED.” **Valid neighbor:** a routine regression replay with no new obligation delta passes without a new review, and a documented route refusal leaves the panel incomplete rather than triggering a substitution. This tests both directions — overclaim and missed evidence — and reuses the existing work record and ledger.
+
+## What would change this report
+
+- The actual Dec8–9 registrations showing SHA-256, aggregate envelope, owner classification, and independent review would refute F5.
+- The raw frontier case table showing 18/18 at width 1 would refute F6.
+- An actual failed CI run ID or artifact would refute F4.
+- A source line showing additive-CPU tests are already marked superseded would refute F3.
+- A full `lib.rs` and the generated SQL would determine whether the generated/direct predicates and `as_i64` price handling are as claimed.
+- A registration/installed-skill parity record would resolve one undetermined claim.
+
+## Bottom line
+
+I found no material defect in the checkpoint’s central conclusion or its four responsibility classifications. I found confirmed documentation-level overstatements and omissions (F1–F4), one high-consequence negative claim the packet does not establish (F5), and several undeterminable counts.
+
+The checkpoint’s priorities are directionally right but should be resequenced: audit the admission records and map the original five scenarios before a broad three-family panel; then qualify the mock uncertain-launch/stop boundary, which is the obligation actual consumers care about most. Drift prevention should be a lightweight obligation-delta and two-way audit on the existing record, with a falsifier and a valid neighbor, not a new compliance system.
