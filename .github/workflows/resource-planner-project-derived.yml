@@ -1,0 +1,19 @@
+name: Resource Solver project-derived portfolio replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Qualify and measure existing TripN graph
+        run: |
+          set -euo pipefail
+          cd research/resource-solver
+          p=specification-first-20261209/planner
+          export PYTHONPATH="$PWD:$PWD/$p:$PWD/$p/delayed"
+          python3 "$p/project-derived/replay.py"
