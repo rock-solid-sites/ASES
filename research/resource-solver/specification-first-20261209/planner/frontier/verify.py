@@ -35,7 +35,11 @@ def labelled():
     d["tasks"]=[task("build",3,5,1,("local","cloud-a","cloud-b"),mode_overrides={
         "cloud-a":{"duration":1,"credits":1},"cloud-b":{"duration":1,"credits":1}}),
         task("check",1,5,2,deps=["build"])]
+    # Retain the original local-dominance case. In the neighbor, later-period
+    # cloud completion is earlier than local, so period identity changes the frontier.
     yield "distinct-allowances",req(d,["build"])
+    later=copy.deepcopy(d);later["tasks"][0]["duration"]=4
+    yield "distinct-period-neighbor",req(later,["build"])
 
     d=snapshot(6);cloud(d,"a","cloud-a",period=3)
     d["environments"]["cloud-a2"]=dict(cpu=2,ram=4,slots=1,account="a")
@@ -117,8 +121,11 @@ def replay(name,r):
     if name=="impossible-required":assert not ref and feasible==0
     elif not name.startswith("seed-"):assert ref and feasible>0
     if name=="distinct-allowances":
-        # Explicitly retain tradeoff vectors using different account AND period identities.
-        assert any(v[3]>0 for v in ref) and any(v[4]>0 for v in ref) and any(v[6]>0 for v in ref)
+        # Later periods are dominated by the local schedule in this original case.
+        assert any(v[3]>0 for v in ref) and any(v[6]>0 for v in ref)
+        assert all(v[4]==0 and v[7]==0 for v in ref)
+    if name=="distinct-period-neighbor":
+        assert any(v[3]>0 for v in ref) and any(v[4]>0 for v in ref) and any(v[6]>0 for v in ref) and any(v[7]>0 for v in ref)
     if name=="equal-vector":
         assert len(ref)==1 and next(iter(ref.values()))=={"a":pos("local",0),"b":pos("local",1)}
     for width in (1,5,20,100):
@@ -150,6 +157,5 @@ if __name__=="__main__":
             for seed in seeds:
                 # Exact infeasibility is allowed in seeded cases, unlike labelled feasible cases.
                 r=generated(seed,count)
-                # Make at least the mandatory task closure feasible via local sequential placement:
-                # use bounded resource assumptions; infeasible generated cases are still valid tests.
+                # Infeasible generated cases are valid tests; the reference determines feasibility.
                 replay(f"seed-{count}-{seed}",r)
