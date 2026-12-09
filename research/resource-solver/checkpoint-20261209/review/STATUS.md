@@ -13,3 +13,7 @@ The operator explicitly selected Beam, Iceman and SubQ and corrected the prior d
 ## Completed panel — 2026-12-09
 
 All three operator-selected models completed. Iceman succeeded on first retry (job 742f311e64a64595); original transient upstream failure retained, settlement unknown for that failed attempt. All three successful terminal receipts verify exact model, identical packet and zero cost/allowance. Operator accepts undisclosed family for this review. Raw reports and receipts under reports/. Independent findings await source-grounded reconciliation; no new implementation or experiment authorized by completion.
+
+## Review adjudication
+
+[Three-report source-grounded adjudication](ADJUDICATION.md) corrects the evidence classifications and priorities in the frozen checkpoint. Original candidate, packet and reports retained.
