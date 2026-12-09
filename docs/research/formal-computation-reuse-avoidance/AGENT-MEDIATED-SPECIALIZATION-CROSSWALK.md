@@ -54,3 +54,7 @@ No experiment case selected, no run commissioned, no new model inference or prod
 ## Project-derived test planning (2026-12-08)
 
 [Performance investigation and specialization plan](PERFORMANCE-INVESTIGATION-AND-SPECIALIZATION.md) records later candidate selection and the parallel methodology extraction; existing evidence retains its scope. No dispatch.
+
+## Specification-first Resource Solver candidate (2026-12-09)
+
+Operator proposed selecting computational representations per semantic function rather than a single implementation language for the entire already-designed system. [Resource Solver decomposition and bounded representational pilot](../../../research/resource-solver/specification-first-20261209/DECOMPOSITION.md) crosswalks 18 obligations against the existing specification, distinguishes semantic from execution boundaries, and identifies typed multiple interpretations, relational evaluation, specialization and reuse as candidate techniques. The [pilot results](../../../research/resource-solver/specification-first-20261209/PILOT-RESULTS.md) compare pure Python and SQLite SQL against 780 prelabelled synthetic multi-account eligibility cases; both matched, two deliberate omitted/incorrect guards were detected. No performance or production conclusion, no language/IR selection, no Haskell run. ASES-39 owns the specific integration experiment; ASES-25 and UNDERCOMP-1 share results within their separate research scopes. This adds a candidate qualification slice, not a replacement for the December 8 project experiment order or a new standalone lab.
