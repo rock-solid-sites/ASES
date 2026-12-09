@@ -1,0 +1,29 @@
+name: Resource Solver explicit objective replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Objective boundary red controls and project replay
+        run: |
+          set -euo pipefail
+          cd research/resource-solver
+          p=specification-first-20261209/planner
+          export PYTHONPATH="$PWD:$PWD/$p:$PWD/$p/delayed"
+          python3 --version
+          for m in omit-time omit-required swap-priority; do
+            set +e
+            python3 "$p/objectives/replay.py" --mutant "$m" > "$RUNNER_TEMP/$m.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$m.log"
+            test "$rc" -ne 0
+            grep -F "AssertionError: ('BEHAVIOR', '$m'" "$RUNNER_TEMP/$m.log"
+          done
+          python3 "$p/objectives/replay.py"
