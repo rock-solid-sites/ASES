@@ -1,0 +1,73 @@
+## Scope and limits
+
+Source-only review of `research/resource-solver/checkpoint-20261209/RECONCILIATION.md` (ASES `19a65762e217e77b613347a93be97e8dad19ea2a`) against the supplied spec/method excerpts and selected result/source artifacts. No code executed; no providers contacted; no files changed; no secrets requested. No peer outputs.
+
+Not in packet / not verifiable here: full ASES issue bodies, WNASES-61 body, CI logs, candidate launch-boundary patch diff (only baseline `ba0d979...` controller excerpt + RESULTS), full test sources, private/live account state, installed skill parity, Falsework panel artifacts, and the stated cutoffs/SHAs beyond being reported.
+
+## Overall assessment
+
+**No material defect overturning the checkpoint’s main conclusions is supported.** The core reconciliations are consistent with the supplied bytes: original spec remains authority (`RECONCILIATION.md`: “Original ... retains authority; [C01–18 decomposition] ... not a replacement”; spec D01–D14/R01–R12 preserved), evidence is mostly component/synthetic/local, and no integrated operational end-to-end controlled slice is evidenced. The main risks are reporting compression and a few packet-external/process claims presented as fact.
+
+## Findings (confirmed / hypothesis / undetermined)
+
+| Disposition | Uncertainty | Finding | Evidence |
+|---|---|---|---|
+| Confirmed reporting defect | Low | Packet-external review-panel claim is asserted as fact. `RECONCILIATION.md` states “Recent separate Falsework conformance panel incomplete...” as part of ASES-7/13 assessment, but no Falsework panel reports/receipts are in this packet. | `RECONCILIATION.md` ASES-7/13 section. Packet states “No peer outputs supplied.” |
+| Confirmed omission (minor) | Low | Existing Rust controller uncertain-launch/finalization guards are under-cited as R04/R10/R15 evidence. The baseline controller already models launch intent and pending/running observation and refuses finalization while launch outcome is unknown. | `resource-control/src/lib.rs` `begin_launch`: returns `BeginLaunchResult::PendingObservation{...}` / `RunningObservation{...}` / `DispatchGranted`; checks “launch identity conflicts...”, “pending launch lacks durable intent event”; `finalize`: “launch outcome unknown; reconciliation required before finalization”; also rejects missing/mixed launch profile evidence. Checkpoint mentions only “Rust one-use intent, competing connections, restart/replay...” |
+| Confirmed omission (minor) | Low | Existing controller-side attribution/report guards relevant to R03/R06/R10 are not surfaced. | `observe_usage`: “cross-account usage cannot be attributed to this job; record as external”; rejects same event ID with different payload. `provider_report`: “future report coverage”; “stale or decreasing provider report requires attributed correction”; replay by identical report ID. |
+| Confirmed compression/ambiguity | Medium | Baseline-vs-corrected Rust boundary is easy to misread because checkpoint cites pinned baseline `ba0d979...` while also listing corrected behaviors as retained evidence. The supplied baseline excerpt still contains `expiry<at` checks (`acknowledge` “reservation expired”; `begin_launch` “authorization expired”), while Rust RESULTS reports original “Exact TTL expiry / Exact reservation expiry” failed and candidate made TTL/reservation half-open and added mock-path launch-current validation. Without the candidate diff, the corrected code is not directly verifiable from this packet. | `RECONCILIATION.md` (“pinned Rust controller ba0d979...” and “corrected TTL and launch-current recheck”); `lib.rs` lines shown; `reservation-boundary-20261208/rust/RESULTS.md`. |
+| Confirmed classification mix (minor) | Low | R06 evidence row mixes delayed/external-usage evidence with diagnostic-computation performance (“bulk/affected/adaptive diagnostic parity”). The latter is useful C09/reconciliation-performance evidence but does not discharge R06’s actual delayed/external provider-report obligations. | `RECONCILIATION.md` R06 row; `reconciliation/RESULTS.md`, `affected/RESULTS.md`, `adaptive/RESULTS.md` (diagnostic vector parity/cost only). |
+| Hypothesis (process) | Medium | Priority 1 is directionally right but operationally gated; checkpoint does not name the smallest actionable pre-dispatch artifact. ASES-7/13 review cannot be dispatched from this packet as written because route/funding/family provenance is not preflighted and ASES-13 is not an operational gate. | `RECONCILIATION.md` “Current eligible routes/family provenance/funding not preflighted... No new reviewer invocation was made; review remains NOT_RUN”; `review-launch/SKILL.md` requires identical frozen packet, 3 eligible families, verified route/permission/funding, no blind retries/fallback; method requires readiness/authorized funding. |
+| Undetermined | High | Claims about WNASES-61 destination-record start, issue statuses/ownership, cutoff SHAs, “no conforming panel for this material sequence” beyond this packet, and Falsework panel state. | Not included in packet. |
+
+## Claims checked (no material contradiction supported)
+
+- **No integrated operational Resource Solver qualified / original §8 open:** supported. Python/Rust boundaries are local/synthetic; transaction/scope are `cfg(test)` extensions with explicit refusals (`scope/RESULTS.md`: “Composite wrapper is not connected to actual gateway. Full release admission and native dispatch remain unchanged.”; transaction `RESULTS.md`: “test-only extension... native begin_launch refused”). 
+- **R03 single-account restriction must not be removed casually:** supported by baseline code (`validate_proposal`: “meter account mismatch or unauthorized borrowing”; environment/account mismatch) and crosswalk/result notes.
+- **R04 no fake external atomicity / uncertain effect handling:** supported by code/result boundaries (`LAUNCH_INTENT` logging, pending observation path, finalize refuses `LAUNCHING`; RESULTS note “uncertain result query-before-retry” missing end-to-end). 
+- **R06 double-counting/late-report caution:** partially evidenced (watermark/max logic in `balance`; provider report monotonicity; scoped receipt overrun replay). Full actual delayed/aggregate settlement remains unqualified, as checkpoint states.
+- **R12 bypass prevention not proven:** supported. Scope wrappers are test-only; no authenticated gateway/credential isolation proof; CLI explicitly non-authority (`availability_query_v1.py` doc: `reservable=false`, `admission_authority=false`).
+- **ASES-28/7 handling:** checkpoint’s “no new experiment / no retroactive approval / review not RUN” is consistent with supplied method and review-launch skill. The criticism that expansion continued without fresh necessity/admission records is plausible but only partially auditable here (plans/owner classifications not included).
+
+## Missed useful existing evidence (from supplied bytes)
+
+- `begin_launch` / `observe_launch` / `finalize` already encode a narrow uncertain-launch state machine and evidence requirements (dispatch-granted vs pending/running observation; refusal on missing intent or mixed launch profile). This is relevant existing R04/R15 evidence to retain, while still not real-adapter proof.
+- `observe_usage` and `provider_report` already enforce idempotency/conflict and separate cross-account job attribution from external usage; `balance` uses watermark + max(local, reported+recent-after-watermark). Useful for R06/R10/R03 boundary discussions.
+- Live observation/query surface already enforces non-authority output, process lock, scoped snapshots, explicit account match/TTL states (`LIVE-OBSERVATION-V0.md`, availability query). Useful C01/C17 evidence, but not admission.
+
+## Consumer-impact / priority assessment
+
+Actual consumers (Falsework/CHATWS-2 dispatch, ASES-13 reviewer workflow, operator admission decisions) are blocked less by planner quality and more by authority boundaries:
+
+1. **High (dispatch consumer):** no authenticated, scoped admission/attempt/receipt path; no real controlled adapter/stop/uncertain-effect reconciliation. Without this, no “integrated operational Resource Solver” can be consumed safely.
+2. **High (review consumer):** no preflighted eligible 3-family route/funding/provenance packet for ASES-7; ASES-13 ledger/atomic claim not implemented. Without this, review remains evidence-only and manually gated.
+3. **Medium (observation consumer):** availability CLI/observer can inform humans/tools only as non-authoritative snapshots (`reservable=false`); stale/ambiguous/mismatch states must remain blocking.
+4. **Low for current consumers:** further synthetic planner optimization/frontier tuning (already shows diminishing/conditional value; no actual project-operation contract).
+
+The checkpoint’s “pause synthetic planner optimization” is supported. Its priority 1 should be split into “packet+preflight readiness” before “run review”.
+
+## Smallest discriminating evidence/implementation increment
+
+Smallest increment that would change the next consequential decision (without new architecture/service): **produce one frozen review/adjudication packet for this checkpoint** containing (a) this checkpoint + cited source/result paths/SHAs, (b) one neutral question, (c) a route/funding/family preflight record for 3 eligible independent families (or explicit blockers), and (d) a decision table mapping R01–R12/C01–C18 claims to “evidence class / authority / consumer block”.  
+
+- Decision changed if successful: “review dispatch is READY under ASES-7/28 preflight” vs “BLOCKED” with named blocker (funding, family provenance, route).  
+- Decision changed even without dispatch: owner can adjudicate whether the next implementation slice is observation-contract reconciliation or authenticated admission-scope work, based on the same frozen packet.  
+- This is smaller than running reviews or building integration and does not authorize execution.
+
+A second, code-adjacent discriminant (if implementation is chosen next): a test-only Rust gateway-surface harness that exercises the existing scoped composite view/receipt wrappers through the same public request boundary used by real callers (or proves they are unreachable), with unchanged denial on unauthorized scope. It would discriminate “scope logic exists” from “scope is enforceable at an actual control boundary.”
+
+## Prevention proposal (concrete, no new service/gate)
+
+Add a required “decision checkpoint block” to the existing Resource Solver work-note/checkpoint artifact (same record, no new DB): for each material claim or next-step decision include `original obligation (R/D/C)`, `artifact path+SHA`, `evidence class` (synthetic/local/CI/live/independent review), `admission record` (`none - routine replay under frozen matrix` / owner fast-path reason / ASES-28 record ref), `authority` (none/advisory/test-only), and `consumer blocker`.
+
+- **Falsifier:** a later checkpoint marks an item qualified/ready/promotable while any field is missing, or records a new material investigation without an admission record or explicit owner fast-path exception; alternatively, a review claim is made without raw report/receipt identity.
+- **Valid neighbor:** a deterministic replay or doc reconciliation entry marked `evidence class=local/CI synthetic`, `admission=none - routine replay`, `authority=test-only`, with unchanged R/D/C IDs and artifact SHA; no new review/dispatch authority implied.
+
+This would directly catch the two drift modes visible here: evidence-class inflation and methodology drift from “scope direction / routine replay” into unrecorded material investigation or implied approval. 
+
+## Recommended dispositions
+
+- Accept the checkpoint’s main conclusion (no integrated operational qualification; pause synthetic planner expansion) — **low uncertainty**.
+- Amend checkpoint to label Falsework-panel status as “not evidenced in packet / unverifiable here” or attach source — **low uncertainty**.
+- Amend R04/R06 notes to include existing Rust uncertain-launch/finalization and report/idempotency guards, and separate diagnostic-parity performance from R06 qualification — **low uncertainty**.
+- Split priority 1 into preflight packet/eligibility record (actionable now) vs panel dispatch (gated) — **medium uncertainty** (depends on operator intent/routes).
