@@ -1,6 +1,7 @@
 """Qualification against actual unchanged planner/validator, not just final metric."""
 import copy
 import json
+import sys
 from collections import Counter
 import portfolio_harness_v2 as original
 from portfolio_harness_v0 import fixture
@@ -149,5 +150,31 @@ def main():
         for seed in seeds:qualify(scenario(seed,count),f"scenario-{count}-{seed}",width)
     print("QUALIFICATION PASS")
 
+def red(mutant):
+    d=boundary()
+    if mutant in ("reset","credit"):
+        d["tasks"]=[task("a"),task("b",("cloud2",))]
+        d["tasks"][0]["mode_overrides"]={"cloud":{"credits":2}}
+        d["tasks"][1]["mode_overrides"]={"cloud2":{"credits":2 if mutant=="reset" else 3}}
+        p={"a":{"env":"cloud","start":0}}
+        eid,start="cloud2",3 if mutant=="reset" else 0
+    elif mutant=="slot":
+        d["tasks"]=[task("a",("local",)),task("b",("local",))]
+        p={"a":{"env":"local","start":0}}
+        eid,start="local",1
+    elif mutant=="dependency":
+        d["tasks"]=[task("a"),task("b",("local",))]
+        d["tasks"][0]["mode_overrides"]={"cloud":{"duration":1}}
+        d["tasks"][1]["deps"]=["a"]
+        p={"a":{"env":"cloud","start":0}}
+        eid,start="local",0
+    else:
+        raise ValueError("unknown mutant")
+    actual,child=contains(d,p,"b",eid,start,False,mutant)
+    assert not actual, ("BEHAVIOR",mutant,child,validate(d,child))
+
 if __name__=="__main__":
-    main()
+    if len(sys.argv)==3 and sys.argv[1]=="--mutant":
+        red(sys.argv[2])
+    else:
+        main()

@@ -16,6 +16,15 @@ jobs:
           cd research/resource-solver
           export PYTHONPATH="$PWD"
           python3 --version
+          for mutant in reset credit slot dependency; do
+            set +e
+            python3 specification-first-20261209/planner/verify.py --mutant "$mutant" > "$RUNNER_TEMP/$mutant.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$mutant.log"
+            test "$rc" -ne 0
+            grep -F "AssertionError: ('BEHAVIOR', '$mutant'" "$RUNNER_TEMP/$mutant.log"
+          done
           python3 specification-first-20261209/planner/verify.py
           python3 -m unittest test_portfolio_v2 test_portfolio_oracle_v1 test_portfolio_snapshot_v1
       - name: Interleaved end-to-end comparison
