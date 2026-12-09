@@ -1,0 +1,880 @@
+[
+  {
+    "name": "sample",
+    "algorithm": "beam",
+    "width": 5,
+    "methods": {
+      "baseline": {
+        "wall_ms": 0.683015,
+        "cpu_ms": 0.680919,
+        "peak_python_bytes": 22223
+      },
+      "retained": {
+        "wall_ms": 0.341633,
+        "cpu_ms": 0.339633,
+        "peak_python_bytes": 47623
+      },
+      "sort": {
+        "wall_ms": 0.344888,
+        "cpu_ms": 0.342809,
+        "peak_python_bytes": 31338
+      },
+      "stream": {
+        "wall_ms": 0.359399,
+        "cpu_ms": 0.35741,
+        "peak_python_bytes": 28118
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 28,
+        "attempted": 47,
+        "full_validation": 49
+      },
+      "retained": {
+        "accepted": 28,
+        "attempted": 47,
+        "dynamic_checked": 46,
+        "full_validation": 2,
+        "state_copies": 28,
+        "static_rejected": 1
+      },
+      "sort": {
+        "accepted": 28,
+        "attempted": 47,
+        "descriptors": 34,
+        "dynamic_checked": 46,
+        "full_validation": 2,
+        "peak_queue": 22,
+        "selected_children": 10,
+        "state_copies": 10,
+        "static_rejected": 1
+      },
+      "stream": {
+        "accepted": 28,
+        "attempted": 47,
+        "descriptors": 34,
+        "dynamic_checked": 46,
+        "full_validation": 2,
+        "peak_queue": 5,
+        "selected_children": 10,
+        "state_copies": 10,
+        "static_rejected": 1
+      }
+    },
+    "metric": [
+      12,
+      2,
+      0
+    ],
+    "stream_speedup": 1.9004365621495887,
+    "stream_vs_retained": 1.052003172995583,
+    "stream_memory_vs_baseline": 1.2652657156999505,
+    "stream_memory_vs_retained": 0.5904289943934653
+  },
+  {
+    "name": "project-fixture",
+    "algorithm": "beam",
+    "width": 30,
+    "methods": {
+      "baseline": {
+        "wall_ms": 24.598747,
+        "cpu_ms": 24.593263,
+        "peak_python_bytes": 260849
+      },
+      "retained": {
+        "wall_ms": 7.550436,
+        "cpu_ms": 7.547664,
+        "peak_python_bytes": 667361
+      },
+      "sort": {
+        "wall_ms": 6.221962,
+        "cpu_ms": 6.218883,
+        "peak_python_bytes": 262646
+      },
+      "stream": {
+        "wall_ms": 6.229845,
+        "cpu_ms": 6.205193,
+        "peak_python_bytes": 117070
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 897,
+        "attempted": 1144,
+        "full_validation": 1146
+      },
+      "retained": {
+        "accepted": 897,
+        "attempted": 1144,
+        "dynamic_checked": 1084,
+        "full_validation": 2,
+        "state_copies": 897,
+        "static_rejected": 60
+      },
+      "sort": {
+        "accepted": 897,
+        "attempted": 1144,
+        "descriptors": 992,
+        "dynamic_checked": 1084,
+        "full_validation": 2,
+        "peak_queue": 398,
+        "selected_children": 112,
+        "selected_skips": 12,
+        "state_copies": 112,
+        "static_rejected": 60
+      },
+      "stream": {
+        "accepted": 897,
+        "attempted": 1144,
+        "descriptors": 992,
+        "dynamic_checked": 1084,
+        "full_validation": 2,
+        "peak_queue": 30,
+        "selected_children": 112,
+        "selected_skips": 12,
+        "state_copies": 112,
+        "static_rejected": 60
+      }
+    },
+    "metric": [
+      37,
+      5,
+      -4
+    ],
+    "stream_speedup": 3.948532748407063,
+    "stream_vs_retained": 0.8250973851046483,
+    "stream_memory_vs_baseline": 0.4488037140261224,
+    "stream_memory_vs_retained": 0.17542229767696943
+  },
+  {
+    "name": "scenario-8-2",
+    "algorithm": "beam",
+    "width": 5,
+    "methods": {
+      "baseline": {
+        "wall_ms": 32.756793,
+        "cpu_ms": 32.752905,
+        "peak_python_bytes": 183703
+      },
+      "retained": {
+        "wall_ms": 7.668662,
+        "cpu_ms": 7.665229,
+        "peak_python_bytes": 470275
+      },
+      "sort": {
+        "wall_ms": 6.836755,
+        "cpu_ms": 6.833755,
+        "peak_python_bytes": 211334
+      },
+      "stream": {
+        "wall_ms": 6.653049,
+        "cpu_ms": 6.650113,
+        "peak_python_bytes": 118954
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 916,
+        "attempted": 1195,
+        "full_validation": 1197
+      },
+      "retained": {
+        "accepted": 916,
+        "attempted": 1195,
+        "dynamic_checked": 1160,
+        "full_validation": 2,
+        "state_copies": 916,
+        "static_rejected": 35
+      },
+      "sort": {
+        "accepted": 916,
+        "attempted": 1195,
+        "descriptors": 952,
+        "dynamic_checked": 1160,
+        "full_validation": 2,
+        "peak_queue": 185,
+        "selected_children": 40,
+        "state_copies": 40,
+        "static_rejected": 35
+      },
+      "stream": {
+        "accepted": 916,
+        "attempted": 1195,
+        "descriptors": 952,
+        "dynamic_checked": 1160,
+        "full_validation": 2,
+        "peak_queue": 5,
+        "selected_children": 40,
+        "state_copies": 40,
+        "static_rejected": 35
+      }
+    },
+    "metric": [
+      88,
+      8,
+      -4
+    ],
+    "stream_speedup": 4.9235760927057655,
+    "stream_vs_retained": 0.8675632072452796,
+    "stream_memory_vs_baseline": 0.647534335312978,
+    "stream_memory_vs_retained": 0.25294561692626655
+  },
+  {
+    "name": "scenario-8-2",
+    "algorithm": "beam",
+    "width": 30,
+    "methods": {
+      "baseline": {
+        "wall_ms": 199.423834,
+        "cpu_ms": 199.381448,
+        "peak_python_bytes": 1018014
+      },
+      "retained": {
+        "wall_ms": 45.559827,
+        "cpu_ms": 45.554911,
+        "peak_python_bytes": 2312986
+      },
+      "sort": {
+        "wall_ms": 40.327229,
+        "cpu_ms": 40.3215,
+        "peak_python_bytes": 838644
+      },
+      "stream": {
+        "wall_ms": 37.607449,
+        "cpu_ms": 37.595286,
+        "peak_python_bytes": 224292
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 5503,
+        "attempted": 6995,
+        "full_validation": 6997
+      },
+      "retained": {
+        "accepted": 5503,
+        "attempted": 6995,
+        "dynamic_checked": 6785,
+        "full_validation": 2,
+        "state_copies": 5503,
+        "static_rejected": 210
+      },
+      "sort": {
+        "accepted": 5503,
+        "attempted": 6995,
+        "descriptors": 5714,
+        "dynamic_checked": 6785,
+        "full_validation": 2,
+        "peak_queue": 1110,
+        "selected_children": 240,
+        "state_copies": 240,
+        "static_rejected": 210
+      },
+      "stream": {
+        "accepted": 5503,
+        "attempted": 6995,
+        "descriptors": 5714,
+        "dynamic_checked": 6785,
+        "full_validation": 2,
+        "peak_queue": 30,
+        "selected_children": 240,
+        "state_copies": 240,
+        "static_rejected": 210
+      }
+    },
+    "metric": [
+      88,
+      8,
+      -4
+    ],
+    "stream_speedup": 5.302774830592737,
+    "stream_vs_retained": 0.8254519710972564,
+    "stream_memory_vs_baseline": 0.22032309968232264,
+    "stream_memory_vs_retained": 0.09697075555148194
+  },
+  {
+    "name": "scenario-8-7",
+    "algorithm": "beam",
+    "width": 5,
+    "methods": {
+      "baseline": {
+        "wall_ms": 33.183994,
+        "cpu_ms": 33.179849,
+        "peak_python_bytes": 150431
+      },
+      "retained": {
+        "wall_ms": 6.777906,
+        "cpu_ms": 6.774708,
+        "peak_python_bytes": 390227
+      },
+      "sort": {
+        "wall_ms": 6.01375,
+        "cpu_ms": 6.010534,
+        "peak_python_bytes": 192386
+      },
+      "stream": {
+        "wall_ms": 5.895453,
+        "cpu_ms": 5.892409,
+        "peak_python_bytes": 114450
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 822,
+        "attempted": 1228,
+        "full_validation": 1230
+      },
+      "retained": {
+        "accepted": 822,
+        "attempted": 1228,
+        "dynamic_checked": 1207,
+        "full_validation": 2,
+        "state_copies": 822,
+        "static_rejected": 21
+      },
+      "sort": {
+        "accepted": 822,
+        "attempted": 1228,
+        "descriptors": 858,
+        "dynamic_checked": 1207,
+        "full_validation": 2,
+        "peak_queue": 180,
+        "selected_children": 40,
+        "state_copies": 40,
+        "static_rejected": 21
+      },
+      "stream": {
+        "accepted": 822,
+        "attempted": 1228,
+        "descriptors": 858,
+        "dynamic_checked": 1207,
+        "full_validation": 2,
+        "peak_queue": 5,
+        "selected_children": 40,
+        "state_copies": 40,
+        "static_rejected": 21
+      }
+    },
+    "metric": [
+      53,
+      8,
+      0
+    ],
+    "stream_speedup": 5.628743711467125,
+    "stream_vs_retained": 0.8698044794365694,
+    "stream_memory_vs_baseline": 0.76081392798027,
+    "stream_memory_vs_retained": 0.29329082815899465
+  },
+  {
+    "name": "scenario-8-7",
+    "algorithm": "beam",
+    "width": 30,
+    "methods": {
+      "baseline": {
+        "wall_ms": 200.257634,
+        "cpu_ms": 200.241704,
+        "peak_python_bytes": 802890
+      },
+      "retained": {
+        "wall_ms": 39.055091,
+        "cpu_ms": 39.008752,
+        "peak_python_bytes": 1819638
+      },
+      "sort": {
+        "wall_ms": 34.711665,
+        "cpu_ms": 34.705982,
+        "peak_python_bytes": 708112
+      },
+      "stream": {
+        "wall_ms": 32.79446,
+        "cpu_ms": 32.79026,
+        "peak_python_bytes": 213987
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 4811,
+        "attempted": 7203,
+        "full_validation": 7205
+      },
+      "retained": {
+        "accepted": 4811,
+        "attempted": 7203,
+        "dynamic_checked": 7082,
+        "full_validation": 2,
+        "state_copies": 4811,
+        "static_rejected": 121
+      },
+      "sort": {
+        "accepted": 4811,
+        "attempted": 7203,
+        "descriptors": 5022,
+        "dynamic_checked": 7082,
+        "full_validation": 2,
+        "peak_queue": 1080,
+        "selected_children": 240,
+        "state_copies": 240,
+        "static_rejected": 121
+      },
+      "stream": {
+        "accepted": 4811,
+        "attempted": 7203,
+        "descriptors": 5022,
+        "dynamic_checked": 7082,
+        "full_validation": 2,
+        "peak_queue": 30,
+        "selected_children": 240,
+        "state_copies": 240,
+        "static_rejected": 121
+      }
+    },
+    "metric": [
+      53,
+      8,
+      0
+    ],
+    "stream_speedup": 6.10644706453468,
+    "stream_vs_retained": 0.8396974417496557,
+    "stream_memory_vs_baseline": 0.2665209430930763,
+    "stream_memory_vs_retained": 0.11759866522901807
+  },
+  {
+    "name": "scenario-12-2",
+    "algorithm": "beam",
+    "width": 5,
+    "methods": {
+      "baseline": {
+        "wall_ms": 67.96914,
+        "cpu_ms": 67.963074,
+        "peak_python_bytes": 183225
+      },
+      "retained": {
+        "wall_ms": 10.861502,
+        "cpu_ms": 10.858264,
+        "peak_python_bytes": 512433
+      },
+      "sort": {
+        "wall_ms": 9.682022,
+        "cpu_ms": 9.678735,
+        "peak_python_bytes": 262780
+      },
+      "stream": {
+        "wall_ms": 9.611487,
+        "cpu_ms": 9.605646,
+        "peak_python_bytes": 168626
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 1164,
+        "attempted": 1875,
+        "full_validation": 1877
+      },
+      "retained": {
+        "accepted": 1164,
+        "attempted": 1875,
+        "dynamic_checked": 1830,
+        "full_validation": 2,
+        "state_copies": 1164,
+        "static_rejected": 45
+      },
+      "sort": {
+        "accepted": 1164,
+        "attempted": 1875,
+        "descriptors": 1220,
+        "dynamic_checked": 1830,
+        "full_validation": 2,
+        "peak_queue": 185,
+        "selected_children": 60,
+        "state_copies": 60,
+        "static_rejected": 45
+      },
+      "stream": {
+        "accepted": 1164,
+        "attempted": 1875,
+        "descriptors": 1220,
+        "dynamic_checked": 1830,
+        "full_validation": 2,
+        "peak_queue": 5,
+        "selected_children": 60,
+        "state_copies": 60,
+        "static_rejected": 45
+      }
+    },
+    "metric": [
+      108,
+      12,
+      -8
+    ],
+    "stream_speedup": 7.071657070336775,
+    "stream_vs_retained": 0.884913246805092,
+    "stream_memory_vs_baseline": 0.9203220084595443,
+    "stream_memory_vs_retained": 0.32906936126283826
+  },
+  {
+    "name": "scenario-12-2",
+    "algorithm": "beam",
+    "width": 30,
+    "methods": {
+      "baseline": {
+        "wall_ms": 408.447453,
+        "cpu_ms": 408.405278,
+        "peak_python_bytes": 1058293
+      },
+      "retained": {
+        "wall_ms": 60.440698,
+        "cpu_ms": 60.42813,
+        "peak_python_bytes": 2399149
+      },
+      "sort": {
+        "wall_ms": 55.212824,
+        "cpu_ms": 55.204272,
+        "peak_python_bytes": 933134
+      },
+      "stream": {
+        "wall_ms": 51.771575,
+        "cpu_ms": 51.765882,
+        "peak_python_bytes": 286619
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 6637,
+        "attempted": 11075,
+        "full_validation": 11077
+      },
+      "retained": {
+        "accepted": 6637,
+        "attempted": 11075,
+        "dynamic_checked": 10805,
+        "full_validation": 2,
+        "state_copies": 6637,
+        "static_rejected": 270
+      },
+      "sort": {
+        "accepted": 6637,
+        "attempted": 11075,
+        "descriptors": 6968,
+        "dynamic_checked": 10805,
+        "full_validation": 2,
+        "peak_queue": 1110,
+        "selected_children": 360,
+        "state_copies": 360,
+        "static_rejected": 270
+      },
+      "stream": {
+        "accepted": 6637,
+        "attempted": 11075,
+        "descriptors": 6968,
+        "dynamic_checked": 10805,
+        "full_validation": 2,
+        "peak_queue": 30,
+        "selected_children": 360,
+        "state_copies": 360,
+        "static_rejected": 270
+      }
+    },
+    "metric": [
+      108,
+      12,
+      -8
+    ],
+    "stream_speedup": 7.889415243789666,
+    "stream_vs_retained": 0.8565681190511731,
+    "stream_memory_vs_baseline": 0.27083142381174213,
+    "stream_memory_vs_retained": 0.1194669443206737
+  },
+  {
+    "name": "scenario-12-7",
+    "algorithm": "beam",
+    "width": 5,
+    "methods": {
+      "baseline": {
+        "wall_ms": 67.984296,
+        "cpu_ms": 67.978578,
+        "peak_python_bytes": 140564
+      },
+      "retained": {
+        "wall_ms": 10.047435,
+        "cpu_ms": 10.043896,
+        "peak_python_bytes": 422053
+      },
+      "sort": {
+        "wall_ms": 8.989418,
+        "cpu_ms": 8.985867,
+        "peak_python_bytes": 240859
+      },
+      "stream": {
+        "wall_ms": 8.852573,
+        "cpu_ms": 8.849694,
+        "peak_python_bytes": 164920
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 1136,
+        "attempted": 1895,
+        "full_validation": 1897
+      },
+      "retained": {
+        "accepted": 1136,
+        "attempted": 1895,
+        "dynamic_checked": 1855,
+        "full_validation": 2,
+        "state_copies": 1136,
+        "static_rejected": 40
+      },
+      "sort": {
+        "accepted": 1136,
+        "attempted": 1895,
+        "descriptors": 1192,
+        "dynamic_checked": 1855,
+        "full_validation": 2,
+        "peak_queue": 173,
+        "selected_children": 60,
+        "state_copies": 60,
+        "static_rejected": 40
+      },
+      "stream": {
+        "accepted": 1136,
+        "attempted": 1895,
+        "descriptors": 1192,
+        "dynamic_checked": 1855,
+        "full_validation": 2,
+        "peak_queue": 5,
+        "selected_children": 60,
+        "state_copies": 60,
+        "static_rejected": 40
+      }
+    },
+    "metric": [
+      64,
+      12,
+      -2
+    ],
+    "stream_speedup": 7.679608629039264,
+    "stream_vs_retained": 0.8810779069483903,
+    "stream_memory_vs_baseline": 1.1732733843658405,
+    "stream_memory_vs_retained": 0.39075661113651605
+  },
+  {
+    "name": "scenario-12-7",
+    "algorithm": "beam",
+    "width": 30,
+    "methods": {
+      "baseline": {
+        "wall_ms": 405.452231,
+        "cpu_ms": 405.403565,
+        "peak_python_bytes": 838344
+      },
+      "retained": {
+        "wall_ms": 57.274696,
+        "cpu_ms": 57.268473,
+        "peak_python_bytes": 1939800
+      },
+      "sort": {
+        "wall_ms": 50.972849,
+        "cpu_ms": 50.965476,
+        "peak_python_bytes": 809597
+      },
+      "stream": {
+        "wall_ms": 48.680929,
+        "cpu_ms": 48.646907,
+        "peak_python_bytes": 292955
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 6595,
+        "attempted": 11195,
+        "full_validation": 11197
+      },
+      "retained": {
+        "accepted": 6595,
+        "attempted": 11195,
+        "dynamic_checked": 10955,
+        "full_validation": 2,
+        "state_copies": 6595,
+        "static_rejected": 240
+      },
+      "sort": {
+        "accepted": 6595,
+        "attempted": 11195,
+        "descriptors": 6926,
+        "dynamic_checked": 10955,
+        "full_validation": 2,
+        "peak_queue": 1069,
+        "selected_children": 360,
+        "state_copies": 360,
+        "static_rejected": 240
+      },
+      "stream": {
+        "accepted": 6595,
+        "attempted": 11195,
+        "descriptors": 6926,
+        "dynamic_checked": 10955,
+        "full_validation": 2,
+        "peak_queue": 30,
+        "selected_children": 360,
+        "state_copies": 360,
+        "static_rejected": 240
+      }
+    },
+    "metric": [
+      64,
+      12,
+      -4
+    ],
+    "stream_speedup": 8.328769383180834,
+    "stream_vs_retained": 0.849955257728474,
+    "stream_memory_vs_baseline": 0.34944485795806973,
+    "stream_memory_vs_retained": 0.1510233013712754
+  },
+  {
+    "name": "sample",
+    "algorithm": "greedy",
+    "width": 1,
+    "methods": {
+      "baseline": {
+        "wall_ms": 0.263848,
+        "cpu_ms": 0.261548,
+        "peak_python_bytes": 11208
+      },
+      "retained": {
+        "wall_ms": 0.184739,
+        "cpu_ms": 0.182832,
+        "peak_python_bytes": 33016
+      },
+      "sort": {
+        "wall_ms": 0.161503,
+        "cpu_ms": 0.159447,
+        "peak_python_bytes": 17040
+      },
+      "stream": {
+        "wall_ms": 0.162765,
+        "cpu_ms": 0.160528,
+        "peak_python_bytes": 15968
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 16,
+        "attempted": 19,
+        "full_validation": 21
+      },
+      "retained": {
+        "accepted": 16,
+        "attempted": 19,
+        "dynamic_checked": 18,
+        "full_validation": 2,
+        "state_copies": 16,
+        "static_rejected": 1
+      },
+      "sort": {
+        "accepted": 16,
+        "attempted": 19,
+        "descriptors": 16,
+        "dynamic_checked": 18,
+        "full_validation": 2,
+        "peak_queue": 11,
+        "selected_children": 2,
+        "state_copies": 2,
+        "static_rejected": 1
+      },
+      "stream": {
+        "accepted": 16,
+        "attempted": 19,
+        "descriptors": 16,
+        "dynamic_checked": 18,
+        "full_validation": 2,
+        "peak_queue": 1,
+        "selected_children": 2,
+        "state_copies": 2,
+        "static_rejected": 1
+      }
+    },
+    "metric": [
+      12,
+      2,
+      -3
+    ],
+    "stream_speedup": 1.6210364636131849,
+    "stream_vs_retained": 0.8810538110523496,
+    "stream_memory_vs_baseline": 1.4246966452533905,
+    "stream_memory_vs_retained": 0.48364429367579354
+  },
+  {
+    "name": "scenario-8-2",
+    "algorithm": "greedy",
+    "width": 1,
+    "methods": {
+      "baseline": {
+        "wall_ms": 6.878763,
+        "cpu_ms": 6.875767,
+        "peak_python_bytes": 46080
+      },
+      "retained": {
+        "wall_ms": 1.308575,
+        "cpu_ms": 1.305767,
+        "peak_python_bytes": 196056
+      },
+      "sort": {
+        "wall_ms": 0.998948,
+        "cpu_ms": 0.996418,
+        "peak_python_bytes": 94200
+      },
+      "stream": {
+        "wall_ms": 0.985377,
+        "cpu_ms": 0.982808,
+        "peak_python_bytes": 88384
+      }
+    },
+    "counts": {
+      "baseline": {
+        "accepted": 236,
+        "attempted": 267,
+        "full_validation": 269
+      },
+      "retained": {
+        "accepted": 236,
+        "attempted": 267,
+        "dynamic_checked": 260,
+        "full_validation": 2,
+        "state_copies": 236,
+        "static_rejected": 7
+      },
+      "sort": {
+        "accepted": 236,
+        "attempted": 267,
+        "descriptors": 236,
+        "dynamic_checked": 260,
+        "full_validation": 2,
+        "peak_queue": 35,
+        "selected_children": 8,
+        "state_copies": 8,
+        "static_rejected": 7
+      },
+      "stream": {
+        "accepted": 236,
+        "attempted": 267,
+        "descriptors": 236,
+        "dynamic_checked": 260,
+        "full_validation": 2,
+        "peak_queue": 1,
+        "selected_children": 8,
+        "state_copies": 8,
+        "static_rejected": 7
+      }
+    },
+    "metric": [
+      88,
+      8,
+      -10
+    ],
+    "stream_speedup": 6.98084388005809,
+    "stream_vs_retained": 0.7530153029058326,
+    "stream_memory_vs_baseline": 1.9180555555555556,
+    "stream_memory_vs_retained": 0.4508099726608724
+  }
+]
