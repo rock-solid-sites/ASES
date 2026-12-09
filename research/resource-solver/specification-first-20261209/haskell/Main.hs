@@ -168,7 +168,7 @@ main = do
     ["evaluate-extended"] -> evaluateRows extended
     ["plain"] -> do
       input <- getContents
-      mapM_ (print . (\cs -> not (null cs) && all (plain 1000) cs) . read) (lines input)
+      mapM_ (print . (\cs -> not (null cs) && all (plain 1000) cs) . (read :: String -> [Claim])) (lines input)
     ["sql"] -> putStrLn (query rules)
     ["sql-extended"] -> putStrLn (query extended)
     ["sql-no-caller"] -> putStrLn (query noCaller)

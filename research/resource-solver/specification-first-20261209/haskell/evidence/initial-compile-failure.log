@@ -1,0 +1,39 @@
+compose	Build typed interpretations	2026-12-09T03:18:20.7270768Z Main.hs:171:35: error: [GHC-39999]
+compose	Build typed interpretations	2026-12-09T03:18:20.7319991Z     • Ambiguous type variable ‘t0’ arising from a use of ‘null’
+compose	Build typed interpretations	2026-12-09T03:18:20.7321206Z       prevents the constraint ‘(Foldable t0)’ from being solved.
+compose	Build typed interpretations	2026-12-09T03:18:20.7326749Z       Relevant bindings include cs :: t0 Claim (bound at Main.hs:171:24)
+compose	Build typed interpretations	2026-12-09T03:18:20.7327380Z       Probable fix: use a type annotation to specify what ‘t0’ should be.
+compose	Build typed interpretations	2026-12-09T03:18:20.7327775Z       Potentially matching instances:
+compose	Build typed interpretations	2026-12-09T03:18:20.7328073Z         instance Foldable (Either a)
+compose	Build typed interpretations	2026-12-09T03:18:20.7328449Z           -- Defined in ‘GHC.Internal.Data.Foldable’
+compose	Build typed interpretations	2026-12-09T03:18:20.7328925Z         instance Foldable Maybe -- Defined in ‘GHC.Internal.Data.Foldable’
+compose	Build typed interpretations	2026-12-09T03:18:20.7329322Z         ...plus three others
+compose	Build typed interpretations	2026-12-09T03:18:20.7329633Z         ...plus 26 instances involving out-of-scope types
+compose	Build typed interpretations	2026-12-09T03:18:20.7329999Z         (use -fprint-potential-instances to see them all)
+compose	Build typed interpretations	2026-12-09T03:18:20.7330408Z     • In the first argument of ‘not’, namely ‘(null cs)’
+compose	Build typed interpretations	2026-12-09T03:18:20.7330820Z       In the first argument of ‘(&&)’, namely ‘not (null cs)’
+compose	Build typed interpretations	2026-12-09T03:18:20.7331200Z       In the expression: not (null cs) && all (plain 1000) cs
+compose	Build typed interpretations	2026-12-09T03:18:20.7331825Z     |
+compose	Build typed interpretations	2026-12-09T03:18:20.7332221Z 171 |       mapM_ (print . (\cs -> not (null cs) && all (plain 1000) cs) . read) (lines input)
+compose	Build typed interpretations	2026-12-09T03:18:20.7332649Z     |                                   ^^^^
+compose	Build typed interpretations	2026-12-09T03:18:20.7332834Z 
+compose	Build typed interpretations	2026-12-09T03:18:20.7947858Z Main.hs:171:70: error: [GHC-39999]
+compose	Build typed interpretations	2026-12-09T03:18:20.7948746Z     • Ambiguous type variable ‘t0’ arising from a use of ‘read’
+compose	Build typed interpretations	2026-12-09T03:18:20.7949547Z       prevents the constraint ‘(Read (t0 Claim))’ from being solved.
+compose	Build typed interpretations	2026-12-09T03:18:20.7950124Z       Probable fix: use a type annotation to specify what ‘t0’ should be.
+compose	Build typed interpretations	2026-12-09T03:18:20.7950544Z       Potentially matching instances:
+compose	Build typed interpretations	2026-12-09T03:18:20.7951010Z         instance Read a => Read (Maybe a) -- Defined in ‘GHC.Internal.Read’
+compose	Build typed interpretations	2026-12-09T03:18:20.7951866Z         instance Read a => Read (Solo a) -- Defined in ‘GHC.Internal.Read’
+compose	Build typed interpretations	2026-12-09T03:18:20.7952299Z         ...plus 15 others
+compose	Build typed interpretations	2026-12-09T03:18:20.7952600Z         ...plus 12 instances involving out-of-scope types
+compose	Build typed interpretations	2026-12-09T03:18:20.7953020Z         (use -fprint-potential-instances to see them all)
+compose	Build typed interpretations	2026-12-09T03:18:20.7953465Z     • In the second argument of ‘(.)’, namely ‘read’
+compose	Build typed interpretations	2026-12-09T03:18:20.7971617Z       In the second argument of ‘(.)’, namely
+compose	Build typed interpretations	2026-12-09T03:18:20.7972483Z         ‘(\ cs -> not (null cs) && all (plain 1000) cs) . read’
+compose	Build typed interpretations	2026-12-09T03:18:20.7973361Z       In the first argument of ‘mapM_’, namely
+compose	Build typed interpretations	2026-12-09T03:18:20.7973867Z         ‘(print . (\ cs -> not (null cs) && all (plain 1000) cs) . read)’
+compose	Build typed interpretations	2026-12-09T03:18:20.7974210Z     |
+compose	Build typed interpretations	2026-12-09T03:18:20.7974533Z 171 |       mapM_ (print . (\cs -> not (null cs) && all (plain 1000) cs) . read) (lines input)
+compose	Build typed interpretations	2026-12-09T03:18:20.7974982Z     |                                                                      ^^^^
+compose	Build typed interpretations	2026-12-09T03:18:20.7975222Z 
+compose	Build typed interpretations	2026-12-09T03:18:20.8225126Z ##[error]Process completed with exit code 1.
