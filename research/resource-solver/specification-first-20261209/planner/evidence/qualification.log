@@ -1,0 +1,19 @@
+replay	Discriminating qualification and original regression	2026-12-09T05:34:48.7154803Z [36;1m  grep -F "AssertionError: ('BEHAVIOR', '$mutant'" "$RUNNER_TEMP/$mutant.log"[0m
+replay	Discriminating qualification and original regression	2026-12-09T05:34:48.7239361Z Python 3.14.4
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.0439302Z AssertionError: ('BEHAVIOR', 'reset', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'cloud2', 'start': 3}}, ['b: crosses account reset'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.0446538Z AssertionError: ('BEHAVIOR', 'reset', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'cloud2', 'start': 3}}, ['b: crosses account reset'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.1367350Z AssertionError: ('BEHAVIOR', 'credit', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'cloud2', 'start': 0}}, ['a: protected credits exceeded in period 0'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.1375184Z AssertionError: ('BEHAVIOR', 'credit', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'cloud2', 'start': 0}}, ['a: protected credits exceeded in period 0'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.2263517Z AssertionError: ('BEHAVIOR', 'slot', {'a': {'env': 'local', 'start': 0}, 'b': {'env': 'local', 'start': 1}}, ['local: capacity exceeded at 1'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.2269808Z AssertionError: ('BEHAVIOR', 'slot', {'a': {'env': 'local', 'start': 0}, 'b': {'env': 'local', 'start': 1}}, ['local: capacity exceeded at 1'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.3166071Z AssertionError: ('BEHAVIOR', 'dependency', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'local', 'start': 0}}, ['b: dependency not complete'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:49.3172353Z AssertionError: ('BEHAVIOR', 'dependency', {'a': {'env': 'cloud', 'start': 0}, 'b': {'env': 'local', 'start': 0}}, ['b: dependency not complete'])
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9389621Z RED reset ['b: crosses account reset']
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9390577Z RED credit ['a: protected credits exceeded in period 0']
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9391722Z RED slot ['local: capacity exceeded at 1']
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9392559Z RED dependency ['b: dependency not complete']
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9393134Z LABELLED 20 mutants 4
+replay	Discriminating qualification and original regression	2026-12-09T05:34:54.9520662Z QUALIFICATION PASS
+replay	Discriminating qualification and original regression	2026-12-09T05:34:55.0851263Z Ran 30 tests in 0.102s
+replay	Discriminating qualification and original regression	2026-12-09T05:34:55.0851764Z OK
+replay	Interleaved end-to-end comparison	2026-12-09T05:34:55.1413429Z PYTHON 3.14.4 Linux-7.0.0-1018-aws-x86_64-with-glibc2.43
