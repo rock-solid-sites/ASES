@@ -1,0 +1,84 @@
+replay	Restore pinned corrected reference and install test-only experiment	2026-12-09T03:35:45.6427313Z rustc 1.100.1 (20ddd0171 2026-11-25)
+replay	Restore pinned corrected reference and install test-only experiment	2026-12-09T03:35:46.1067392Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+replay	Restore pinned corrected reference and install test-only experiment	2026-12-09T03:35:46.9231623Z d927ee98576b8ee3ac5c4941a92141f7bb0ca8d5c49869609a5d490adb17a798  Cargo.lock
+replay	Restore pinned corrected reference and install test-only experiment	2026-12-09T03:35:46.9232793Z 2be1c87f0656bee95bb6efd7d958b83b1d54d5ac2e4aed167555d1ecaf9f7af5  src/composed-generated.sql
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:19.4225750Z [36;1m  grep -F "test composed_experiment::tests::$case_name ... FAILED" "$RUNNER_TEMP/$mutant.log"[0m
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.1960220Z test composed_experiment::tests::composed_missing_caller ... FAILED
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.1962427Z assertion `left == right` failed
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.1962703Z   left: (true, false)
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.1962936Z  right: (false, false)
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.1964549Z test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.03s
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:21.2108879Z test composed_experiment::tests::composed_missing_caller ... FAILED
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9734953Z test composed_experiment::tests::composed_exact_expiry ... FAILED
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9737226Z assertion `left == right` failed
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9737503Z   left: (true, false)
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9737712Z  right: (false, false)
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9739997Z test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.03s
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:22.9793945Z test composed_experiment::tests::composed_exact_expiry ... FAILED
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.7863824Z test composed_experiment::tests::composed_missing_caller ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.7931180Z test composed_experiment::tests::composed_exact_expiry ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.8110681Z test composed_experiment::tests::composed_capacity_and_competition ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.8567033Z test composed_experiment::tests::composed_mock_only_and_receipt_guard ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.8661773Z test composed_experiment::tests::composed_reservation_replay_and_reopen ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:24.9020031Z test composed_experiment::tests::composed_launch_revalidation ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:25.3412821Z test composed_experiment::tests::composed_source_join_denials ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:25.3413844Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.64s
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.1888088Z test account_identity_is_immutable_without_new_id ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.1914254Z test accounts_have_explicit_provenance_and_project_grants ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.1926053Z test account_mismatch_rejected_for_environment_and_meter ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.1927011Z test account_reporting_is_not_credential_verification ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2169712Z test cancellations_and_replays_do_not_resurrect_finished_execution ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2211130Z test billing_period_must_cover_estimated_run_and_valid_neighbor_passes ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2215123Z test catalog_drift_blocks_authorization_and_launch ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2254991Z test archive_roundtrip_verification_and_corruption_detection ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2410318Z test catalog_input_is_qualified_and_rejects_invalid_neighbors ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2422710Z test catalog_failure_preserves_last_known_models_and_reports_stale ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2540290Z test definite_noncreation_releases_slot_and_stale_catalog_blocks_intent ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2681920Z test cli_launch_is_separate_process_and_recovers_state ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2763017Z test dormant_or_expired_account_does_not_become_a_free_allowance ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.2999276Z test duplicate_observation_is_idempotent_and_conflicting_reuse_is_rejected ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3050230Z test duplicate_reservation_is_idempotent_but_changed_forecast_is_not ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3238230Z test expired_unlaunched_reservation_releases_capacity ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3259706Z test environment_and_agent_lifetimes_are_independent ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3435045Z test externally_consumed_credits_reduce_future_availability ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3577647Z test deterministic_multi_job_history_matches_ledger ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3720377Z test finalized_observation_can_arrive_later ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3749863Z test distinct_connections_compete_under_sqlite_transaction ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.3921436Z test independent_begin_launch_contenders_receive_one_dispatch_capability ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4019591Z test lifecycle_is_idempotent_and_rejects_conflicting_reuse ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4064304Z test launch_intent_is_one_use_durable_and_observations_are_idempotent ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4124970Z test limits_arithmetic_and_mutant_boundaries ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4233510Z test malformed_billing_window_rejected_with_valid_neighbor ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4312877Z test meter_identity_cannot_be_rebound_to_another_period ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4325920Z test manual_attribution_is_append_only_and_cannot_change_financial_amounts ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4464298Z test expiry_is_terminal_and_cannot_be_rewritten_by_finalization ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4492867Z test missing_lifecycle_partner_remains_unknown ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4575090Z test mock_launch_profile_is_not_misreported_as_a_durable_intent ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4587693Z test model_catalog_change_invalidates_inflight_resource_acknowledgement ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4750114Z test multi_meter_failure_is_atomic_and_valid_neighbor_is_admitted ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4772839Z test overrun_is_recorded_even_when_it_exceeds_reservation_and_limit ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4811220Z test paid_claim_requires_explicit_cap_and_known_price ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4847181Z test parallel_agents_do_not_partition_environment_lifetime ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.4986492Z test passive_catalog_has_versioned_diff_and_does_not_imply_account_access ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5000937Z test provider_usage_after_reservation_blocks_new_launch_when_overconsumed ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5088128Z test quote_is_advisory_without_a_reservation ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5094266Z test provider_watermark_avoids_double_counting_local_usage ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5234823Z test report_replay_and_decreasing_totals_are_safe ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5319048Z test restart_preserves_reservation_ack_and_single_launch_id ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5325333Z test staleness_blocks_and_valid_neighbor_passes ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5377347Z test shorter_job_releases_unused_allocation_but_keeps_actual ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5480386Z test strict_authorization_order_and_single_launch ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5505556Z test tests_are_reproducible_from_fixture_path_not_external_services ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5558052Z test unknown_report_coverage_is_conservative_not_zero ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5576313Z test zero_meter_claim_still_obeys_environment_admission ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.5577357Z test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.8536932Z test future_observation_rejected ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.8567015Z test cross_account_claim_refused_atomically ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.8818274Z test account_expiry_mock_parity ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9060915Z test late_debit_refused ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9073643Z test positive_neighbor_and_replay ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9293530Z test ttl_exact_boundary ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9310625Z test reservation_exact_expiry ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9473578Z test shifted_forecast_mock_parity ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9583560Z test catalog_shrink_or_price_change_refused ... ok
+replay	Behavioral red controls and complete green replay	2026-12-09T03:36:28.9584321Z test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
