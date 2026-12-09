@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
-module Incremental (main) where
+module Incremental where
 import qualified Main as Spec
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S

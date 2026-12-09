@@ -1,0 +1,33 @@
+name: Resource Solver compact dependency comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and qualify compact interpretation
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=research/resource-solver/specification-first-20261209
+          ghc --version
+          mkdir -p "$RUNNER_TEMP/compact"
+          ghc -O2 -Wall -outputdir "$RUNNER_TEMP/compact" -main-is Compact.main -o "$RUNNER_TEMP/compact/diagnostic" "$d/haskell/Main.hs" "$d/incremental/Incremental.hs" "$d/incremental/Compact.hs"
+          for spec in 'amount:amount_only' 'clock:exact_expiry' 'provenance:provenance' 'remove:remove'; do
+            mutant=${spec%:*}; case_name=${spec#*:}
+            set +e
+            "$RUNNER_TEMP/compact/diagnostic" "mutate-$mutant" > "$RUNNER_TEMP/$mutant.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$mutant.log"
+            test "$rc" -ne 0
+            grep -F "BEHAVIOR $case_name" "$RUNNER_TEMP/$mutant.log"
+          done
+          "$RUNNER_TEMP/compact/diagnostic" test
+      - name: Four-arm interleaved cost comparison
+        run: '"$RUNNER_TEMP/compact/diagnostic" bench'
