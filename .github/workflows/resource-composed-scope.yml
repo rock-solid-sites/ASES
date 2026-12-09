@@ -1,0 +1,53 @@
+name: Resource Solver composed scope replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore pinned reference and prior qualified extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin=ba0d97904e35d79aa76fbe9815c98537df1c29c3
+          git fetch --no-tags --depth=1 origin "$pin"
+          mkdir -p "$RUNNER_TEMP/source"
+          git archive "$pin" resource-control | tar -x -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          patch -p1 < "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch-boundary.patch"
+          cp "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch_boundary_compare.rs" resource-control/tests/
+          python3 "$GITHUB_WORKSPACE/research/resource-solver/specification-first-20261209/transaction/install_experiment.py" .
+          python3 "$GITHUB_WORKSPACE/research/resource-solver/specification-first-20261209/scope/install_scope.py" .
+          cd resource-control
+          rustc --version && cargo --version
+          cargo generate-lockfile
+          sha256sum Cargo.lock src/composed-generated.sql
+          cargo test --locked --lib --no-run
+      - name: Behavioral red controls then corrected replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/source/resource-control"
+          cp src/scope_experiment.rs "$RUNNER_TEMP/original.rs"
+          for spec in 'FULL_SCOPE:scoped_full_view_requires_all_owners' 'ATTEMPT:scoped_receipt_roles_and_binding' 'REPLAY:scoped_late_overrun_and_replay'; do
+            marker=${spec%:*}; case_name=${spec#*:}
+            cp "$RUNNER_TEMP/original.rs" src/scope_experiment.rs
+            sed -i "/MUTATE_$marker$/d" src/scope_experiment.rs
+            cmp -s "$RUNNER_TEMP/original.rs" src/scope_experiment.rs && exit 1
+            set +e
+            cargo test --locked --lib "$case_name" 2>&1 | tee "$RUNNER_TEMP/$marker.log"
+            rc=${PIPESTATUS[0]}
+            set -e
+            test "$rc" -ne 0
+            grep -F "test composed_experiment::tests::$case_name ... FAILED" "$RUNNER_TEMP/$marker.log"
+          done
+          cp "$RUNNER_TEMP/original.rs" src/scope_experiment.rs
+          cargo test --locked --lib composed_experiment::tests
+          cargo test --locked --test control
+          cargo test --locked --test launch_boundary_compare
+          cargo test --locked --test access
