@@ -70,10 +70,11 @@ def tied():
 def targeted():
     d=tied();q=Delayed(d)
     p,trace,ords=q.run("beam",6,"stream",True)
-    # All scheduled candidates have equal metric. JSON "10" precedes "2".
+    # All scheduled candidates have equal metric. JSON "10}" and "11}"
+    # precede "1}" because the closing brace sorts after digits.
     starts=[x["a"]["start"] for x in trace[0][2]]
-    assert starts==[0,0,1,1,10,10],starts
-    assert ords[0]==[1,13,2,14,11,23],ords
+    assert starts==[0,0,10,10,11,11],starts
+    assert ords[0]==[1,13,11,23,12,24],ords
     for width in (1,6,100):qualify("lexical-ties-"+str(width),d,width)
     d=boundary();d["environments"]["é"]=d["environments"]["local"].copy()
     d["tasks"]=[task("a\u00e9",("local","é")),task("z",("local","é"))]
