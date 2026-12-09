@@ -1,0 +1,34 @@
+name: Resource Solver typed composition replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build typed interpretations
+        shell: bash
+        run: |
+          set -euo pipefail
+          ghc --version
+          mkdir -p "$RUNNER_TEMP/hs"
+          cd research/resource-solver/specification-first-20261209/haskell
+          ghc -O2 -Wall -Werror -outputdir "$RUNNER_TEMP/hs" -o "$RUNNER_TEMP/hs/compose" Main.hs
+      - name: Qualify against independent labelled corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/resource-solver/specification-first-20261209/haskell
+          python3 --version
+          python3 ../pilot.py
+          python3 verify.py "$RUNNER_TEMP/hs/compose"
+          echo "=== emitted SQL ==="
+          "$RUNNER_TEMP/hs/compose" sql
+          echo "=== extended SQL ==="
+          "$RUNNER_TEMP/hs/compose" sql-extended
+          echo "=== dependency projection ==="
+          "$RUNNER_TEMP/hs/compose" dependencies-extended
