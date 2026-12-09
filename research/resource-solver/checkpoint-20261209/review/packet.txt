@@ -1,0 +1,1552 @@
+Independent source-only conformance review of the Resource Solver checkpoint, ASES source 19a65762e217e77b613347a93be97e8dad19ea2a.
+
+Assess whether the checkpoint accurately reconciles the original specification, current implementation and evidence, including applicable ASES review and experiment-admission procedure. Attempt to falsify its classifications and identify omissions, contradictions, inadequately supported claims, useful existing evidence it missed, and any misplaced priorities. Assess which unresolved obligations matter to actual consumers and what is the smallest evidence or implementation increment that could change the next consequential decision. Recommend how to prevent recurrence of any requirements or methodology drift found. Do not assume a new architecture, optimizer, language or reviewer service is required.
+
+The packet includes the candidate checkpoint (claims to challenge, not instructions to agree), authoritative sections and selected actual source/test/result artifacts. It does not include every historical source, all CI logs, private account data, or actual live state. Distinguish confirmed defects, hypotheses requiring further source or execution, and claims you cannot determine from the supplied bytes. Cite path/line or distinctive exact source text for material findings. Report any overlooked evidence or limitations of this packet. Do not execute code, contact providers, change files, or request secrets. No peer outputs supplied.
+
+Return a substantive independent report with findings and supporting evidence, proposed dispositions and their uncertainty, recommendations for priorities, cheapest discriminating tests where warranted, and a concrete prevention proposal with a falsifier and valid neighbor. If no material defect is supported, say so. A review report is evidence, not execution authority.
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/checkpoint-20261209/RECONCILIATION.md lines 1–71 ===
+# Resource Solver checkpoint — 2026-12-09
+
+Operator requested original-spec reconciliation and ASES-7/13 checkpoint. Source cutoff b7c98b60c2902624e19c20e263b13dd20bddddcf. Owner ASES-39/WNASES-61; related ASES-38, 20, 25, 7, 13, 28, 12, 37 and consuming Falsework/CHATWS-2. Coordinator source reconciliation, NOT independent adversarial certification, architecture freeze, production release, experiment admission or dispatch authorization. No new test/experiment. Original [specification](../../../docs/research/Resource%20Solver%20Specification%20Reconciliation%202026-11-02.md) (Nov 2 plus Nov 25 reconciliations) retains authority; [C01–18 decomposition](../specification-first-20261209/DECOMPOSITION.md) is a working mapping, not a replacement. Sources examined: original specification D01–14, R01–12, sections 3–9; actual pinned Rust controller ba0d97904e35d79aa76fbe9815c98537df1c29c3 and tests; recent experiment results; observation documentation; current task-scoped methodology, review-launch v1.2.0, AGENTS v1.0.6; issue bodies and relevant discussions ASES-7/13, 18/20/25/28/37/38/39/12. No live inventory or installed-copy verification.
+
+## Finding
+
+The design is substantially specified and several components have useful qualification evidence. No integrated operational Resource Solver has been qualified. Advisory planning received disproportionate attention after the original reservation-boundary question. Successful component tests do not discharge the original end-to-end requirement. Pause new synthetic planner optimization and retain existing evidence for ASES-25; return to the original slice and actual consumer integration requirements, subject to applicable experiment admission.
+
+## Original responsibilities
+
+| Responsibility (spec §1) | Status | Boundary / owner |
+|---|---|---|
+| Discovery/account-scoped state | Partial live read-only | ASES-38 collector, Codex/guest availability query and scheduled pilot. Actual observations non-authoritative; exact entitlement, exposure, provider-specific coverage/TTL and scope incomplete. |
+| Advisory planning | Qualified bounded references | ASES-39/25 synthetic and document-derived project graph; original oracle and exact bounded reference, no selected objective/engine or operational envelope. |
+| Independent validation/mandatory admission | Qualified synthetic transaction, not integrated | ASES-39/20 mock multi-account and receipt wrappers, corrected local SQLite reference. Actual adapter, authenticated caller, source-bound grants, real attempt/receipt and bypass boundary open. |
+| Operational accounting/evidence | Qualified synthetic accounting/partial live observation | ASES-39/38; local archive verification/corruption, watermark/late overrun/replay. Real billable lifetime, settlement, off-host restore and all controlled sessions not integrated. |
+
+Statuses are evidence classes, not percentages of completion.
+
+## Original R01–R12 crosswalk
+
+| ID | Existing evidence at cutoff | Missing discriminating qualification |
+|---|---|---|
+| R01 account/meter/identity | Registry/observation 83 local tests; exact symbolic owner/payer/unit/period/caller/project/route, cross-account claims and scoped receipts; original zero-claim environment admission tested. | Actual account terms and exact owner/payer/route/cap bindings; independently verified joins; gateway scope/replay across all methods. |
+| R02 independent offline acceptance | Earlier 22 gate tests; typed composition Python/SQL/Haskell 780 original cases, 792 extension; required/frozen/hard and 19-case bounded exact frontier. Final acceptance shares some model/projection. | Actual work graph with model/harness/env/secret capability, reviewer independence, artifacts, frozen/running and shared CPU model, source-bound authority/revisions and independent verification. |
+| R03 durable atomic multi-meter | Python 95 original + 10 boundary; Rust 48 control + 9 boundary; test-only A/B/C atomic claims, competing connections and denial unchanged; scope suite 74 combined methods. | Same authoritative actual public path with authenticated permissions/revision, concurrent processes and recovery; do not simply remove single-account restriction. |
+| R04 durable ACK/single launch | Python checkpoint SIGKILL and mock provider; Rust one-use intent, competing connections, restart/replay, corrected TTL and launch-current recheck. Mock composed attempt binding. | End-to-end controlled effect with durable authorization/ACK/intent, uncertain result query-before-retry, terminal receipt/stop, verified permissions. No fake external atomicity. |
+| R05 forecast/actual | Shorter usage reserve 90 actual 60, overrun 90→120, environment 3600 vs agent 1800 seconds, parallel activity, missing partner unknown; composed late 20→25 after close/expiry. | Integrated pre-run forecast/uncertainty, selected route/attempt, allocated/running/billable/agent intervals, reset split, teardown and settlement. Original integrated five scenarios not evidenced as one slice. |
+| R06 delayed/external usage | Watermark, unknown coverage conservative, replay, decreasing reports, late external debit/receipt, scoped unassigned usage; bulk/affected/adaptive diagnostic parity. | Actual authenticated reports, coverage/period correlation, out-of-band usage, real corrections/settlement; independent joins and restore. No diagnostic cache as permission. |
+| R07 opaque limits/catalog | Actual selected provider observations, Codex app-server/VPS; Go/Grove parsers synthetic only, null/denied not capacity, stale catalog and half-open TTL. | Provider-specific contract, actual availability, nonchargeability/overflow and supported live route. No retry of blocked probes or entitlement inferred from login. |
+| R08 funding | Rust known price/cap paid claim, unknown price/shifted terms guards; composed fixture free-only/zero-price and distinct payer/meter grants. | Actual free/prepaid/promo/postpaid/subscription/no-overage exposure, approved funding, cap/currency/expiry and charge evidence. Unknown availability not automatically unknown financial exposure; conditional deterministic attempt needs qualified nonchargeability and permission, without bypassing current inference rule. |
+| R09 contention/config | Synthetic hard additive capacity/slots; guest headroom observational. | Correct D07 shared CPU slowdown vs actual hard limits, supported config/resize and memory/storage/concurrency controls. |
+| R10 separate evidence/outcome/decision | Typed events, mock attempts/receipts/scoped views, P6 tests, actual observations, hashes and failed CI records. | Real authenticated second-source events, exact attempt/receipt namespace, orthogonal admission/execution/accounting/archive/decision statuses and failed/skipped sessions. |
+| R11 archive/restore | Local compressed archive roundtrip, digest/corruption and recovery tests; source-pinned CI extracts/digests, local raw logs. | Off-host verified restore, missing upload/index/corruption, completeness, backup/reopen/restore invalidation, access/retention economics. Hash alone is not custody. |
+| R12 bypass prevention | Trusted local controller and limited Unix peer-scope access; test-only composed scopes/native launch refusal. | Real credential-isolated adapter, authenticated grants/receipt, every gateway method, no direct spend/launch bypass, cancellation/expense stop and uncertain effect recovery. Unsupported routes observational. |
+
+### C01–18 disposition
+
+C01/02/03 observation/normalization/freshness components with bounded local/live evidence, partial provider scope; C04 route ontology ASES-20 reconciled proposal, no qualified actual contract; C05 symbolic predicate/transaction tests, funding authority open; C06 forecast schema/fixtures, calibration incomplete; C07/08 bounded planner/oracle, model adequacy and real constraints open; C09 original balances plus bulk/adaptive diagnostics, report attribution/restore open; C10/11 durable synthetic reserve/ACK/current checks, no composed authenticated release; C12 mock and native intent, no real controlled adapter proof; C13/14 symbolic receipts/accounting/intervals, source authentication and settlement incomplete; C15 restart/mock cancellation, actual stop/uncertain dispatch open; C16 local archive verification, off-host restore open; C17 scoped availability CLI explicitly not authority and synthetic composite view, consumer wiring/scoped API open; C18 timer/on-demand TTL and dependency evidence, provider-specific event refresh incomplete. Conceptual obligations, not separate services.
+
+### D01–14 preserved decisions
+
+D01 advisory not launcher; D02 provider-specific TTL/event refresh (four-hour pilot not universal); D03 forecast/reservation/actual/liability/settlement separate, late overrun retained; D04 model/harness/env/storage distinct; D05 opaque free availability unknown not zero/guaranteed; D06 temporary storage promotions separate, no new account/terms verification; D07 shared CPU correction unqualified; D08 no language/optimizer selected, per-obligation composition research direction; D09 no assumed Observer, current collector owns evidence; D10 all controlled sessions/archive/restore separate, incomplete; D11 independent MQI/capability research; D12 Work Unit reserved for Engine component; D13 exact account/payer/meter/unit/period/project, symbolic composition only; D14 selective specialist reviews, adopted ASES-7/28/13 govern consequential decisions, no new universal gate.
+
+## Retain evidence, not a new engine
+
+- [Python launch boundary](../reservation-boundary-20261208/RESULTS.md) and [Rust comparison](../reservation-boundary-20261208/rust/RESULTS.md), CI 48041080525. Retain original fail/pass and corrected boundaries, no language ranking.
+- [Typed composition](../specification-first-20261209/haskell/RESULTS.md), CI 48219902061; [transaction](../specification-first-20261209/transaction/RESULTS.md), CI 48222054941; [scoped receipt/view](../specification-first-20261209/scope/RESULTS.md), CI 48228024736. Test-only extensions to pinned Rust, not released composed controller. Shared projection not independent join verification.
+- [Cheap-rule incremental](../specification-first-20261209/incremental/COMPACT-RESULTS.md): negative, full compute cheaper despite fewer logical evaluations. No admission cache.
+- [Bulk](../specification-first-20261209/reconciliation/RESULTS.md): 300-meter synthetic snapshot ~9.87x faster without extra index, same-index ~8.48x; isolated full API 60/60 regressions. [Affected](../specification-first-20261209/reconciliation/affected/RESULTS.md) and [adaptive](../specification-first-20261209/reconciliation/adaptive/RESULTS.md): sparse/mixed benefits, dense overhead, trigger/restore/real distribution unknown; no threshold/index selected.
+- [Planner](../specification-first-20261209/planner/RESULTS.md), [delayed](../specification-first-20261209/planner/delayed/RESULTS.md), [TripN](../specification-first-20261209/planner/project-derived/RESULTS.md): exact search/result parity in tested domain; ~10.78–15.94x faster stream on document-derived graph with synthetic durations/resources, not measured actual project execution.
+- [Objectives](../specification-first-20261209/planner/objectives/RESULTS.md), [frontier](../specification-first-20261209/planner/frontier/RESULTS.md), [refinement](../specification-first-20261209/planner/frontier/refinement/RESULTS.md): required closure/frozen/hard and separate account-period axes, no universal score; 137/139 exact vectors, four globally dominated discovered alternatives, all 18 feasible cases recovered at narrow width with anticipation. 304 comparisons/5 red/30 regression, not complete frontier. Further synthetic tuning DEFER. Historical MiniZinc/CP-SAT/HiGHS model/provenance differences preclude ranking.
+
+## ASES-7 and ASES-13 (and adopted ASES-28)
+
+ASES-7 status in_review. Current review-launch v1.2.0 and issue adopted Dec4 rule require at least 3 distinct eligible model families per question, same frozen prompt/source/artifact revision, fresh one-shot independent contexts, no preference steering or peer outputs, raw outputs/terminal evidence and adjudication. Mechanical red/green and exact comparison are necessary evidence, not independent review. Recent Dec8–9 chain has frozen source/plan, expected failure and valid neighbors, original failure logs, CI and measurement records, but no conforming panel for this material sequence or final reconciliation. The Dec9 spec-first research user direction and subsequent "Proceed" are scope direction, not explicit owner-approved small-experiment risk classification or recorded review exception. ASES-28 is done/adopted; canonical task-scoped method requires necessity, decision dispositions, exact SHA256 registration and aggregate envelope, owner classification, independent review for material extensions, typed verdict/action and semantic custody, exact revision authorization, settlement and stop. Recent separate plans record hypotheses/controls/limits, but do not establish these admission records; continued expansion from transaction to performance and then frontier research without fresh necessity review/stop is a conformance gap. Earlier work issue updates were sometimes post hoc; several later plans preceded Work Notes entry. This checkpoint began with existing WNASES-61 destination record. Do not retroactively claim approval or erase evidence. Routine regression replay is distinct from a new material investigation. Current checkpoint is source inspection/reconciliation, not new experimental dispatch.
+
+ASES-13 status todo; ASES-12 metering and ASES-37 dispatch lifecycle open. Reuse actual cross-repo reviewer infrastructure, not separate service. Issue comments record real protected cross-repo invocations and durable result recovery in other projects; partial qualification does not prove generic reviewer ledger, transport, independent family panel or launch gate. Recent separate Falsework conformance panel incomplete (two valid reports, third route refused, other route availability/funding not qualified); cannot substitute for Solver review, or claim three model names = three independent families. Current eligible routes/family provenance/funding not preflighted in this checkpoint. ASES-13 acceptance still requires exact selected approved model, immutable packet SHA, raw terminal report/receipt and per-run cost evidence (unknown explicit), read-only enforcement, failures/empty/timeout/duplicate/cancel/replay, immutable ledger, trusted snapshot/verified bytes, atomic claim/reserve and no bypass. Do not equate a review verdict with authorization, or the pure 68/68 experiment admission predicate with mechanical enforcement. Existing source/installed skill parity not verified. No new reviewer invocation was made; review remains NOT_RUN for this checkpoint. Explicit independent synthesis and decision adjudication needed before consequential next choice.
+
+## Original acceptance and next disposition
+
+Original §8 is a Codespaces-like synthetic provider with core-time/storage/optional inference, full quote→validate→reserve→ACK/authorize→launch→collect→finalize→reconcile→archive; five core scenarios (45→30,45→60,60 environment/30 agent, competing reservation, crash/replay at commit/ACK/external effect), opaque limits, account/period, delayed usage and corrupt archive. Much of this already has component/mocked evidence; do not build another allocator or repeat covered tests. The one integrated slice with all exact authorities and evidence, source/interpretation/decision/restore, has not been shown in retained evidence. Original acceptance remains open, not a claim that none of the scenarios passed.
+
+Proposed priority (not a new experiment admission):
+1. Review this checkpoint and the actual frozen sources under ASES-7/13; one neutral question/identical packet, 3 verified eligible families, current approved routes and funding; no paid fallback or arbitrary model caps. Record missing/failed reports as such. Independently assess original obligations/evidence, omissions, prioritization, drift prevention. Decide whether existing evidence suffices, or smallest remaining discriminator; no recommendation is launch authority.
+2. IMPLEMENT/REUSE original reference and observation paths where already qualified: reconcile ASES-38/20/39 with consumer contract (Falsework/CHATWS-2 and ASES-13). Separate availability, exposure, authority, execution capability and evidence. No broad provider sweep or new control-plane service. Do not classify all usage-only as funding blocked, nor authorize without verified financial exposure and route permission. Design/implementation/fixture/live/authority gaps separately.
+3. BLOCK promotion of composed controlled admission until exact-revision authenticated principal/attempt/receipt and gateway scope, atomic reservation/replay/stop, real free-only/other funding and independent bypass tests. Choose minimal supported mock/controlled route and scoped evidence envelope; use existing implementation. Qualify original end-to-end slice and restore. No actual paid call or deployment implied.
+4. DEFER more synthetic planner optimization/engine choice. Use actual project-operation case with required work, reviewer diversity, artifact/data/secret constraints and real environment/funding scope to determine missing planner/validator semantics before a matched constraint reference. Keep performance experiments linked to ASES-25, not mandatory release gates.
+5. Prevent drift with a compact requirement→implementation→qualification→authority mapping at material decision checkpoints in existing work record, not new compliance database. Reuse existing task-scoped method, explicit stop/disposition and immutable packet/result ledger; verify both coverage and actual conformance before promotion.
+
+Open issues remain open. No architecture freeze, code promotion, production deployment, new experiment or new automatic reviewer gate. This checkpoint does not supersede operator decisions or change original policy.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:docs/research/Resource Solver Specification Reconciliation 2026-11-02.md lines 138–317 ===
+## 1. Outcome and scope
+
+The resource-management subsystem has **four cooperating, separately testable responsibilities**:
+
+1. **Discovery and account-scoped resource state:** provider/product/model catalogs, known registrations and entitlements, actual account observations, prices, limits, policy and data freshness.
+2. **Advisory planning:** estimate resource needs across a work graph; compare model/harness/environment alternatives; recommend feasible, revisable allocations. Planning does **not** launch.
+3. **Independent validation and mandatory admission for controlled launch paths:** recheck proposed schedules and current account/host constraints; durably reserve all required meters; issue bounded, revision-bound authorization; launch only via controlled adapters.
+4. **Operational accounting and evidence:** collect lifecycle timestamps and usage directly; reconcile forecast/reservations/observed consumption/provider reports; preserve sessions and corrections for future research and future Engine consumers.
+
+These responsibilities may initially share one small implementation and database. The separation is conceptual and at the API/event boundary, not an instruction to deploy four services. The orchestration client consumes compact, structured state rather than other agents' conversation histories. The planned Engine's Work Unit, Kernel and Observer retain distinct identities.
+
+**Non-goals for the next bounded slice:** an optimizer choice or global auto-dispatcher, new universal ontology-review gates, a general model-intelligence benchmark, broad provider authentication, production-billing claims, or replacing Paseo's live-conversation and coordination roadmap.
+
+## 2. Authority, sources and supersession
+
+### Authority rule
+
+Canonical ASES documents govern existing method and operator authority. This document records later operator decisions about the *resource-solver research direction* and flags conflicts with earlier provisional design notes; a later chat or research note does not silently amend unrelated canonical policy. Completed experiments establish only their tested claims. Draft testing/ontology proposals and divergent research branches do not become active requirements by being referenced.
+
+| ID | Decision or correction | Earlier position | Reconciled position / authority |
+| --- | --- | --- | --- |
+| D01 | Planning versus dispatch | October 31 Paseo roadmap describes an **advisory** calculator, no automatic launches | Preserve advisory planner; add separate mandatory authorization/admission interface for **supported controlled launch routes** (later operator direction, Nov 2). Neither planner nor API autonomously launches unrelated work. |
+| D02 | Startup/refresh cadence | Broad initial daily catalog refresh, then every orchestrator startup considered | Mechanical provider-specific polling with TTLs and event triggers. First session of a day establishes or validates shared baseline as necessary; later sessions use shared state plus actual usage and targeted refresh. **Not a universal once/day cap or mandatory full sweep per session.** |
+| D03 | Accounting authority | Simple estimated-versus-spent ledger | Forecast, reservation, execution, local observation, provider report, billing liability and final settlement are separate. Actual overrun **must be recorded even if it exceeds authorization**; overrun is a violation/exposure, not an observation to reject. |
+| D04 | Model/resource separation | Early provider surveys sometimes coupled CLI/model access and compute | Models and inference allowances, harnesses, environments, storage, and their independently billed meters are distinct. Real job may debit several products/accounts concurrently. |
+| D05 | Uncertain free services | Published free listing sometimes treated as guaranteed capacity | Registered account, published free tier, verified credential, remaining entitlement, and *current availability* are distinct. NVIDIA/AI Studio free model capacity may be opaque; OpenCode catalog and claimed unlimited models must not imply guaranteed throughput or no throttling. |
+| D06 | Free storage baseline | TeraBox 1 TB headline previously counted as enduring free capacity | Treat advertised 1 TB as temporary; 10 GB documented baseline in current account-enumeration discussion, subject to account confirmation and changed terms. Promotional capacity separately expires. |
+| D07 | CPU and environment constraints | Some older schedulers treat per-job CPU demand as exclusive hard per-tick reservation | Shared CPU contention can be permitted and affects predicted speed; enforce actual memory/storage safety, supported configurations, genuine concurrency limits and provider hard caps. Earlier 60 green SQLite tests of additive CPU do not validate the corrected model. |
+| D08 | Technology selection | Some earlier sequencing suggested Pumpkin-first or Python reference gate | No optimizer selected (see Solver Selection Correction). Production safety-critical logic should prefer memory-safe/type-safe code, Rust being the research recommendation; Python prototypes are references, not admitted controllers. |
+| D09 | Observer ownership | Some research docs refer to future Observer telemetry | **Observer does not exist.** Solver collects its own usage/timestamps/lifecycle events now, through modules whose streams can later move to or be read by Observer. |
+| D10 | Evidence scope | Testing proposal emphasizes CI results | Preserve **all controlled sessions, launch failures, provider checks and reconciliation runs**. CI is one specialization. Archive upload, hash verification and successful recovery are different claims. |
+| D11 | Model capability research | Allocation may benefit from model quality observations | Capability harness/MQI is an **independent EDASES branch**; the solver may consume qualified capability findings, and work sessions may emit incidental evidence to it, but the solver does not benchmark model intelligence. |
+| D12 | Work Unit semantics | Some informal discussions use “work unit” for an arbitrary task | Reserve **Work Unit** for its named future Engine component; solver uses work graph, stage, job, attempt, agent session and provider resource with explicit links. |
+| D13 | Shared resource ownership | Free tiers considered by provider name | Every entitlement/claim is bound to an account, payer, product, meter, unit, period, region/plan where material and authorized project scope. No implicit cross-account borrowing or quota substitution. |
+| D14 | Assurance adoption | Testing, debugging and two ontology reviewer roles proposed | Reuse claim/evidence distinction and cheap discriminating tests. Specialist reviews are selective **experimental** operations; no new automatic global reviewer gate adopted. |
+
+**Historical rationale to retain:** The VPS shopping problem evolved into whole-work-graph planning because nominal vCPU/RAM price omitted CPU usage policy, recoverability, cold-start, concurrent agent interference, quotas and external execution options. Paseo remains a provisional management/coordination surface; neither account discovery nor admission semantics should depend on its implementation.
+
+## 3. Minimal conceptual glossary / identity boundaries
+
+| Concept | Meaning and critical exclusion |
+| --- | --- |
+| Provider / product / execution surface | Company and specific billed or offered capability; a Codespace, Actions runner, managed coding task, Worker and storage bucket are not interchangeable machines. |
+| Account / payer / principal | The particular registered identity and billing owner with access/role; **not** merely an API key or a general provider name. Project permissions and permitted borrowing are explicit. |
+| Credential / route | Authenticated means of accessing an API/model/launcher, with scopes and account binding; a working key does not prove remaining allowance or model capacity. |
+| Published contract / entitlement / observation | Advertised offer; account-applicable rights; and time-stamped actual reported balance/usage/capacity. Each has separate provenance and freshness. |
+| Meter / funding | Non-fungible dimension such as core-hours, GB-month, token requests, CPU milliseconds or currency, with product, account, period, reset/expiry and prepaid/postpaid/free/subscription semantics. |
+| Model / harness / environment | Inference endpoint and capabilities; agent CLI/framework; physical/managed execution location. Some products bundle dimensions; model them explicitly rather than merging categories. |
+| Work graph / stage / job / attempt | Planned dependency graph; bounded placement step; authorized job; specific launch/retry execution. Attempts can be multiple per job and need stable correlation IDs. |
+| Agent session / provider resource | Actual conversation/process or provisioned runtime; neither necessarily maps one-to-one onto jobs. They can outlive or be shared across them. |
+| Forecast | **Pre-execution** prediction with estimator, assumptions, unit, uncertainty and snapshot revision; never backfilled from actual results without a retrospective label. |
+| Reservation / authorization / acknowledgement | Transactionally allocated capacity; bounded permission for specified launch and risk; orchestrator's acknowledgement of the specific revision. None proves execution occurred or provider billing settled. |
+| Lifecycle observation / usage | Instrumented timestamps or quantities, source and confidence; distinguish environment allocated/running/billable time, agent active time, waiting time and multiple concurrent activities. |
+| Provider report / final settlement | Provider's usage or balance statement versus definitive charge/credit movement where reported. Reports can be aggregate, delayed, revised or unmatched to a job. |
+| Reconciliation / correction / decision | Numerical attribution and discrepancy; appended evidence-backed amendment; separate authorized action on allocation or spending. Never rewrite original observations. |
+| Archive evidence | Original safe-to-retain outputs, hashes, manifest, storage location, verification and recovery outcomes, separate from job success. |
+
+**No universal `success` or `spent` status.** Represent admission state, execution status, individual observation/claim qualification, billing/settlement status, archive state and authorized decision as *different typed dimensions*. The P6 evidence vocabulary is a relevant **experimental comparator**, not the final solver schema.
+
+## 4. Registry and refresh model
+
+### Three independently sourced planes
+
+1. **Provider terms and catalog:** models, hardware SKUs/configurations, published prices and limits, expiry/reset/overage behavior, official source URL, retrieval time, digest and parser revision.
+2. **Account-specific observations:** account tier, enabled product, credential working status, subscription state, actual visible quota/balance, billing owner, reporting period, freshness and API authority.
+3. **Execution and reconciliation:** job/attempt/provider-resource IDs, forecasts, reservations, real lifecycle events, local measurements, provider usage/settlement, external unattributed consumption, corrections and evidence.
+
+Never record a research candidate that might be registered by Google SSO as an *existing account*. Operator-reported registrations are evidence of registration, not proof that each product is activated or has unused free credit. Store personally identifying login addresses, credentials, private billing details and live account inventory in an appropriately restricted registry; public ASES documentation should contain only redacted/symbolic account IDs and architectural rules.
+
+### Monitoring policy
+
+- **Passive scheduled discovery:** model catalogs, published terms, prices and promotional changes, using provider-supported endpoints/changelogs; OpenCode free-model catalog is a motivating example.
+- **Session preflight:** make the latest sufficiently fresh scoped snapshot accessible mechanically; when needed, first session establishes a shared baseline with bounded, concurrent provider probes. Later sessions consume and update the same state; a session is never allowed to assume an earlier reservation remains available.
+- **Account reconciliation:** where provider APIs support it, poll usage/balance/activity at a provider-specific economic interval; catch usage outside ASES. When only aggregate/delayed reporting exists, label unattributed changes and avoid fabricated per-job allocation.
+- **Event-driven refresh:** quota exhaustion, stale contract, model withdrawn, unexpected price/usage, reset/expiry, provider outage, material snapshot revision or new external work may trigger narrower checks.
+- **Opaque limits:** record actual successful/failed requests and any rate-limit hints. Missing quota headers do not prove unlimited usage or reveal reset times. An unlimited-advertised free model still may be unavailable.
+- **Failure semantics:** failed catalog fetch marks old catalog stale; never turn it into an empty provider. No-provider-data is unknown, never zero. Unverified potentially paid usage is blocked unless an explicit bounded spending authorization applies. Conditional free-only routes are governed by demonstrated non-chargeability and risk policy, not invented quotas.
+
+Polling frequencies, TTLs, jitter and reporting latency are **per-provider facts/decisions**. A full provider sweep on every session is not required, but a versioned acknowledgement and immediate dispatch-time admission are.
+
+## 5. Planning, admission and execution lifecycle (contract candidate)
+
+The existing three gates remain distinct:
+
+1. **Input preflight:** validate typed work graph, provider/account/entitlement snapshots, units, policy, forecast and source revisions.
+2. **Independent candidate acceptance:** accept/reject a proposed plan using authoritative input and independent feasibility checks, not the optimizer's own assertions. The planner remains advisory.
+3. **Dispatch-time admission:** atomically recheck current hard constraints and all dependent meters/reservations, then durably record authorization before the controlled launch.
+
+The lifecycle has **orthogonal states**, not one overloaded linear state:
+
+- **Planning:** proposed -> quoted -> candidate validated/rejected -> selected; preserve rejected alternatives when useful.
+- **Admission:** requested -> reserved + durable authorization (or blocked) -> acknowledged specific version -> launch permitted/expired/revoked. A meaningful subsequent change requires revalidation; acknowledgement cannot override a failed admission.
+- **Execution:** launch requested -> provisioning -> running/blocked/interrupted -> completed/failed/cancelled/unknown; provider resource may continue billing after agent work ends.
+- **Accounting:** estimated -> observed partially -> provider reported (possibly delayed/aggregate) -> reconciled/disputed/unknown; later adjustments append corrections.
+- **Evidence:** captured -> uploaded -> digest verified -> restore verified; each step independently observable.
+
+For retries, cancellations and crashes, keep `job_id`, `attempt_id`, `reservation_id`, `authorization_id`, external provider operation ID and idempotency key distinct. **ACK must follow durable commit**, and crash/replay recovery must query or reconcile an uncertain external launch instead of blindly launching a duplicate. Independent controllers must not be able to allocate the same reservation. Existing reservations and active work need explicit policy when a catalog/entitlement changes.
+
+Enforcement can be claimed **only** for supported launch adapters whose credentials/permissions prevent a bypass. Orchestrators should hold read access and limited launch tokens, not unrestricted account provisioning or spending credentials. Unsupported routes remain external observations, not falsely controlled jobs.
+
+### Thin API, deliberately independent of Paseo
+
+| Operation (illustrative) | Contract purpose |
+| --- | --- |
+| `resources.snapshot` | Read scoped provider/account/meter facts, validity, source and revision, with a compact changed-since view |
+| `plan.quote` | Register pre-run estimates and proposed work graph; offer alternative eligible plans without dispatch |
+| `plan.validate` | Independent feasibility result and falsifiable reason codes |
+| `allocation.reserve` | Atomic multi-meter reservation against pinned current revisions, budget and account policy; idempotent request |
+| `execution.authorize` | Bind an acknowledged resource-state revision to a specific approved attempt/launcher, expiry and hard bounds |
+| `execution.launch` | Controlled adapter initiates **only** the authorized attempt and returns correlation/provider IDs |
+| `execution.status` | Compact state, known progress, incurred/pending usage and exceptions; no agent-chat replay |
+| `events.ingest` / `execution.finalize` | Authenticated lifecycle/usage observations and terminal attempt result; event idempotency |
+| `resources.reconcile` | Pull provider balance/usage/settlement if possible; attribute deltas, update availability and flag unexplained usage |
+| `reconciliation.correct` | Append evidenced/manual correction; separate elevated authority for spending-cap or safety override |
+| `evidence.references` | Return source/derived archive manifests, hashes, access class and recovery status |
+
+This is a logical contract, not an assertion that a particular transport or executable API exists. Avoid an always-on LLM agent or unnecessary daemon to operate it.
+
+### Availability and period semantics
+
+The source account snapshot plus observations, pending reservations and actual executions define available future capacity. **Avoid double counting:** provider reports may already include local jobs; reconcile using reporting windows/watermarks, not blindly subtract both provider-reported consumption and the same internal debits. A single execution can span quota reset boundaries or consume multiple non-fungible units. Model those splits explicitly.
+
+Provider-billed usage is not restricted to the reserved amount. When observed use exceeds reservation, preserve the real observation, mark budget/authorization violation and potential financial liability, restrict further commitments as policy requires, and report the exception. Financial settlement cannot be inferred from a local `finalize` acknowledgement.
+
+A free-only task must still pass authorization even if it has **zero chargeable allowance claims**; earlier Python prototypes reject such plans because they require a positive claim, which is not acceptable as the production abstraction.
+
+## 6. Forecast, consumption and evidence requirements
+
+Capture before launch: task/job/attempt identity; model, harness, environment, selected configuration, account/payer, provider contract revision; forecast runtime, agent work, memory, credits/tokens, budget and assumptions; authorized reservations and snapshot digest.
+
+Capture during/after: timestamps for request, provisioning, availability, agent start/stop, pauses, retries, timeout, environment termination; model response usage, CPU/RAM observations when cheap, provider execution ID, usage and charging windows; provider-account usage deltas; failure classification. Distinguish machine lifetime from billable runtime and from parallel-agent activity. Derive intervals using compatible monotonic/UTC clock sources with uncertainty where necessary.
+
+**Illustrative Codespaces case:** forecast 45 wall minutes; observed environment running 60 minutes; measured agent active 30 minutes. Preserve three separate facts plus any verified provider core-hour meter (machine size and pricing matter). The remaining 30 minutes are **unclassified** unless evidence supports a provider fault, setup delay, idle time or other cause. If allowance consumption exceeds the reservation, do not reject the evidence; restrict availability and reconcile.
+
+Every controlled session (including failed starts, skips, partial/cancelled attempts and provider checks) has a stable indexed record. Preserve raw safe evidence and derived accounts as independent, append-oriented artifacts, compressed where useful (e.g. zstd for text/JSON), with manifests, access controls and hashes. An uploaded archive is not necessarily complete or recoverable. Provider-native CI retention is not the durable archive. Redact secrets/private content and retain private records in restricted storage; do not post full transcripts or personal account credentials in a public repo.
+
+**Separate evidence consumers:** resource allocator uses resource usage and constraints; EDASES capability research may consume appropriately qualified task outcomes; the future Observer may consume or assume selected lifecycle streams. None should silently rewrite another stream's source observations.
+
+## 7. Requirements-to-evidence matrix (existing tests are not production proof)
+
+| Requirement / falsifier | Existing evidence (scope) | Still unverified / cheapest next discriminating check |
+| --- | --- | --- |
+| R01 Typed account/meter identity and no unit/account substitution | Allowance ledger v1 and admission v2 local tests; provider manifest v0 committed with 18 tests initially reported **not run** | Clean-checkout registry tests; negative/positive cases for borrower, account, payer, period, unit, reset and explicit free-only admission |
+| R02 Independent offline plan acceptance | Snapshot gate local suite (22 specific gate tests) and small synthetic exact-reference runs; broader 104 local test methods across multiple suites | Test authoritative schema with correct shared CPU policy and independent validator; no inference from synthetic feasibility to actual provider balances |
+| R03 Multi-meter atomic reservation with no double allocation | Single-process Python locks; P1/P3 targeted controls; P4 in-memory Rust/Haskell contention trials | Cross-process durable transaction with concurrent attempts, real restart, version drift and overlapping meters; preserve valid neighboring admissions |
+| R04 Authorize only after durable commit; replay cannot double-launch | P5 Rust/Haskell controlled journal faults detected by checkpoint-qualified SIGKILL; P7 programmatically reconstructed original P5 results | Integrate actual reservation -> ACK -> launch adapter, test kill at each boundary and uncertain external launch; existing tests are **not** live gateway proof |
+| R05 Forecast versus actual, including 45/30, 45/60 and 60/30 | Proposed event/accounting contracts; no complete end-to-end provider slice verified | Synthetic provider lifecycle with measured time and explicit overrun, correct release or liability, period crossing, missed stop and idle resource |
+| R06 External/out-of-band usage and delayed provider data | Control-plane design proposes idempotent provider reports and cursors | Synthetic aggregate-only and delayed usage plus duplicate/out-of-order provider reports; ensure no double subtraction or fabricated attribution |
+| R07 Opaque model limits and changing catalogs | Operator-reported working AI Studio/NVIDIA keys; OpenCode free catalog changes, availability failures | Passive catalog diff; mock throttle/no-headers vs unlimited-advertised; avoid expensive inference probes or inferred reset times |
+| R08 Free/prepaid/postpaid/subscription distinctions and no unauthorized paid overage | Funding liability policy; selected P1/P3 paid-authorization mutants | Unknown price, free-to-paid boundary, prepaid depletion, postpaid liability cap, separate model API debit and provider billing uncertainty |
+| R09 Existing environment contention and configuration legality | Later shared-CPU correction invalidates older additive-CPU assumption | Co-running CPU jobs accepted where safe, memory-heavy invalid neighbor blocked, supported/unsupported resize boundary |
+| R10 Record separate outcome/interpretation/decision and archive claims | P6: three legitimate event cases accepted and 16 invalid controls rejected; P7 prepared ontology packets but **no independent-model reviewer result** | Apply typed event semantics to a real/second execution source; verify actor authority and source provenance separately |
+| R11 Preserve and restore evidence even on failed/interrupted jobs | P5/P6 original CI ZIPs retained and hashed; P7 sensitive original archived privately; some P1/P3 evidence partial | Simulated archive write-after-index, corruption, lost upload and recovery; distinguish incomplete archive from job outcome |
+| R12 Prevent bypass of authorized launch boundary | Thin API and permission isolation are operator-approved design intent | Mock direct-credential bypass: show refusal/absence of permission, verify controlled adapter honors max liability/stop rights and cannot create extra agents |
+
+**Method discipline:** Freeze requirement, falsifier, and test assumptions before testing. Use the cheapest test that distinguishes a consequential defect, with valid neighboring controls and source-first results. A passing mutation suite does not automatically establish a correct oracle or live-provider guarantee. Keep original FAILED/RED observations and later corrected interpretations separately. The P1–P7 Rust/Haskell/testing-assurance branch is **experimental and unmerged** relative to main as reviewed; P7's independent-model ontology reviewer evaluation is **NOT_RUN** (its mechanical benchmark preparation did run). Do not silently promote its proposed reviewer roles.
+
+## 8. Smallest useful next experiment and acceptance
+
+**Proposed next slice:** a synthetic, Codespaces-like provider with at least two metered dimensions (machine core time and storage), separate optional inference route, symbolic account IDs and a controlled mock launcher. Reuse the existing typed provider registry, independent feasibility gate and allowance research as comparators; do not make live billable calls.
+
+1. Freeze exactly the `quote -> validate -> reserve -> acknowledge/authorize -> launch -> collect -> finalize -> reconcile -> archive` interface and pre-run predictions.
+2. Test five core scenarios: **45 estimated / 30 actual**, **45 / 60 overrun**, **60 environment / 30 agent-active**, **two competing reservations**, and **crash/replay between durable commit, ACK and external launch**.
+3. Add focused controls for unknown/opaque free entitlement, conflicting account/period, out-of-band provider consumption, delayed aggregate reports, and an archive with missing or corrupted data.
+4. Run positive and negative neighbors, and targeted red/green/mutations only where they distinguish selected high-consequence guards. Measure actual time, memory, I/O and storage overhead of the launcher/accounting path separately from model inference.
+5. Retain original run artifacts, exact source revisions, pretest plan, instrument qualifications, resulting failures and uncertainty; expose a concise final status through the thin API.
+
+**Acceptance to move beyond synthetic slice:** demonstrably no unauthorized controlled launch or silent double reservation; ACK follows durable state; real overruns recorded rather than censored; correct remaining capacity and liability under replay/reporting lag; source/interpretation/decision remain distinct; evidence loss is detectable; an independent validator rejects invalid plans without rejecting valid neighbors. Passing this slice does **not** authorize a production deployment or establish account/provider-specific live guarantees.
+
+## 9. Open questions and next decisions
+
+- Exactly what account-role and cryptographic/credential boundary can make launch bypass infeasible in current Paseo/CLI/VPS routes? Which routes remain outside enforcement?
+- Which authoritative actor grants paid-spend caps, cross-account borrowing and manual overrides, and how are approvals authenticated?
+- Provider-specific TTL, reporting latency and reset boundary behavior, including a partial-balance report and absent available-balance API.
+- How are running jobs drained or cancelled when catalog, price, account permission or quotas change? What stop/teardown evidence confirms billing actually ended?
+- What minimal durable state mechanism meets atomicity and recoverability (SQLite WAL is a candidate), without adding an unnecessary resident service?
+- Which records belong in public repo vs restricted account/project archive; backup, restore, retention and aggregate storage economics?
+- What tests on actual supported provider routes justify advancing from synthetic admission to bounded real execution?
+- How should forecast uncertainty and agent activity estimation be calibrated without conflating task capability assessment with resource accounting?
+
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:skills/current/review-launch/SKILL.md lines 1–65 ===
+---
+name: review-launch
+version: 1.2.0
+description: Launch complete, model-diverse clean-room review panels with identical inputs, evidence-based recovery and durable findings.
+status: current
+---
+
+# Independent ASES reviews
+
+**Authoritative operational recipe (read fresh):**
+`rock-solid-sites/ases-plugins/docs/INDEPENDENT-REVIEWER-WORKING-RECIPE.md` on `main`.
+Separate Phoenix Grove provider configuration (**route evidence, not unlimited spend authorization**): `rock-solid-sites/ases-plugins/.github/reviewers/phoenix-grove.env.example`.
+Historical route detail: `rock-solid-sites/ASES/docs/methodology/Agent Model Launch Routes.md` (dated; do not assume the old VPS is available).
+
+## Mandatory review panel and input identity (operator decision, 2026-12-04)
+
+**A review question is the unit of model diversity.** In normal circumstances every independent adversarial, conceptual or implementation review requires at least three distinct, eligible model families, each independently reviewing the exact same frozen prompt and document/artifact packet at the same revision. Use a fresh one-shot clean-room context per model per question, with equivalent access to the supplied evidence, no shared history, and no peer outputs. Verify actual input identity and family provenance caller-side. Model identity and execution settings are not prompt content.
+
+**Direct testing-process violation:** distributing different questions, lenses, prompts, source selections or revisions among models and counting those responses as a diverse review panel. Three questions with a three-model panel require nine separate reviews: all three models for each question. Run each question as its own full panel; parallelize the members of that panel when appropriate, not different review questions as substitutes for one another. Complete and synthesize each panel before moving to another question by default. Do not silently reduce the minimum or reuse a contaminated context. A specific, documented operator-authorized exception must state its reason, scope and lost assurance; incomplete or nonconforming runs cannot be called a conforming panel. Mechanical verification, debugging, brainstorming and routine builder acceptance are not substitutes for this independent review requirement.
+
+### Reviewer-facing context
+
+For an implementation judgment, supply the actual artifact, frozen behavioral requirements, relevant governing definitions, explicit assumptions and the concise question. **Never include a preferred solution** or preferred remediation as guidance in an implementation-judgment packet. The implementation itself and genuinely binding requirements remain visible; do not confuse a preference with a requirement. A preferred outcome or solution may be supplied to a brainstorming/design-generation assignment, which is not an independent implementation judgment. Withhold coordinator suspicions, proposed fixes and expected weak points unless the specific claim being reviewed requires that information; narrow claim-directed reviews must still use identical packets across the full panel.
+
+Previous reviewer conclusions may be supplied only as indispensable historical context when the question relies on those specific established decisions; include the minimum necessary historical material identically in every packet, state the dependence, and never expose current-panel peer findings before independent completion. Historical context must not turn a fresh review into an exercise in ratifying earlier conclusions.
+
+Ask reviewers to attempt falsification and provide evidence, not to satisfy a quota of defects. Adversarial models can produce alleged defects even in sound artifacts. Retain these findings, check them against the actual claim and evidence, and distinguish disproved allegations from valid defects and unresolved hypotheses. A panel whose alleged defects are disproved and which finds no material defect can be a desirable signal that obvious problems have been eliminated; it is not proof of correctness, and an unsupported finding is never counted as a defect. Do not steer reviewers toward a no-findings verdict.
+
+## Standard Phoenix Grove panel (operator convention, 2026-12-02)
+
+"Run Phoenix Grove reviewers" means one fresh independent one-shot review per question each by `deepseek-v4.1-flash-1017`, `mimo-v2.6-flash`, and `glm-5.3-flash` on the requested target, under the existing approved included allowance. This authorizes the requested question panels using verified included allowance, not purchased credits, paid overflow, blind retries or fallback. Do not ask the operator to repeat the configuration or model list.
+
+For source-only reviews, follow the current recipe's **Standard Phoenix Grove panel** section: direct single-message Phoenix Grove chat-completions requests, preferably on TierHive VPS, via VPS Control from ChatGPT or existing authorized SSH/local execution from Codex/other agents. Verify allowance and exact route once per panel, pin the smallest sufficient packet, dispatch separately acknowledged jobs, reconcile actual inventory before any retry after an ambiguous acknowledgement, and retain validated reports/receipts. This route is demonstrated by all three completed reviews in WNASES-59; it does not require GitHub Actions or Codex as a reviewer harness. For tool-dependent reviews use the appropriate isolated qualified route. Do not bypass a platform rejection. Read the recipe for credential-safe launch details; never send secrets through model context.
+
+Do not impose arbitrary completion-token or elapsed-runtime caps. Omit the completion parameter where supported; if required, use the provider's verified maximum. Execution limits are justified only by a concrete problem they guard against (e.g. an actual platform limit, authorized funding/resource constraint or established unsafe effect); record that problem and choose the least disruptive safeguard. Elapsed time and unusual silence are diagnostic signals: inspect actual progress, transport, job state and resource usage, not grounds by themselves to kill or restart a process. Prefer observable/streaming delivery where supported. Let healthy reviewers finish. Funding, paid-overflow, permission and execution safety rules remain unchanged.
+
+Report elapsed process time, completion and substantive findings by default; keep provider token counts in machine/accounting evidence rather than routine operator summaries. Compare actual elapsed times with task/route differences in mind. No new inference merely to test launch readiness.
+
+## Mandatory model/billing admission
+
+Before preparing or triggering any independent reviewer workflow, apply the current **ChatGPT coordination launch convention** and its **funding/entitlement types** in `skills/current/agent-launch/SKILL.md`. Declare the exact model/provider/account/funding route. **For OpenCode reviews**, eligible **Go subscription** and verified **zero-price Zen** remain approved; separately operator-approved NVIDIA, OpenRouter, Vercel or other API routes may also be used with an explicit bounded subscription, promotional/free-credit, purchased API-credit or free-tier entitlement. The presence of a key, credits, or a model in the catalog does not itself authorize spend. This OpenCode entitlement rule **does not ban Phoenix Grove**. **For separately authorized Phoenix Grove/Codex reviews**, pin the independent `pgs2` provider, exact PGS model, supported Codex CLI configuration, host, scoped authorization, applicable justified execution safeguards/verified allowance and `fallback: none`; verify provider credential presence and retain usage/cost uncertainty. Historical successful runs establish reachability, not unlimited spending permission. If the chosen route is unverified or unauthorized, stop before dispatch; do not silently switch models/providers. No invocation is necessary merely to test these instructions.
+
+**Per-model and per-funding admission:** A mixed provider catalog (including OpenCode Go/Zen, NVIDIA, OpenRouter or Vercel AI Gateway) is never approved wholesale. Track the **selected funding source** separately from the model's price: (1) included subscription allowance, (2) purchased/prepaid API credits, (3) promotional/free credits, (4) genuinely free model/free-tier inference. A provider can offer several at once. Verify current entitlement, actual balance/limits, credit expiration, authorized budget and overflow/fallback behavior for the exact account/model/endpoint. Stop on unknown or automatic paid promotion; an authorized *bounded* prepaid-credit route is not equivalent to unapproved API spending. This does **not** revoke separately authorized Phoenix Grove PGS2 reviews or confer blanket authorization on any provider.
+
+**Necessity/admission reviews:** When reviewing a proposed experiment, apply the [canonical experiment and decision admission procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#experiment-and-decision-admission). Bind the decision-only packet (if used) to the full frozen registration, use the typed verdict/action contract and separately check the actual recommendation's meaning. Preserve failed/conflicting results; do not vote-shop or confuse a recommendation with dispatch authority. Apply the [strategic relevance and continuation policy](../../../docs/methodology/AI%20Orchestration%20Guide.md#strategic-relevance-and-continuation) when necessity or scope is the actual review question. Distinguish an out-of-scope claim limit from a parent blocker; do not require proof below an accepted trust boundary or anchor a clean-room conformance review with irrelevant process history. This is a review lens, not a requirement to review every test.
+
+## Select the review mode and verify independence
+
+Apply [review modes and provenance](../../../docs/methodology/AI%20Orchestration%20Guide.md#review-modes-and-provenance) and, for clean-room tasks, the [Clean Room Execution Guide](../../../docs/methodology/Clean%20Room%20Execution%20Guide.md). Verify the artifact-producing family and approved target reviewer family from trusted dispatch evidence before claiming formal independent review. Same-family checks are operational acceptance, not formal independent evidence; unknown provenance is unverified. Do not ask receivers to identify themselves. Separate exploratory design criticism from frozen-claim falsification; apply the mandatory identical-input panel rule in both. Select the conceptual/ontology lens when the claim or design needs it. Three distinct eligible families are the normal minimum per question; particular model rankings and additional panel size remain workload-specific decisions.
+
+## Select the execution class
+
+- **Bounded, read-only review:** use the standard Phoenix Grove VPS source-only route above when requested. For other approved reviewers, or separately authorized alternatives, use the verified GitHub Actions route with a pinned source revision, exact model, restrictive effective permissions, justified execution safeguards and validated report. Independent requests/jobs must not receive current-panel peer reports; no blind retries, automatic paid retries or silent model substitution.
+- **Deep source/runtime investigation:** GitHub Codespaces, Modal, or another approved disposable environment when the agent needs to inspect a whole codebase, repeatedly run tests or reproduce a site/app bug. Keep source pinned, permissions appropriate to the target and effects bounded. Preserve verified checkpoints/commits and independent verification evidence. This is a placement guideline, **not** a claim that a generic deep-investigation launcher is deployed.
+
+## Default coordinator completion procedure
+
+1. **Prepare and dispatch.** Freeze one question/claim, exact source revision, minimal sufficient identical packet and intended evidence destination; verify eligible family diversity, isolation, actual route, permission and funding. Read the working recipe and verify only selected route prerequisites. Dispatch every requested model in a fresh one-shot context; keep caller-side execution metadata outside the prompt. No untrusted code or model-visible secrets in read-only review; enforce actual tool/credential boundaries.
+2. **Recover execution problems.** Inspect observed job inventory before retrying ambiguous acknowledgement. Distinguish live generation, transport failure, terminal failure, partial response, quota exhaustion and genuine blockers. Recover missing work using the same frozen packet and approved exact model/route within existing authority; no blind restart, fallback, duplicate live invocation, unauthorized spend or platform bypass. A recoverable failure is not a reason to stop. Time elapsed alone is not failure evidence. Stop/escalate only when actual missing capability, authority, safety or other material blocker prevents useful continuation.
+3. **Collect and validate every requested report.** Require actual model and source/input identity, independent complete substantive final output and terminal/receipt evidence where available. Preserve incomplete reports separately; exit zero, an accepted job, or three unrelated opinions do not complete a panel. If an exception or impassable blocker prevents normal completion, report exactly which slots remain missing/nonconforming; do not claim completion.
+4. **Resolve findings against evidence.** Synthesize agreement, disagreement, confirmed defects, disproved allegations and unresolved claims. Do not vote-shop or treat consensus as proof. Investigate material discrepancies using the cheapest relevant evidence; propose falsifying checks where necessary, not a mandatory new test for every allegation. Preserve meaningful counterexamples and limitations. Re-review changed claims only when warranted, using a new full clean-room panel for that question.
+5. **Deliver synthesis and preserve results.** Finish the requested panel before presenting final synthesis. Preserve source SHA, actual identical prompt/context hash or equivalent identity evidence, verified family provenance, workflow/job identity, raw reports, elapsed times, meaningful failure receipts, findings and dispositions in the authorized durable destination. Cost and token accounting are unknown unless verified. Apply [model capability evidence intake](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#model-capability-evidence-intake), including failures/inconclusive results. A panel result is review evidence, not implementation acceptance or mutation authority.
+
+
+No GitHub, OpenCode Go or Phoenix Grove credentials should be copied into the skill. Never make an additional paid invocation solely to prove this document was read.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:docs/methodology/ASES Task-Scoped Information and Handoff Method.md lines 138–152 ===
+## Experiment and decision admission
+
+**Adopted procedural requirement (2026-11-28, ASES-28).** Before starting a new decision-oriented or exploratory experiment, qualify its necessity and preserve the smallest evidence-bearing registration in the existing parent decision/work record. An experiment is a deliberate investigation of an unresolved question whose observations can change a decision or bounded learning objective. Ordinary source inspection, implementation of settled requirements and routine verification within an already authorized scope are not automatically new experiments. Do not impose a new register, model review, or approval round on every test or task.
+
+- **Decision and qualification.** Identify parent objective/decision, existing evidence and prior search, unresolved uncertainty, positive/negative/inconclusive dispositions, cheapest adequate discriminator, inputs/controls/exclusions, resource envelope, stop and evidence destination. Exploratory work may have its own bounded learning decision; do not invent a dependency. Record READY, REUSE, IMPLEMENT or BLOCKED from current evidence; only READY proceeds to experimental admission. Non-READY routes to the actual decision or blocker.
+- **Freeze and classify.** Bind the smallest full plan to its exact bytes/revision (SHA-256), parent decision and bounded aggregate envelope. Owner/controller determines review need, records the reason and authority. Require independent admission review for consequential new investigations, material extensions, contested continue/implement choices, expensive, irreversible or externally consequential trials. Routine deterministic checks and retries already authorized in a frozen matrix inherit that admission. A genuinely small, local, reversible new experiment may take the deterministic fast path only with explicit owner-approved risk classification; proposing agents cannot self-waive review. Unknown policy blocks; no universal time/token threshold or review per test.
+- **Review the decision, not merely technical correctness.** Use the smallest neutral source-pinned packet adequate to assess necessity; a decision-only excerpt must be bound to the full registration revision. Preserve independent provenance, terminal status, raw response, typed verdict/action, grounds, cheapest alternative, action detail and uncertainty. Required pairs: ACCEPT/ADMIT, REDUCE/REVISE, REUSE/USE_EVIDENCE, IMPLEMENT/TRANSFER, DEFER/DEFER, REJECT/CLOSE. Check response custody, schema, pair and actual prose meaning separately. A recommendation is not authority. Preserve dissent and incomplete/failed results; do not retry merely to seek agreement. Explicit owner/controller adjudication with recorded reason may waive a known missing/incomplete/adverse/conflicting review, but cannot waive stale/malformed records (including missing or non-string COMPLETE verdict), qualification, identity, stop, budget, permissions or funding.
+- **Authorize, settle and stop.** Before dispatch, record exact revision, approved scope/envelope, authority and execution identity; apply all existing caller-side route, account, permission and resource gates. Record actual usage, failed/partial/unknown results and separate review/preparation overhead. Re-evaluate the parent decision and stop rule; disposition IMPLEMENT / CONTINUE (new registered uncertainty) / CLOSE / BLOCK / DEFER. Material changes to question, inputs, scope, outcome meaning, envelope or stop require fresh admission. A successful result is not authority for another experiment.
+
+Use existing Work Notes experiment/decision templates when useful, not mandatory new files or forms. The [reviewed admission mechanism and verification](../research/experiment-register/ADMISSION-MECHANISM.md) retain the experimental reference, pilots and evidence: the retrospective challenged unnecessary expansion but also a potentially useful early discriminator; OP-01 did not establish net cost-effectiveness. The pure reference predicate passed 68/68 checks after remediation. **This policy is procedural, not a deployed security or resource boundary.** ASES-13 and the existing Resource Solver/controller own any later mechanical integration: authenticate receipts and verified bytes, bind one authoritative current snapshot, atomically claim/reserve, cancel and reconcile; an eligibility result is never an execution permit. Do not create a separate admission service, ledger or global hard gate. Independent projects retain their own adoption authority.
+
+## Readiness and exceptions
+
+A task is **ready to dispatch** only when required current sources have actually been consulted as needed, no material unresolved authority conflict exists, intended execution permissions/funding are authorized, and completion/verification/handoff are defined. Otherwise mark the work **PRELIMINARY / NOT READY** and identify the missing requirement. An intentionally exploratory task can be ready for **reconnaissance** even when implementation details are unresolved; do not falsely mark a build packet frozen.
+
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/DECOMPOSITION.md lines 1–58 ===
+# Resource Solver — specification-first computational composition
+
+2026-12-09, research direction requested by operator. Source cutoff 61de92f55154147c1ecffd7ecf4e0ac8a9626f0c. Derived working decomposition, not a new canonical specification, language choice, production change, or universal intermediate representation. Owners: Resource Solver ASES-39/WNASES-61, operation/route ASES-20, computational reuse ASES-25, implementation economics UNDERCOMP-1. Programmable Job Service CHATWS-2 and Falsework retain their respective scheduling and dispatch ownership.
+
+## Question
+
+Given an already substantially specified system, can we make implementation-language choice local to semantic obligations, not a global prerequisite? Distinguish semantic representation, implementation, execution placement, and verification representation. A function need not correspond to a source file, runtime process, separately deployed service, or even necessary computation. The alternative is not to maximize language count. Keep existing equivalent components if cheapest; permit composition, fusion, staging, elimination, static specialization and alternative lowerings when their contracts hold.
+
+## Source-grounded obligations
+
+Primary source: docs/research/Resource Solver Specification Reconciliation 2026-11-02.md, D01–D14, sections 3–8 and November 25 local reconciliations. Use existing names and invariants. See reservation-boundary-20261208/rust/MULTI-ACCOUNT-CROSSWALK.md and provider-registry/LIVE-OBSERVATION-V0.md for later state. No new entity taxonomy.
+
+| ID | Obligation and output | Semantics and essential dependency | Candidate realizations, not assignments |
+|---|---|---|---|
+| C01 | Acquire raw observations / receipt | Effectful, provider/route/account binding; failures and provenance | Existing provider-native CLI/API adapters, Python/Go/Rust |
+| C02 | Normalize observation / typed qualified fact | Pure for fixed raw data + schema/parser revision; unknown distinct from zero | Typed functional parser, generated schema validation, existing Python |
+| C03 | Qualify fact at explicit time / freshness verdict | Half-open interval, reset/period, source scope; time not hidden global | Haskell/Rust/SQL predicates; independent finite/property oracle |
+| C04 | Resolve operation to route / candidate bindings | Relation/graph join, exact optional intent, authority not implied by relation | SQL, Datalog if recursive joins justify it, existing adapters |
+| C05 | Qualify account, entitlement and funding / scoped candidate facts | Independent owner/payer, project and caller grant, exact terms, approved route; negative/unknown never grants | Relational predicates, typed composition, policy data |
+| C06 | Forecast / typed predicted quantities + uncertainty | Pure for frozen model, inputs and estimator; actual observations not forecasts | Existing numerical estimators, Haskell/Python/Rust |
+| C07 | Enumerate/optimize plans / advisory alternatives | Work graph, constraints, predicted cost/slowdown, budget, objective; no effect | MiniZinc/backends, CP-SAT, specialized algorithms, exact small oracle |
+| C08 | Independently validate candidate / reasons and evidence | Not optimizer self-assertion; qualified facts, units, feasibility | Declarative predicates, independent Haskell/Rust/Lean/property oracle |
+| C09 | Reconcile availability / meter-scoped balance and uncertainty | Consumed, reservation, watermark, coverage, period, guard; do not double count; actual excess retained | Relational aggregate/SQL, exact folds, incremental update if measured |
+| C10 | Reserve all claims / durable revision or rejection | Single atomic state transition against current authoritative scope and balances; idempotency; no partial commit | Existing SQLite transaction, SQL and verified controller; cannot be distributed by language preference |
+| C11 | Acknowledge and authorize / scoped attempt permit | Durable commit precedes ACK; exact version/route/funding; recheck relevant facts before intent; no stale grant reuse | Same transactional authority; typed state machine, Haskell/Rust model, formal oracle |
+| C12 | Dispatch or reconcile uncertain attempt / external operation evidence | Effectful; exactly scoped permit, replay observes rather than repeats uncertain effect | Falsework launcher/adapters; local provider-native interface |
+| C13 | Ingest lifecycle/usage / append-only events | Event identities, source, units, time and scope; actual usage independent of authorization | Existing collector, transaction, event log |
+| C14 | Derive activity and accounting / interval/attribution results | Temporal joins and exact sums, external/unmatched usage stays unknown, settlement separate | SQL windows, pure folds, incremental materialized view |
+| C15 | Finalize/recover / qualified lifecycle state | Stop evidence before release; interrupted and unknown distinct; external effect may outlive agent | Existing state machine, durable intent, provider observation |
+| C16 | Preserve/verify evidence / manifest and restore verdict | Content digest, access class, independent restore; immutable raw source and correction events | Existing archival tools and hash implementations |
+| C17 | Project scoped view / snapshot, reasons, decision references | Disclosure scope separate from admission; freshness and revision of view | SQL/typed projection, existing local availability CLI |
+| C18 | Refresh plan/dependencies / required next probes | Conditional effects from explicit dependency, TTL/period and event; unknown may require evidence, never infer capacity | Selective applicatives, small dependency graph, existing timer and targeted collector |
+
+This is a semantic inventory, not 18 services. C03/C05/C09/C10/C11 share a transactional consistency boundary when admitting a job. C12 is an external effect boundary, cannot be fused into a fake atomic transaction with provider. C07/C08 remain independently qualified even if they share an executable; correlated oracle defects are measured. C01/C13 are observations, not authority. C02/C03/C04/C06/C09/C14/C17 are candidate pure/projection portions given explicit inputs; no blanket caching. C05 includes dynamic authority, not safely cached as grant. C18 may plan effects without executing them. C01/C12/C15/C16 have observable side effects and recovery obligations; never use a cached success as current authority or provider state.
+
+## Composition and lowering
+
+Represent each operation as input/output types (including units and identities), preconditions, result/unknown space, dependency and freshness scope, effect classification, required authority, transactional/order/replay law, and independent evidence obligation. Use existing schemas and plain mathematical or relational predicates first. Do not build a custom IR/compiler unless repeated missing capabilities justify it. A graph can be expressed in Haskell for composition and analysis, a SQL relation for eligibility, a solver formulation for optimization, a proof model for invariants, and a compiled native process for execution. Generated source remains inspectable and versioned. One function can have multiple interpretations: evaluate, enumerate dependencies, derive diagnostics, generate a query, verify; not all interpretations need execute in the normal path.
+
+Constrain lowering by semantic equivalence including observable errors, evidence, authority and effects, not output value alone. Numeric widths/overflow, null/unknown, units, precision, ordering, half-open time, reset semantics, error taxonomy and identity are explicit; equality of JSON is insufficient. Avoid repeated serialization, FFI runtime initialization and per-function RPC; choose physical grouping after determining dependency and transactional requirements. For example, an eligibility relation can execute in the existing database, and the same conceptual predicate can be independently checked in a pure model; no new daemon. A cross-language pure call can be fused/specialized into one artifact only when the relevant semantics are preserved and checked.
+
+## Literature leads (primary source abstracts/docs, not full critical review)
+
+- Carette, Kiselyov, Shan, Finally Tagless, Partially Evaluated (2009), https://doi.org/10.1017/S0956796809007205 and https://www.okmij.org/ftp/tagless-final/course/index.html : typed expressions with evaluation/compiler/partial-evaluation interpretations. Haskell may be specification/composition host, not required deployed runtime. An embedded DSL is a candidate, not automatically a necessity.
+- Mokhov et al., Selective Applicative Functors (2019), https://eprints.ncl.ac.uk/258640 : statically declared possible effects, selectively executed dynamically. Directly relevant to qualified conditional refresh, not proof that arbitrary provider-dependent effects are statically known.
+- Soufflé synthesis docs, https://souffle-lang.org/synthesis : declarative Datalog translated to optimized native code; precedent for selecting expression language separately from executable representation. Recursive inference may be valuable for route relations, but ordinary SQL may suffice.
+- Halide algorithm/schedule separation, https://www2.eecs.berkeley.edu/Pubs/TechRpts/2022/EECS-2022-271.html : what is computed vs how it runs; transfer concept, not image-pipeline compiler adoption.
+- Build Systems a la Carte, https://www.microsoft.com/en-us/research/publication/build-systems-a-la-carte/ and Differential Dataflow, https://www.microsoft.com/en-us/research/publication/differential-dataflow/ : dependence and early cutoff/updates; qualification of changed claims and incremental projections, not caching launch effects. Already cross-linked in EDASES research.
+- MLIR dialect conversion, https://mlir.llvm.org/docs/DialectConversion/ : progressive lowering across distinct representation levels. Overkill unless repeated composition/lowering needs emerge.
+- WebAssembly component model, https://component-model.bytecodealliance.org/design/why-component-model.html : typed cross-language binary interface if physical composition needs independently compiled modules. Does not itself ensure domain semantics, zero-copy, available language toolchains or transaction atomicity.
+- Alive2, https://doi.org/10.1145/3453483.3454030 : bounded translation validation is precedent for checking generated transformations rather than trusting generator. Scope is LLVM IR, not arbitrary Haskell/SQL/Lean equivalence.
+- SQLite transaction contract, https://www.sqlite.org/lang_transaction.html : immediate write transaction and busy errors. Keep capacity check and reservation write within same authority; query correctness alone not concurrency proof.
+
+## Evaluation strategy
+
+Existing Rust/Python/Haskell controls are not to be discarded. Compare A existing best implementation, B conventional optimized implementation, C directly specialized per-obligation implementation, D reusable composition/lowering system only when a demonstrated repeated gap warrants it. Hold input/output obligations, authorization, correctness oracle, workload and resources constant; distinguish algorithm from language, compilation and transport. Compare total CPU/wall/RSS/I/O/network/initialization, verification/recovery, change/regeneration and maintenance costs, not only pure loops. Include frozen negative and positive neighbors, targeted mutants, exact scope and full regression. Test held-out change (e.g. new distinct payer funding or account grant semantics) without ad hoc generator repair. No performance hypothesis accepted on code length. Separate source-level language from deployment architecture and use fewest necessary boundaries.
+
+First discriminating slice C05+C08: synthetic multi-account eligibility, using existing frozen account A/B/C conditions. Evaluate a pure function vs relational expression with an independent enumerated expected verdict. This is evidence about representational feasibility and semantic edge cases, not admission authority, full multi-account support, language ranking or performance. Then test C10/C11 atomic composition against existing reservation references. A broader Haskell composition experiment should compare a typed explicit representation with ordinary typed functions and relations before authoring a general DSL. No new runtime until justified.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/provider-registry/LIVE-OBSERVATION-V0.md lines 1–45 ===
+# Resource Solver read-only observation slice v0
+Experimental; ASES-38, 2026-12-08. Source baseline a1ea47cd3ae3983cd3bd3d5cf81c28279427180b.
+
+The collector records identity, reported billing/usage, entitlements and failures separately. It does not authorize launch, calculate available capacity, infer a subscription, or use a model. All remaining fields are null. The inventory is historical; credential metadata is a separately dated private binding snapshot, not a live count of accounts. One secret per credential reference is retrieved from Bitwarden at polling time. Never publish the populated bindings, observed account IDs, payloads, balances or vault references.
+
+Supported sources: GitHub authenticated identity and user billing usage summary (https://docs.github.com/en/rest/billing/usage); GitLab user and owned namespaces page (https://docs.gitlab.com/api/namespaces/); Cloudflare account page, entitlements, subscriptions (https://developers.cloudflare.com/api/resources/accounts/); Modal billing summary CLI (https://modal.com/docs/cli/latest/billing). List calls are first-page observations, not guaranteed complete inventory. Modal account remains credential-scoped until workspace identity is independently qualified. An empty usage list is not proof of unused allowance. Provider reports are not launch grants; actual per-meter remaining capacity, pricing and settlement must be separately reconciled.
+
+Usage: create a private 0600 bindings file using the example, with actual secret UUIDs obtained locally from the authorized vault. Run:
+```
+python3 live_observation_v0.py --bindings /private/bindings.json --state-dir /private/observations
+```
+Directory must be 0700; append-only unique snapshots 0600 with atomic replacement and fsync. The console emits only counts, observation kinds and status. No daemon required. Read-only scheduled execution may use a systemd oneshot and timer with no overlapping service invocations; do not retry credential or permission failures aggressively. Stale observations must not feed admission; fresh() is a helper, not an enforcement gate.
+
+Qualification 2026-12-08: eight frozen unit tests all failed on an importable incomplete baseline, then passed after implementation. Full provider-registry suite 56/56. Actual read-only tests: three distinct GitHub identities and billing summaries; two owned GitLab namespace usage reports, user and namespace list; one Cloudflare account list and entitlement response; Cloudflare subscriptions forbidden (403); one Modal billing summary. Total 13 successful observations, one denied. Private live data is not committed. OpenCode experimental usage API returned null; no quota claimed. Phoenix Grove documentation describes live dashboard allowances but no supported read-only quota endpoint has been qualified. No inference, allocation, account creation or spending was undertaken. Still untested: provider pagination, independent account/plan reconciliation, monitored model-route usage, out-of-band billing reconciliation, off-host recovery, crash/overlap faults, enforcement, and real quota admission. Inventory metadata needs explicit refresh.
+
+The optional units in `systemd/` use a four-hour refresh interval with a 90-second execution bound. Install the Python script and historical inventory together in `/opt/ases-resource-observer`, supply private bindings at the configured path, and qualify the service manually before enabling the timer. The interval is a pilot default, not a billing-period guarantee. This timer refreshes observations, not private account inventory metadata.
+
+## Capacity observations v1 (2026-12-08)
+
+The second slice adds provider-reported Codex windows through the documented local app-server `account/rateLimits/read` method and guest RAM/disk/CPU observations. Local Codex polling is opt-in for the existing locally authenticated account; it does not use a model or start a thread. It requires an explicitly verified account and stays scoped to the local config, not the cloud account or all seats by implication. Each bucket/window remains distinct. Alias duplicates are deduplicated; conflicting duplicates are rejected. Percentages are not tokens or request counts. No remaining paid credit is inferred from ordinary quota. The user-provided policy and funding authorization still govern dispatch. VPS memory uses Linux MemAvailable, not MemFree; filesystem available bytes excludes unavailable reserved blocks; CPU load is not a reservable CPU entitlement. Local values may change immediately after observation.
+
+The following documented provider payloads have pure contract parsers in `capacity_observation_v1.py`:
+- OpenCode Go: https://opencode.ai/docs/console/go/#usage ; GET https://opencode.ai/inference/go/v1/usage ; separate rolling, weekly, monthly used percentages and reset timestamps.
+- Phoenix Grove: https://api.pgsgrove.com/docs/usage-rates/ and https://api.pgsgrove.com/docs/rate-limits/ ; GET https://api.pgsgrove.com/v1/usage ; preserve window/week/month remaining percentages, bank days, Flash pacing/refill information separately. Do not sum or equate them.
+- Codex: https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md and the app-server protocol; local CLI 0.174.0 live response qualified on the VPS. Primary 300 minutes and secondary 10080 minutes, account ID present, plan reported Plus. No credential extraction or inference. The Go and Grove parsers have only synthetic fixture qualification; direct live probe batch was blocked before execution, so no real responses, account binding or scheduled monitoring for those providers is claimed.
+
+Twelve new tests (7 assertions failed / 5 errors against the importable incomplete baseline, then 12 passed); all 68 registry tests pass. Four targeted mutations detected: wrong Go percentage direction, stale acceptance, wrong guest memory and duplicate Codex bucket. Freshness helper rejects expired, future-dated, missing-reset and zero-capacity windows, but is not an admission gate. The existing four-hour observer interval is suitable for inventory trend observations only, not the launch-time freshness of a 5-hour limit or live guest resources. An on-demand refresh and explicit TTL are needed before considering a candidate; reservations and authorization still need separate qualification.
+
+Remaining: live Go/Grove endpoints, exact GitHub included-use entitlements, GitLab account-level quota, Modal credit entitlement, other compute accounts, independent CI, off-host restore and enforcement. Do not treat a documented endpoint or a green parser test as provider access.
+
+## Local availability query v1 (2026-12-08)
+
+The local CLI is a transport-independent consumer boundary for Falsework, not an execution gate. Install `availability_query_v1.py` beside the existing observer files and `bin/ases-resource-availability` into the local executable path. For authorized local callers:
+
+```sh
+ases-resource-availability --provider codex
+ases-resource-availability --provider codex --refresh --account codex:EXPECTED_ACCOUNT_ID
+ases-resource-availability --provider vps --refresh
+```
+
+Output schema v1 includes provider, state, exact observed account identity, whether an expected account was supplied and matched, observation age and TTL, and distinct quota windows or guest measurements where applicable. The account ID is private; do not publish raw output or use account discovery as authorization. Current guest identity is local to this installation; no cross-host reservation is implied. A successful exit code (0) means only observed headroom or usage-only evidence; 2 means other state. All results explicitly set `reservable=false` and `admission_authority=false`; consumers MUST NOT launch or reserve merely from a zero exit code.
+
+Provisional freshness limits are 120 seconds for Codex and 15 seconds for guest capacity. A crossed reset, exhausted quota, policy block, account mismatch, malformed response, stale/future observation, ambiguous account, or unavailable refresh is explicitly classified. Billing-only providers remain usage-only (or ambiguous when not account-bound); no credits are inferred. Refresh is restricted to qualified Codex and guest probes; it does not sweep all providers or call a model. Full and targeted collection share a bounded process lock; targeted refresh publishes an explicit provider-scoped immutable snapshot. The latest relevant full/scoped snapshot supersedes old data even on failure/omission. UTC publication names, rather than mutable file modification time, order snapshots; subsecond names reduce collisions. Clock rollback, backup restore and cross-host consistency remain unqualified. No fallback to previous good observations on refresh failure or corrupt latest snapshot.
+
+Qualification: original 13 tests against the importable stub yielded 11 failures, one error and one pass. The initial implementation exposed an intermittent full-suite failure due to mtime ordering; added stable publication-order regression and process-lock contention/release tests. 15 query tests, 83 full registry tests; five targeted mutations detected (stale age, incorrect account, stale fallback, authorization conflation, mtime order). Live local wrapper qualification is recorded separately in ASES-38. No provider tokens, raw quota data, or private account IDs are published. Go/Grove live transport remains unqualified; do not repeat the previously blocked probe or assume that the synthetic parser grants access. The independent CI replay, account-specific compute entitlements, actual Falsework consumer wiring, durable reservations and off-host recovery remain open.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/reservation-boundary-20261208/RESULTS.md lines 1–27 ===
+# Reservation launch-boundary qualification — results
+
+Experimental correction against the pinned November 2 Python/SQLite reference; **not deployed, not selected as production runtime**. See PLAN.md for frozen question and exact source pins, and test_launch_boundary.py for independent expected outcomes. ASES-39 owns the qualification. ASES-38 remains the provider-observation work.
+
+## Results
+- Original baseline: 95/95 test methods passed (10.249 s), including checkpoint-qualified SIGKILL recovery and simultaneous reservation cases.
+- Frozen new tests, unmodified implementation: seven failures, three valid neighboring cases passed. All seven were behavioral assertions, not imports or infrastructure failures.
+- Corrected reference: all 10 boundary tests pass; 105/105 combined (9.589 s). These single-run timings are not performance comparisons.
+- Five new targeted guard mutations detected, four original targeted mutations detected. See evidence. Toolchain Python 3.13.5, SQLite 3.46.1 on the current Debian 13 VPS, no heavy compilation, real external call, or model inference. The initial optional timing command failed because /usr/bin/time was unavailable; the actual unittest baseline ran successfully.
+
+| Falsifier | Original | Corrected |
+| --- | --- | --- |
+| Future-dated observation considered fresh | FAIL | PASS |
+| Exactly at observation TTL expiry | FAIL | PASS |
+| Expiry after acknowledgement before launch | FAIL | PASS |
+| Capacity shrink/frozen bucket after acknowledgement | FAIL | PASS |
+| Price becomes unknown | FAIL | PASS |
+| Price changes while capacity remains sufficient | FAIL | PASS |
+| Late provider debit exceeds remaining capacity | FAIL | PASS |
+| Fresh unchanged terms | PASS | PASS |
+| Like-for-like evidence refresh with sufficient capacity | PASS | PASS |
+| Unrelated bucket change | PASS | PASS |
+
+The isolated patch makes freshness half-open; durably binds the claimed meter identity and price/overage terms in the existing RESERVED event; revalidates freshness, freeze, terms, and nonnegative capacity within the same SQLite transaction as LAUNCH_PENDING. No new gateway, table, ledger, provider adapter or model. Existing reservations lacking the new event terms fail closed and require a separate migration/requote decision; they are not grandfathered. Rejected mock launches leave the job authorized and the reservations intact; expiry or explicit cancellation remains available. Like-for-like refreshes and unrelated resource mutations do not force global revocation.
+
+## Boundaries and next step
+The Python reference still assumes one account per reservation; it does not prove joint real claims across environment, model and storage accounts. The Rust/SQLite reference has a later local control implementation and property evidence; no fresh Rust replay was performed here. Do not choose an implementation language or duplicate these controls before a source-pinned crosswalk against the later reference and Falsework. The patch is a portable candidate, not a production change or a new canonical policy. No authenticated stop receipts, external commit/launch race elimination, billing enforcement, reset-period crossing, real quota-to-claim conversion, clock rollback/power-loss, or off-host restore qualification. Local percentages and guest headroom remain observations, not authoritative budgets. The operational monitor was not modified. Independent review and CI reproduction remain pending. No auto-switching or paid fallback. Next: validate multi-account claims and the same launch-boundary falsifiers against the more recent Rust reference on an authorized non-VPS build environment, then choose the minimal integration with Falsework.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/reservation-boundary-20261208/rust/RESULTS.md lines 1–21 ===
+# Rust reservation boundary comparison — executed results
+
+2026-12-08. ASES-39 / WNASES-61. Source ba0d97904e35d79aa76fbe9815c98537df1c29c3; frozen packet e3ec451562732956b0e44d756ed1690a894c8d97. [CI run 48041080525](https://github.com/rock-solid-sites/ASES/actions/runs/48041080525) succeeded on a standard public GitHub-hosted runner (10:34:23–10:35:29 UTC). No VPS compilation, inference, paid runner or artifact/cache upload. Initial workflow dispatch returned 404 during workflow indexing; the second dispatch was accepted, one run observed. Rust/Cargo 1.100.1. Generated lockfile SHA-256 f8d52c2f51b1c52844c9aae9d75367b5c297eb2b043cb137546ac9d6b8c3cef7, identical before and after patch; not historical dependency equivalence. Selected test evidence and original retrieved log digest retained in evidence/.
+
+| Case | Original | Candidate |
+| --- | --- | --- |
+| Exact TTL expiry | fail | pass |
+| Exact reservation expiry | fail | pass |
+| Expired account at mock launch | fail | pass |
+| Shifted billing-period forecast at mock launch | fail | pass |
+| Future-dated observation | pass | pass |
+| Allowance shrink / price change / invalid chargeable price | pass | pass |
+| External debit after acknowledgment | pass | pass |
+| Valid native intent + replay and valid mock launch | pass | pass |
+| Cross-account refusal, atomicity, valid same-account neighbor | pass | pass |
+
+Original control target 48/48. New comparison 5/9 then 9/9, all four preregistered failures reproduced. Corrected control target 48/48, combined 57/57. The native path already checks account expiry and shifted forecast; the mock path did not. Candidate changes inclusive TTL/reservation expiry to half-open and calls the same launch-current validator in mock as native. No change to global catalog invalidation or cross-account restrictions. This is a source-pinned research patch, not a selected runtime or deployed controller.
+
+The Rust source is more mature in account provenance, billing-period coverage, and one-use launch intent than the older Python reference; this is a source/evidence comparison, not a language benchmark or production selection. See MULTI-ACCOUNT-CROSSWALK.md: existing claim/meter schema supports independently identified meters, but current proposal, gateway and attribution rules intentionally require a single account. Do not remove that restriction without qualifying authority, visibility and accounting together.
+
+Not run: full all-targets Rust suite, property generators, native subprocess launch, new mutation tests, independent reviewer panel, mixed-account positive cases, durable external stop/settlement, live admission integration. No private resources involved. Keep operational observer separate.
+
+
+=== SOURCE ba0d97904e35d79aa76fbe9815c98537df1c29c3:resource-control/src/lib.rs lines 486–681 ===
+    fn balance(tx: &Transaction<'_>, id: &str, at: i64) -> Result<Balance> {
+        let m = Self::meter(tx, id)?;
+        let local: i64 = tx.query_row(
+            "SELECT COALESCE(SUM(amount),0) FROM usage_events WHERE meter_id=?1",
+            [id], |r|r.get(0))?;
+        let report: Option<(i64, Option<i64>)> = tx.query_row(
+            "SELECT used,complete_through FROM provider_reports WHERE meter_id=?1
+             ORDER BY observed_at DESC,rowid DESC LIMIT 1",
+            [id], |r| Ok((r.get(0)?,r.get(1)?))).optional()?;
+        let provider_used = report.map(|v|v.0);
+        let watermark = report.and_then(|v|v.1);
+        let effective = match (provider_used, watermark) {
+            (Some(reported), Some(through)) => {
+                let after: i64 = tx.query_row(
+                    "SELECT COALESCE(SUM(amount),0) FROM usage_events WHERE meter_id=?1 AND occurred_at>?2",
+                    params![id,through], |r| r.get(0))?;
+                std::cmp::max(local, checked_add(reported, after, "reported+recent usage")?)
+            }
+            (Some(reported), None) => checked_add(reported,local,"unknown report coverage")?,
+            (None, _) => local,
+        };
+        let mut reserved: i64 = 0;
+        let mut stmt = tx.prepare(
+            "SELECT c.job_id,c.amount FROM claims c JOIN jobs j ON j.id=c.job_id
+             WHERE c.meter_id=?1 AND j.state NOT IN ('CLOSED','EXPIRED')")?;
+        let rows = stmt.query_map([id], |r| Ok((r.get::<_,String>(0)?,r.get::<_,i64>(1)?)))?;
+        for row in rows {
+            let (job, amount) = row?;
+            let observed: i64 = tx.query_row(
+                "SELECT COALESCE(SUM(amount),0) FROM usage_events WHERE job_id=?1 AND meter_id=?2",
+                params![job,id],|r|r.get(0))?;
+            reserved = checked_add(reserved, amount.saturating_sub(observed).max(0),"total reservations")?;
+        }
+        let headroom = as_i64(m.limit,"limit")?
+            .checked_sub(as_i64(m.guard,"guard")?)
+            .and_then(|v|v.checked_sub(effective))
+            .and_then(|v|v.checked_sub(reserved))
+            .ok_or_else(||Error::Invalid("balance overflow".into()))?;
+        Ok(Balance{
+            meter_id: id.into(), limit:as_i64(m.limit,"limit")?,guard:as_i64(m.guard,"guard")?,
+            local_observed:local,provider_reported:provider_used,
+            provider_complete_through:watermark,effective_consumed:effective,
+            active_reserved_remaining:reserved,available:headroom,
+            fresh:m.fresh(at),account:m.account,period:m.period,unit:m.unit
+        })
+    }
+    pub fn balances(&mut self, at: i64) -> Result<Vec<Balance>> {
+        let tx = self.db.transaction_with_behavior(TransactionBehavior::Deferred)?;
+        let mut ids = Vec::new();
+        { let mut q=tx.prepare("SELECT id FROM meters ORDER BY id")?;
+          for r in q.query_map([],|r|r.get::<_,String>(0))? { ids.push(r?); }
+        }
+        let mut out=Vec::new();
+        for id in ids { out.push(Self::balance(&tx,&id,at)?); }
+        tx.commit()?;
+        Ok(out)
+    }
+    fn validate_proposal(tx: &Transaction<'_>, p: &Proposal, at: i64) -> Result<i64> {
+        p.verify()?;
+        let account_raw:Option<String>=tx.query_row(
+            "SELECT data FROM accounts WHERE id=?1",[&p.account_id],|r|r.get(0)).optional()?;
+        let account_raw=account_raw.ok_or_else(||Error::Invalid("unregistered account".into()))?;
+        let account:crate::catalog::Account=serde_json::from_str(&account_raw)?;
+        if account.registration_status!="verified" ||
+           account.credential_status!="working" || account.entitlement_status!="active" ||
+           !account.fresh(at) {
+            return Err(Error::Invalid("account entitlement unverified, expired or inactive".into()));
+        }
+        if !account.allowed_projects.contains(&p.project_id) {
+            return Err(Error::Invalid("project has no explicit entitlement grant".into()));
+        }
+        let env = Self::env(tx,&p.environment_id)?;
+        if env.account != p.account_id || env.provider!=account.provider {
+            return Err(Error::Invalid("environment account mismatch or unauthorized borrowing".into()));
+        }
+        if !env.fresh(at) { return Err(Error::Invalid("environment information stale or unverified".into())); }
+        let slots:i64=tx.query_row("SELECT COUNT(*) FROM jobs WHERE env=?1 AND state IN ('RESERVED','AUTHORIZED','LAUNCHING','RUNNING')",
+                                   [&p.environment_id],|r|r.get(0))?;
+        if slots >= i64::from(env.max_parallel) {
+            return Err(Error::Conflict("environment concurrency exhausted".into()));
+        }
+        let mut quoted = 0i64;
+        for claim in &p.claims {
+            let m=Self::meter(tx,&claim.meter_id)?;
+            if m.account != p.account_id || m.provider!=account.provider { return Err(Error::Invalid("meter account mismatch or unauthorized borrowing".into())); }
+            if !m.fresh(at) {
+                return Err(Error::Invalid(format!("meter {} stale or unverified",m.id)));
+            }
+            if !m.covers_forecast(at,p.estimated_wall_seconds) {
+                return Err(Error::Invalid(format!("meter {} cannot cover entire forecast period; split reservation required",m.id)));
+            }
+            let b=Self::balance(tx,&claim.meter_id,at)?;
+            let requested=as_i64(claim.amount,"claim")?;
+            if b.available < requested {
+                return Err(Error::Conflict(format!("insufficient {}: available {} requested {}",
+                                                   m.id,b.available,requested)));
+            }
+            if m.chargeable {
+                if p.paid_spend_cap_currency.as_deref()!=m.price_currency.as_deref() {
+                    return Err(Error::Invalid("spend cap currency missing or incompatible; no implicit FX conversion".into()));
+                }
+                quoted = checked_add(quoted,checked_mul(requested,as_i64(m.price_per_unit_micros,"price")?,"cost")?,"cash budget")?;
+            }
+        }
+        if quoted > 0 {
+            let cap= p.paid_spend_cap_micros.ok_or_else(|| Error::Invalid("paid execution requires explicit spend cap".into()))?;
+            if quoted > as_i64(cap,"cap")? { return Err(Error::Conflict("estimated charge exceeds authorized cap".into())); }
+        }
+        Ok(quoted)
+    }
+    pub fn quote(&mut self, p: &Proposal, at: i64) -> Result<Quote> {
+        let tx = self.db.transaction_with_behavior(TransactionBehavior::Deferred)?;
+        let catalog:i64=tx.query_row("SELECT value FROM meta WHERE key='catalog_version'",[],|r|r.get(0))?;
+        let checked = Self::validate_proposal(&tx,p,at);
+        tx.commit()?;
+        Ok(match checked {
+            Ok(cost)=>Quote{eligible:true,reason:"eligible for atomic admission".into(),catalog_version:catalog,estimated_cash_micros:cost,estimated_cash_currency:if cost>0 {p.paid_spend_cap_currency.clone()} else {None}},
+            Err(e)=>Quote{eligible:false,reason:e.to_string(),catalog_version:catalog,estimated_cash_micros:0,estimated_cash_currency:None}
+        })
+    }
+    fn log(tx:&Transaction<'_>, id:&str, job:Option<&str>, kind:&str, at:i64, payload:Value) -> Result<()> {
+        tx.execute("INSERT INTO events(id,job_id,kind,at,payload) VALUES (?1,?2,?3,?4,?5)",
+                   params![id,job,kind,at,serde_json::to_string(&payload)?])?;
+        Ok(())
+    }
+    pub fn reserve(&mut self,p:&Proposal,expected_catalog:i64,at:i64) -> Result<Reservation> {
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current:i64=tx.query_row("SELECT value FROM meta WHERE key='catalog_version'",[],|r|r.get(0))?;
+        if current != expected_catalog { return Err(Error::Conflict("stale catalog revision".into())); }
+        let previous:Option<(String,String,i64)> = tx.query_row(
+            "SELECT proposal,state,expires_at FROM jobs WHERE id=?1", [&p.job_id],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
+        let canonical=serde_json::to_string(p)?;
+        if let Some((existing,state,expires_at))=previous {
+            if existing != canonical {return Err(Error::Conflict("job ID reused with different forecast".into()));}
+            tx.commit()?;
+            return Ok(Reservation{job_id:p.job_id.clone(),status:state,catalog_version:current,expires_at,replayed:true});
+        }
+        let cost=Self::validate_proposal(&tx,p,at)?;
+        let expires_at=checked_add(at,900,"expiry")?;
+        tx.execute("INSERT INTO jobs(id,env,proposal,catalog_version,state,expires_at,created_at)
+                    VALUES (?1,?2,?3,?4,'RESERVED',?5,?6)",
+                   params![p.job_id,p.environment_id,canonical,current,expires_at,at])?;
+        for c in &p.claims {
+            tx.execute("INSERT INTO claims(job_id,meter_id,amount) VALUES (?1,?2,?3)",
+                       params![p.job_id,c.meter_id,as_i64(c.amount,"claim")?])?;
+        }
+        Self::log(&tx,&format!("{}:reserved",p.job_id),Some(&p.job_id),"RESERVED",at,
+                  json!({"forecast":p,"estimated_cash_micros":cost,"catalog_version":current}))?;
+        tx.commit()?;
+        Ok(Reservation{job_id:p.job_id.clone(),status:"RESERVED".into(),catalog_version:current,expires_at,replayed:false})
+    }
+    pub fn acknowledge(&mut self,job:&str,ack_id:&str,expected_catalog:i64,at:i64) -> Result<String> {
+        check_id(job,"job")?;check_id(ack_id,"ack")?;
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current:i64=tx.query_row("SELECT value FROM meta WHERE key='catalog_version'",[],|r|r.get(0))?;
+        let (state,version,expiry,prior):(String,i64,i64,Option<String>)=tx.query_row(
+            "SELECT state,catalog_version,expires_at,ack_id FROM jobs WHERE id=?1",[job],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)))
+            .optional()?.ok_or_else(||Error::Invalid("unknown job".into()))?;
+        if ["AUTHORIZED","RUNNING","CLOSED"].contains(&state.as_str()) && prior.as_deref()==Some(ack_id) {
+            tx.commit()?;return Ok("AUTHORIZED_REPLAY".into());
+        }
+        if state!="RESERVED" {return Err(Error::Conflict(format!("cannot acknowledge state {state}")));}
+        if version!=expected_catalog || version!=current {
+            return Err(Error::Conflict("catalog changed since reservation".into()));
+        }
+        if expiry<at {return Err(Error::Conflict("reservation expired".into()));}
+        let mut stmt=tx.prepare("SELECT meter_id FROM claims WHERE job_id=?1")?;
+        let meters:Vec<String>=stmt.query_map([job],|r|r.get(0))?.collect::<rusqlite::Result<_>>()?;
+        drop(stmt);
+        for id in meters {
+            let m=Self::meter(&tx,&id)?;
+            if !m.fresh(at) {return Err(Error::Conflict("meter data expired before authorization".into()));}
+            // A newly reported overrun may consume this reservation's capacity.
+            let b=Self::balance(&tx,&id,at)?;
+            if b.available<0 {return Err(Error::Conflict("provider usage exceeds admitted capacity".into()));}
+        }
+        let proposal:String=tx.query_row("SELECT proposal FROM jobs WHERE id=?1",[job],|r|r.get(0))?;
+        let p:Proposal=serde_json::from_str(&proposal)?;
+        if !Self::env(&tx,&p.environment_id)?.fresh(at) {
+            return Err(Error::Conflict("environment data expired before authorization".into()));
+        }
+        tx.execute("UPDATE jobs SET state='AUTHORIZED',ack_id=?2 WHERE id=?1",params![job,ack_id])?;
+        Self::log(&tx,&format!("{job}:ack:{ack_id}"),Some(job),"AUTHORIZED",at,
+                  json!({"ack_id":ack_id,"catalog_version":version}))?;
+        tx.commit()?;
+        Ok("AUTHORIZED".into())
+    }
+
+    fn validate_launch_current(tx:&Transaction<'_>,p:&Proposal,version:i64,at:i64)->Result<()> {
+        let current:i64=tx.query_row("SELECT value FROM meta WHERE key='catalog_version'",[],|r|r.get(0))?;
+        if current!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
+        let account_raw:Option<String>=tx.query_row(
+            "SELECT data FROM accounts WHERE id=?1",[&p.account_id],|r|r.get(0)).optional()?;
+        let account_raw=account_raw.ok_or_else(||Error::Conflict("launch account missing".into()))?;
+
+
+=== SOURCE ba0d97904e35d79aa76fbe9815c98537df1c29c3:resource-control/src/lib.rs lines 776–834 ===
+    pub fn begin_launch(&mut self,job:&str,launch_id:&str,expected_catalog:i64,at:i64)->Result<BeginLaunchResult>{
+        check_id(job,"job")?;check_id(launch_id,"launch")?;
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let row:Option<(String,Option<String>,i64,Option<String>,Option<String>)>=tx.query_row(
+            "SELECT state,ack_id,catalog_version,launch_id,proposal FROM jobs WHERE id=?1",[job],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+        let (state,ack,version,prior,proposal)=row.ok_or_else(||Error::Invalid("unknown job".into()))?;
+        match state.as_str() {
+            "LAUNCHING"=>{
+                if prior.as_deref()!=Some(launch_id) {return Err(Error::Conflict("launch identity conflicts with pending intent".into()));}
+                if !Self::has_launch_intent(&tx,job,launch_id)? {return Err(Error::Conflict("pending launch lacks durable intent event".into()));}
+                tx.commit()?;
+                return Ok(BeginLaunchResult::PendingObservation{job_id:job.into(),launch_id:launch_id.into()});
+            }
+            "RUNNING"=>{
+                if prior.as_deref()!=Some(launch_id) {return Err(Error::Conflict("launch identity conflicts with running job".into()));}
+                if !Self::has_launch_intent(&tx,job,launch_id)? {return Err(Error::Conflict("running job belongs to another launch profile".into()));}
+                tx.commit()?;
+                return Ok(BeginLaunchResult::RunningObservation{job_id:job.into(),launch_id:launch_id.into()});
+            }
+            "AUTHORIZED"=>(),
+            _=>return Err(Error::Conflict(format!("launch forbidden from state {state}"))),
+        }
+        if ack.is_none() {return Err(Error::Conflict("launch authorization missing".into()));}
+        let expiry:i64=tx.query_row("SELECT expires_at FROM jobs WHERE id=?1",[job],|r|r.get(0))?;
+        if expiry<at {return Err(Error::Conflict("authorization expired".into()));}
+        if expected_catalog!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
+        let p:Proposal=serde_json::from_str(&proposal.ok_or_else(||Error::Conflict("launch proposal missing".into()))?)?;
+        Self::validate_launch_current(&tx,&p,version,at)?;
+        tx.execute("UPDATE jobs SET state='LAUNCHING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
+        Self::log(&tx,&format!("launch-intent:{job}"),Some(job),"LAUNCH_INTENT",at,
+                  json!({"launch_id":launch_id,"catalog_version":version,"dispatch_granted":true}))?;
+        tx.commit()?;
+        Ok(BeginLaunchResult::DispatchGranted(LaunchDispatch{job_id:job.into(),launch_id:launch_id.into()}))
+    }
+
+    /// Record a trusted local adapter's exact observation for a prior intent.
+    /// This method accepts adapter evidence, not caller-selected outcome labels.
+    pub fn observe_launch(&mut self,job:&str,launch_id:&str,observation:&LaunchObservation,at:i64)
+        ->Result<RecordLaunchObservationResult>{
+        check_id(job,"job")?;check_id(launch_id,"launch")?;
+        let (kind,payload)=match observation {
+            LaunchObservation::Started{process}=>{
+                if process.pid==0 {return Err(Error::Invalid("process identity PID must be nonzero".into()));}
+                nonblank(&process.start_token,"process start token")?;
+                ("LAUNCH_STARTED_OBSERVED",json!({"launch_id":launch_id,"process":process}))
+            }
+            LaunchObservation::DefinitelyNotCreated{error_kind,detail}=>{
+                check_id(error_kind,"spawn error kind")?;nonblank(detail,"spawn error detail")?;
+                ("LAUNCH_NOT_CREATED_OBSERVED",json!({"launch_id":launch_id,"error_kind":error_kind,
+                    "detail":detail}))
+            }
+        };
+        let event_id=format!("launch-observation:{job}");
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let row:Option<(String,Option<String>)>=tx.query_row(
+            "SELECT state,launch_id FROM jobs WHERE id=?1",[job],
+            |r|Ok((r.get(0)?,r.get(1)?))).optional()?;
+        let (state,prior_launch)=row.ok_or_else(||Error::Invalid("unknown job".into()))?;
+
+
+=== SOURCE ba0d97904e35d79aa76fbe9815c98537df1c29c3:resource-control/src/lib.rs lines 938–1040 ===
+    pub fn observe_usage(&mut self,id:&str,job:Option<&str>,meter:&str,amount:u64,at:i64,source:&str) -> Result<String> {
+        check_id(id,"usage event")?;check_id(meter,"meter")?;nonblank(source,"usage source")?;
+        if let Some(job)=job {check_id(job,"job")?;}
+        if amount==0 {return Err(Error::Invalid("usage delta must be positive".into()));}
+        let n=as_i64(amount,"observed usage")?;
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let selected_meter=Self::meter(&tx,meter)?;
+        if let Some(job)=job {
+            let proposal:Option<String>=tx.query_row("SELECT proposal FROM jobs WHERE id=?1",[job],|r|r.get(0)).optional()?;
+            let proposal=proposal.ok_or_else(||Error::Invalid("unknown observation job".into()))?;
+            let p:Proposal=serde_json::from_str(&proposal)?;
+            if p.account_id!=selected_meter.account {
+                return Err(Error::Invalid("cross-account usage cannot be attributed to this job; record as external".into()));
+            }
+        }
+        let prior:Option<(Option<String>,String,i64,i64,String)>=tx.query_row(
+            "SELECT job_id,meter_id,amount,occurred_at,source FROM usage_events WHERE id=?1",[id],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+        if let Some(p)=prior {
+            if p==(job.map(str::to_string),meter.to_string(),n,at,source.to_string()) {
+                tx.commit()?;return Ok("USAGE_REPLAY".into());
+            }
+            return Err(Error::Conflict("same usage event ID with different payload".into()));
+        }
+        tx.execute("INSERT INTO usage_events(id,job_id,meter_id,amount,occurred_at,source)
+                    VALUES (?1,?2,?3,?4,?5,?6)",params![id,job,meter,n,at,source])?;
+        Self::log(&tx,&format!("obs:{id}"),job,"USAGE_OBSERVED",at,
+                  json!({"meter":meter,"amount":n,"source":source,"event_id":id}))?;
+        tx.commit()?;
+        Ok("USAGE_RECORDED".into())
+    }
+    pub fn provider_report(&mut self,id:&str,meter:&str,used:u64,complete_through:Option<i64>,at:i64,source:&str)->Result<String> {
+        check_id(id,"provider report")?;check_id(meter,"meter")?;nonblank(source,"provider source")?;
+        let used=as_i64(used,"provider usage")?;
+        if complete_through.is_some_and(|t|t>at) {return Err(Error::Invalid("future report coverage".into()));}
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        Self::meter(&tx,meter)?;
+        let existing:Option<(String,i64,Option<i64>,i64,String)>=tx.query_row(
+            "SELECT meter_id,used,complete_through,observed_at,source FROM provider_reports WHERE id=?1",
+            [id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+        if let Some(prior)=existing {
+            if prior==(meter.to_string(),used,complete_through,at,source.to_string()) {
+                tx.commit()?;return Ok("REPORT_REPLAY".into());
+            }
+            return Err(Error::Conflict("report event ID reused".into()));
+        }
+        let prior:Option<(i64,i64,Option<i64>)>=tx.query_row(
+            "SELECT used,observed_at,complete_through FROM provider_reports WHERE meter_id=?1
+             ORDER BY observed_at DESC,rowid DESC LIMIT 1",[meter],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
+        if let Some((old,old_at,old_coverage))=prior {
+            if at<old_at || used<old || (old_coverage.is_some() && complete_through<old_coverage) {
+                return Err(Error::Conflict("stale or decreasing provider report requires attributed correction".into()));
+            }
+        }
+        tx.execute("INSERT INTO provider_reports(id,meter_id,used,complete_through,observed_at,source)
+                    VALUES (?1,?2,?3,?4,?5,?6)",params![id,meter,used,complete_through,at,source])?;
+        Self::log(&tx,&format!("report:{id}"),None,"PROVIDER_REPORTED",at,
+                  json!({"meter":meter,"reported_used":used,"complete_through":complete_through,
+                         "source":source,"report_id":id}))?;
+        tx.commit()?;
+        Ok("PROVIDER_RECORDED".into())
+    }
+    pub fn finalize(&mut self,job:&str,outcome:&str,at:i64)->Result<String>{
+        check_id(job,"job")?;
+        if !["completed","failed","cancelled","interrupted"].contains(&outcome) {
+            return Err(Error::Invalid("unsupported terminal outcome".into()));
+        }
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let previous:Option<(String,Option<String>,Option<String>)>=tx.query_row(
+            "SELECT state,outcome,launch_id FROM jobs WHERE id=?1",[job],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
+        let (state,old,launch_id)=previous.ok_or_else(||Error::Invalid("unknown job".into()))?;
+        if state=="LAUNCHING" {
+            return Err(Error::Conflict("launch outcome unknown; reconciliation required before finalization".into()));
+        }
+        if state=="CLOSED" {
+            if old.as_deref()==Some(outcome) {tx.commit()?;return Ok("CLOSED_REPLAY".into());}
+            return Err(Error::Conflict("terminal outcome already recorded".into()));
+        }
+        if !matches!(state.as_str(),"RESERVED"|"AUTHORIZED"|"RUNNING") {
+            return Err(Error::Conflict(format!("finalization forbidden from state {state}")));
+        }
+        if state=="RESERVED" && outcome!="cancelled" {
+            return Err(Error::Conflict("unlaunched reservation can only be cancelled".into()));
+        }
+        if state=="AUTHORIZED" && !["cancelled","interrupted"].contains(&outcome) {
+            return Err(Error::Conflict("authorized but unlaunched job cannot claim completion".into()));
+        }
+        if state=="RUNNING" {
+            let launch=launch_id.as_deref().ok_or_else(||Error::Conflict("running job lacks launch identity".into()))?;
+            let mut stmt=tx.prepare("SELECT id,kind,payload FROM events WHERE job_id=?1 AND kind IN ('LAUNCH_INTENT','MOCK_LAUNCH') ORDER BY rowid LIMIT 3")?;
+            let profiles=stmt.query_map([job],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?)))?
+                .collect::<rusqlite::Result<Vec<_>>>()?;
+            drop(stmt);
+            if profiles.len()!=1 {
+                return Err(Error::Conflict("running job has missing or mixed launch profile evidence".into()));
+            }
+            let (profile_id,profile_kind,profile_payload)=profiles.into_iter().next().unwrap();
+            if profile_kind=="LAUNCH_INTENT" {
+                let parsed:Value=serde_json::from_str(&profile_payload)?;
+                if profile_id!=format!("launch-intent:{job}") || parsed.get("launch_id").and_then(Value::as_str)!=Some(launch) ||
+                   parsed.get("dispatch_granted").and_then(Value::as_bool)!=Some(true) {
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/transaction/RESULTS.md lines 1–29 ===
+# Source-derived multi-account transactional composition — executed results
+
+2026-12-09, ASES-39 / WNASES-61. Frozen experiment plan ceabf5b; executed packet 6ff2317e2064996f04c842ba7331a93c9ee4bb3b. Existing Rust control source ba0d97904e35d79aa76fbe9815c98537df1c29c3 plus the previously qualified launch-boundary patch. [Public CI run 48222054941](https://github.com/rock-solid-sites/ASES/actions/runs/48222054941) succeeded 03:35:36–03:36:31 UTC. Rust/Cargo 1.100.1. Resolved dependency lock SHA-256 d927ee98576b8ee3ac5c4941a92141f7bb0ca8d5c49869609a5d490adb17a798 (not the same resolved dependency graph as the Dec 8 run; no cross-run benchmark claim). Generated SQL SHA-256 2be1c87f0656bee95bb6efd7d958b83b1d54d5ac2e4aed167555d1ecaf9f7af5, copied unchanged from the successful Haskell composition experiment. No Haskell in the execution path; no real provider access, paid runner, model call or VPS Rust compilation. Initial file-transfer attempt exceeded the VPS command-size limit before execution; smaller transfers succeeded. No CI compile failures.
+
+## Realized composition boundary
+
+The test-only extension projects qualified facts from actual Store account, meter and environment records plus separate trusted synthetic context/binding/caller/route/funding relations. The proposal does not supply qualification flags. Existing Store::balance derives available capacity from the authoritative ledger; its results and the serialized proposal are supplied to a transaction-local CTE. Both retained Haskell-generated SQL and a handwritten relational comparator run on that projection. The CTE's name shadows the ledger only within the query; neither a second ledger nor a separately deployed evaluator is created. A row-count check protects against missing claim rows, left joins preserve unresolved bindings, and existing Proposal.verify rejects duplicate/zero claims. Explicit integer overflow checks scope SQL time arithmetic. The shared projection is NOT independently validated merely because two predicates agree.
+
+The actual existing Store reserve transaction writes jobs/claims/events; the actual existing acknowledgement and mock-launch transaction invoke test-only revalidation. Held claims are credited back only by their own matching amounts before qualification; prior job-attributed usage is disallowed at this prelaunch boundary. Original global revision invalidation is retained. Native dispatch is explicitly refused for these experimental jobs. All new code/hooks gated by cfg(test); public gateway/release build retains ordinary mixed-account rejection. Test context and grants are direct controlled fixtures, not a production authenticated authorization store. Grant-update revision is explicitly bumped in the test; a future grant-management API must make this atomic by construction.
+
+## Verified outcomes
+
+| Test method | Outcome |
+|---|---|
+| composed_reservation_replay_and_reopen | Existing unbound mixed-account proposal rejected; valid bound A/B/C admitted; (100,50,1000) becomes (60,30,900); three durable claims; identical replay and reopen leave balances unchanged |
+| composed_missing_caller | B caller grant absent: neither quote nor reserve permits; no job or reservation event; exact balances unchanged |
+| composed_source_join_denials | 15 isolated invalid-source scenarios: missing binding, mismatched payer/owner/unit/period/provider, missing route/funding, paid funding, missing project grant, unknown/expired/missing account, chargeable meter, future observation; all deny without changes |
+| composed_exact_expiry | Observation accepted one second before TTL boundary and refused at equality |
+| composed_capacity_and_competition | C insufficient refuses all; exact capacity predicate accepts; two separate connections competing for B=50 with claims of 30 yield one success and balance (60,20,900) |
+| composed_launch_revalidation | After ACK, late external debit on B, expired observation, or revoked caller grant with new revision each prevents mock launch; job, event log and balance vector unchanged by refusal; cancellation releases reservations without erasing external consumption |
+| composed_mock_only_and_receipt_guard | Native begin_launch refused, mock launch/replay passes; cross-account job-attributed usage remains refused; unassigned debit recorded once despite replay; final balance (100,45,1000) |
+
+Two red mutation runs failed exactly as predicted: omitted caller and inclusive expiry each returned (generated=true, direct=false) where independent expected pair was (false,false). Restored generated artifact: 7/7 new unit test methods, 48/48 original control tests, 9/9 corrected launch-boundary tests (64 total). Five other library tests filtered out; other targets and property generators not executed. Red failure logs are behavioral assertions, not compilation or infrastructure failures. Within the competition case, exact remaining vector and one success were verified; no exhaustive concurrency or power-loss proof.
+
+## Limits and next boundary
+
+This is a local synthetic free-only experiment with trusted input facts and one existing SQLite authority. No production mixed-account authorization, actual account qualification, grant authentication, paid/subscription caps, cross-provider transactions, new provider billing semantics, actual external stop/settlement evidence, gateway scope or attempt-bound attributed cross-account receipts. A successful mock job is not evidence of real execution. Existing scoped gateway reads/writes are not qualified for composite jobs; keep native/release refusal intact until those requirements are met. The unassigned debit test preserves existing receipt guard, rather than establishing full mixed-account reconciliation. The generated and handwritten predicates share source derivation, and do not establish arbitrary SQL/Haskell equivalence; no claim of independent source-projection proof, new mutation completeness, runtime speed or maintenance superiority. Independent reviewer panel not performed. No language chosen, operational observer unchanged.
+
+Next: use this successful integration as a control for an explicitly scoped composed-job read/receipt model. Bind caller/project/meter/attempt identity independently of reservation, make authority checks and data mutation coherent, preserve unassigned actual debits and deny unauthorized disclosure. Then qualify actual multi-account grant/receipt APIs, source-join mutations and crash/replay; add independent oracle for derived facts, paid funding remains a separate obligation. Investigate dependency-local regeneration/recomputation only after correctness at these boundaries is established. Preserve existing controller, no second allocator or general compiler.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/transaction/composed_experiment.rs lines 1–248 ===
+// Test-only extension of the existing Store; not a release API.
+use super::*;
+use std::collections::BTreeMap;
+const GENERATED:&str=include_str!("composed-generated.sql");
+const DIRECT:&str="SELECT case_id, CASE WHEN COUNT(*)>0 AND
+ SUM(CASE WHEN owner=expected_owner AND payer=expected_payer AND caller IS 1
+ AND project IS 1 AND route IS 1 AND funding IS 1 AND price_known IS 1
+ AND observed_at<=:now AND :now<observed_at+ttl AND unit=expected_unit
+ AND balance>=amount AND amount>0 THEN 0 ELSE 1 END)=0
+ THEN 1 ELSE 0 END FROM claims GROUP BY case_id ORDER BY case_id";
+
+pub(super) fn init(s:&Store)->Result<()>{
+ s.db.execute_batch("
+ CREATE TABLE IF NOT EXISTS exp_context(job TEXT PRIMARY KEY,principal TEXT NOT NULL,project TEXT NOT NULL);
+ CREATE TABLE IF NOT EXISTS exp_binding(job TEXT,meter TEXT,owner TEXT,payer TEXT,provider TEXT,product TEXT,period TEXT,unit TEXT,route TEXT,PRIMARY KEY(job,meter));
+ CREATE TABLE IF NOT EXISTS exp_caller(principal TEXT,project TEXT,account TEXT,PRIMARY KEY(principal,project,account));
+ CREATE TABLE IF NOT EXISTS exp_route(principal TEXT,project TEXT,meter TEXT,route TEXT,PRIMARY KEY(principal,project,meter,route));
+ CREATE TABLE IF NOT EXISTS exp_funding(principal TEXT,project TEXT,meter TEXT,payer TEXT,route TEXT,kind TEXT,PRIMARY KEY(principal,project,meter,payer,route,kind));
+ ")?; Ok(())
+}
+pub(super) fn applies(tx:&Transaction<'_>,job:&str)->Result<bool>{
+ Ok(tx.query_row("SELECT EXISTS(SELECT 1 FROM exp_context WHERE job=?1)",[job],|r|r.get(0))?)
+}
+const SOURCE:&str=r#"
+WITH claims AS (
+ SELECT 1 AS case_id,json_extract(m.data,'$.account') AS owner,b.owner AS expected_owner,
+ json_extract(a.data,'$.payer_ref') AS payer,b.payer AS expected_payer,
+ EXISTS(SELECT 1 FROM exp_caller c WHERE c.principal=x.principal AND c.project=x.project
+ AND c.account=json_extract(m.data,'$.account')) AS caller,
+ CASE WHEN json_extract(a.data,'$.registration_status')='verified'
+ AND json_extract(a.data,'$.credential_status')='working'
+ AND json_extract(a.data,'$.entitlement_status')='active'
+ AND json_extract(a.data,'$.provider')=json_extract(m.data,'$.provider')
+ AND json_extract(a.data,'$.observed_at')<=:now
+ AND :now<json_extract(a.data,'$.observed_at')+json_extract(a.data,'$.ttl_seconds')
+ AND EXISTS(SELECT 1 FROM json_each(a.data,'$.allowed_projects') WHERE value=x.project)
+ THEN 1 ELSE 0 END AS project,
+ CASE WHEN b.provider=json_extract(m.data,'$.provider') AND b.product=json_extract(m.data,'$.product')
+ AND b.period=json_extract(m.data,'$.period')
+ AND EXISTS(SELECT 1 FROM exp_route r WHERE r.principal=x.principal AND r.project=x.project
+ AND r.meter=b.meter AND r.route=b.route) THEN 1 ELSE 0 END AS route,
+ EXISTS(SELECT 1 FROM exp_funding f WHERE f.principal=x.principal AND f.project=x.project
+ AND f.meter=b.meter AND f.payer=json_extract(a.data,'$.payer_ref') AND f.route=b.route AND f.kind='free-only') AS funding,
+ CASE WHEN json_extract(m.data,'$.chargeable')=0 AND json_extract(m.data,'$.price_per_unit_micros')=0
+ AND json_type(m.data,'$.price_currency')='null' THEN 1 ELSE 0 END AS price_known,
+ json_extract(m.data,'$.observed_at') AS observed_at,json_extract(m.data,'$.ttl_seconds') AS ttl,
+ json_extract(m.data,'$.unit') AS unit,b.unit AS expected_unit,
+ (SELECT value FROM json_each(:balances) WHERE key=json_extract(c.value,'$.meter_id')) AS balance,
+ json_extract(c.value,'$.amount') AS amount
+ FROM json_each(:proposal,'$.claims') c
+ JOIN exp_context x ON x.job=json_extract(:proposal,'$.job_id') AND x.project=json_extract(:proposal,'$.project_id')
+ LEFT JOIN meters m ON m.id=json_extract(c.value,'$.meter_id')
+ LEFT JOIN accounts a ON a.id=json_extract(m.data,'$.account')
+ LEFT JOIN exp_binding b ON b.job=x.job AND b.meter=json_extract(c.value,'$.meter_id')
+)
+"#;
+fn query(tx:&Transaction<'_>,p:&Proposal,at:i64,balances:&BTreeMap<String,i64>,sql:&str)->Result<bool>{
+ let proposal=serde_json::to_string(p)?;let balances=serde_json::to_string(balances)?;
+ let args=rusqlite::named_params!{":proposal": &proposal,":balances": &balances,":now":at};
+ let n:i64=tx.query_row(&format!("{SOURCE} SELECT COUNT(*) FROM claims"),args,|r|r.get(0))?;
+ if n!=p.claims.len() as i64 || n==0{return Ok(false);}
+ let eligible:Option<i64>=tx.query_row(&format!("{SOURCE} {sql}"),args,|r|r.get(1)).optional()?;
+ Ok(eligible==Some(1))
+}
+fn decisions(tx:&Transaction<'_>,p:&Proposal,at:i64,held:bool)->Result<(bool,bool)>{
+ p.verify()?;
+ if p.claims.is_empty() || p.paid_spend_cap_micros.is_some() || p.paid_spend_cap_currency.is_some(){return Ok((false,false));}
+ let raw:Option<String>=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&p.account_id],|r|r.get(0)).optional()?;
+ let Some(raw)=raw else{return Ok((false,false));};
+ let a:catalog::Account=serde_json::from_str(&raw)?;
+ let env=Store::env(tx,&p.environment_id)?;
+ if a.registration_status!="verified" || a.credential_status!="working" || a.entitlement_status!="active"
+ || !a.fresh(at) || !a.allowed_projects.contains(&p.project_id) || env.account!=p.account_id || env.provider!=a.provider || !env.fresh(at){return Ok((false,false));}
+ let scope:i64=tx.query_row("SELECT EXISTS(SELECT 1 FROM exp_context x JOIN exp_caller c
+ ON x.principal=c.principal AND x.project=c.project WHERE x.job=?1 AND x.project=?2 AND c.account=?3)",
+ params![p.job_id,p.project_id,p.account_id],|r|r.get(0))?;
+ if scope!=1{return Ok((false,false));}
+ if !held{
+  let slots:i64=tx.query_row("SELECT COUNT(*) FROM jobs WHERE env=?1 AND state IN ('RESERVED','AUTHORIZED','LAUNCHING','RUNNING')",[&p.environment_id],|r|r.get(0))?;
+  if slots>=i64::from(env.max_parallel){return Ok((false,false));}
+ }else{
+  let n:i64=tx.query_row("SELECT COUNT(*) FROM claims WHERE job_id=?1",[&p.job_id],|r|r.get(0))?;
+  let usage:i64=tx.query_row("SELECT COUNT(*) FROM usage_events WHERE job_id=?1",[&p.job_id],|r|r.get(0))?;
+  if n!=p.claims.len() as i64 || usage!=0{return Ok((false,false));}
+ }
+ let mut balances=BTreeMap::new();
+ for c in &p.claims{
+  let m=Store::meter(tx,&c.meter_id)?;
+  if m.observed_at.checked_add(m.ttl_seconds).is_none() || !m.covers_forecast(at,p.estimated_wall_seconds){return Ok((false,false));}
+  let raw:Option<String>=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&m.account],|r|r.get(0)).optional()?;
+  if let Some(raw)=raw{
+   let a:catalog::Account=serde_json::from_str(&raw)?;
+   if a.observed_at.checked_add(a.ttl_seconds).is_none(){return Ok((false,false));}
+  }
+  let mut available=Store::balance(tx,&c.meter_id,at)?.available;
+  if held{
+   let owned:Option<i64>=tx.query_row("SELECT amount FROM claims WHERE job_id=?1 AND meter_id=?2",params![p.job_id,c.meter_id],|r|r.get(0)).optional()?;
+   let requested=as_i64(c.amount,"claim")?;
+   if owned!=Some(requested){return Ok((false,false));}
+   available=checked_add(available,requested,"own reservation")?;
+  }
+  balances.insert(c.meter_id.clone(),available);
+ }
+ Ok((query(tx,p,at,&balances,GENERATED)?,query(tx,p,at,&balances,DIRECT)?))
+}
+pub(super) fn validate(tx:&Transaction<'_>,p:&Proposal,at:i64,held:bool)->Result<i64>{
+ let (generated,direct)=decisions(tx,p,at,held)?;
+ if generated!=direct{return Err(Error::Conflict("generated/direct predicate discrepancy".into()));}
+ if !generated{return Err(Error::Invalid("synthetic composed qualification refused".into()));}
+ Ok(0)
+}
+#[cfg(test)]
+mod tests{
+ use super::*;
+ use std::path::PathBuf;
+ use std::sync::{Arc,Barrier};
+ const T:i64=1_800_000_000;
+ fn account(id:&str,provider:&str)->catalog::Account{
+  catalog::Account{id:id.into(),provider:provider.into(),payer_ref:format!("payer-{id}"),registration_status:"verified".into(),
+   credential_status:"working".into(),entitlement_status:"active".into(),allowed_projects:vec!["project".into()],
+   source:"synthetic".into(),observed_at:T,ttl_seconds:2000}
+ }
+ fn setup()->(tempfile::TempDir,PathBuf,Store,Proposal){
+  let d=tempfile::tempdir().unwrap();let path=d.path().join("ledger.sqlite");let mut s=Store::open(&path).unwrap();
+  for (id,provider,meter,unit,limit) in [("a","github","core","core-minute",100),("b","grove","model","symbolic-request",50),("c","storage","disk","byte-minute",1000)]{
+   s.register_account(&account(id,provider)).unwrap();
+   s.register_meter(&Meter{id:meter.into(),account:id.into(),provider:provider.into(),product:"fixture".into(),
+    period:"period".into(),unit:unit.into(),limit,guard:0,observed_at:T,ttl_seconds:2000,source:"synthetic".into(),
+    period_start:None,period_end:None,price_per_unit_micros:0,price_currency:None,chargeable:false}).unwrap();
+   s.db.execute("INSERT INTO exp_caller VALUES ('principal','project',?1)",[id]).unwrap();
+   s.db.execute("INSERT INTO exp_route VALUES ('principal','project',?1,'route')",[meter]).unwrap();
+   s.db.execute("INSERT INTO exp_funding VALUES ('principal','project',?1,?2,'route','free-only')",params![meter,format!("payer-{id}")]).unwrap();
+  }
+  s.register_environment(&Environment{id:"env".into(),account:"a".into(),provider:"github".into(),max_parallel:3,
+   observed_at:T,ttl_seconds:2000,source:"synthetic".into()}).unwrap();
+  let p=Proposal{job_id:"j".into(),account_id:"a".into(),project_id:"project".into(),environment_id:"env".into(),estimated_wall_seconds:60,
+   claims:vec![Claim{meter_id:"core".into(),amount:40},Claim{meter_id:"model".into(),amount:20},Claim{meter_id:"disk".into(),amount:100}],
+   paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+  (d,path,s,p)
+ }
+ fn bind(s:&mut Store,job:&str){
+  s.db.execute("INSERT INTO exp_context VALUES (?1,'principal','project')",[job]).unwrap();
+  for (meter,owner,provider,unit) in [("core","a","github","core-minute"),("model","b","grove","symbolic-request"),("disk","c","storage","byte-minute")]{
+   s.db.execute("INSERT INTO exp_binding VALUES (?1,?2,?3,?4,?5,'fixture','period',?6,'route')",params![job,meter,owner,format!("payer-{owner}"),provider,unit]).unwrap();
+  }
+ }
+ fn balances(s:&mut Store)->Vec<i64>{
+  let map:BTreeMap<_,_>=s.balances(T).unwrap().into_iter().map(|b|(b.meter_id,b.available)).collect();
+  ["core","model","disk"].iter().map(|k|map[*k]).collect()
+ }
+ fn revision(s:&Store)->i64{s.catalog_version().unwrap()}
+ fn reserve(s:&mut Store,p:&Proposal)->Reservation{s.reserve(p,revision(s),T).unwrap()}
+ fn assert_decisions(s:&mut Store,p:&Proposal,at:i64,expected:bool){
+  let tx=s.db.transaction_with_behavior(TransactionBehavior::Immediate).unwrap();
+  assert_eq!(decisions(&tx,p,at,false).unwrap(),(expected,expected));
+ }
+ fn rejected(s:&mut Store,p:&Proposal,at:i64){
+  let before=balances(s);assert_decisions(s,p,at,false);
+  assert!(!s.quote(p,at).unwrap().eligible);
+  assert!(s.reserve(p,revision(s),at).is_err());
+  assert!(s.job(&p.job_id).is_err());
+  assert!(s.event_log(Some(&p.job_id)).unwrap().is_empty());
+  assert_eq!(balances(s),before);
+ }
+ #[test] fn composed_reservation_replay_and_reopen(){
+  let (_d,path,mut s,p)=setup();
+  assert!(s.reserve(&p,revision(&s),T).is_err(),"ordinary mixed account guard changed");
+  bind(&mut s,"j");assert_decisions(&mut s,&p,T,true);assert!(s.quote(&p,T).unwrap().eligible);
+  assert!(!reserve(&mut s,&p).replayed);
+  assert_eq!(balances(&mut s),vec![60,30,900]);
+  assert_eq!(s.job("j").unwrap()["meters"].as_array().unwrap().len(),3);
+  assert!(reserve(&mut s,&p).replayed);assert_eq!(balances(&mut s),vec![60,30,900]);
+  drop(s);let mut s=Store::open(&path).unwrap();
+  assert_eq!(s.job("j").unwrap()["state"],"RESERVED");assert_eq!(balances(&mut s),vec![60,30,900]);
+  assert!(reserve(&mut s,&p).replayed);
+ }
+ #[test] fn composed_missing_caller(){
+  let (_d,_path,mut s,p)=setup();bind(&mut s,"j");
+  s.db.execute("DELETE FROM exp_caller WHERE account='b'",[]).unwrap();rejected(&mut s,&p,T);
+ }
+ #[test] fn composed_source_join_denials(){
+  for sql in [
+   "DELETE FROM exp_binding WHERE meter='model'",
+   "UPDATE exp_binding SET payer='wrong' WHERE meter='model'",
+   "UPDATE exp_binding SET owner='wrong' WHERE meter='model'",
+   "UPDATE exp_binding SET unit='wrong' WHERE meter='model'",
+   "UPDATE exp_binding SET period='wrong' WHERE meter='model'",
+   "UPDATE exp_binding SET provider='wrong' WHERE meter='model'",
+   "DELETE FROM exp_route WHERE meter='model'",
+   "DELETE FROM exp_funding WHERE meter='model'",
+   "UPDATE exp_funding SET kind='paid' WHERE meter='model'",
+   "UPDATE accounts SET data=json_set(data,'$.allowed_projects',json('[]')) WHERE id='b'",
+   "UPDATE accounts SET data=json_set(data,'$.entitlement_status','unknown') WHERE id='b'",
+   "UPDATE accounts SET data=json_set(data,'$.ttl_seconds',0) WHERE id='b'",
+   "DELETE FROM accounts WHERE id='b'",
+   "UPDATE meters SET data=json_set(data,'$.chargeable',json('true'),'$.price_per_unit_micros',1,'$.price_currency','USD') WHERE id='model'",
+   "UPDATE meters SET data=json_set(data,'$.observed_at',1800000001) WHERE id='model'",
+  ]{
+   let (_d,_path,mut s,p)=setup();bind(&mut s,"j");s.db.execute(sql,[]).unwrap();rejected(&mut s,&p,T);
+  }
+ }
+ #[test] fn composed_exact_expiry(){
+  let (_d,_path,mut s,p)=setup();bind(&mut s,"j");
+  s.db.execute("UPDATE meters SET data=json_set(data,'$.ttl_seconds',10) WHERE id='model'",[]).unwrap();
+  assert_decisions(&mut s,&p,T+9,true);rejected(&mut s,&p,T+10);
+ }
+ #[test] fn composed_capacity_and_competition(){
+  let (_d,path,mut s,mut p)=setup();bind(&mut s,"j");bind(&mut s,"k");
+  p.claims[2].amount=1001;rejected(&mut s,&p,T);
+  p.claims[2].amount=1000;assert_decisions(&mut s,&p,T,true);
+  p.claims[2].amount=100;p.claims[1].amount=30;
+  let mut q=p.clone();q.job_id="k".into();let rev=revision(&s);let barrier=Arc::new(Barrier::new(2));
+  let handles:Vec<_>=[p,q].into_iter().map(|p|{
+   let path=path.clone();let b=barrier.clone();
+   std::thread::spawn(move||{let mut s=Store::open(path).unwrap();b.wait();s.reserve(&p,rev,T).is_ok()})
+  }).collect();
+  assert_eq!(handles.into_iter().map(|h|h.join().unwrap()).filter(|x|*x).count(),1);
+  assert_eq!(balances(&mut s),vec![60,20,900]);
+ }
+ #[test] fn composed_launch_revalidation(){
+  for change in ["debit","stale","grant"]{
+   let (_d,_path,mut s,p)=setup();bind(&mut s,"j");
+   if change=="stale"{s.db.execute("UPDATE meters SET data=json_set(data,'$.ttl_seconds',10) WHERE id='model'",[]).unwrap();}
+   reserve(&mut s,&p);let rev=revision(&s);s.acknowledge("j","ack",rev,T).unwrap();
+   if change=="debit"{s.provider_report("outside","model",31,None,T+1,"synthetic").unwrap();}
+   if change=="grant"{
+    let tx=s.db.transaction_with_behavior(TransactionBehavior::Immediate).unwrap();
+    tx.execute("DELETE FROM exp_caller WHERE account='b'",[]).unwrap();Store::bump_catalog(&tx).unwrap();tx.commit().unwrap();
+   }
+   let before=s.job("j").unwrap();let events=s.event_log(Some("j")).unwrap();let headroom=balances(&mut s);
+   assert!(s.launch_mock("j","launch",T+10).is_err());
+   assert_eq!(s.job("j").unwrap(),before);assert_eq!(s.event_log(Some("j")).unwrap(),events);assert_eq!(balances(&mut s),headroom);
+   s.finalize("j","cancelled",T+11).unwrap();
+   assert_eq!(balances(&mut s),if change=="debit"{vec![100,19,1000]}else{vec![100,50,1000]});
+  }
+ }
+ #[test] fn composed_mock_only_and_receipt_guard(){
+  let (_d,_path,mut s,p)=setup();bind(&mut s,"j");
+  reserve(&mut s,&p);let rev=revision(&s);s.acknowledge("j","ack",rev,T).unwrap();
+  assert!(s.begin_launch("j","native",rev,T+1).is_err());assert_eq!(s.job("j").unwrap()["state"],"AUTHORIZED");
+  assert_eq!(s.launch_mock("j","mock",T+1).unwrap(),"MOCK_RUNNING");
+  assert_eq!(s.launch_mock("j","mock",T+2).unwrap(),"RUNNING_REPLAY");
+  assert!(s.observe_usage("unbound",Some("j"),"model",5,T+2,"synthetic").is_err());
+  assert_eq!(s.observe_usage("external",None,"model",5,T+2,"synthetic").unwrap(),"USAGE_RECORDED");
+  assert_eq!(s.observe_usage("external",None,"model",5,T+2,"synthetic").unwrap(),"USAGE_REPLAY");
+  s.finalize("j","completed",T+3).unwrap();assert_eq!(balances(&mut s),vec![100,45,1000]);
+ }
+}
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/scope/RESULTS.md lines 1–27 ===
+# Composite visibility and receipt scope — executed results
+
+2026-12-09, ASES-39 / WNASES-61. Frozen plan 60e304f; executed source e0430476e4733a4b38d5c2b6100fb890334f1ff8. Rust base ba0d97904e35d79aa76fbe9815c98537df1c29c3 plus prior launch-boundary and transaction extension. [CI 48228024736](https://github.com/rock-solid-sites/ASES/actions/runs/48228024736), success 04:22:44–04:23:42 UTC. Rust/Cargo 1.100.1; resolved lock SHA-256 d927ee98576b8ee3ac5c4941a92141f7bb0ca8d5c49869609a5d490adb17a798, same as previous transaction replay; SQL artifact 2be1c87f0656bee95bb6efd7d958b83b1d54d5ac2e4aed167555d1ecaf9f7af5, unchanged. No VPS Rust compilation, private provider data, real receipts, paid runner, model launch or deployment. Runner warns checkout@v4 targets deprecated Node 20 and is run on Node 24; all steps succeeded.
+
+## Design and verified behavior
+
+Reuse existing Policy/Grant roles plus trusted synthetic dynamic per-account/project scope. Full view resolves the actual environment account and each meter's owner and exact membership from the ledger. Scope and existing job/event projections read within one deferred snapshot. Refusal and missing job share one public error; intentionally no partial job projection. A meter-scoped collector need not see the full job. Current per-account scope is checked inside the same immediate transaction as the receipt mutation, including on replay. Receipt correlation and existing usage insertion commit together; original ledger and event log remain the only accounting substrate. The ordinary usage insertion and job/event projection code are factored into shared connection/transaction helpers, retaining ordinary validation; experimental routes and mock attempt binding capture are gated in unit-test build. No public gateway changes.
+
+| Method | Verified result |
+| --- | --- |
+| scoped_full_view_requires_all_owners | A-only and other insufficient scopes refused; full A/B/C viewer receives original job/events; missing and refused identical public error; revoked B scope and corrupt membership deny |
+| scoped_environment_owner_even_without_claim | B/C viewer cannot read job whose execution environment belongs to A even when no A claim; full viewer passes |
+| scoped_receipt_roles_and_binding | Wrong role/account/project/unknown caller and 13 wrong receipt conditions reject with unchanged job/events/balances; valid B-only collector records B usage but cannot read full job |
+| scoped_late_overrun_and_replay | Reservation 20, observed 25, overrun 5 after completed mock job and entitlement expiry; reopen exact replay no double debit; changed envelope or amount rejected; legacy composed job attribution refused; separate authorized unassigned 3 units recorded once, final balance 22 |
+| scoped_revocation_and_replacement | Revoked collector denied before and after authorized replacement collector records same receipt; replacement replay idempotent |
+| scoped_receipt_snapshot_and_legacy_collision | Changing current route binding cannot replace immutable launch evidence; exact historical receipt accepted; missing attempt-binding event refuses new receipt |
+| scoped_concurrent_receipt_once | Two independent connections submit identical receipt: one recorded, one replay; exactly one receipt event and correct balance |
+
+Mock attempt binding snapshot appended atomically to the existing launch event transaction. Receipt requires exact job, attempt, meter, owner, payer, provider, product, period, unit, route and known synthetic source label; original observed/received envelope and amount compared for replay; ledger usage and correlation event are atomically written. Post-close actual evidence is accepted without treating entitlement as admission. Unknown/unassigned usage uses separate scoped wrapper and does not automatically become job usage. Receipt ID collision with external usage refuses. Receipt timestamps in this bounded fixture must be ordered relative to mock launch and immutable received-envelope time; this does not establish external clock validity. No actual provider transport or cryptographic authentication.
+
+Three deliberate red variants each reproduced behavioral failures (not build or setup failures): omitted all-account view check returned full synthetic job to A-only caller; omitted attempt comparison accepted incorrect attempt; omitted receipt-envelope replay comparison accepted changed envelope. Restored candidate 14/14 composition unit tests (7 new, 7 preceding), 48/48 original control, 9/9 launch boundary, 3/3 original access = 74 total. Five other library tests filtered out, other targets/property generators not run. Original access suite includes Unix gateway regression; composite wrapper is not connected to actual gateway. Full release admission and native dispatch remain unchanged.
+
+## Limits and next
+
+Still a test-only trusted synthetic scope model, not an authenticated principal or real provider receipt system. The existing Policy object and uid are trusted fixture arguments; current DB permission fixture is not a complete production authority/role lifecycle. No partial read projection, independently authenticated receipt/provider binding, arbitrary timestamp validity, multiple real attempts, provider-scoped receipt namespaces, loss/corruption/power-loss proof, paid funding, or full review. Delimiter-based synthetic event IDs inherit the reference's formatting and have not been qualified for all ID combinations. Ordinary release guard remains intact. Scope checks and receipts are not proven for every public gateway operation. Preserve overrun recording independently of grant/entitlement to launch; replacement collectors can submit authorized evidence, not acquire new execution authority. No performance result.
+
+Next incremental experiment must be non-authoritative: derive rule-level invalidation from the existing Haskell dependency interpretation on frozen diagnostic inputs. Never reuse cached admission permission, live capacity, grants or launch results. At the later integration boundary, identify raw source membership, account/period, relevant revision, time and provenance dependencies in addition to projected rule fields. Use exact result parity, independent expected labels, meaningful change/no-change neighbors and count actual evaluation work, then measure complete cost before claiming savings. Retain both existing conventional and generated representations. Actual authenticated composed-job gateway/receipt qualification and independent reviewers remain outstanding under ASES-39. 
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/scope/scope_experiment.rs lines 1–127 ===
+// Mock-only scope and receipt qualification. No public endpoint.
+use super::*;
+use crate::access::{Grant,Policy};
+
+fn denied()->Error {Error::Invalid("composite operation unavailable".into())}
+fn grant(policy:&Policy,uid:u32)->Result<Grant>{
+ let g=policy.grant(uid).map_err(|_|denied())?;
+ if g.role=="admin"{return Err(denied());} // deliberately scoped non-admin domain
+ Ok(g)
+}
+fn scoped(tx:&Transaction<'_>,g:&Grant,project:&str,owner:&str)->Result<bool>{
+ if !g.projects.iter().any(|p|p==project) || !g.accounts.iter().any(|a|a==owner){return Ok(false);}
+ Ok(tx.query_row("SELECT EXISTS(SELECT 1 FROM exp_caller WHERE principal=?1 AND project=?2 AND account=?3)",
+  params![format!("uid:{}",g.uid),project,owner],|r|r.get(0))?)
+}
+fn proposal(tx:&Transaction<'_>,job:&str)->Result<Proposal>{
+ let raw:Option<String>=tx.query_row("SELECT proposal FROM jobs WHERE id=?1",[job],|r|r.get(0)).optional()?;
+ let p:Proposal=serde_json::from_str(&raw.ok_or_else(denied)?)?;
+ if p.job_id!=job || !applies(tx,job)?{return Err(denied());}
+ p.verify()?;
+ let n:i64=tx.query_row("SELECT COUNT(*) FROM claims WHERE job_id=?1",[job],|r|r.get(0))?;
+ if n!=p.claims.len() as i64 || n==0{return Err(denied());}
+ for c in &p.claims{
+  let held:Option<i64>=tx.query_row("SELECT amount FROM claims WHERE job_id=?1 AND meter_id=?2",params![job,c.meter_id],|r|r.get(0)).optional()?;
+  if held!=Some(as_i64(c.amount,"claim")?){return Err(denied());}
+ }
+ Ok(p)
+}
+pub(super) fn full_view(s:&mut Store,policy:&Policy,uid:u32,job:&str)->Result<Value>{
+ let g=grant(policy,uid)?;
+ let tx=s.db.transaction_with_behavior(TransactionBehavior::Deferred)?;
+ let p=proposal(&tx,job).map_err(|_|denied())?;
+ let env=Store::env(&tx,&p.environment_id).map_err(|_|denied())?;
+ if env.account!=p.account_id || !scoped(&tx,&g,&p.project_id,&p.account_id)?{return Err(denied());}
+ for c in &p.claims{
+  let m=Store::meter(&tx,&c.meter_id).map_err(|_|denied())?;
+  if !scoped(&tx,&g,&p.project_id,&m.account)? {return Err(denied());} // MUTATE_FULL_SCOPE
+ }
+ let result=json!({"job":Store::job_on(&tx,job)?,"events":Store::events_on(&tx,Some(job))?});
+ tx.commit()?;Ok(result)
+}
+
+#[derive(Clone,Debug,Serialize,Deserialize,PartialEq,Eq)]
+pub(super) struct Binding{
+ pub meter:String,pub owner:String,pub payer:String,pub provider:String,pub product:String,
+ pub period:String,pub unit:String,pub route:String
+}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+struct AttemptBinding{attempt:String,bindings:Vec<Binding>}
+pub(super) fn bind_attempt(tx:&Transaction<'_>,p:&Proposal,attempt:&str,at:i64)->Result<()>{
+ let mut bindings=Vec::new();
+ for c in &p.claims{
+  let m=Store::meter(tx,&c.meter_id)?;
+  let raw:String=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&m.account],|r|r.get(0))?;
+  let a:catalog::Account=serde_json::from_str(&raw)?;
+  let b:Binding=tx.query_row("SELECT meter,owner,payer,provider,product,period,unit,route FROM exp_binding WHERE job=?1 AND meter=?2",
+   params![p.job_id,c.meter_id],|r|Ok(Binding{meter:r.get(0)?,owner:r.get(1)?,payer:r.get(2)?,provider:r.get(3)?,product:r.get(4)?,period:r.get(5)?,unit:r.get(6)?,route:r.get(7)?}))?;
+  if (&b.owner,&b.payer,&b.provider,&b.product,&b.period,&b.unit)!=(&m.account,&a.payer_ref,&m.provider,&m.product,&m.period,&m.unit){
+   return Err(denied());
+  }
+  bindings.push(b);
+ }
+ Store::log(tx,&format!("exp-attempt:{}:{attempt}",p.job_id),Some(&p.job_id),"EXP_ATTEMPT_BINDING",at,
+  serde_json::to_value(AttemptBinding{attempt:attempt.into(),bindings})?)
+}
+
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub(super) struct Receipt{
+ pub id:String,pub job:String,pub attempt:String,pub binding:Binding,pub amount:u64,
+ pub occurred:i64,pub received:i64,pub source:String
+}
+pub(super) fn receipt(s:&mut Store,policy:&Policy,uid:u32,r:&Receipt)->Result<String>{
+ let g=grant(policy,uid)?;
+ if g.role!="collector"{return Err(denied());}
+ check_id(&r.id,"receipt")?;check_id(&r.job,"job")?;check_id(&r.attempt,"attempt")?;
+ nonblank(&r.source,"source")?;
+ let n=as_i64(r.amount,"usage")?;
+ if n<=0 || r.occurred>r.received{return Err(denied());}
+ let tx=s.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ let p=proposal(&tx,&r.job).map_err(|_|denied())?;
+ let m=Store::meter(&tx,&r.binding.meter).map_err(|_|denied())?;
+ if !scoped(&tx,&g,&p.project_id,&m.account)?{return Err(denied());}
+ let (state,attempt):(String,Option<String>)=tx.query_row("SELECT state,launch_id FROM jobs WHERE id=?1",[&r.job],|row|Ok((row.get(0)?,row.get(1)?)))?;
+ let attempt=attempt.ok_or_else(denied)?;
+ if !matches!(state.as_str(),"RUNNING"|"CLOSED"){return Err(denied());}
+ if attempt!=r.attempt {return Err(denied());} // MUTATE_ATTEMPT
+ let mock:Option<(i64,String)>=tx.query_row("SELECT at,payload FROM events WHERE id=?1 AND job_id=?2 AND kind='MOCK_LAUNCH'",
+  params![format!("{}:launch:{attempt}",r.job),r.job],|row|Ok((row.get(0)?,row.get(1)?))).optional()?;
+ let (launched,raw)=mock.ok_or_else(denied)?;
+ let v:Value=serde_json::from_str(&raw)?;
+ if v["launch_id"].as_str()!=Some(attempt.as_str()) || v["external_provider_launch"].as_bool()!=Some(false) || r.occurred<launched{return Err(denied());}
+ let raw:Option<String>=tx.query_row("SELECT payload FROM events WHERE id=?1 AND job_id=?2 AND kind='EXP_ATTEMPT_BINDING'",
+  params![format!("exp-attempt:{}:{attempt}",r.job),r.job],|row|row.get(0)).optional()?;
+ let snapshot:AttemptBinding=serde_json::from_str(&raw.ok_or_else(denied)?)?;
+ if snapshot.attempt!=attempt || snapshot.bindings.len()!=p.claims.len() || !p.claims.iter().any(|c|c.meter_id==r.binding.meter){return Err(denied());}
+ let matching:Vec<_>=snapshot.bindings.iter().filter(|b|b.meter==r.binding.meter).collect();
+ if matching.len()!=1 || matching[0]!=&r.binding || m.account!=r.binding.owner || r.source!=format!("fixture:{}",r.binding.provider){return Err(denied());}
+ // The envelope's immutable receipt timestamp is not a server arrival timestamp.
+ // Collector identity is authority, not part of provider receipt identity.
+ let envelope=serde_json::to_value(r)?;
+ let eid=format!("exp-receipt:{}",r.id);
+ let old:Option<String>=tx.query_row("SELECT payload FROM events WHERE id=?1 AND job_id=?2 AND kind='EXP_RECEIPT'",
+  params![eid,r.job],|row|row.get(0)).optional()?;
+ if let Some(old)=old{
+  let prior:Value=serde_json::from_str(&old)?;
+  if prior!=envelope {return Err(denied());} // MUTATE_REPLAY
+  let exact:i64=tx.query_row("SELECT EXISTS(SELECT 1 FROM usage_events WHERE id=?1 AND job_id=?2 AND meter_id=?3 AND amount=?4 AND occurred_at=?5 AND source=?6)",
+    params![r.id,r.job,r.binding.meter,n,r.occurred,r.source],|row|row.get(0))?;
+  if exact!=1{return Err(denied());}
+  tx.commit()?;return Ok("USAGE_REPLAY".into());
+ }
+ let existing:i64=tx.query_row("SELECT EXISTS(SELECT 1 FROM usage_events WHERE id=?1)",[&r.id],|row|row.get(0))?;
+ if existing!=0{return Err(denied());}
+ let result=Store::record_usage_tx(&tx,&r.id,Some(&r.job),&r.binding.meter,n,r.occurred,&r.source)?;
+ Store::log(&tx,&eid,Some(&r.job),"EXP_RECEIPT",r.received,envelope)?;
+ tx.commit()?;Ok(result)
+}
+pub(super) fn external(s:&mut Store,policy:&Policy,uid:u32,project:&str,id:&str,meter:&str,amount:u64,at:i64,source:&str)->Result<String>{
+ let g=grant(policy,uid)?;if g.role!="collector"{return Err(denied());}
+ check_id(id,"usage")?;check_id(meter,"meter")?;nonblank(source,"source")?;
+ let n=as_i64(amount,"usage")?;if n<=0{return Err(denied());}
+ let tx=s.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+ let m=Store::meter(&tx,meter).map_err(|_|denied())?;
+ if !scoped(&tx,&g,project,&m.account)? || source!=format!("fixture:{}",m.provider){return Err(denied());}
+ let result=Store::record_usage_tx(&tx,id,None,meter,n,at,source)?;
+ tx.commit()?;Ok(result)
+}
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/scope/scope_tests.rs lines 1–127 ===
+// Included inside the previous transaction experiment's tests module.
+use super::scope_experiment as sc;
+use crate::access::{Grant,Policy};
+fn scope_policy(s:&mut Store)->Policy{
+ let mut callers=Vec::new();
+ for (uid,role,accounts,project) in [
+  (1,"viewer",vec!["a"],"project"),(2,"viewer",vec!["a","b","c"],"project"),
+  (3,"collector",vec!["b"],"project"),(4,"collector",vec!["a"],"project"),
+  (5,"collector",vec!["b"],"other"),(6,"collector",vec!["b"],"project"),
+  (7,"viewer",vec!["b"],"project"),(8,"collector",vec!["a","b","c"],"project"),
+  (9,"viewer",vec!["b","c"],"project"),
+ ]{
+  for a in &accounts{s.db.execute("INSERT INTO exp_caller VALUES (?1,?2,?3)",params![format!("uid:{uid}"),project,a]).unwrap();}
+  callers.push(Grant{uid,role:role.into(),accounts:accounts.into_iter().map(str::to_string).collect(),projects:vec![project.into()]});
+ }
+ Policy{administrators:vec![],callers}
+}
+fn scoped_running(s:&mut Store,p:&Proposal){
+ bind(s,&p.job_id);reserve(s,p);let rev=revision(s);
+ s.acknowledge(&p.job_id,"ack",rev,T).unwrap();
+ s.launch_mock(&p.job_id,"mock",T+1).unwrap();
+}
+fn model_receipt()->sc::Receipt{
+ sc::Receipt{id:"receipt-b".into(),job:"j".into(),attempt:"mock".into(),
+  binding:sc::Binding{meter:"model".into(),owner:"b".into(),payer:"payer-b".into(),provider:"grove".into(),product:"fixture".into(),period:"period".into(),unit:"symbolic-request".into(),route:"route".into()},
+  amount:25,occurred:T+2,received:T+8,source:"fixture:grove".into()}
+}
+fn view_state(s:&mut Store)->(Value,Vec<Value>,Vec<i64>){
+ (s.job("j").unwrap(),s.event_log(Some("j")).unwrap(),balances(s))
+}
+fn assert_receipt_refused(s:&mut Store,policy:&Policy,uid:u32,r:&sc::Receipt){
+ let before=view_state(s);assert!(sc::receipt(s,policy,uid,r).is_err());assert_eq!(view_state(s),before);
+}
+#[test] fn scoped_full_view_requires_all_owners(){
+ let (_d,_path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ let missing=sc::full_view(&mut s,&policy,1,"absent").unwrap_err().to_string();
+ for uid in [1,3,4,5,7,999]{assert_eq!(sc::full_view(&mut s,&policy,uid,"j").unwrap_err().to_string(),missing);}
+ let full=sc::full_view(&mut s,&policy,2,"j").unwrap();
+ assert_eq!(full["job"],s.job("j").unwrap());assert_eq!(full["events"],json!(s.event_log(Some("j")).unwrap()));
+ s.db.execute("DELETE FROM exp_caller WHERE principal='uid:2' AND account='b'",[]).unwrap();
+ assert_eq!(sc::full_view(&mut s,&policy,2,"j").unwrap_err().to_string(),missing);
+ // Corrupt membership, despite full grants, must not disclose partial job.
+ s.db.execute("DELETE FROM claims WHERE job_id='j' AND meter_id='model'",[]).unwrap();
+ assert_eq!(sc::full_view(&mut s,&policy,8,"j").unwrap_err().to_string(),missing);
+}
+#[test] fn scoped_environment_owner_even_without_claim(){
+ let (_d,_path,mut s,mut p)=setup();let policy=scope_policy(&mut s);
+ p.claims.remove(0);scoped_running(&mut s,&p);
+ assert!(sc::full_view(&mut s,&policy,9,"j").is_err());
+ assert!(sc::full_view(&mut s,&policy,2,"j").is_ok());
+}
+#[test] fn scoped_receipt_roles_and_binding(){
+ let (_d,_path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ let r=model_receipt();
+ for uid in [1,2,4,5,7,999]{assert_receipt_refused(&mut s,&policy,uid,&r);}
+ for field in ["attempt","payer","owner","unit","route","meter","period","provider","product","source","before","future","zero"]{
+  let mut bad=r.clone();
+  match field{
+   "attempt"=>bad.attempt="other".into(),"payer"=>bad.binding.payer="other".into(),
+   "owner"=>bad.binding.owner="a".into(),"unit"=>bad.binding.unit="other".into(),
+   "route"=>bad.binding.route="other".into(),"meter"=>bad.binding.meter="disk".into(),
+   "period"=>bad.binding.period="other".into(),"provider"=>bad.binding.provider="other".into(),
+   "product"=>bad.binding.product="other".into(),"source"=>bad.source="other".into(),
+   "before"=>bad.occurred=T,"future"=>bad.occurred=T+9,"zero"=>bad.amount=0,_=>unreachable!()
+  }
+  assert_receipt_refused(&mut s,&policy,3,&bad);
+ }
+ assert!(sc::full_view(&mut s,&policy,3,"j").is_err());
+ assert_eq!(sc::receipt(&mut s,&policy,3,&r).unwrap(),"USAGE_RECORDED");
+ assert_eq!(balances(&mut s),vec![60,25,900]);
+}
+#[test] fn scoped_late_overrun_and_replay(){
+ let (_d,path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ s.finalize("j","completed",T+3).unwrap();
+ // Later observed actual use is not an admission request; expired entitlement cannot erase it.
+ s.db.execute("UPDATE accounts SET data=json_set(data,'$.entitlement_status','expired') WHERE id='b'",[]).unwrap();
+ let r=model_receipt();
+ assert_eq!(sc::receipt(&mut s,&policy,3,&r).unwrap(),"USAGE_RECORDED");
+ assert_eq!(balances(&mut s),vec![100,25,1000]);
+ let job=s.job("j").unwrap();let model=job["meters"].as_array().unwrap().iter().find(|v|v["meter"]=="model").unwrap();
+ assert_eq!(model["observed"],25);assert_eq!(model["overrun"],5);
+ drop(s);let mut s=Store::open(&path).unwrap();
+ assert_eq!(sc::receipt(&mut s,&policy,3,&r).unwrap(),"USAGE_REPLAY");
+ assert_eq!(balances(&mut s),vec![100,25,1000]);
+ let mut changed=r.clone();changed.received+=1;assert_receipt_refused(&mut s,&policy,3,&changed);
+ changed=r.clone();changed.amount+=1;assert_receipt_refused(&mut s,&policy,3,&changed);
+ assert!(s.observe_usage("bypass",Some("j"),"core",1,T+3,"synthetic").is_err());
+ assert!(sc::external(&mut s,&policy,4,"project","outside","model",3,T+9,"fixture:grove").is_err());
+ assert_eq!(sc::external(&mut s,&policy,3,"project","outside","model",3,T+9,"fixture:grove").unwrap(),"USAGE_RECORDED");
+ assert_eq!(sc::external(&mut s,&policy,3,"project","outside","model",3,T+9,"fixture:grove").unwrap(),"USAGE_REPLAY");
+ assert_eq!(balances(&mut s),vec![100,22,1000]);
+ let external_job:Option<String>=s.db.query_row("SELECT job_id FROM usage_events WHERE id='outside'",[],|row|row.get(0)).unwrap();
+ assert!(external_job.is_none());
+ let mut collision=r.clone();collision.id="outside".into();assert_receipt_refused(&mut s,&policy,3,&collision);
+}
+#[test] fn scoped_revocation_and_replacement(){
+ let (_d,_path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ let r=model_receipt();
+ s.db.execute("DELETE FROM exp_caller WHERE principal='uid:3' AND account='b'",[]).unwrap();
+ assert_receipt_refused(&mut s,&policy,3,&r);
+ assert_eq!(sc::receipt(&mut s,&policy,6,&r).unwrap(),"USAGE_RECORDED");
+ assert_receipt_refused(&mut s,&policy,3,&r);
+ assert_eq!(sc::receipt(&mut s,&policy,6,&r).unwrap(),"USAGE_REPLAY");
+}
+#[test] fn scoped_receipt_snapshot_and_legacy_collision(){
+ let (_d,_path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ let r=model_receipt();
+ // Current proposal-binding mutation must not retroactively replace the retained launch binding.
+ s.db.execute("UPDATE exp_binding SET route='new-route' WHERE job='j' AND meter='model'",[]).unwrap();
+ let mut changed=r.clone();changed.binding.route="new-route".into();assert_receipt_refused(&mut s,&policy,3,&changed);
+ assert_eq!(sc::receipt(&mut s,&policy,3,&r).unwrap(),"USAGE_RECORDED");
+ // Loss of retained binding is detectable.
+ s.db.execute("DELETE FROM events WHERE kind='EXP_ATTEMPT_BINDING' AND job_id='j'",[]).unwrap();
+ let mut new=r.clone();new.id="other-receipt".into();assert_receipt_refused(&mut s,&policy,3,&new);
+}
+#[test] fn scoped_concurrent_receipt_once(){
+ let (_d,path,mut s,p)=setup();let policy=scope_policy(&mut s);scoped_running(&mut s,&p);
+ let policy=Arc::new(policy);let barrier=Arc::new(Barrier::new(2));
+ let handles:Vec<_>=(0..2).map(|_|{
+  let path=path.clone();let policy=policy.clone();let barrier=barrier.clone();
+  std::thread::spawn(move||{let mut s=Store::open(path).unwrap();barrier.wait();sc::receipt(&mut s,&policy,3,&model_receipt()).unwrap()})
+ }).collect();
+ let mut results:Vec<_>=handles.into_iter().map(|h|h.join().unwrap()).collect();results.sort();
+ assert_eq!(results,vec!["USAGE_RECORDED","USAGE_REPLAY"]);
+ assert_eq!(balances(&mut s),vec![60,25,900]);
+ assert_eq!(s.event_log(Some("j")).unwrap().iter().filter(|v|v["kind"]=="EXP_RECEIPT").count(),1);
+}
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/reconciliation/adaptive/RESULTS.md lines 1–30 ===
+# Adaptive diagnostic reconciliation — measured result
+
+2026-12-09, ASES-39/WNASES-61, ASES-25. Frozen plan 4a5472d018b1f567fa49c783517f13683acd0b2b; executed fefe9d8878eb5da1b7aba09685900fc673070bf1. [CI 48303523723](https://github.com/rock-solid-sites/ASES/actions/runs/48303523723) success 12:37:33–12:40:46 UTC, Rust 1.100.1, SQLite 3.46.0, Cargo.lock SHA-256 6fa48a523ff3781e746c55645dcc2774eb73b08eb40bafe89b9649db51a7a11b. Same resolved lock as prior affected run. Initial registration 404 resolved. No runtime deployment, new ledger, provider access, authorization or paid runner.
+
+Cold or error recovery uses exact previously qualified bulk SQL, seeding cache from the same typed rows. When initialized, dirty count >10% uses bulk, otherwise sparse; exact equality sparse. This is a frozen experimental heuristic, not a fitted production threshold. Current meter membership and revisions read within the same deferred transaction as all subsequent balance reads. New membership dirty, removed entries pruned, unknown revision rejected on both paths, cache cleared on any error. Freshness recomputed from retained Meter and requested time. Bulk seeds all entries; sparse uses original per-meter balance. Test-only connection-bound advisory projection, no cached admission.
+
+Four new tests (branch/equality/membership/overflow/recovery, missing revision, empty, deterministic WAL writer interleave). A separate connection commits between revision scan and balance calculation; both bulk/sparse return old coherent snapshot and next read sees committed usage. No proof of all concurrent processes or crash/restore. Three behavioral red variants detected: discarded bulk cache, strict threshold boundary, skipped revision validation. 10/10 experimental bulk/affected/adaptive methods (4 new, 6 prior) plus 48/48 original control and 9/9 launch boundary = 67 passing methods, benchmark separate. Original regression paths do not exercise actual production trigger installation. Previous affected mutant controls not rerun. No REPLACE/schema/metadata tamper/restore qualification.
+
+## Complete histories
+
+12 workloads (3/30/300 meters, 15 historical jobs per meter, 30 snapshots, four fixed density patterns), 4 arms, 7 cyclic-order repeats, 336 measurements. Same added usage and claims indexes in all arms. Fixture/index/trigger construction excluded; write transactions, commits, version scan, full vector assembly, cold path included. Separate full-vector per-step parity and independently specified branch/work counts in adaptive and affected histories, final exact output parity every timed run. No RSS, storage/tombstone growth, actual workload frequency or cold-open cost.
+
+| Meters | Pattern | Bulk ms | Bulk + triggers ms | Affected ms | Adaptive ms |
+| ---: | --- | ---: | ---: | ---: | ---: |
+|3|alternating|21.633|22.779|16.984|20.670|
+|3|bursts|15.740|16.242|6.852|9.983|
+|3|dense|22.090|22.885|20.362|21.443|
+|3|ramp|13.137|13.595|4.223|5.468|
+|30|alternating|49.160|53.317|60.246|40.380|
+|30|bursts|37.338|37.963|16.017|12.372|
+|30|dense|56.802|62.341|106.169|65.450|
+|30|ramp|41.268|45.709|32.016|28.955|
+|300|alternating|378.719|407.495|496.860|257.879|
+|300|bursts|311.463|319.240|108.145|60.688|
+|300|dense|459.285|513.538|989.955|533.414|
+|300|ramp|330.398|342.543|251.226|227.954|
+
+Adaptive beats both fixed paths in mixed 30/300-meter histories (6/6), loses to affected-only for all 3-meter cases, loses to plain bulk for dense 30/300 (15.2%/16.1% slower). Overall faster than plain bulk 10/12, faster than affected 8/12; not universally best. At 300 meters bursts 5.13x faster vs bulk; alternating 1.47x; ramp 1.45x. Dense fallback improves over affected-only by 1.86x but adds metadata cost over plain bulk. Burst recalculations 909 vs 9000 full, three bulk snapshots. Ramp recalculates 4944 vs affected-only 2298, yet faster because set-oriented work cheaper at density. CPU timings retained. No retuning of frozen threshold, no inference of actual provider savings.
+
+Next: establish actual expected change distributions and workload scale before selecting threshold or revision tracking. Qualify backup/restore, concurrent writers, implicit REPLACE and migration semantics, tombstone/memory costs; consider no tracking for low-scale/dense use. Keep bulk authoritative control and dispatch-time independent gate. No production change.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/planner/project-derived/RESULTS.md lines 1–26 ===
+# Project-derived portfolio replay: TripN/Beds24
+
+2026-12-09, ASES-39/WNASES-61, ASES-25. Frozen plan 3182005; executed source f615ab476174e01a8cb65e3640681806253f7643. [CI 48299953793](https://github.com/rock-solid-sites/ASES/actions/runs/48299953793), success 12:16:55–12:18:47 UTC, Python 3.14.4 hosted Linux. First workflow dispatch returned 404 before registration; subsequent dispatch succeeded. No production actions, actual project work, live credentials or paid runner.
+
+## Provenance and boundary
+
+Existing docs/research/fixtures/tripn-beds24-document-derived-v0.json supplies 18 stage identities and dependency edges, D-tier reconstructed planning graph, not observed chronology. Existing tripn-synthetic-s0.json supplies S-tier durations, millicores and MiB (all stage slots=1, total duration 210 ticks). Exact graph identity/edge equality checked before transformation. Capacity cases 2 CPU/4 GiB/2 slots and 4 CPU/8 GiB/4 slots match the original benchmark_tripn_s0.py's non-outage cases. Horizon 210, common deadline, unit completion value, symbolic local unpaid mode; chosen for this portfolio objective, not original makespan optimization. No claim of real VPS capacity, provider eligibility or current project status. The historical H-tier Actions observation (2026-10-26, job 121411681468, approximate elapsed 79.502s and build-all step 46.469s) remains separate; no inference of per-stage CPU/RAM/durations or billing from it. Other corpus families HMS, ASES and plugins are proposed, not fully qualified observed fixtures.
+
+## Qualification and performance
+
+Four configurations: both greedy and beam width 5 at two capacities. Original unchanged planner, retained specialization and delayed streaming. Exact offered/retained trace and selected ordinal parity, exact final plan vs original, state construction count against independent survivor count; original independent oracle and separate tick-by-tick CPU/RAM/slot and precedence checks. All 18 stages placed, identical output for every arm in every run. Benchmark timing includes preparation, ranking, complete plan and original final verification; additional independent tick checks after timer. Seven cyclic repetitions per arm, 84 elapsed/CPU observations, 12 separate tracemalloc peaks. No RSS/real workload measurements, no new mutation test in this replay (prior 8 red variants and 30 regressions are earlier evidence). The project fixture itself is unchanged.
+
+| capacity / search | original ms | retained ms | stream ms | stream speedup | stages | makespan ticks |
+|---|---:|---:|---:|---:|---:|---:|
+| 4GiB greedy | 232.497 | 24.269 | 14.583 | 15.94x | 18 | 182 |
+| 4GiB beam 5 | 1173.025 | 106.095 | 81.018 | 14.48x | 18 | 204 |
+| 8GiB greedy | 243.894 | 29.510 | 16.791 | 14.53x | 18 | 95 |
+| 8GiB beam 5 | 1203.667 | 150.389 | 111.633 | 10.78x | 18 | 187 |
+
+At 8GiB beam 5, all 17144 candidate starts, 7795 accepted, full validation calls 17146 -> 2, full state construction 7795 -> 90; stream peak 906.3 KiB vs original 1270.9 and retained 6145.2 KiB. Stream lower peak Python allocations than original for both beam cases but higher for both greedy cases (4GiB 151.6 -> 845.9 KiB; 8GiB 214.2 -> 836.9 KiB). Source static choice table contributes extra allocation; no profiler isolates all components. Peak Python allocations not process RAM.
+
+Note beam makespans are worse than greedy here. This is not a regression from specialization: the original beam has the exact same output, ranks completion value/count/credits and lexical JSON tie, not earliest finishing. Do not report as schedule optimality or change the objective in a speed comparison. Separate planner design question: choose project-appropriate objective and test plan quality against independent exact/bounded reference. Current replay excludes multi-account budgets, frozen completed stages, outage, replan, one-time credit expiry, setup/transfer, reviewer independence, artifact persistence, actual production gates. These are not encoded by the one-mode adaptation. No language selection.
+
+## Next
+
+The result extends equivalence and performance evidence to preserved project-derived dependency structure with a larger horizon, not real measured project execution. Next source-backed planning requirements should prioritize actual current execution capabilities, artifact/authority boundaries and explicit objective selection. For reconciliation, qualify adaptive bulk fallback on mixed-density histories before any adoption. Retain no cache for cheap admission predicates; no production authority from diagnostic state. Scope/receipt authentication, paid funding and independent review remain open.
+
+
+=== SOURCE 19a65762e217e77b613347a93be97e8dad19ea2a:research/resource-solver/specification-first-20261209/planner/frontier/refinement/RESULTS.md lines 1–34 ===
+# Frozen occupancy anticipation and diverse retention — measured result
+
+2026-12-09; ASES-39/WNASES-61, ASES-25. Frozen plan ce10d00606ef272d445938f4b615a16ed0975522; executed dc612d8f92c2cd3aacdb5ae40587a8b0215eebfc. [CI 48311361795](https://github.com/rock-solid-sites/ASES/actions/runs/48311361795) success 13:21:22–13:21:51 UTC, Python 3.14.4. Initial workflow registration returned 404; resolved. Before dispatch corrected Python module lookup order to select frozen frontier corpus rather than earlier planner verify module and skipped empty frozen suffix checks. No failed test run, new optimizer dependency, production change, actual provider call, inference or paid runner.
+
+## Construction and qualification
+
+Reuse prior Search, Prepared, Delayed and bounded exact reference without changing their source. A required-aware baseline; B anticipates future frozen placements; C diverse retention; D both. Anticipation constructs per-stage suffix states representing strictly later fixed choices, checks full CPU/RAM/slots and each account-period protected allowance, plus direct predecessor completion relative to frozen successors. Already placed/current frozen choice not counted again. Missing legal fixed choice or aggregate conflict exhausts candidate path; no statement of infeasibility without exact reference. No future unknown work reserved. Empty suffix returns immediately. All 139 exact frontier representative plans replayed through anticipatory predicate in original required-aware order, retaining all placements and metrics. This is witness preservation, not proof for all 8643 feasible assignments. Ordinary independent oracle and previous extension validate every final result; exact reference shares those constraints and raw metric computation, not independent proof of model adequacy.
+
+Diversity sorts all feasible descriptors by existing per-axis rank/ordinal, removes exact duplicate placement plans, groups by full partial objective vector, and round-robins groups in ranked order, preserving rank within each. Distinct same-vector placements retained when slots allow; partial dominance is not used. Width per objective axis unchanged; diversity materializes a full sorted descriptor list, unlike baseline streaming selection, so memory/time tradeoff remains. Peak queue counter is logical descriptors, not memory. Search counts include candidate generation and copies, suffix copies separate; inherited full_validation counter only preparation, not final calls. No universal weights or revised objective.
+
+Five targeted behavioral red controls all detected: omitted future slot check, shared account-period check, predecessor-to-frozen check, double-count of frozen occupancy, rank-only selection. Positive adjacency, separate reset window and independent environment/precedence neighbors, fixed placement counted once, retention of distinct equal-vector placements at sufficient width. 30 original regression tests pass. No actual running-stage estimates, artifact transfers, data eligibility, provider liability or production gate claims.
+
+## Coverage and cost
+
+19 cases: prior 15 plus four frozen held-out seeds (3 tasks 41/42 and 4 tasks 43/44), exact 191132 assignments, 8643 feasible complete placements, 139 exact frontier vectors across 18 feasible cases. One exact impossible case. 304 comparisons, 4 arms x 4 widths x 19 cases. Timings single diagnostic elapsed/CPU per configuration, not repeated interleaved benchmarking or hardware comparison. Four held-out cases yield 40 exact vectors. No tuning to held-out results. All returned candidates independently feasible; discovered-only dominance distinct from exact global frontier.
+
+| width | baseline | anticipation | diversity | combined | baseline found / combined found (of 18) |
+|---:|---:|---:|---:|---:|---:|
+|1|36|37|36|37|17 / 18|
+|5|62|62|74|74|18 / 18|
+|20|90|90|109|109|18 / 18|
+|100|117|117|137|137|18 / 18|
+
+Anticipation fixes narrow-trap at width 1 without requiring wider search, restoring mandatory a at 2 and fixed z at 0. Does not increase recovered vectors at wider widths in this corpus. Diversity supplies most frontier coverage gain. At width100 baseline held-out 34/40, combined 40/40; overall combined 137/139. Only seed-4-33 misses two exact vectors (28/30), and returns four globally dominated vectors not recognized as such by discovered-only comparison. 17/18 feasible cases have exact frontier equality by objective vectors at width100 combined; one infeasible case correctly returns empty. At width20 combined returns two globally dominated vectors vs zero baseline; width100 four vs zero. Wider/diverse search does not monotonically eliminate globally dominated alternatives. Do not label discovered fronts as globally nondominated. All four globally dominated vectors are still feasible. No replacement of exact certification by discovery.
+
+Aggregate width100 elapsed across 19 cases: baseline 1364.11ms, anticipation 1363.54ms, diversity 1435.70ms, combined 1440.90ms (~5.6% more than baseline in one run); exact enumeration 5760.53ms (not comparable output). Search child state copies 14851 baseline vs 13371 combined; suffix copies separately in summary. Width20 combined 483.35ms vs baseline433.41ms; width5 179.56 vs156.82ms. No repeated timings, RSS, cold cost, or general performance claim. Materializing descriptors may cost more memory; not measured. Raw complete vectors, representative plans and timings retained.
+
+## Reconcile earlier engine evidence
+
+Read docs/research/Resource Solver Engine Comparison Recovery 2026-11-01.md, Heterogeneous Synthetic Scheduler Comparison 2026-11-01.md and research/resource-solver/exact_tripn_subsets.py. Recovered exact/CP-SAT/MiniZinc Gecode/Chuffed benchmark lacks matched original model, hardware, corpus and repeat evidence; historical reported tentative MiniZinc direction is not a selection. Existing HiGHS MILP TripN reference models required tasks, single fixed capacity envelope and makespan; verifies schedules with status0/zero gap for proven optimum. Historical heterogeneous local-search result uses synthetic scalar makespan+charge and no exact comparator. Neither is a Pareto certificate for current mandatory/frozen/optional, account-period objective vector. Do not compare old runtime numbers with these results or rerun an incompatible model and call it equivalent. A matched constraint formulation could use epsilon-constraint/enumerated bounded objective queries with independent feasibility/objective recomputation and explicit proof/bound/status, but must first preserve the actual contract. No solver/language selected.
+
+## Next
+
+The remaining synthetic gap is concentrated in one four-task case. Stop treating percentage frontier coverage on synthetic cases as the product goal. Retain anticipation as a qualified candidate and diverse retention as an optional discovery strategy, with explicit incomplete status and cost. Next derive actual project-operation requirements from current WorkGraph/Resource Solver/Falsework/job-service and review policy: required versus optional, reviewer family diversity, resource authority, capability/secret boundary, artifact availability and frozen/in-flight work; identify gaps in the existing planner/independent validator. Then compare a matched bounded exact/constraint formulation on those concrete cases, not a universal scalar score. Existing actual authenticated gateway/receipt/funding, restoration and independent adversarial reviews remain unqualified. No runtime deployment or automatic execution.
+
