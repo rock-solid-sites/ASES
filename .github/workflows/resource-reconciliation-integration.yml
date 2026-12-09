@@ -1,0 +1,31 @@
+name: Resource Solver bulk snapshot integration replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore pinned candidate and route full snapshot API
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin=ba0d97904e35d79aa76fbe9815c98537df1c29c3
+          git fetch --no-tags --depth=1 origin "$pin"
+          mkdir -p "$RUNNER_TEMP/source"
+          git archive "$pin" resource-control | tar -x -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          patch -p1 < "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch-boundary.patch"
+          cp "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch_boundary_compare.rs" resource-control/tests/
+          d="$GITHUB_WORKSPACE/research/resource-solver/specification-first-20261209/reconciliation"
+          python3 "$d/install_bulk.py" .
+          python3 "$d/install_integration.py" .
+          cd resource-control
+          rustc --version && cargo --version
+          cargo generate-lockfile
+          sha256sum Cargo.lock src/bulk_candidate.rs
+          cargo test --locked --release --test control --test launch_boundary_compare --test access
