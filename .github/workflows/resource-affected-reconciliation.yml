@@ -1,0 +1,51 @@
+name: Resource Solver affected-meter reconciliation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore pinned ledger and compile
+        run: |
+          set -euo pipefail
+          pin=ba0d97904e35d79aa76fbe9815c98537df1c29c3
+          git fetch --no-tags --depth=1 origin "$pin"
+          mkdir -p "$RUNNER_TEMP/source"
+          git archive "$pin" resource-control | tar -x -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          patch -p1 < "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch-boundary.patch"
+          cp "$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust/launch_boundary_compare.rs" resource-control/tests/
+          d="$GITHUB_WORKSPACE/research/resource-solver/specification-first-20261209/reconciliation"
+          python3 "$d/install_bulk.py" .
+          python3 "$d/affected/install.py" .
+          cd resource-control
+          rustc --version && cargo --version
+          cargo generate-lockfile
+          sha256sum Cargo.lock
+          cargo test --locked --release --lib --no-run
+      - name: Behavioral red then green
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/source/resource-control"
+          for m in old_side report_delete freshness job_state; do
+            set +e
+            cargo test --locked --release --lib "bulk::affected::affected_mutant_$m" -- --ignored --exact > "$RUNNER_TEMP/$m.log" 2>&1
+            rc=$?
+            set -e
+            cat "$RUNNER_TEMP/$m.log"
+            test "$rc" -ne 0
+            grep -F "test bulk::affected::affected_mutant_$m ... FAILED" "$RUNNER_TEMP/$m.log"
+            grep -F 'complete diagnostic vector' "$RUNNER_TEMP/$m.log"
+          done
+          cargo test --locked --release --lib bulk::
+          cargo test --locked --release --test control --test launch_boundary_compare
+      - name: Complete interleaved histories
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/source/resource-control"
+          cargo test --locked --release --lib bulk::affected::affected_bench -- --ignored --exact --nocapture
