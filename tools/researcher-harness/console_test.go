@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -25,7 +26,7 @@ func fixture(t *testing.T) (string, string) {
 	git("init", "-q")
 	git("config", "user.name", "test")
 	git("config", "user.email", "test@example.invalid")
-	for p, s := range map[string]string{"skills/current/README.md": "# Skills\n- `compact-prompt/SKILL.md` — prompt\n- `second-skill/SKILL.md` — second\n", "skills/current/compact-prompt/SKILL.md": "---\nversion: 1.2.1\n---\nCurrent method\n", "skills/current/second-skill/SKILL.md": "---\nversion: 1.0.0\n---\nSecond method\n", "evidence.md": "# Evidence\nold result\nphysical limit\n", "large.md": strings.Repeat("x", maxBlob+1)} {
+	for p, s := range map[string]string{"skills/current/README.md": "# Skills\n- `compact-prompt/SKILL.md` — prompt\n- `second-skill/SKILL.md` — second\n- `third-skill/SKILL.md` — third\n- `fourth-skill/SKILL.md` — fourth\n- `fifth-skill/SKILL.md` — fifth\n", "skills/current/compact-prompt/SKILL.md": "---\nversion: 1.2.1\n---\nCurrent method\n", "skills/current/second-skill/SKILL.md": "---\nversion: 1.0.0\n---\nSecond method\n", "skills/current/third-skill/SKILL.md": "---\nversion: 1.0.0\n---\nThird method\n", "skills/current/fourth-skill/SKILL.md": "---\nversion: 1.0.0\n---\nFourth method\n", "skills/current/fifth-skill/SKILL.md": "---\nversion: 1.0.0\n---\nFifth method\n", "evidence.md": "# Evidence\nold result\nphysical limit\n", "large.md": strings.Repeat("x", maxBlob+1)} {
 		f := filepath.Join(root, p)
 		if err := os.MkdirAll(filepath.Dir(f), 0700); err != nil {
 			t.Fatal(err)
@@ -84,6 +85,16 @@ func TestDecode(t *testing.T) {
 func strPtr(s string) *string { return &s }
 func intPtr(n int) *int       { return &n }
 
+var skillNames = []string{"compact-prompt", "second-skill", "third-skill", "fourth-skill", "fifth-skill"}
+
+func selectedSkills(n int) []Skill {
+	s := make([]Skill, n)
+	for i := range s {
+		s[i] = Skill{Name: skillNames[i], Disposition: "read-apply"}
+	}
+	return s
+}
+
 func setField(p *Packet, name, value string) {
 	switch name {
 	case "Question":
@@ -130,6 +141,7 @@ func TestCompiledProfiles(t *testing.T) {
 func TestResearcherProfileEquivalence(t *testing.T) {
 	root, rev := fixture(t)
 	p := valid(rev)
+	p.Skills = selectedSkills(5) // researcher accepts 5; builder (4) and auditor (3) would not.
 	implicit := prepare(root, p)
 	p.Profile = strPtr(profileResearcher)
 	explicit := prepare(root, p)
@@ -187,12 +199,13 @@ func TestRoleProfiles(t *testing.T) {
 			}
 			q = valid(rev)
 			q.Profile = strPtr(c.name)
-			q.Skills = make([]Skill, c.maxSkills+1)
-			for i := range q.Skills {
-				q.Skills[i] = valid(rev).Skills[0]
+			q.Skills = selectedSkills(c.maxSkills)
+			if r := prepare(root, q); r.Preparation != "mechanically-checked" {
+				t.Fatalf("%d distinct skills rejected: %+v", len(q.Skills), r)
 			}
-			if r := prepare(root, q); r.Preparation != "blocked" {
-				t.Fatalf("%d skills accepted: %+v", len(q.Skills), r)
+			q.Skills = selectedSkills(c.maxSkills + 1)
+			if r := prepare(root, q); r.Preparation != "blocked" || !strings.Contains(strings.Join(r.Issues, ","), fmt.Sprintf("select 1–%d applicable skills", c.maxSkills)) {
+				t.Fatalf("%d distinct skills accepted: %+v", len(q.Skills), r)
 			}
 			q = valid(rev)
 			q.Profile = strPtr(c.name)
@@ -268,13 +281,17 @@ func TestOverrideApplied(t *testing.T) {
 	}
 }
 
-func TestOverrideAddOnlyWithoutAuthority(t *testing.T) {
+func TestOverrideAddOnlyRequiresAuthority(t *testing.T) {
 	root, rev := fixture(t)
 	p := valid(rev)
 	p.Profile = strPtr(profileBuilder)
 	p.Overrides = []Override{{RuleID: "R-add", Scope: "assignment", Required: RequiredOverride{Add: []string{"Assumptions"}}}}
+	if r := prepare(root, p); r.Preparation != "blocked" || len(r.Overrides) != 0 {
+		t.Fatalf("add without authority accepted: %+v", r)
+	}
+	p.Overrides[0].Authority = "Coordinator added a required field"
 	r := prepare(root, p)
-	if r.Preparation != "mechanically-checked" || len(r.Overrides) != 1 || r.Overrides[0].Authority != "" {
+	if r.Preparation != "mechanically-checked" || len(r.Overrides) != 1 || r.Overrides[0].Authority == "" || !strings.Contains(strings.Join(r.Overrides[0].Applied, ","), "required-add:Assumptions") {
 		t.Fatalf("%+v", r)
 	}
 }
@@ -285,9 +302,50 @@ func TestOverrideLimitBoundaries(t *testing.T) {
 		p := valid(rev)
 		p.Profile = strPtr(profileBuilder)
 		p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", MaxSkills: intPtr(n)}}
-		if r := prepare(root, p); r.Preparation != "mechanically-checked" {
+		r := prepare(root, p)
+		if r.Preparation != "mechanically-checked" {
 			t.Fatalf("MaxSkills %d: %+v", n, r)
 		}
+		applied := strings.Join(r.Overrides[0].Applied, ",")
+		if n == 4 && strings.Contains(applied, "max-skills") {
+			t.Fatalf("non-lowering limit receipted: %+v", r.Overrides[0])
+		}
+		if n == 1 && !strings.Contains(applied, "max-skills:1") {
+			t.Fatalf("lowering limit not receipted: %+v", r.Overrides[0])
+		}
+	}
+}
+
+func TestUnknownRequiredFieldRejected(t *testing.T) {
+	root, rev := fixture(t)
+	p := valid(rev)
+	p.Profile = strPtr(profileBuilder)
+	p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", Required: RequiredOverride{Add: []string{"Nope"}}}}
+	r := prepare(root, p)
+	if r.Preparation != "blocked" || len(r.Overrides) != 0 || !strings.Contains(strings.Join(r.Issues, ","), "unknown required field Nope") {
+		t.Fatalf("%+v", r)
+	}
+}
+
+func TestLoweredSkillLimit(t *testing.T) {
+	root, rev := fixture(t)
+	p := valid(rev)
+	p.Profile = strPtr(profileBuilder)
+	p.Overrides = []Override{
+		{RuleID: "R-lower", Scope: "s", Authority: "a", MaxSkills: intPtr(2)},
+		{RuleID: "R-nolower", Scope: "s", Authority: "a", MaxSkills: intPtr(3)},
+	}
+	p.Skills = selectedSkills(3)
+	r := prepare(root, p)
+	if r.Preparation != "blocked" || !strings.Contains(strings.Join(r.Issues, ","), "select 1–2 applicable skills") {
+		t.Fatalf("%+v", r)
+	}
+	if len(r.Overrides) != 2 || !strings.Contains(strings.Join(r.Overrides[0].Applied, ","), "max-skills:2") || strings.Contains(strings.Join(r.Overrides[1].Applied, ","), "max-skills") {
+		t.Fatalf("%+v", r.Overrides)
+	}
+	p.Skills = selectedSkills(2)
+	if r := prepare(root, p); r.Preparation != "mechanically-checked" {
+		t.Fatalf("%+v", r)
 	}
 }
 
@@ -303,10 +361,12 @@ func TestOverrideRejections(t *testing.T) {
 		"empty profile":            func(p *Packet) { p.Profile = strPtr("") },
 		"mutable checkpoint":       func(p *Packet) { p.Checkpoint = "HEAD" },
 		"mutable skill revision":   func(p *Packet) { p.SkillRevision = "main" },
-		"duplicate rule id":        func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s"}, {RuleID: "R", Scope: "s"}} },
-		"empty rule id":            func(p *Packet) { p.Overrides = []Override{{Scope: "s"}} },
-		"empty scope":              func(p *Packet) { p.Overrides = []Override{{RuleID: "R"}} },
-		"unknown required field":   func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Required: RequiredOverride{Add: []string{"Nope"}}}} },
+		"duplicate rule id":        func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a"}, {RuleID: "R", Scope: "s", Authority: "a"}} },
+		"empty rule id":            func(p *Packet) { p.Overrides = []Override{{Scope: "s", Authority: "a"}} },
+		"empty scope":              func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Authority: "a"}} },
+		"add without authority":    func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Required: RequiredOverride{Add: []string{"Assumptions"}}}} },
+		"remove non-required":      func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", Required: RequiredOverride{Remove: []string{"Assumptions"}}}} },
+		"remove evidence twice":    func(p *Packet) { p.Overrides = []Override{{RuleID: "R1", Scope: "s", Authority: "a", Evidence: EvidenceOverride{Remove: []string{"method"}}}, {RuleID: "R2", Scope: "s", Authority: "a", Evidence: EvidenceOverride{Remove: []string{"method"}}}} },
 		"field added and removed":  func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", Required: RequiredOverride{Add: []string{"Checks"}, Remove: []string{"Checks"}}}} },
 		"evidence add":             func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", Evidence: EvidenceOverride{Add: []string{"finding"}}}} },
 		"evidence remove nonbase":  func(p *Packet) { p.Overrides = []Override{{RuleID: "R", Scope: "s", Authority: "a", Evidence: EvidenceOverride{Remove: []string{"counterexample"}}}} },

@@ -96,11 +96,11 @@ type Source struct {
 }
 type Packet struct {
 	Question, Outcome, Stop, Destination, Checkpoint, SkillRevision string
-	Profile                                                          *string
-	Skills                                                           []Skill
-	Evidence                                                         []Source
-	Checks, Capabilities, Authority, Assumptions                     string
-	Overrides                                                        []Override
+	Profile                                                         *string
+	Skills                                                          []Skill
+	Evidence                                                        []Source
+	Checks, Capabilities, Authority, Assumptions                    string
+	Overrides                                                       []Override
 }
 type RequiredOverride struct{ Add, Remove []string }
 type EvidenceOverride struct{ Add, Remove []string }
@@ -237,6 +237,15 @@ func excerpt(root string, s Source, kinds map[string]bool) (Excerpt, error) {
 	}
 	return r, nil
 }
+func contains(values []string, want string) bool {
+	for _, v := range values {
+		if v == want {
+			return true
+		}
+	}
+	return false
+}
+
 func packetField(p Packet, name string) string {
 	switch name {
 	case "Question":
@@ -264,7 +273,7 @@ func packetField(p Packet, name string) string {
 }
 
 // resolveProfile selects a compiled profile and applies narrowing overrides.
-// It returns the effective profile, receipts for applied overrides and every
+// It returns the effective profile, receipts for accepted overrides and every
 // rejection reason. A nil Profile keeps the historical researcher default.
 func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 	issues := []string{}
@@ -286,10 +295,6 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 	required := map[string]bool{}
 	for _, f := range effective.Required {
 		required[f] = true
-	}
-	baseKinds := map[string]bool{}
-	for _, k := range base.EvidenceKinds {
-		baseKinds[k] = true
 	}
 	seen := map[string]bool{}
 	for i, o := range p.Overrides {
@@ -321,13 +326,16 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 			if added[f] {
 				bad = append(bad, label+": field both added and removed: "+f)
 			}
+			if !required[f] {
+				bad = append(bad, label+": cannot remove non-required field "+f)
+			}
 		}
 		if len(o.Evidence.Add) > 0 {
 			bad = append(bad, label+": evidence kinds cannot be added")
 		}
 		for _, k := range o.Evidence.Remove {
-			if !baseKinds[k] {
-				bad = append(bad, label+": cannot remove non-base evidence kind "+k)
+			if !contains(effective.EvidenceKinds, k) {
+				bad = append(bad, label+": cannot remove non-effective evidence kind "+k)
 			}
 		}
 		if o.MaxSkills != nil && (*o.MaxSkills < 1 || *o.MaxSkills > base.MaxSkills) {
@@ -336,9 +344,8 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 		if o.MaxEvidence != nil && (*o.MaxEvidence < 1 || *o.MaxEvidence > base.MaxEvidence) {
 			bad = append(bad, fmt.Sprintf("%s: MaxEvidence must be 1..%d", label, base.MaxEvidence))
 		}
-		narrows := len(o.Required.Remove) > 0 || len(o.Evidence.Remove) > 0 || o.MaxSkills != nil || o.MaxEvidence != nil
-		if narrows && strings.TrimSpace(o.Authority) == "" {
-			bad = append(bad, label+": Authority required for removals or limits")
+		if strings.TrimSpace(o.Authority) == "" {
+			bad = append(bad, label+": Authority required")
 		}
 		if len(bad) > 0 {
 			issues = append(issues, bad...)
@@ -346,13 +353,17 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 		}
 		applied := []string{}
 		for _, f := range o.Required.Add {
-			if !required[f] {
-				effective.Required = append(effective.Required, f)
-				required[f] = true
+			if required[f] {
+				continue
 			}
+			effective.Required = append(effective.Required, f)
+			required[f] = true
 			applied = append(applied, "required-add:"+f)
 		}
 		for _, f := range o.Required.Remove {
+			if !required[f] {
+				continue
+			}
 			filtered := effective.Required[:0]
 			for _, x := range effective.Required {
 				if x != f {
@@ -364,6 +375,9 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 			applied = append(applied, "required-remove:"+f)
 		}
 		for _, k := range o.Evidence.Remove {
+			if !contains(effective.EvidenceKinds, k) {
+				continue
+			}
 			filtered := effective.EvidenceKinds[:0]
 			for _, x := range effective.EvidenceKinds {
 				if x != k {
@@ -373,16 +387,12 @@ func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
 			effective.EvidenceKinds = filtered
 			applied = append(applied, "evidence-remove:"+k)
 		}
-		if o.MaxSkills != nil {
-			if *o.MaxSkills < effective.MaxSkills {
-				effective.MaxSkills = *o.MaxSkills
-			}
+		if o.MaxSkills != nil && *o.MaxSkills < effective.MaxSkills {
+			effective.MaxSkills = *o.MaxSkills
 			applied = append(applied, fmt.Sprintf("max-skills:%d", *o.MaxSkills))
 		}
-		if o.MaxEvidence != nil {
-			if *o.MaxEvidence < effective.MaxEvidence {
-				effective.MaxEvidence = *o.MaxEvidence
-			}
+		if o.MaxEvidence != nil && *o.MaxEvidence < effective.MaxEvidence {
+			effective.MaxEvidence = *o.MaxEvidence
 			applied = append(applied, fmt.Sprintf("max-evidence:%d", *o.MaxEvidence))
 		}
 		receipts = append(receipts, OverrideReceipt{RuleID: o.RuleID, Scope: o.Scope, Authority: o.Authority, Applied: applied})
