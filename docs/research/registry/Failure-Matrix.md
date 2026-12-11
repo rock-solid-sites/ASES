@@ -57,6 +57,16 @@ A recurring manifestation of repeated actions without progress is transferring o
 
 Sanitized process observations from the ASES supporting-systems autonomous run (WNASES-64) and the immediately preceding Falsework coordination retrospective. These are host/isolation/verification observations, not model quality rankings or evidence of a new required mechanism. Confidence is preliminary to moderate; root causes are not established beyond what each source states.
 
+**Failure-type key (operator instruction, 2026-12-11).** Classify each entry by the earliest boundary the evidence actually establishes, not by model reputation:
+
+1. **Model behavior** — the model's own output or decision is wrong, empty, malformed, refused, or overclaims completion.
+2. **Blocked tool call** — an action the model attempted was denied or unavailable at the permission/harness boundary; record the denial separately from whatever the model did next.
+3. **Harness/provider transport failure** — timeout, upstream error, lost stream, or unknown usage; not by itself a model-capability verdict.
+4. **Host/isolation or assignment failure** — resource exhaustion, shared workspace, wrong environment, or wrong role setup.
+5. **Verification/acceptance failure** — evidence insufficient, identity/family unverified, or liveness conflated with completion.
+
+A single incident may have layers. Record each established layer, and do not promote a transport or host failure to a model failure without evidence.
+
 | Observed symptom | Classification | Evidence and limits | Recovery or outcome |
 | --- | --- | --- | --- |
 | Coordinator dispatched a full GLM-5.3 correction to the orchestration VPS and required local npm install, Astro build and Playwright runs; tmpfs reportedly reached 95%. | Orchestration host/assignment error, not builder disobedience. | WNASES-63 comment 86902348 (2026-12-11 retrospective); native session export examined there. Not independently re-measured by the registry intake. | Recorded as a coordinator defect; this run performs no build/test workload on the VPS and uses external Codespaces/Actions for construction and tests. |
