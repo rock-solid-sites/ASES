@@ -53,3 +53,9 @@ cargo test --offline --locked --test native_unlaunched_cancel -- --test-threads=
 Run [integrated.py](./guarded-owner/integrated.py) with the PR42 Cargo target's debug binary directory as its only argument. Keep the native fixture's sibling sources intact. The captured integrated run lasts within its 45-second registration. The selected positions and bound results, process-identity matches and reservation sequence determine pass. Runtime PIDs and paths can vary.
 
 The identical-input [review question](./guarded-owner/review-question.md) and [review manifest](./guarded-owner/review-inputs.sha256) define the operator-controlled ASES-7 intake. Supply the files at the same exact checkpoint to at least three eligible distinct model families in separate one-shot clean rooms. The PR42 code pin is external to the manifest and must be the same for each. Independently operated replay, panel reports with verified provenance, and final operator disposition are still pending. The work remains on the experimental checkpoint lane.
+
+## Clean local checkpoint replay
+
+The task independently materialized the tested file tree from commit `d852a95119eb60187594a0f3b1918c4e0656d0c4` into an empty directory on the same Cloud host. All 20 frozen review inputs and all 36 integrated-manifest files passed their digest checks. The exact PR42 gateway and controller binary hashes also matched.
+
+Fresh depth-seven exploration and the native trace refinement summary reproduced byte for byte. The local custody bridge again produced matching replies, selected owner records, and active reservations of 100, 100, 50 and 0. Both freshly observed exit identities again matched their respective started identities. The fresh semantic result digest for the trace refinement was `21fef382c4a703cf3c0f41319702d9141a2d4c7c5c0488bc9af11ec64f04ae5b`. This is clean local replay. The independently operated replay and review panel remain pending.
