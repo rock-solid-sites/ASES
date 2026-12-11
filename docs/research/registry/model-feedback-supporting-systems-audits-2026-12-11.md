@@ -35,3 +35,15 @@ All three sessions ended with idle outcome `succeeded`.
 
 ## Registry disposition
 Record as positive, bounded evidence for source-audit tasks on these exact routes. Do not infer broader capability, reliability or cost behavior. Related work: WNASES-64, WNASES-63, RSRH-1; accepted outputs at chats `545bec8`/`d389a44` and ASES `ac42305`.
+
+## Observer v0.2.0 conceptual review panel (same date)
+
+Three distinct verified families reviewed identical frozen packet bytes (spec v0.2.0, chats `0834010`/packet `f80f8ed`) in fresh contexts with no peer reports. Actual routes read back from the local session store:
+
+| Route | Variant | Family | Funding | Elapsed evidence | Tokens in/out/reasoning | Harness cost | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `opencode-go/beam-contributor` | high | beam | zero-price free model | report 7,590 B | 18,092 / 2,385 / 3,154 | 0.0 | Rework (scoped) |
+| `opencode-go/muse-ember-1.1-free` | high | muse-ember-free | zero-price free model | report 20,861 B | 26,212 / 5,498 / 2,821 | 0.0 | Rework |
+| `opencode-go/deepseek-v4.1-flash` | high | deepseek | included Go allowance | report 14,087 B | 30,419 / 4,179 / 11,520 | 0.0 | Rework |
+
+Useful observed capability: long-context conceptual review, source/status cross-checking, and independent convergence on the same high-risk gaps. Limits: one shared question and artifact, different report lengths and depth, no repetition or controlled comparison; clean rooms were instructed but the filesystem was shared; provider settlement unknown. No model ranking follows. Evidence quality: single-project observation; confidence preliminary.
