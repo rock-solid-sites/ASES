@@ -47,3 +47,28 @@ Three distinct verified families reviewed identical frozen packet bytes (spec v0
 | `opencode-go/deepseek-v4.1-flash` | high | deepseek | included Go allowance | report 14,087 B | 30,419 / 4,179 / 11,520 | 0.0 | Rework |
 
 Useful observed capability: long-context conceptual review, source/status cross-checking, and independent convergence on the same high-risk gaps. Limits: one shared question and artifact, different report lengths and depth, no repetition or controlled comparison; clean rooms were instructed but the filesystem was shared; provider settlement unknown. No model ranking follows. Evidence quality: single-project observation; confidence preliminary.
+
+## Observer v0.3.0 revision: audit and three-family panel (same date)
+
+Artifact: Observer specification v0.3.0 at chats `4c3e6d0` (blob `f191614e…`, 57,506 bytes). Builder: `opencode-go/glm-5.3-flash` high (GLM family). Prior read-only audit of the exact revision, then a fresh three-family clean-room panel on identical frozen packet bytes (`afbaec1`). Actual routes read back from the local session store:
+
+| Run | Model/variant | Family | Funding | Tokens in/out/reasoning | Harness cost | Outcome |
+| --- | --- | --- | --- | --- | --- | --- |
+| v0.3.0 audit | `opencode-go/beam-contributor` high | beam | zero-price free model | 54,415 / 3,961 / 3,033 | 0.0 | PASS WITH LIMITATIONS, no blocking defects |
+| v0.3.0 panel muse | `opencode-go/muse-ember-1.1-free` high | muse-ember-free | zero-price free model | 39,485 / 10,707 / 7,200 | 0.0 | Retain (scoped), rework before freeze |
+| v0.3.0 panel hy4 | `opencode-go/hy4-flash` high | hy-flash | included Go allowance | 39,384 / 3,775 / 14,803 | 0.0 | Rework (scoped) |
+| v0.3.0 panel deepseek | `opencode-go/deepseek-v4.1-flash` high | deepseek | included Go allowance | 64,361 / 11,433 / 34,966 | 0.0 | Rework (scoped) |
+
+Useful observed capability: long-context conceptual review with independent convergence on the same authority-boundary contradictions (Observer-as-executor clause, expiry vs unresolved blockers, stop-without-terminal exit, unexecuted acceptance cases). Limits: one artifact, one shared question, no repetition or controlled comparison; clean rooms instructed but filesystem shared; provider settlement unknown. No model ranking follows. Evidence quality: single-project observation; confidence preliminary.
+
+## PJS CodeGraph execution slice: independent review (same date)
+
+- Artifact: PJS `codegraph-execute` slice at `5af9d2e` (Go/SQLite). Builder family: SubQ.
+- Reviewer route: `opencode-go/deepseek-v4.1-flash` high, family deepseek, included Go allowance; tokens 146,124 in / 14,844 out / 43,583 reasoning; harness cost 0.0.
+- Verdict: FAIL with five defects, two material: a fail-open relaunch after an unknown launch on the `absent` path, and an unreconciled evidence-controller identity at the result boundary; three lower-severity validation/hygiene defects. No hidden authority expansion found.
+- Report preserved at PJS main `6e2bb75` (`docs/research/reviews/2026-12-11-codegraph-execution-slice-independent-review.md`).
+- Interpretation: useful defect-finding review of code, distinct from a model verdict. Single review, no controlled comparison.
+
+## Coordinator model-behavior note (operator report)
+
+The operator reports that SubQ models tend to show no output for long stretches and then emit the full output at once during review, which makes live monitoring difficult. The coordinator session in this run is consistent with that report (long tool-heavy sequences with little intermediate text), but no timing was measured and no capability or reliability inference is made beyond the monitoring caveat. Recorded as operator-reported behavior under the intake rule, not as a measured comparison.
