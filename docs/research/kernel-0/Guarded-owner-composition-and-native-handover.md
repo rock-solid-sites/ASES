@@ -59,3 +59,7 @@ timeout --signal=KILL 30s python3 -I -B check_trace.py /tmp/guarded-owner-trace.
 Run the pinned Z3 driver once for each SMT input under the registered wall bound and compare the eleven and twelve ordered results with the retained solver outputs. Process IDs, transient paths and wall times in a fresh native capture are expected to differ. Compare semantic results by running the independent trace checker on the fresh capture.
 
 The named G3 obligations and G4 owner-local W5/W6 seam have local verification evidence. The retirement of arbitrary dynamically rebound routes and an integrated claim that subsumes the W1–W4 custody route remain unverified. G5 independent replay, cross-family review and owner acceptance are separate. The next exact integration check is focused W2/W3 cold replay on PR42, followed by closing the integrated exposure and custody matrix at the chosen pins.
+
+## Integrated follow-up
+
+The [subsequent acceptance record](./Guarded-owner-integrated-acceptance.md) records successful W2/W3 cold replay at PR42, the real launch-to-owner handover bridge and the independent solver cross-check. It supersedes the follow-up replay gap above for the exact fixed launcher arrangement.
