@@ -72,3 +72,23 @@ Useful observed capability: long-context conceptual review with independent conv
 ## Coordinator model-behavior note (operator report)
 
 The operator reports that SubQ models tend to show no output for long stretches and then emit the full output at once during review, which makes live monitoring difficult. The coordinator session in this run is consistent with that report (long tool-heavy sequences with little intermediate text), but no timing was measured and no capability or reliability inference is made beyond the monitoring caveat. Recorded as operator-reported behavior under the intake rule, not as a measured comparison.
+
+## Observer v0.4.0 revision: audit and three-family panel (same date)
+
+Artifact: Observer specification v0.4.0 at chats `d716f170` (blob `02a436d2…`, 104,455 bytes), produced by `opencode-go/glm-5.3-flash` high. Read-only Beam audit of the exact revision, then a fresh three-family clean-room panel on identical frozen packet bytes (`2321f9a`). Actual routes read back from the local session store:
+
+| Run | Model/variant | Family | Funding | Tokens in/out/reasoning | Harness cost | Outcome |
+| --- | --- | --- | --- | --- | --- | --- |
+| v0.4.0 audit | `opencode-go/beam-contributor` high | beam | zero-price free model | 58,070 / 4,752 / 5,346 | 0.0 | PASS WITH LIMITATIONS, one minor register traceability note |
+| v0.4.0 panel muse | `opencode-go/muse-ember-1.1-free` high | muse-ember-free | zero-price free model | 53,518 / 10,334 / 10,175 | 0.0 | Rework (scoped) |
+| v0.4.0 panel hy4 | `opencode-go/hy4-flash` high | hy-flash | included Go allowance | 50,052 / 5,190 / 12,097 | 0.0 | Rework (scoped) |
+| v0.4.0 panel deepseek | `opencode-go/deepseek-v4.1-flash` high | deepseek | included Go allowance | 105,807 / 13,103 / 56,930 | 0.0 | Rework (scoped) |
+
+Useful observed capability: sustained long-context review of a 104 KB specification with independent convergence on seam-level defects (unrealized state presented in the present tense, closure-readback writer authenticity, escalation transport, two-collector fencing, status inflation). Limits: one artifact, one shared question, no repetition or controlled comparison; clean rooms instructed but filesystem shared; provider settlement unknown. No model ranking follows. Evidence quality: single-project observation; confidence preliminary.
+
+## PJS CodeGraph fixes: external verification and independent audit (same date)
+
+- Fix package at PJS `125f9c97` (7 files, +212/−12) for the five defects in the DeepSeek-family review; merged to PJS main `f0116d7` with evidence.
+- External Codespace at exact head (Go 1.27.3, created and deleted): `go vet` clean, `go build` ok, `go test ./...` all packages pass. `gofmt` flagged four files identically at the base commit (pre-existing, not introduced).
+- Independent audit by `opencode-go/beam-contributor` high (family beam, zero price): PASS WITH LIMITATIONS, no defects violating the bounded assignment; one cosmetic repository-validator note. Tokens 38,663 in / 2,462 out / 11,569 reasoning (session readback). Harness cost 0.0.
+- Evidence preserved at PJS `f0116d7` under `docs/research/reviews/2026-12-11-codegraph-fixes-*`.
