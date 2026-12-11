@@ -92,3 +92,10 @@ Useful observed capability: sustained long-context review of a 104 KB specificat
 - External Codespace at exact head (Go 1.27.3, created and deleted): `go vet` clean, `go build` ok, `go test ./...` all packages pass. `gofmt` flagged four files identically at the base commit (pre-existing, not introduced).
 - Independent audit by `opencode-go/beam-contributor` high (family beam, zero price): PASS WITH LIMITATIONS, no defects violating the bounded assignment; one cosmetic repository-validator note. Tokens 38,663 in / 2,462 out / 11,569 reasoning (session readback). Harness cost 0.0.
 - Evidence preserved at PJS `f0116d7` under `docs/research/reviews/2026-12-11-codegraph-fixes-*`.
+
+## Observer v0.5.0 revision and audit (same date)
+
+- Builder: `opencode-go/glm-5.3-flash` high, same long-running session used for v0.4.0 and v0.5.0. Cumulative session readback: 343,928 input / 63,265 output / 34,166 reasoning tokens; harness cost 0.0 (included Go allowance; remaining allowance unknown). Artifact v0.5.0 at chats `fbef4ba7` (135,304 bytes), 13 findings dispositioned (13 changed / 0 rejected, builder self-report).
+- Audit of exact head: `opencode-go/beam-contributor` high (family beam, zero price), 171,464 input / 5,096 output / 7,556 reasoning tokens, harness cost 0.0, verdict PASS WITH LIMITATIONS with one minor register omission and no adjudication-defined major defect.
+- Review loop stopped at the artifact's own gates: v0.5.0 §13 states the next panel requires operator decisions (input-producer exclusion, clock semantics, grant-model adoption, store/fencing, readback authentication, O15/O16/O17 adoption and related owner decisions). No further panel was run without those decisions.
+- Limits: single project, no repetition or controlled comparison; provider settlement unknown. No model ranking.
