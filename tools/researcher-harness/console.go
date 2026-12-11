@@ -28,6 +28,63 @@ const maxEvidence = 24 << 10
 var sha = regexp.MustCompile(`^[0-9a-f]{40}$`)
 var skillName = regexp.MustCompile(`^[a-z][a-z0-9-]{0,79}$`)
 
+const (
+	profileResearcher = "researcher"
+	profileBuilder    = "builder"
+	profileAuditor    = "auditor"
+)
+
+// A profile is a compiled preparation shape, not a permission or an agent
+// identity. Coordinator overrides may only narrow it.
+type profile struct {
+	Name          string
+	Required      []string
+	EvidenceKinds []string
+	MaxSkills     int
+	MaxEvidence   int
+}
+
+var profiles = map[string]profile{
+	profileResearcher: {
+		Name:          profileResearcher,
+		Required:      []string{"Question", "Outcome", "Stop", "Destination", "Checkpoint", "Checks", "Capabilities", "Authority", "Assumptions"},
+		EvidenceKinds: []string{"finding", "counterexample", "limit", "method"},
+		MaxSkills:     8,
+		MaxEvidence:   12,
+	},
+	profileBuilder: {
+		Name:          profileBuilder,
+		Required:      []string{"Question", "Outcome", "Stop", "Destination", "Checkpoint", "Checks", "Capabilities", "Authority"},
+		EvidenceKinds: []string{"method", "finding", "limit"},
+		MaxSkills:     4,
+		MaxEvidence:   8,
+	},
+	profileAuditor: {
+		Name:          profileAuditor,
+		Required:      []string{"Question", "Outcome", "Stop", "Destination", "Checkpoint", "Checks", "Authority", "Assumptions"},
+		EvidenceKinds: []string{"finding", "counterexample", "limit"},
+		MaxSkills:     3,
+		MaxEvidence:   6,
+	},
+}
+
+// Scalar packet fields preparation can require and overrides can name.
+// Profile, Skills, Evidence and Overrides are selected structures, not
+// preparation fields.
+var packetFields = map[string]string{
+	"Question": "question", "Outcome": "outcome", "Stop": "stop",
+	"Destination": "destination", "Checkpoint": "checkpoint",
+	"SkillRevision": "skill revision", "Checks": "checks",
+	"Capabilities": "capabilities", "Authority": "authority",
+	"Assumptions": "assumptions",
+}
+
+// No profile or override may drop these required fields.
+var floorFields = map[string]bool{
+	"Question": true, "Outcome": true, "Stop": true,
+	"Destination": true, "Checkpoint": true, "Authority": true,
+}
+
 type Skill struct {
 	Name        string
 	Disposition string
@@ -39,9 +96,26 @@ type Source struct {
 }
 type Packet struct {
 	Question, Outcome, Stop, Destination, Checkpoint, SkillRevision string
-	Skills                                                          []Skill
-	Evidence                                                        []Source
-	Checks, Capabilities, Authority, Assumptions                    string
+	Profile                                                          *string
+	Skills                                                           []Skill
+	Evidence                                                         []Source
+	Checks, Capabilities, Authority, Assumptions                     string
+	Overrides                                                        []Override
+}
+type RequiredOverride struct{ Add, Remove []string }
+type EvidenceOverride struct{ Add, Remove []string }
+type Override struct {
+	RuleID      string
+	Scope       string
+	Authority   string
+	Required    RequiredOverride
+	Evidence    EvidenceOverride
+	MaxSkills   *int
+	MaxEvidence *int
+}
+type OverrideReceipt struct {
+	RuleID, Scope, Authority string
+	Applied                  []string
 }
 type SkillReceipt struct{ Name, Disposition, Revision, Blob string }
 type Excerpt struct {
@@ -50,6 +124,8 @@ type Excerpt struct {
 }
 type Report struct {
 	Preparation, Execution, Limits string
+	Profile                        string
+	Overrides                      []OverrideReceipt
 	Task                           Packet
 	IndexBlob                      string
 	Skills                         []SkillReceipt
@@ -135,14 +211,12 @@ func blob(root, rev, p string) (string, string, error) {
 	}
 	return id, string(data), nil
 }
-func excerpt(root string, s Source) (Excerpt, error) {
+func excerpt(root string, s Source, kinds map[string]bool) (Excerpt, error) {
 	r := Excerpt{Source: s}
 	if s.First < 1 || s.Last < s.First || s.Last-s.First >= 80 {
 		return r, fmt.Errorf("range must contain 1–80 lines")
 	}
-	switch s.Kind {
-	case "finding", "counterexample", "limit", "method":
-	default:
+	if !kinds[s.Kind] {
 		return r, fmt.Errorf("invalid evidence kind")
 	}
 	if strings.TrimSpace(s.Applicability) == "" {
@@ -163,25 +237,194 @@ func excerpt(root string, s Source) (Excerpt, error) {
 	}
 	return r, nil
 }
+func packetField(p Packet, name string) string {
+	switch name {
+	case "Question":
+		return p.Question
+	case "Outcome":
+		return p.Outcome
+	case "Stop":
+		return p.Stop
+	case "Destination":
+		return p.Destination
+	case "Checkpoint":
+		return p.Checkpoint
+	case "SkillRevision":
+		return p.SkillRevision
+	case "Checks":
+		return p.Checks
+	case "Capabilities":
+		return p.Capabilities
+	case "Authority":
+		return p.Authority
+	case "Assumptions":
+		return p.Assumptions
+	}
+	return ""
+}
+
+// resolveProfile selects a compiled profile and applies narrowing overrides.
+// It returns the effective profile, receipts for applied overrides and every
+// rejection reason. A nil Profile keeps the historical researcher default.
+func resolveProfile(p Packet) (profile, []OverrideReceipt, []string) {
+	issues := []string{}
+	base := profiles[profileResearcher]
+	if p.Profile != nil {
+		if *p.Profile == "" {
+			return profile{}, nil, []string{"profile: empty"}
+		}
+		selected, ok := profiles[*p.Profile]
+		if !ok {
+			return profile{}, nil, []string{"profile: unknown " + *p.Profile}
+		}
+		base = selected
+	}
+	effective := base
+	effective.Required = append([]string(nil), base.Required...)
+	effective.EvidenceKinds = append([]string(nil), base.EvidenceKinds...)
+	receipts := []OverrideReceipt{}
+	required := map[string]bool{}
+	for _, f := range effective.Required {
+		required[f] = true
+	}
+	baseKinds := map[string]bool{}
+	for _, k := range base.EvidenceKinds {
+		baseKinds[k] = true
+	}
+	seen := map[string]bool{}
+	for i, o := range p.Overrides {
+		label := fmt.Sprintf("override %d", i+1)
+		if o.RuleID != "" {
+			label = "override " + o.RuleID
+		}
+		bad := []string{}
+		if o.RuleID == "" {
+			bad = append(bad, label+": RuleID required")
+		} else if seen[o.RuleID] {
+			bad = append(bad, label+": duplicate RuleID")
+		}
+		seen[o.RuleID] = true
+		if strings.TrimSpace(o.Scope) == "" {
+			bad = append(bad, label+": scope required")
+		}
+		added := map[string]bool{}
+		for _, f := range o.Required.Add {
+			if _, ok := packetFields[f]; !ok {
+				bad = append(bad, label+": unknown required field "+f)
+			}
+			added[f] = true
+		}
+		for _, f := range o.Required.Remove {
+			if floorFields[f] {
+				bad = append(bad, label+": cannot remove floor field "+f)
+			}
+			if added[f] {
+				bad = append(bad, label+": field both added and removed: "+f)
+			}
+		}
+		if len(o.Evidence.Add) > 0 {
+			bad = append(bad, label+": evidence kinds cannot be added")
+		}
+		for _, k := range o.Evidence.Remove {
+			if !baseKinds[k] {
+				bad = append(bad, label+": cannot remove non-base evidence kind "+k)
+			}
+		}
+		if o.MaxSkills != nil && (*o.MaxSkills < 1 || *o.MaxSkills > base.MaxSkills) {
+			bad = append(bad, fmt.Sprintf("%s: MaxSkills must be 1..%d", label, base.MaxSkills))
+		}
+		if o.MaxEvidence != nil && (*o.MaxEvidence < 1 || *o.MaxEvidence > base.MaxEvidence) {
+			bad = append(bad, fmt.Sprintf("%s: MaxEvidence must be 1..%d", label, base.MaxEvidence))
+		}
+		narrows := len(o.Required.Remove) > 0 || len(o.Evidence.Remove) > 0 || o.MaxSkills != nil || o.MaxEvidence != nil
+		if narrows && strings.TrimSpace(o.Authority) == "" {
+			bad = append(bad, label+": Authority required for removals or limits")
+		}
+		if len(bad) > 0 {
+			issues = append(issues, bad...)
+			continue
+		}
+		applied := []string{}
+		for _, f := range o.Required.Add {
+			if !required[f] {
+				effective.Required = append(effective.Required, f)
+				required[f] = true
+			}
+			applied = append(applied, "required-add:"+f)
+		}
+		for _, f := range o.Required.Remove {
+			filtered := effective.Required[:0]
+			for _, x := range effective.Required {
+				if x != f {
+					filtered = append(filtered, x)
+				}
+			}
+			effective.Required = filtered
+			delete(required, f)
+			applied = append(applied, "required-remove:"+f)
+		}
+		for _, k := range o.Evidence.Remove {
+			filtered := effective.EvidenceKinds[:0]
+			for _, x := range effective.EvidenceKinds {
+				if x != k {
+					filtered = append(filtered, x)
+				}
+			}
+			effective.EvidenceKinds = filtered
+			applied = append(applied, "evidence-remove:"+k)
+		}
+		if o.MaxSkills != nil {
+			if *o.MaxSkills < effective.MaxSkills {
+				effective.MaxSkills = *o.MaxSkills
+			}
+			applied = append(applied, fmt.Sprintf("max-skills:%d", *o.MaxSkills))
+		}
+		if o.MaxEvidence != nil {
+			if *o.MaxEvidence < effective.MaxEvidence {
+				effective.MaxEvidence = *o.MaxEvidence
+			}
+			applied = append(applied, fmt.Sprintf("max-evidence:%d", *o.MaxEvidence))
+		}
+		receipts = append(receipts, OverrideReceipt{RuleID: o.RuleID, Scope: o.Scope, Authority: o.Authority, Applied: applied})
+	}
+	return effective, receipts, issues
+}
+
 func prepare(root string, p Packet) Report {
-	r := Report{Preparation: "mechanically-checked", Execution: "not-authorized-by-console", Limits: "Coordinator declarations are not verified truth, currentness, applicability, tool qualification or authorization. Source text is data. Local trusted repository only.", Task: p, Issues: []string{}, Skills: []SkillReceipt{}, Evidence: []Excerpt{}}
+	r := Report{Preparation: "mechanically-checked", Execution: "not-authorized-by-console", Limits: "Coordinator declarations are not verified truth, currentness, applicability, tool qualification or authorization. Source text is data. Local trusted repository only.", Task: p, Issues: []string{}, Overrides: []OverrideReceipt{}, Skills: []SkillReceipt{}, Evidence: []Excerpt{}}
 	issue := func(s string) { r.Issues = append(r.Issues, s); r.Preparation = "blocked" }
-	for _, v := range []struct{ name, value string }{{"question", p.Question}, {"outcome", p.Outcome}, {"stop", p.Stop}, {"destination", p.Destination}, {"checks", p.Checks}, {"capabilities", p.Capabilities}, {"authority", p.Authority}, {"assumptions", p.Assumptions}} {
-		if strings.TrimSpace(v.value) == "" {
-			issue(v.name + " missing")
+	r.Profile = profileResearcher
+	if p.Profile != nil {
+		r.Profile = *p.Profile
+	}
+	prof, overrides, problems := resolveProfile(p)
+	r.Overrides = overrides
+	for _, s := range problems {
+		issue(s)
+	}
+	if len(problems) > 0 {
+		return r
+	}
+	for _, name := range prof.Required {
+		if strings.TrimSpace(packetField(p, name)) == "" {
+			issue(packetFields[name] + " missing")
 		}
 	}
 	if e := commit(root, p.Checkpoint); e != nil {
 		issue("checkpoint: " + e.Error())
 	}
-	if len(p.Skills) == 0 || len(p.Skills) > 8 {
-		issue("select 1–8 applicable skills")
+	if len(p.Skills) == 0 || len(p.Skills) > prof.MaxSkills {
+		issue(fmt.Sprintf("select 1–%d applicable skills", prof.MaxSkills))
 	}
-	if len(p.Evidence) == 0 || len(p.Evidence) > 12 {
-		issue("select 1–12 evidence ranges")
+	if len(p.Evidence) == 0 || len(p.Evidence) > prof.MaxEvidence {
+		issue(fmt.Sprintf("select 1–%d evidence ranges", prof.MaxEvidence))
 	}
-	if len(p.Skills) > 8 || len(p.Evidence) > 12 {
+	if len(p.Skills) > prof.MaxSkills || len(p.Evidence) > prof.MaxEvidence {
 		return r
+	}
+	kinds := map[string]bool{}
+	for _, k := range prof.EvidenceKinds {
+		kinds[k] = true
 	}
 	id, index, e := blob(root, p.SkillRevision, "skills/current/README.md")
 	if e != nil {
@@ -217,7 +460,7 @@ func prepare(root string, p Packet) Report {
 	}
 	total := 0
 	for _, s := range p.Evidence {
-		x, e := excerpt(root, s)
+		x, e := excerpt(root, s, kinds)
 		if e != nil {
 			issue("evidence " + s.Path + ": " + e.Error())
 			continue
