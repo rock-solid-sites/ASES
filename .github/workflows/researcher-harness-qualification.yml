@@ -23,6 +23,13 @@ jobs:
           path: research-source
           persist-credentials: false
           sparse-checkout: docs/research/kernel-0
+      - name: Run Go console regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          go version
+          h="$PWD/tools/researcher-harness"
+          go test -v "$h/console.go" "$h/console_test.go" "$h/discovery_test.go"
       - name: Install native solvers
         run: |
           sudo apt-get update -qq

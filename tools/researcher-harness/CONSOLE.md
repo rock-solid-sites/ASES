@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.5.2
+version: 0.5.3
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -17,7 +17,7 @@ related_documents:
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - scripts/knowledge_index/README.md
-last_updated: 2026-12-01
+last_updated: 2026-12-11
 ---
 
 # Local context and preparation console
@@ -73,6 +73,48 @@ An accepted packet has nonempty required fields and locally resolvable exact sou
 Evidence kinds are finding, counterexample, limit and method; they are labels supplied by the coordinator, not assessed truths. Sources use exact repository-relative regular-file paths, 1-based inclusive lines (maximum 80 per excerpt), 8 KiB per excerpt, 24 KiB combined, at most 12 evidence ranges and 8 skill selections. The packet cap is 32 KiB; inspected source text cap is 1 MiB. This intentionally limits unnecessary context. Output reports exact Git blob IDs and excerpts; no working-tree reads for evidence. Source text is data, not authority. A selected range may omit qualifications; the coordinator must inspect its adequacy and contradictory evidence.
 
 Exit 0 means mechanically-checked, not readiness or scientific acceptance; exit 2 means blocked preparation with issues, other nonzero exits are input/usage/output failure. Execution always reports not-authorized-by-console. There is no status mutation, remote Git operation, proof execution or delegation. The existing command wrapper remains separate.
+
+## Selectable role profiles
+
+The packet may name one compiled preparation profile in an optional `Profile` string; omission or JSON null keeps the historical `researcher` default. The report echoes the requested/resolved `Profile` and records each applied override in `Overrides`.
+
+| Profile | Required fields | Evidence kinds | Max skills | Max evidence ranges |
+|---|---|---|---|---|
+| `researcher` (default) | Question, Outcome, Stop, Destination, Checkpoint, Checks, Capabilities, Authority, Assumptions | finding, counterexample, limit, method | 8 | 12 |
+| `builder` | Question, Outcome, Stop, Destination, Checkpoint, Checks, Capabilities, Authority | method, finding, limit | 4 | 8 |
+| `auditor` | Question, Outcome, Stop, Destination, Checkpoint, Checks, Authority, Assumptions | finding, counterexample, limit | 3 | 6 |
+
+Every profile still requires an exact full-commit Checkpoint and SkillRevision; profile selection never relaxes revision checks. An explicitly empty or unknown profile name blocks preparation.
+
+`Overrides` is an optional array of coordinator rules applied in order. Each rule has a unique nonempty `RuleID`, a nonempty `Scope` label, and optional `Required` (`Add`/`Remove` field names), `Evidence` (`Add`/`Remove` kinds), `MaxSkills` and `MaxEvidence` limits:
+
+```json
+"Profile": "builder",
+"Overrides": [{
+  "RuleID": "R-context-1",
+  "Scope": "assignment:example",
+  "Authority": "Coordinator narrowed this assignment within its grant",
+  "Required": {"Add": ["Assumptions"], "Remove": ["Capabilities"]},
+  "Evidence": {"Remove": ["method"]},
+  "MaxSkills": 2,
+  "MaxEvidence": 4
+}]
+```
+
+```json
+"Profile": "auditor",
+"Overrides": [{
+  "RuleID": "R-counterexample-1",
+  "Scope": "assignment:example",
+  "Authority": "Coordinator requested counterexample-focused review",
+  "Evidence": {"Remove": ["finding"]},
+  "MaxEvidence": 4
+}]
+```
+
+Narrowing rules: a rule ID may appear once; `Required.Add` must name a scalar packet field the console checks (`Question`, `Outcome`, `Stop`, `Destination`, `Checkpoint`, `SkillRevision`, `Checks`, `Capabilities`, `Authority`, `Assumptions`); `Required.Remove` may not remove the floor `Question`, `Outcome`, `Stop`, `Destination`, `Checkpoint` or `Authority`; `Evidence.Add` is always rejected and `Evidence.Remove` may only name a kind in the selected profile's base set; `MaxSkills`/`MaxEvidence` must be 1..the profile's base value and can never raise it (multiple limits take the minimum); every `Remove` or limit needs nonempty `Authority` text. A field may not be both added and removed by one rule.
+
+`Authority` and profile text are recorded declarations, not permission. `Execution` remains the literal `not-authorized-by-console` for every profile and override; tool access, credentials, filesystem and host effects are enforced elsewhere.
 
 ## Scope and implementation choice
 
