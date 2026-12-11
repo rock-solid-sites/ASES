@@ -17,7 +17,7 @@
 | `ases-solver` (this repo) | `ac42305c3a29e790eb7ffa6443cf30c783c8b3bd` (`main`, branch `research/solver-functional-packet-20261211`) | working tree |
 | `resource-control` Rust reference | ASES `ba0d97904e35d79aa76fbe9815c98537df1c29c3` (2026-11-19) | read-only `git archive` to `/tmp/opencode/rc-pin`; **no build** |
 | Python control reference | ASES `aee1d21bf50c9d358247d5e10cd7472d93bd32ff` | read-only `git archive` to `/tmp/opencode/py-pin`; **no execution** |
-| Falsework execution seam | chats `d389a44d8dfca1d179282386c1daceb45b83fc51` (2026-12-11) | working tree |
+| Falsework execution seam | chats `d389a44d8dfca1d179282386c1daceb45b83fc51` (pinned audited revision, 2026-12-11); current chats main `3a233318fd03c2460b99fd2fe7ba3e78156d339d` | working tree; `git diff --stat d389a44...3a23331 -- tools/falsework/execution` is empty |
 | Prior Solver checkpoint/adjudication | `research/resource-solver/checkpoint-20261209/` | working tree |
 | Transaction/scope experiments | `research/resource-solver/specification-first-20261209/` | working tree |
 | WNASES-61 S1 invariants | summary supplied in the task context | **not read directly**; Projektor is not callable from this session |
@@ -149,7 +149,9 @@ The reference's semantics match the Rust claims/balance intent, but its lock is 
 
 This is direct prior art for "post-intent crash unknown reconciled by inspect", but it is a Python reference, not the current Rust gateway.
 
-### 1.4 Falsework consumer seam (chats `d389a44`)
+### 1.4 Falsework consumer seam (chats `d389a44`, pinned audited revision; current main `3a23331`)
+
+`d389a44` is the last revision that changed the cited execution paths, and it is an ancestor of current chats main `3a23331`. `git diff --stat d389a44...3a23331 -- tools/falsework/execution` produced no output (no changes in these paths); line ranges below are from the pinned audited revision and therefore apply to current main as well.
 
 | Function | Path:lines | Current fact |
 |---|---|---|
@@ -188,7 +190,8 @@ This is direct prior art for "post-intent crash unknown reconciled by inspect", 
 | This repo HEAD / branch base | `ac42305c3a29e790eb7ffa6443cf30c783c8b3bd` |
 | Rust reference pin | `ba0d97904e35d79aa76fbe9815c98537df1c29c3` |
 | Python control pin | `aee1d21bf50c9d358247d5e10cd7472d93bd32ff` |
-| Falsework repo HEAD | `d389a44d8dfca1d179282386c1daceb45b83fc51` |
+| Falsework pinned audited revision | `d389a44d8dfca1d179282386c1daceb45b83fc51` (ancestor of current chats main) |
+| Falsework current chats main | `3a233318fd03c2460b99fd2fe7ba3e78156d339d` (no diff in `tools/falsework/execution` from the pinned revision) |
 | Remote (ASES) | `https://github.com/rock-solid-sites/ASES.git` |
 
 ---
@@ -243,7 +246,7 @@ A gap may have layers; each layer is classified separately rather than calling t
 
 ### 2.D Classification counts and rationale
 
-- **A:** 11 items (A1–A11). They reuse existing tables/transactions, have exact frozen red controls and positive neighbors, and do not settle a new semantic question. A5/A6/A7 carry the strongest caveat: they reuse *test-only* qualified contracts; promoting them into the controlled gateway is engineering only if the owner accepts that contract. The packet does not treat them as production authority.
+- **A:** 11 items (A1–A11). They reuse existing tables/transactions, have exact frozen red controls and positive neighbors, and do not settle a new semantic question. **Governing condition for A5/A6/A7:** they reuse *test-only* qualified contracts; promoting them into the controlled gateway is routine engineering only under explicit owner acceptance of that contract. They are not automatically authorized by A-class classification, and §5.1 repeats this condition. The packet does not treat them as production authority.
 - **B:** 4 items (B1–B4). Each changes a semantic/authority model or would introduce a distributed transaction. None is needed for the first functional slice if the owner accepts full-view-all-owners, one-database permit atomicity, the existing settlement boundary and a fixture grant source.
 - **C:** 6 items (C1–C6). No amount of local symbolic testing can discharge them; they require real accounts, credentials, funding, a second host, or owner-funded independent review.
 
@@ -432,7 +435,9 @@ Then stop. Do **not** automatically expand to B1–B4, paid/live route, optimiza
 ### 5.1 Status of this packet
 
 - **PACKET_ONLY:** documentation and source classification; no runtime code, no experiment, no build/test, no review.
-- **A-class (routine bounded engineering verification):** eligible under the functional-first operator decision and the supporting-systems runbook lane 2 as stated in the task context. This packet does not itself dispatch work; an owner must accept the exact slice and CI envelope.
+- **Runtime verification: NONE.** No build, test, install or provider call was executed for this packet. Every red/green expectation in §4.3 is a design control to be executed in external CI, not an observed result here; no A-class item is runtime-verified by this packet.
+- **A-class (routine bounded engineering verification):** eligible under the functional-first operator decision and the supporting-systems runbook lane 2 as stated in the task context, **except as qualified next**. This packet does not itself dispatch work; an owner must accept the exact slice and CI envelope.
+- **A5/A6/A7 are conditional, not automatically authorized.** They promote the test-only composed/scope contracts into the controlled gateway. They remain routine A-class only if the owner explicitly accepts that promotion; without that acceptance they stay blocked and any attempt to proceed requires an ASES-28 classification. Their appearance in the A table is a proposed classification, not lane-2 authorization.
 - **B-class:** NOT admitted. B1–B4 require ASES-28 owner admission with necessity, exact plan, envelope, independent review and stop before any dispatch.
 - **C-class:** blocked on external authority/funding; no local test can discharge them.
 - **Independent review:** NOT PERFORMED. The task states a different-family auditor will check this work later; this packet is not that audit and does not self-waive it.
@@ -441,9 +446,9 @@ Then stop. Do **not** automatically expand to B1–B4, paid/live route, optimiza
 
 One decision is requested from the ASES-39/WNASES-61 owner, coordinating ASES-20 (route/authority), ASES-38 (observation) and ASES-28 (admission):
 
-> **Accept RS-FI-1 as A-class routine bounded engineering under lane 2** with (a) full-view-all-owners disclosure for composed jobs, (b) no cross-database atomicity claim (durable Falsework claim first, one-use Rust permit second, inspect-based recovery), (c) the existing settlement boundary (`NOT_ESTABLISHED_BY_LOCAL_LEDGER`) unchanged, and (d) a controlled symbolic A/B/C free-only fixture. Authorize exactly: Rust identity binding + gateway launch operations/scoping + optional Falsework permit adapter + the invariant controls in §4.3, with the envelope in §4.4 and stop rule in §4.5.
+> **Accept RS-FI-1 as A-class routine bounded engineering under lane 2** with (a) full-view-all-owners disclosure for composed jobs, (b) no cross-database atomicity claim (durable Falsework claim first, one-use Rust permit second, inspect-based recovery), (c) the existing settlement boundary (`NOT_ESTABLISHED_BY_LOCAL_LEDGER`) unchanged, (d) a controlled symbolic A/B/C free-only fixture, and (e) an explicit decision on A5/A6/A7: accept promoting the test-only composed/scope contracts into the controlled gateway, or reject and keep them blocked. Authorize exactly: Rust identity binding + gateway launch operations/scoping + optional Falsework permit adapter + the invariant controls in §4.3, with the envelope in §4.4 and stop rule in §4.5.
 >
-> **Or**, if any item is not accepted as routine: classify it as a new ASES-28 experiment with necessity, exact plan, bounded envelope, owner disposition, applicable independent review and stop before dispatch, and keep the rest of the slice blocked.
+> **Or**, if any item is not accepted as routine (including A5/A6/A7 without an explicit promotion acceptance): classify it as a new ASES-28 experiment with necessity, exact plan, bounded envelope, owner disposition, applicable independent review and stop before dispatch, and keep the rest of the slice blocked.
 
 No production promotion, mandatory Solver dependency, paid route or new gateway is requested. If the owner does not decide, the default is **not authorized**; this packet does not infer approval.
 
