@@ -67,6 +67,8 @@ This repository contains research, methodology and implementation planning.
 - [Researcher Harness](tools/researcher-harness/PROJECT.md): individual ASES project connecting coordinator-side research preparation, scoped evidence, deterministic instruments, verified checkpoints and bounded worker handoffs. [Experimental tool and usage](tools/researcher-harness/README.md).
 Canonical documentation is organised by abstraction level rather than implementation status.
 
+The [empirical testing laboratory](testing/README.md) contains experimental assurance procedures, cross-project lessons and minimal counterexample pointers. It is **not** an independent canonical method; active methodology remains under `docs/methodology/`.
+
 New contributors should begin with:
 1. `ORIENTATION.md`
 2. `docs/standards/Documentation Standard.md`
