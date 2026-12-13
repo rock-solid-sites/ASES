@@ -96,7 +96,7 @@ defmodule Canon do
     edges=Enum.map(Graph.edges(p.call_graph),fn e ->
       {m,f,a}=e.v1;{tm,tf,ta}=e.v2;[key(m,f,a),key(tm,tf,ta)]
     end)|>Enum.uniq()|>Enum.sort()
-    flow=for {_m,d}<-modules,f<-d.functions,f.flow_target!=nil,do: [f.id,f.flow_target]
+    flow=for {_m,d}<-modules,f<-d.functions,f.flow_target != nil,do: [f.id,f.flow_target]
     %{modules: modules,reach_edges: edges,flow_candidates: flow,build_us: us}
   end
   # OTP emitted expression forms, after removing source annotations.
