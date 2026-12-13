@@ -15,6 +15,11 @@ rows = for n <- Map.values(project.nodes), n.type == :call,
   %{file: file,start: a,end: b,token: n.meta[:gleam_callee_name],resolution: n.meta[:gleam_resolution],arity: n.meta[:arity],targets: targets,node_id: n.id}
 end
 rows = Enum.sort_by(rows,&{&1.file,&1.start,&1.end})
-File.write!(Path.join(out,"reach-sites.json"),Jason.encode!(%{modules: length(files),edge_count: length(edges),sites: rows},pretty: true))
+inventory = Path.wildcard(root <> "/**/*")
+  |> Enum.filter(&File.regular?/1)
+  |> Map.new(fn file ->
+    {Path.relative_to(file,root), :crypto.hash(:sha256,File.read!(file)) |> Base.encode16(case: :lower)}
+  end)
+File.write!(Path.join(out,"reach-sites.json"),Jason.encode!(%{modules: length(files),edge_count: length(edges),sites: rows,source_inventory: inventory},pretty: true))
 IO.inspect(%{modules: length(files),edge_count: length(edges),sites: length(rows)})
 
