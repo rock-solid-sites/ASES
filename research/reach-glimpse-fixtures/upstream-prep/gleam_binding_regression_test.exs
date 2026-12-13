@@ -3,6 +3,12 @@ defmodule Reach.GleamBindingRegressionTest do
 
   @moduletag :gleam_native
 
+  for p <- Path.wildcard("/tmp/glance/build/dev/erlang/*/ebin"), do: :code.add_patha(to_charlist(p))
+
+  unless Code.ensure_loaded?(:glance) or System.get_env("REACH_REQUIRE_GLANCE") == "1" do
+    @moduletag skip: "optional Glance parser not installed"
+  end
+
   setup do
     for p <- Path.wildcard("/tmp/glance/build/dev/erlang/*/ebin"), do: :code.add_patha(to_charlist(p))
     assert Code.ensure_loaded?(:glance), "build the optional Glance parser before this suite"
