@@ -46,8 +46,8 @@ outputs and limits, and `PAPERCLIPS-NOTES.md` for coordinator/builder notes.
 
 ## Verification identity
 
-- Rust candidate source verified at `744f538ae092e0f99f9a752b7ffb8830a552718f`.
-- Public GitHub Actions run `49117889072` passed the frozen A1 replay and all
+- Rust candidate source verified at `168227b330ca64b5f4df1c0dd9b853d4b07e9a89`.
+- Public GitHub Actions run `49118341946` passed the frozen A1 replay and all
   five candidate test targets: `control` (49), `launch_boundary_compare` (9),
   `access` (3), `resource_solver_functional` (4), and `route_evaluation` (7).
 - The run used public `ubuntu-26.04` with Rust/Cargo `1.100.1`; its generated
@@ -56,6 +56,9 @@ outputs and limits, and `PAPERCLIPS-NOTES.md` for coordinator/builder notes.
 - Earlier continuation runs exposed two compile errors in the new evaluator
   and fixture. Both failures and fixes are retained in the qualification
   receipt; the final run passed on the corrected commit.
+- The passing `access` target includes a real Unix-socket round trip: an
+  orchestrator evaluates the synthetic route and receives `eligible` plus
+  `unreservable`, while a collector is denied the operation.
 - Falsework adapter branch `codex/resource-solver-permit-adapter-a11-20261213`
   passed 307 local Python tests at `3fb2528f97ca596f5f19008c7906f49c0df8d78d`.
 - The Rust toolchain is unavailable in this workspace; Rust execution used the

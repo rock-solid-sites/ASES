@@ -60,10 +60,12 @@ canonical_repository: ASES
   `unreservable`; stale or absent allowance evidence is `unknown`. Evaluation
   never authorizes allocation, creates a reservation, or authorizes dispatch.
 - Added synthetic Rust integration cases, including a real controller request
-  and gateway role/project checks. Public run `49117889072` passed the frozen
+  and gateway role/project checks. Public run `49118341946` passed the frozen
   replay and candidate targets (`control` 49, boundary comparison 9, access 3,
   A1–A11 functional 4, and route evaluation 7) at commit
-  `744f538ae092e0f99f9a752b7ffb8830a552718f`. Earlier runs `49117366825` and
+  `168227b330ca64b5f4df1c0dd9b853d4b07e9a89`. The access target exercises the
+  operation through a real Unix socket for orchestrator and collector roles.
+  Earlier runs `49117366825` and
   `49117647680` exposed compile errors in the evaluator metadata collector and
   fixture timestamp; both failures and fixes are retained in the receipt.
 - No live provider route was queried and no live route capacity was inferred.
