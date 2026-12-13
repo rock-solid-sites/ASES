@@ -185,6 +185,15 @@ def classify(report, api, current_cli, protected, now):
             protected_count += 1
             continue
         flags = row["flags"]
+        if not safe_repo(repo) or not SHA.fullmatch(commit):
+            # Forge-specific ancestry/version semantics are not implemented here.
+            # Account for bytes, but never recommend deletion using GitHub evidence.
+            row["upstream_status"] = "forge_review_required"
+            row["recommendation"] = "review_only"
+            flags.append("forge_retention_not_qualified")
+            incomplete += 1
+            candidates += 1
+            continue
         strong = False
         if stable(cli) and stable(cli) < stable(current_cli):
             flags.append("older_adopted_engine")
@@ -298,6 +307,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["indexes"][0]["recommendation"],"review_only")
         self.assertEqual(result["indexes"][0]["flags"],["old_upload_not_last_access"])
         self.assertEqual(result["incomplete_upstream_checks"],1)
+    def test_non_github_never_deletion_candidate(self):
+        class NoCalls:
+            def get(self, path):
+                raise AssertionError("wrong forge API invoked")
+        row = {"repository":"https://tangled.org/example.test/repo","commit":"a"*64,"cli":"1.5.0","bytes":10,"current_bytes":10,"latest_upload":"2026-11-26T00:00:00+00:00"}
+        result = classify({"indexes":[row]},NoCalls(),"1.6.7",{},dt.datetime(2026,12,13,tzinfo=dt.timezone.utc))
+        self.assertEqual(result["indexes"][0]["recommendation"],"review_only")
+        self.assertEqual(result["indexes"][0]["upstream_status"],"forge_review_required")
     def test_divergence(self):
         class Divergent:
             def get(self,path): return {"status":"diverged","base_commit":{"sha":"a"*40},"merge_base_commit":{"sha":"c"*40}}
