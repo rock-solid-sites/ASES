@@ -484,7 +484,10 @@ impl Store {
                 id TEXT PRIMARY KEY, path TEXT NOT NULL, sha256 TEXT NOT NULL,
                 bytes INTEGER NOT NULL, verified INTEGER NOT NULL,
                 scope TEXT NOT NULL, exported_at INTEGER NOT NULL
-             );"
+             );
+             CREATE UNIQUE INDEX IF NOT EXISTS ux_jobs_attempt_id
+               ON jobs(json_extract(proposal,'$.attempt_id'))
+               WHERE json_type(proposal,'$.attempt_id')='text';"
         )?;
         let store = Self { db };
         store.init_catalog()?;
@@ -702,6 +705,11 @@ impl Store {
             if existing != canonical {return Err(Error::Conflict("job ID reused with different forecast".into()));}
             tx.commit()?;
             return Ok(Reservation{job_id:p.job_id.clone(),status:state,catalog_version:current,expires_at,replayed:true});
+        }
+        if let Some(attempt)=p.attempt_id.as_deref() {
+            let used:i64=tx.query_row("SELECT EXISTS(SELECT 1 FROM jobs WHERE json_extract(proposal,'$.attempt_id')=?1)",
+                [attempt],|r|r.get(0))?;
+            if used!=0 {return Err(Error::Conflict("attempt ID is already bound to another job".into()));}
         }
         let cost=Self::validate_proposal(&tx,p,at)?;
         let expires_at=checked_add(at,900,"expiry")?;
