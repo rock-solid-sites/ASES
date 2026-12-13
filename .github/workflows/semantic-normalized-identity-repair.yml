@@ -1,0 +1,50 @@
+name: Normalized identity repair
+on:
+  push:
+    branches: [research/reach-glimpse-fixtures-20261213]
+    paths: [.github/workflows/semantic-normalized-identity-repair.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124
+        with:
+          otp-version: '28'
+          elixir-version: '1.19'
+      - uses: gleam-lang/setup-gleam@878921dcd2d242262b80a6e10e0dd12af285298c
+        with:
+          gleam-version: '1.19.2'
+      - name: Restore runtime receipts and normalize fresh compiled representations
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          s=pathlib.Path("research/reach-glimpse-fixtures/extracted-frontier/run.sh").read_text()
+          s=s.replace('/extracted-frontier"','/semantic-identity"').replace('/extract.exs','/normalize.exs')
+          start=s.index('  for target in erlang javascript; do')
+          stop=s.index('\n  done',start)+len('\n  done')
+          s=s[:start]+s[stop:]
+          at=s.index('git init -q /tmp/glance')
+          s=s[:at]+'''python3 - "$RESULTS" "$script/evidence/first.zip" <<'END_PY'
+          import sys,pathlib,hashlib,zipfile,json
+          out=pathlib.Path(sys.argv[1]); archive=pathlib.Path(sys.argv[2])
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=="18df574945c638a66eb57d06f566a37f0c3dbde6e1fe0f8a3ab9b265ef886d9b"
+          with zipfile.ZipFile(archive) as z:
+              assert json.loads(z.read("inventories.json"))==json.loads((out/"inventories.json").read_text())
+              assert z.read("compile-status.txt")==(out/"compile-status.txt").read_bytes()
+              for n in z.namelist():
+                  if n=="runtime-status.txt" or n.endswith(("-erlang.log","-javascript.log")):(out/n).write_bytes(z.read(n))
+          END_PY
+          '''+s[at:]
+          pathlib.Path("/tmp/identity-repair.sh").write_text(s)
+          PY
+          bash /tmp/identity-repair.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: normalized-identity-repair
+          path: results
