@@ -2,6 +2,7 @@
 use ases_resource_control::{archive::verify_archive, now, BeginLaunchResult, Environment,
     LaunchIdentity, LaunchObservation, LaunchExitObservation, Meter, Proposal, Store, UsageReceipt};
 use ases_resource_control::catalog::{Account, CatalogImport};
+use ases_resource_control::route_evaluation::RouteEvaluationRequest;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::io::Read;
@@ -17,6 +18,7 @@ enum Request {
     CatalogStates { ttl_seconds: i64 },
     CatalogModels { provider: String },
     CatalogFailure { provider: String, description: String },
+    EvaluateRoute { request: RouteEvaluationRequest },
     Annotate { id:String, related_event_id:String, reported_actor:String, reason:String },
     RegisterEnvironment { environment: Environment },
     Snapshot,
@@ -78,6 +80,9 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
             store.catalog_failure(&provider,&description,time)?;
             json!({"catalog_preserved":true})
         },
+        Request::EvaluateRoute{request}=>serde_json::to_value(
+            ases_resource_control::route_evaluation::evaluate_route(&request,time)
+        )?,
         Request::Annotate{id,related_event_id,reported_actor,reason}=>{
             store.annotate(&id,&related_event_id,&reported_actor,&reason,time)?;
             json!({"annotation":"RECORDED","authority":"UNVERIFIED","numeric_accounting":"UNCHANGED"})

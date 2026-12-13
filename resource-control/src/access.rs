@@ -1,6 +1,7 @@
 //! Least-privilege rules for a local Unix-socket gateway.
 //! Caller identity must come from OS peer credentials, never the request JSON.
 use crate::{Error, LaunchIdentity, Proposal, Result, Store, UsageReceipt};
+use crate::route_evaluation::RouteEvaluationRequest;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -56,7 +57,7 @@ impl Policy {
             .ok_or_else(||Error::Invalid("request missing op".into()))?;
         let allowed = match grant.role.as_str() {
             "orchestrator" => ["snapshot","quote","reserve","acknowledge",
-               "begin_launch","launch_mock","job","events","timeline","catalog_states","catalog_models"].contains(&op),
+               "begin_launch","launch_mock","job","events","timeline","catalog_states","catalog_models","evaluate_route"].contains(&op),
             "collector" => ["snapshot","job","events","timeline","observe_usage",
                "observe_lifecycle","observe_launch","observe_launch_exit","observe_receipt","provider_report","finalize","reconcile"].contains(&op),
             "viewer" => ["snapshot","job","events","timeline",
@@ -65,6 +66,14 @@ impl Policy {
         };
         if !allowed {return Err(Error::Invalid("operation prohibited for caller role".into()));}
         match op {
+            "evaluate_route" => {
+                let raw=request.get("request").ok_or_else(||Error::Invalid("route evaluation request required".into()))?;
+                let evaluation:RouteEvaluationRequest=serde_json::from_value(raw.clone())?;
+                if evaluation.requirements.project_id.trim().is_empty() ||
+                   !grant.projects.contains(&evaluation.requirements.project_id) {
+                    return Err(Error::Invalid("route evaluation outside caller project scope".into()));
+                }
+            }
             "quote"|"reserve" => {
                 let raw=request.get("proposal").ok_or_else(||Error::Invalid("missing proposal".into()))?;
                 let p:Proposal=serde_json::from_value(raw.clone())?;

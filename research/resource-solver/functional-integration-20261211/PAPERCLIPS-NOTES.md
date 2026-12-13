@@ -46,5 +46,24 @@ canonical_repository: ASES
 - No separate auditor was dispatched. The operator explicitly prohibited use
   of other models; this note makes no independent-review claim.
 
+## Continuation: role-aware route evaluation
+
+- Continued from candidate `be65d06450939fdd18422dbabec74757e6c68172` after
+  verifying that exact HEAD. The original A1–A11 work and note remain intact.
+- Added a coordinator-only, project-scoped `evaluate_route` request through
+  the existing local controller and Unix-gateway authorization path. The
+  evaluator checks exact route identity, fresh qualified evidence, funding,
+  entitlement, data policy, family independence, declared fallback, and
+  role capabilities for builder, coordinator, reviewer, auditor, and fallback.
+- Role suitability and resource reservability are separate outputs. A fresh
+  percentage-only included allowance may be role-eligible while explicitly
+  `unreservable`; stale or absent allowance evidence is `unknown`. Evaluation
+  never authorizes allocation, creates a reservation, or authorizes dispatch.
+- Added synthetic Rust integration cases, including a real controller request
+  and gateway role/project checks. External public runner execution is pending;
+  its final run and result will be recorded in `receipts/qualification.md`.
+- No live provider route was queried and no live route capacity was inferred.
+- No merge, deployment, paid usage, or other-model review occurred.
+
 This document records process notes only. It does not represent a Paperclips
 runtime integration, production approval, or release decision.

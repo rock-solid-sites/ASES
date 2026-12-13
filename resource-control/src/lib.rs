@@ -12,6 +12,7 @@ pub mod archive;
 pub mod catalog;
 pub mod access;
 pub mod local;
+pub mod route_evaluation;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Debug)]
