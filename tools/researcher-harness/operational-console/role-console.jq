@@ -2,16 +2,23 @@
 # Scope selection is a projection, not authentication/authorization. Prepare on the
 # trusted caller side; deliver only the selected output to the receiving agent.
 def id_ok: type=="string" and length>0;
-def unique_ids: map(.id) as $ids | ($ids|all(.[];id_ok)) and ($ids|length)==($ids|unique|length);
+def unique_ids: all(.[];type=="object" and (.id|id_ok)) and (map(.id)|length== (unique|length));
+def valid_notes:
+  type=="array" and all(.[]; type=="object" and (.assignment_id|id_ok) and (.ref|id_ok) and (.role|id_ok) and (.body|type=="string" and test("\\S")))
+  and (map([.assignment_id,.ref])|length==(unique|length));
 def known_time: type=="number" and .>=0 and floor==.;
 def valid:
+  type=="object" and
   (.assignments|type=="array" and unique_ids) and
   (.snapshot|type=="object" and (.as_of|known_time) and (.rows|type=="array" and unique_ids)) and
-  (.notes|type=="array") and all(.notes[]; (.assignment_id|id_ok) and (.ref|id_ok) and (.role|id_ok) and (.body|type=="string"));
+  (.notes|valid_notes);
 def view($s;$now;$ttl):
   . as $a | ($s.rows|map(select(.id==$a.id))|first // null) as $r
   | {assignment:$a,observation:{
       snapshot_at:$s.as_of,
+      evaluated_at:$now,
+      ttl_seconds:$ttl,
+      row_present:($r!=null),
       availability:(if $s.as_of>$now then "future" elif ($now-$s.as_of)>=$ttl then "stale" elif $r==null then "missing" else "supplied" end),
       facts:$r
     }};
