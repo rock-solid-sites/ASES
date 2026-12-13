@@ -31,8 +31,12 @@ $ git rev-parse HEAD
 5cfbf2b4d5a91782109df2565b83fcf24814773c
 exit=0
 
-$ findmnt -no TARGET,OPTIONS -T "$PWD"
-/workspace rw,nosuid,nodev,relatime,...
+$ findmnt -no TARGET -T "$PWD"
+/workspace
+exit=0
+
+$ findmnt -no OPTIONS -T "$PWD" | cut -d, -f1
+rw
 exit=0
 
 $ scratch_file=$(mktemp "$PWD/.cli-resume-write-qualification.XXXXXX")
@@ -109,7 +113,7 @@ mixed-account Store admission accepted a proposal without a bound attempt. The
 candidate now rejects that case both at proposal validation and launch-current
 revalidation. The rerun above is green. The intermediate lock artifact was
 deleted; the workflow retains no artifact or cache, matching the packet
-envelope.
+envelope. A follow-up artifact listing returned no matching artifacts.
 
 ## Falsework A11 test receipt
 
