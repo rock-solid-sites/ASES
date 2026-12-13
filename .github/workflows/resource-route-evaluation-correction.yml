@@ -1,0 +1,28 @@
+name: Resource route evaluation correction
+
+on:
+  push:
+    branches:
+      - "codex/resource-solver-functional-integration-a1-a11-20261213"
+    paths:
+      - ".github/workflows/resource-route-evaluation-correction.yml"
+      - "resource-control/src/access.rs"
+      - "resource-control/src/route_evaluation.rs"
+      - "resource-control/tests/access.rs"
+      - "resource-control/tests/route_evaluation.rs"
+
+permissions:
+  contents: read
+
+jobs:
+  focused-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Route evaluator unit and integration tests
+        working-directory: resource-control
+        run: cargo test --locked --test route_evaluation
+      - name: Gateway account scope and caller integration tests
+        working-directory: resource-control
+        run: cargo test --locked --test access

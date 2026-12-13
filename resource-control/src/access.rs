@@ -10,7 +10,11 @@ use serde_json::Value;
 pub struct Grant {
     pub uid:u32,
     pub role:String,
+    #[serde(default)]
     pub accounts:Vec<String>,
+    /// Explicit egress identities. Account IDs are never inferred from egress aliases.
+    #[serde(default)]
+    pub egresses:Vec<String>,
     pub projects:Vec<String>,
 }
 /// A trusted, operator supplied meter-to-route/funding binding. Callers may
@@ -40,7 +44,7 @@ pub struct Policy {
 impl Policy {
     pub fn grant(&self,uid:u32)->Result<Grant>{
         if self.administrators.contains(&uid) {
-            return Ok(Grant{uid,role:"admin".into(),accounts:vec![],projects:vec![]});
+            return Ok(Grant{uid,role:"admin".into(),accounts:vec![],egresses:vec![],projects:vec![]});
         }
         let grants:Vec<_>=self.callers.iter().filter(|g|g.uid==uid).collect();
         if grants.len()!=1 {return Err(Error::Invalid("caller UID not uniquely authorized".into()));}
@@ -72,6 +76,12 @@ impl Policy {
                 if evaluation.requirements.project_id.trim().is_empty() ||
                    !grant.projects.contains(&evaluation.requirements.project_id) {
                     return Err(Error::Invalid("route evaluation outside caller project scope".into()));
+                }
+                let resource_id=evaluation.route.identity.account_or_egress_id.trim();
+                if resource_id.is_empty() ||
+                   (!grant.accounts.iter().any(|account|account==resource_id) &&
+                    !grant.egresses.iter().any(|egress|egress==resource_id)) {
+                    return Err(Error::Invalid("route account/egress outside caller scope".into()));
                 }
             }
             "quote"|"reserve" => {

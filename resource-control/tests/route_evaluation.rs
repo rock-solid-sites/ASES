@@ -123,6 +123,177 @@ fn exact_allowance_can_be_a_candidate_without_creating_admission_authority() {
 }
 
 #[test]
+fn rejected_and_unknown_reasons_are_both_preserved() {
+    let mut req = request(TaskRole::Builder);
+    req.route.funding = evidence(FundingKind::Paid);
+    req.route.entitlement.value = None;
+
+    let result = evaluate_route(&req, AT);
+    assert_eq!(result.role_suitability, EvaluationState::Rejected);
+    assert!(result.reasons.iter().any(|r| r.contains("paid route")));
+    assert!(result.reasons.iter().any(|r| r.contains("entitlement evidence")));
+    assert!(result.reasons.iter().any(|r| r.contains("percentage-only allowance")));
+}
+
+#[test]
+fn fallback_independence_requirement_rejects_same_family_routes() {
+    let mut req = request(TaskRole::Fallback);
+    req.requirements.fallback_declared = true;
+    req.requirements.independent_family_required = true;
+    req.requirements.reference_family = Some("FAMILY-A".into());
+
+    let same_family = evaluate_route(&req, AT);
+    assert_eq!(same_family.role_suitability, EvaluationState::Rejected);
+    assert!(same_family.reasons.iter().any(|r| r.contains("same-family route")));
+
+    req.requirements.reference_family = Some("family-b".into());
+    let independent = evaluate_route(&req, AT);
+    assert_eq!(independent.role_suitability, EvaluationState::Eligible);
+}
+
+#[test]
+fn allowance_negative_boundaries_do_not_reject_role_suitability() {
+    fn assert_case(req: &RouteEvaluationRequest, expected: Reservability, reason: &str) {
+        let result = evaluate_route(req, AT);
+        assert_eq!(result.role_suitability, EvaluationState::Eligible);
+        assert_eq!(result.reservability, expected, "{:?}", result.reasons);
+        assert!(result.reasons.iter().any(|r| r.contains(reason)), "{:?}", result.reasons);
+        assert!(!result.allocation_authorized);
+        assert!(!result.reservation_created);
+        assert!(!result.dispatch_authorized);
+    }
+
+    let mut req = request(TaskRole::Builder);
+    req.requirements.claim = Some(ResourceClaimRequest { amount: 10, unit: "units".into() });
+
+    req.route.allowance.resets_at = Some(AT);
+    assert_case(&req, Reservability::Unknown, "reset boundary has passed");
+
+    req.route.allowance.resets_at = Some(AT + 100);
+    req.route.allowance.expires_at = Some(AT);
+    assert_case(&req, Reservability::Unknown, "allowance has expired");
+
+    req.route.allowance.expires_at = Some(AT + 200);
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::PercentageOnly {
+        remaining_percent: Some(101),
+    });
+    assert_case(&req, Reservability::Unknown, "percentage-only allowance observation is absent or invalid");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: None,
+        unit: Some("units".into()),
+        atomic_reservation_supported: Some(true),
+    });
+    assert_case(&req, Reservability::Unknown, "exact allowance units or atomic reservation support are unknown");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(10),
+        unit: None,
+        atomic_reservation_supported: Some(true),
+    });
+    assert_case(&req, Reservability::Unknown, "exact allowance units or atomic reservation support are unknown");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(10),
+        unit: Some("units".into()),
+        atomic_reservation_supported: None,
+    });
+    assert_case(&req, Reservability::Unknown, "exact allowance units or atomic reservation support are unknown");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(10),
+        unit: Some("tokens".into()),
+        atomic_reservation_supported: Some(true),
+    });
+    assert_case(&req, Reservability::Unreservable, "does not match the observed allowance unit");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(10),
+        unit: Some("units".into()),
+        atomic_reservation_supported: Some(false),
+    });
+    assert_case(&req, Reservability::Unreservable, "no atomic reservation boundary");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(9),
+        unit: Some("units".into()),
+        atomic_reservation_supported: Some(true),
+    });
+    assert_case(&req, Reservability::Unreservable, "below the requested claim");
+
+    req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
+        remaining: Some(10),
+        unit: Some("units".into()),
+        atomic_reservation_supported: Some(true),
+    });
+    assert_case(&req, Reservability::CandidateAvailable, "no reservation was made");
+}
+
+#[test]
+fn actual_codex_included_route_facts_stay_unknown_without_fresh_selector_or_allowance() {
+    let identity = RouteIdentity {
+        provider_id: "openai".into(),
+        account_or_egress_id: "existing-codex-chatgpt".into(),
+        route_id: "luna".into(),
+        model_id: String::new(),
+        effort: String::new(),
+    };
+    fn unevidenced<T>(value: Option<T>) -> Evidence<T> {
+        Evidence {
+            value,
+            source: Some("existing operator execution policy".into()),
+            observed_at: None,
+            ttl_seconds: None,
+        }
+    }
+    let req = RouteEvaluationRequest {
+        requirements: TaskRoleRequirements {
+            project_id: "project-a".into(),
+            role: TaskRole::Builder,
+            expected_identity: identity.clone(),
+            data_class: DataClass::Synthetic,
+            required_capabilities: vec![],
+            independent_family_required: false,
+            reference_family: None,
+            fallback_declared: false,
+            claim: None,
+        },
+        route: QualifiedRouteEvidence {
+            identity,
+            qualified: unevidenced(Some(true)),
+            family: unevidenced(None),
+            funding: unevidenced(Some(FundingKind::Included)),
+            entitlement: unevidenced(None),
+            allowed_data: unevidenced(None),
+            capabilities: unevidenced(None),
+            allowance: AllowanceEvidence {
+                measurement: Evidence {
+                    value: Some(AllowanceMeasurement::Unknown {
+                        reason: "current allowance not observed".into(),
+                    }),
+                    source: Some("existing operator execution policy".into()),
+                    observed_at: None,
+                    ttl_seconds: None,
+                },
+                resets_at: None,
+                expires_at: None,
+            },
+        },
+    };
+
+    let result = evaluate_route(&req, AT);
+    assert_eq!(result.identity.route_id, "luna");
+    assert_eq!(result.role_suitability, EvaluationState::Unknown);
+    assert_eq!(result.reservability, Reservability::Unknown);
+    assert!(result.reasons.iter().any(|r| r.contains("exact provider/account-or-egress/route/model/effort identity is incomplete")));
+    assert!(result.reasons.iter().any(|r| r.contains("funding evidence is missing")));
+    assert!(result.reasons.iter().any(|r| r.contains("current allowance not observed")));
+    assert!(!result.allocation_authorized);
+    assert!(!result.reservation_created);
+    assert!(!result.dispatch_authorized);
+}
+
+#[test]
 fn controller_exposes_read_only_evaluation_and_gateway_scope_limits_it_to_orchestrators() {
     let dir = tempfile::tempdir().unwrap();
     let db = dir.path().join("solver.sqlite");
@@ -140,7 +311,7 @@ fn controller_exposes_read_only_evaluation_and_gateway_scope_limits_it_to_orches
     assert_eq!(reply["result"]["reservation_created"], false);
 
     let policy = |role: &str| Policy { administrators: vec![], bindings: vec![], callers: vec![Grant {
-        uid: 55, role: role.into(), accounts: vec!["acct-a".into()], projects: vec!["project-a".into()] }] };
+        uid: 55, role: role.into(), accounts: vec!["acct-a".into()], egresses: vec![], projects: vec!["project-a".into()] }] };
     let viewer = policy("viewer");
     let collector = policy("collector");
     let orchestrator = policy("orchestrator");

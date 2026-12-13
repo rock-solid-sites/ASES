@@ -11,7 +11,7 @@ use std::time::Duration;
 
 fn policy(uid:u32)->Policy {
     Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{
-        uid,role:"orchestrator".into(),accounts:vec!["acct-a".into()],
+        uid,role:"orchestrator".into(),accounts:vec!["acct-a".into()],egresses:vec![],
         projects:vec!["project-a".into()
     ]}]}
 }
@@ -74,6 +74,56 @@ fn route_evaluation_request(at: i64) -> Value {
         }
     })
 }
+fn codex_route_evaluation_request() -> Value {
+    let identity = json!({
+        "provider_id": "openai",
+        "account_or_egress_id": "existing-codex-chatgpt",
+        "route_id": "luna",
+        "model_id": "",
+        "effort": ""
+    });
+    let unevidenced = |value: Value| json!({
+        "value": value,
+        "source": "existing operator execution policy",
+        "observed_at": null,
+        "ttl_seconds": null
+    });
+    let unknown = unevidenced(Value::Null);
+    json!({
+        "op": "evaluate_route",
+        "request": {
+            "requirements": {
+                "project_id": "project-a",
+                "role": "builder",
+                "expected_identity": identity.clone(),
+                "data_class": "synthetic",
+                "required_capabilities": [],
+                "independent_family_required": false,
+                "reference_family": null,
+                "fallback_declared": false,
+                "claim": null
+            },
+            "route": {
+                "identity": identity,
+                "qualified": unevidenced(json!(true)),
+                "family": unknown.clone(),
+                "funding": unevidenced(json!("included")),
+                "entitlement": unknown.clone(),
+                "allowed_data": unknown.clone(),
+                "capabilities": unknown,
+                "allowance": {
+                    "measurement": unevidenced(json!({
+                        "kind": "unknown",
+                        "reason": "current allowance not observed"
+                    })),
+                    "resets_at": null,
+                    "expires_at": null
+                }
+            }
+        }
+    })
+}
+
 #[test]
 fn role_and_project_scope_are_enforced_on_actual_controller_state(){
     let d=tempfile::tempdir().unwrap();
@@ -94,6 +144,70 @@ fn role_and_project_scope_are_enforced_on_actual_controller_state(){
     assert!(policy.authorize(uid,&json!({"op":"launch_mock","job_id":"job-owned"}),&s).is_ok());
     assert!(policy.authorize(uid,&json!({"op":"job","job_id":"unrelated"}),&s).is_err());
 }
+#[test]
+fn route_evaluation_account_scope_is_exact_and_egress_requires_an_explicit_grant() {
+    let d=tempfile::tempdir().unwrap();
+    let db=d.path().join("state.db");
+    bootstrap(&db);
+    let s=Store::open(&db).unwrap();
+    let uid=1001;
+    let policy=policy(uid);
+
+    let in_account=route_evaluation_request(now());
+    assert!(policy.authorize(uid,&in_account,&s).is_ok());
+
+    let mut out_of_account=route_evaluation_request(now());
+    out_of_account["request"]["route"]["identity"]["account_or_egress_id"]=json!("acct-b");
+    out_of_account["request"]["requirements"]["expected_identity"]["account_or_egress_id"]=json!("acct-b");
+    let denied=policy.authorize(uid,&out_of_account,&s).unwrap_err();
+    assert!(denied.to_string().contains("route account/egress outside caller scope"));
+
+    let mut egress_route=route_evaluation_request(now());
+    egress_route["request"]["route"]["identity"]["account_or_egress_id"]=json!("203.0.113.8");
+    egress_route["request"]["requirements"]["expected_identity"]["account_or_egress_id"]=json!("203.0.113.8");
+    assert!(policy.authorize(uid,&egress_route,&s).is_err());
+
+    let explicit_egress=Policy {
+        bindings:vec![],
+        administrators:vec![],
+        callers:vec![Grant {
+            uid,
+            role:"orchestrator".into(),
+            accounts:vec!["acct-a".into()],
+            egresses:vec!["203.0.113.8".into()],
+            projects:vec!["project-a".into()],
+        }],
+    };
+    assert!(explicit_egress.authorize(uid,&egress_route,&s).is_ok());
+}
+
+#[test]
+fn existing_codex_included_route_facts_are_visible_but_never_claim_reservation() {
+    let d=tempfile::tempdir().unwrap();
+    let db=d.path().join("state.db");
+    bootstrap(&db);
+    let input=codex_route_evaluation_request();
+
+    let output=Command::new(env!("CARGO_BIN_EXE_ases-resource-control"))
+        .arg(&db).arg("request").arg(input.to_string()).output().unwrap();
+    assert!(output.status.success(),"{}",String::from_utf8_lossy(&output.stderr));
+    let reply:Value=serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(reply["ok"],true);
+    assert_eq!(reply["result"]["identity"]["provider_id"],"openai");
+    assert_eq!(reply["result"]["identity"]["route_id"],"luna");
+    assert_eq!(reply["result"]["role_suitability"],"unknown");
+    assert_eq!(reply["result"]["reservability"],"unknown");
+    assert_eq!(reply["result"]["reservation_created"],false);
+    assert_eq!(reply["result"]["allocation_authorized"],false);
+    assert_eq!(reply["result"]["dispatch_authorized"],false);
+    assert!(reply["result"]["reasons"].as_array().unwrap().iter()
+        .any(|reason|reason.as_str().unwrap().contains("current allowance not observed")));
+
+    let s=Store::open(&db).unwrap();
+    let unbound=policy(1001).authorize(1001,&input,&s).unwrap_err();
+    assert!(unbound.to_string().contains("route account/egress outside caller scope"));
+}
+
 #[test]
 fn administrative_privileges_are_explicit_and_unscoped(){
     let d=tempfile::tempdir().unwrap();
@@ -163,7 +277,7 @@ fn unix_gateway_refuses_admin_operations_from_orchestrator_uid(){
     child.wait().unwrap();
     fs::remove_file(&socket).unwrap();
     let collector_policy=Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{
-        uid,role:"collector".into(),accounts:vec!["acct-a".into()],projects:vec!["project-a".into()]}]};
+        uid,role:"collector".into(),accounts:vec!["acct-a".into()],egresses:vec![],projects:vec!["project-a".into()]}]};
     fs::write(&config,serde_json::to_vec(&collector_policy).unwrap()).unwrap();
     let mut collector=Command::new(gateway).arg(&db).arg(&socket).arg(&config).arg(controller)
         .stdout(Stdio::null()).stderr(Stdio::piped()).spawn().unwrap();

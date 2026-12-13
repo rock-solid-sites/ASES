@@ -170,6 +170,9 @@ fn required_capabilities(role:TaskRole,extra:&[String])->BTreeSet<String>{
 fn evaluate_reservability(req:&TaskRoleRequirements,allowance:&AllowanceEvidence,at:i64,reasons:&mut Vec<String>)->Reservability{
     let evidence=&allowance.measurement;
     if !evidence.is_current(at) {
+        if let Some(AllowanceMeasurement::Unknown{reason})=evidence.value.as_ref() {
+            reasons.push(format!("allowance is unknown: {reason}"));
+        }
         reasons.push("allowance evidence is missing, future-dated, stale, or lacks provenance".into());
         return Reservability::Unknown;
     }
@@ -297,7 +300,9 @@ pub fn evaluate_route(req:&RouteEvaluationRequest,at:i64)->RouteEvaluationResult
     let role_suitability=if !rejected.is_empty(){EvaluationState::Rejected}
         else if !unknown.is_empty(){EvaluationState::Unknown}
         else {EvaluationState::Eligible};
-    let mut reasons=if !rejected.is_empty(){rejected}else{unknown};
+    // Keep every failed check visible: a rejection does not erase unrelated unknowns.
+    let mut reasons=rejected;
+    reasons.extend(unknown);
     let reservability=evaluate_reservability(&req.requirements,&req.route.allowance,at,&mut reasons);
     if reasons.is_empty(){reasons.push("current route and role evidence satisfies the requested evaluation".into());}
     RouteEvaluationResult{
