@@ -1,0 +1,127 @@
+name: Albedo pinned Gleam source analysis
+on:
+  push:
+    branches: [research/albedo-gleam-20261213]
+    paths: [.github/workflows/albedo-gleam-research.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: albedo-gleam-research
+  cancel-in-progress: true
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ALBEDO_SHA: b5644c75af9ae45e582e5d8b4653aa9bf0128d79
+      REACH_SHA: b4123f70bbb51de7d77019b8964f62e50e36e6ec
+      GLANCE_SHA: a35f96711945b6541fc476ad13bed18428d0374e
+    steps:
+      - name: Acquire exact public Albedo source without executing it
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/albedo"
+          git -C "$RUNNER_TEMP/albedo" init -q
+          git -C "$RUNNER_TEMP/albedo" -c credential.helper= -c http.followRedirects=false fetch --depth=1 --no-tags https://knot1.tangled.sh/did:plc:l7hhzcbqqvpcquau5waryzdu "$ALBEDO_SHA"
+          git -C "$RUNNER_TEMP/albedo" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/albedo" rev-parse HEAD)" = "$ALBEDO_SHA"
+          git -C "$RUNNER_TEMP/albedo" ls-files > "$RUNNER_TEMP/results/tracked-files.txt"
+          printf 'Albedo %s\nReach %s\nGlance %s\n' "$ALBEDO_SHA" "$REACH_SHA" "$GLANCE_SHA" > "$RUNNER_TEMP/results/provenance.txt"
+          git -C "$RUNNER_TEMP/albedo" archive --format=tar.gz "$ALBEDO_SHA" apps/albedo/src > "$RUNNER_TEMP/results/albedo-daemon-source.tar.gz"
+          sha256sum "$RUNNER_TEMP/results/albedo-daemon-source.tar.gz"
+      - name: Retain exact source evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: albedo-pinned-source
+          path: ${{ runner.temp }}/results
+          retention-days: 14
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124
+        with:
+          otp-version: '28'
+          elixir-version: '1.19'
+      - uses: gleam-lang/setup-gleam@878921dcd2d242262b80a6e10e0dd12af285298c
+        with:
+          gleam-version: '1.19.2'
+      - name: Build pinned parser and isolated analyzer
+        run: |
+          set -euo pipefail
+          git init -q /tmp/glance
+          git -C /tmp/glance fetch --depth=1 https://github.com/lpil/glance.git "$GLANCE_SHA"
+          git -C /tmp/glance checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/glance rev-parse HEAD)" = "$GLANCE_SHA"
+          (cd /tmp/glance && gleam build --target erlang)
+          mkdir -p "$RUNNER_TEMP/analyzer"
+          cd "$RUNNER_TEMP/analyzer"
+          cat > mix.exs <<'EOF'
+          defmodule AlbedoResearch.MixProject do
+            use Mix.Project
+            def project do
+              [app: :albedo_research, version: "0.0.1", deps: [
+                {:reach, git: "https://github.com/elixir-vibe/reach.git", ref: "b4123f70bbb51de7d77019b8964f62e50e36e6ec"},
+                {:jason, "~> 1.4"}
+              ]]
+            end
+          end
+          EOF
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get
+          mix deps.compile
+          cp mix.lock "$RUNNER_TEMP/results/mix.lock"
+          cp /tmp/glance/manifest.toml "$RUNNER_TEMP/results/glance-manifest.toml"
+      - name: Graph only Albedo Gleam source and record coverage
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/analyzer"
+          cat > analyze.exs <<'EOF'
+          root = Path.join(System.fetch_env!("RUNNER_TEMP"), "albedo")
+          out = Path.join(System.fetch_env!("RUNNER_TEMP"), "results")
+          for p <- Path.wildcard("/tmp/glance/build/dev/erlang/*/ebin"), do: :code.add_patha(to_charlist(p))
+          files = Path.wildcard(Path.join(root, "apps/albedo/src/**/*.gleam")) |> Enum.sort()
+          true = length(files) > 0
+          checks = Enum.map(files, fn file ->
+            result = try do
+              case Reach.Frontend.Gleam.parse_file(file) do
+                {:ok, nodes} -> %{status: "ok", definitions: length(nodes)}
+                {:error, reason} -> %{status: "error", reason: inspect(reason, limit: 20)}
+              end
+            rescue
+              e -> %{status: "exception", reason: Exception.message(e)}
+            end
+            Map.put(result, :file, Path.relative_to(file, root))
+          end)
+          File.write!(Path.join(out, "coverage.json"), Jason.encode!(checks, pretty: true))
+          accepted = checks |> Enum.filter(&(&1.status == "ok")) |> Enum.map(&Path.join(root, &1.file))
+          IO.inspect(%{files: length(files), parsed: length(accepted)}, label: "Gleam frontend coverage")
+          true = length(accepted) > 0
+          project = Reach.Project.from_sources(accepted, retain_module_sdgs: false, parse_concurrency: 2, build_concurrency: 2)
+          normalize = fn span ->
+            if span && span.file, do: Map.put(span, :file, Path.relative_to(span.file, root)), else: span
+          end
+          nodes = Enum.map(project.nodes, fn {id, n} ->
+            %{id: id, type: n.type, meta: inspect(n.meta, limit: 50, printable_limit: 2048), span: normalize.(n.source_span)}
+          end)
+          edges = Enum.map(Graph.edges(project.graph), fn edge ->
+            %{from: inspect(edge.v1), to: inspect(edge.v2), label: inspect(edge.label)}
+          end)
+          calls = Enum.map(Graph.edges(project.call_graph), fn edge ->
+            %{from: inspect(edge.v1), to: inspect(edge.v2), label: inspect(edge.label)}
+          end)
+          for {name, rows} <- [{"nodes", nodes}, {"dependence-edges", edges}, {"call-edges", calls}] do
+            File.open!(Path.join(out, name <> ".jsonl"), [:write], fn io ->
+              Enum.each(rows, fn row -> IO.puts(io, Jason.encode!(row)) end)
+            end)
+          end
+          stats = %{source_files: length(files), parsed_files: length(accepted), nodes: length(nodes), dependence_edges: length(edges), call_edges: length(calls), node_types: Enum.frequencies_by(nodes, & &1.type)}
+          File.write!(Path.join(out, "summary.json"), Jason.encode!(stats, pretty: true))
+          IO.inspect(stats, label: "Albedo graph")
+          EOF
+          mix run --no-start analyze.exs
+      - name: Retain actual graph and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: albedo-gleam-graph
+          path: ${{ runner.temp }}/results
+          retention-days: 14
