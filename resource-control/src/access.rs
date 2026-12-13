@@ -77,10 +77,12 @@ impl Policy {
                    !grant.projects.contains(&evaluation.requirements.project_id) {
                     return Err(Error::Invalid("route evaluation outside caller project scope".into()));
                 }
-                let resource_id=evaluation.route.identity.account_or_egress_id.trim();
-                if resource_id.is_empty() ||
-                   (!grant.accounts.iter().any(|account|account==resource_id) &&
-                    !grant.egresses.iter().any(|egress|egress==resource_id)) {
+                let in_scope=|id:&str|!id.is_empty() &&
+                    (grant.accounts.iter().any(|account|account==id) ||
+                     grant.egresses.iter().any(|egress|egress==id));
+                let route_resource=evaluation.route.identity.account_or_egress_id.trim();
+                let requested_resource=evaluation.requirements.expected_identity.account_or_egress_id.trim();
+                if !in_scope(route_resource) || !in_scope(requested_resource) {
                     return Err(Error::Invalid("route account/egress outside caller scope".into()));
                 }
             }

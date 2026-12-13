@@ -162,6 +162,11 @@ fn route_evaluation_account_scope_is_exact_and_egress_requires_an_explicit_grant
     let denied=policy.authorize(uid,&out_of_account,&s).unwrap_err();
     assert!(denied.to_string().contains("route account/egress outside caller scope"));
 
+    let mut foreign_requested_account=route_evaluation_request(now());
+    foreign_requested_account["request"]["requirements"]["expected_identity"]["account_or_egress_id"]=json!("acct-b");
+    let denied=policy.authorize(uid,&foreign_requested_account,&s).unwrap_err();
+    assert!(denied.to_string().contains("route account/egress outside caller scope"));
+
     let mut egress_route=route_evaluation_request(now());
     egress_route["request"]["route"]["identity"]["account_or_egress_id"]=json!("203.0.113.8");
     egress_route["request"]["requirements"]["expected_identity"]["account_or_egress_id"]=json!("203.0.113.8");
