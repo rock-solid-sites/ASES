@@ -162,4 +162,12 @@ running candidate targets with Rust `E0308` in
 `resource-control/src/route_evaluation.rs`: heterogeneous evidence types were
 placed in one inferred array (`expected &Evidence<bool>`, found
 `&Evidence<FamilyIdentity>`). The code now records metadata with a generic
-helper; the failed run is retained and a rerun is pending.
+helper.
+
+Rerun `49117647680` on checkpoint
+`5b64720e3e2c561086c85400a8da139b119a749c` passed the frozen A1 replay and all
+existing candidate targets (`control` 49, `launch_boundary_compare` 9,
+`access` 3, and `resource_solver_functional` 4), then failed compiling the new
+target with Rust `E0061`: the percentage allowance fixture omitted its `at`
+argument to `evidence_at`. The fixture now supplies the timestamp; this red
+run is retained and the next external rerun is pending.

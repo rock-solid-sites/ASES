@@ -62,9 +62,10 @@ canonical_repository: ASES
 - Added synthetic Rust integration cases, including a real controller request
   and gateway role/project checks. First continuation run `49117366825` reached
   candidate compilation and failed with Rust `E0308`: heterogeneous evidence
-  fields had been grouped in one inferred array. Metadata collection now uses
-  a generic helper; the failed evidence and rerun result are in
-  `receipts/qualification.md`.
+  fields had been grouped in one inferred array. Rerun `49117647680` passed the
+  frozen replay and all existing candidate targets, then found a missing
+  timestamp argument in the new test fixture. Both failures are retained in
+  `receipts/qualification.md`; both fixes are committed to the branch.
 - No live provider route was queried and no live route capacity was inferred.
 - No merge, deployment, paid usage, or other-model review occurred.
 

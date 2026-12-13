@@ -29,7 +29,7 @@ fn request_at(role: TaskRole, at: i64) -> RouteEvaluationRequest {
                 "scoped_handoff".into(), "observation".into(), "read_only_context".into(),
                 "fallback_compatible".into()], at),
             allowance: AllowanceEvidence { measurement: evidence_at(AllowanceMeasurement::PercentageOnly {
-                remaining_percent: Some(42) }), resets_at: Some(at + 100), expires_at: Some(at + 200) } },
+                remaining_percent: Some(42) }, at), resets_at: Some(at + 100), expires_at: Some(at + 200) } },
     }
 }
 fn request(role: TaskRole) -> RouteEvaluationRequest { request_at(role, AT) }
