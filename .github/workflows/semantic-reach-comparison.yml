@@ -1,0 +1,64 @@
+name: Same-snapshot Reach and compiler semantic comparison
+on:
+  push:
+    branches: [research/reach-glimpse-fixtures-20261213]
+    paths: [.github/workflows/semantic-reach-comparison.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124
+        with:
+          otp-version: '28'
+          elixir-version: '1.19'
+      - uses: gleam-lang/setup-gleam@878921dcd2d242262b80a6e10e0dd12af285298c
+        with:
+          gleam-version: '1.19.2'
+      - name: Export structured Reach sites from exact retained snapshot
+        run: |
+          set -euo pipefail
+          export RESULTS="$PWD/results"
+          export RESEARCH="$PWD/research/reach-glimpse-fixtures"
+          mkdir -p "$RESULTS" /tmp/analyzer /tmp/fixture
+          printf '%s  %s\n' 0916e005f42cbb494526c4f7046ae2c62495e16c978ff0b5df2202f447ed84f2 "$RESEARCH/phase4/qualified.zip" | sha256sum -c -
+          unzip -q "$RESEARCH/phase4/qualified.zip" 'source/*' -d /tmp/fixture
+          export FIXTURE_ROOT=/tmp/fixture/source/src
+          git init -q /tmp/glance
+          git -C /tmp/glance fetch --depth=1 https://github.com/lpil/glance.git a35f96711945b6541fc476ad13bed18428d0374e
+          git -C /tmp/glance checkout --detach FETCH_HEAD
+          (cd /tmp/glance && gleam build --target erlang)
+          cd /tmp/analyzer
+          cat > mix.exs <<'EOF'
+          defmodule FixtureResearch.MixProject do
+            use Mix.Project
+            def project do
+              [app: :fixture_research, version: "0.0.1", deps: [
+                {:reach, git: "https://github.com/elixir-vibe/reach.git", ref: "b4123f70bbb51de7d77019b8964f62e50e36e6ec"},
+                {:jason, "~> 1.4"}
+              ]]
+            end
+          end
+          EOF
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get
+          git -C deps/reach apply "$RESEARCH/phase4/reach.patch"
+          mix deps.compile
+          cp mix.lock "$RESULTS/"
+          cp /tmp/glance/manifest.toml "$RESULTS/glance-manifest.toml"
+          mix run --no-start "$RESEARCH/semantic-contract/export_reach.exs"
+      - name: Compare same source byte spans and run negative controls
+        run: |
+          set -euo pipefail
+          cd research/reach-glimpse-fixtures/semantic-contract
+          python3 compare_reach.py ../phase4/qualified.zip ../../../results/reach-sites.json ../../../results | tee ../../../results/comparison-counts.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reach-semantic-comparison-results
+          path: results
+
