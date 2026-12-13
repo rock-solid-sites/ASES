@@ -54,7 +54,16 @@ jobs:
           rustc --version
           cargo --version
           cd "$GITHUB_WORKSPACE/resource-control"
+          cargo generate-lockfile
+          sha256sum Cargo.lock
           cargo test --locked --test control
           cargo test --locked --test launch_boundary_compare
           cargo test --locked --test access
           cargo test --locked --test resource_solver_functional
+      - name: Retain candidate dependency lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resource-control-candidate-cargo-lock
+          path: resource-control/Cargo.lock
+          if-no-files-found: error
