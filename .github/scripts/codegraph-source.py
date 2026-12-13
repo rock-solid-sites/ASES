@@ -29,7 +29,9 @@ def require(ok, reason):
 def normalize(source):
     """Return canonical identity, clone URL, and cache namespace."""
     require(isinstance(source, str) and 0 < len(source) <= 512, "invalid source length")
-    if "://" not in source:
+    require(not any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in source), "invalid source characters")
+    shorthand = "://" not in source
+    if shorthand:
         require(source.count("/") == 1, "use owner/repository or approved HTTPS forge URL")
         source = "https://github.com/" + source
     u = urllib.parse.urlsplit(source)
@@ -37,7 +39,7 @@ def normalize(source):
             and not u.fragment and "?" not in source and "#" not in source,
             "unapproved public Git source")
     host = u.netloc
-    path = u.path.removesuffix("/").removesuffix(".git")
+    path = u.path if shorthand else u.path.removesuffix("/").removesuffix(".git")
     require(path.startswith("/"), "missing repository path")
     parts = path[1:].split("/")
     require(2 <= len(parts) <= (8 if host == "gitlab.com" else 2), "invalid repository path")
@@ -57,7 +59,8 @@ def normalize(source):
 def public_dns(host):
     addresses = {item[4][0] for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)}
     require(addresses and all(ipaddress.ip_address(ip).is_global and
-                             not ipaddress.ip_address(ip).is_multicast
+                             not ipaddress.ip_address(ip).is_multicast and
+                             not getattr(ipaddress.ip_address(ip), "ipv4_mapped", None)
                              for ip in addresses), "non-public Git transport address")
 
 
