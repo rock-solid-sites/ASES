@@ -37,7 +37,7 @@ impl Account {
     }
     pub fn fresh(&self,at:i64)->bool{
         self.ttl_seconds>0 && at>=self.observed_at &&
-            at.saturating_sub(self.observed_at)<=self.ttl_seconds
+            at.saturating_sub(self.observed_at)<self.ttl_seconds
     }
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
