@@ -1,0 +1,24 @@
+name: Resource Solver functional integration candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run bounded Rust integration targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          cd resource-control
+          cargo test --locked --test control
+          cargo test --locked --test launch_boundary_compare
+          cargo test --locked --test access
+          cargo test --locked --test resource_solver_functional

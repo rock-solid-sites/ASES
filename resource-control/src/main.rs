@@ -122,8 +122,7 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
             "observation":store.observe_usage(&event_id,job_id.as_deref(),&meter_id,amount,
                                                occurred_at.unwrap_or(time),&source)?
         }),
-        Request::ObserveReceipt{mut receipt}=>{
-            receipt.received_at=time;
+        Request::ObserveReceipt{receipt}=>{
             json!({"observation":store.observe_usage_receipt(&receipt)?})
         },
         Request::ProviderReport{event_id,meter_id,total_used,complete_through,observed_at,source}=>json!({
