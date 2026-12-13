@@ -1,0 +1,50 @@
+---
+title: Resource Solver functional integration Paperclips notes
+program: ASES
+layer: Coordination
+document_type: Work Note
+status: recorded
+authority: Operator-directed candidate
+canonical_repository: ASES
+---
+
+# Paperclips notes
+
+## Coordinator
+
+- Scope was the existing Dec 11 packet, A1–A11, on a retained candidate branch.
+- Preserved the operator limits: no merge, deployment, paid usage or other
+  models. No sub-agents or provider routes were used.
+- A5–A7 were implemented under the packet's stated symbolic conditions:
+  full-view-all-owners, trusted free-only route bindings, a fresh ACK after
+  changed entitlements, and no new settlement semantics.
+- Rust execution was routed to the public `ubuntu-latest` workflow because the
+  workspace has no Cargo toolchain. Python verification ran locally.
+- Stopped after the candidate suite passed. Independent review remains
+  unperformed, as required by the operator's model limit.
+
+## Builder
+
+- A1 applies the already qualified half-open expiry/TTL and launch-current
+  parity changes.
+- A2–A4 bind attempt/request/discovery fingerprints into proposals and durable
+  launch intent, add the gateway begin/observe surface and scopes, and preserve
+  one-use replay/crash behavior.
+- A5–A10 add controlled mixed-account admission, trusted route bindings,
+  attempt-bound receipt validation, fresh re-acknowledgement, conservative
+  unknown usage, unchanged settlement boundary, and composed archive restore.
+- A11 adds an optional Unix-socket permit adapter. Falsework records the permit
+  outcome before starting the native process and does not retry an uncertain
+  start.
+- The integrated Rust test found an unbound mixed-account path in direct Store
+  admission; it is now rejected during admission and launch revalidation.
+- Exact source identities, commands, run IDs, outputs, and local tool limits are
+  in `receipts/qualification.md`.
+
+## Auditor
+
+- No separate auditor was dispatched. The operator explicitly prohibited use
+  of other models; this note makes no independent-review claim.
+
+This document records process notes only. It does not represent a Paperclips
+runtime integration, production approval, or release decision.
