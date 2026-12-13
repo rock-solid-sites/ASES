@@ -1,0 +1,130 @@
+{
+  "controls": {
+    "actor loop receives and replies": true,
+    "closure argument candidate": true,
+    "consumer native request/receive": true,
+    "four target-specific FFI mappings": true,
+    "named argument candidate": true,
+    "native spawn": true,
+    "open parameter remains unknown": true,
+    "producer native send": true
+  },
+  "flows": [
+    {
+      "caller": "dynamic",
+      "parameter": "f",
+      "candidate": {
+        "name": "f",
+        "kind": "unknown_parameter"
+      },
+      "call_span": "{:span, 239, 251}",
+      "parameter_index": 0
+    },
+    {
+      "caller": "anonymous",
+      "parameter": "f",
+      "candidate": {
+        "start": 166,
+        "end": 181,
+        "kind": "closure_candidate"
+      },
+      "call_span": "{:span, 159, 185}",
+      "parameter_index": 0
+    },
+    {
+      "caller": "named",
+      "parameter": "f",
+      "candidate": {
+        "module": "left",
+        "name": "value",
+        "kind": "named_function_candidate"
+      },
+      "call_span": "{:span, 104, 122}",
+      "parameter_index": 0
+    }
+  ],
+  "foreign_bindings": [
+    {
+      "arity": 1,
+      "target": "erlang",
+      "gleam": "actor_cross:stop/1",
+      "native_module": "cross_ffi",
+      "native_function": "stop"
+    },
+    {
+      "arity": 1,
+      "target": "erlang",
+      "gleam": "actor_cross:read_value/1",
+      "native_module": "cross_ffi",
+      "native_function": "read_value"
+    },
+    {
+      "arity": 2,
+      "target": "erlang",
+      "gleam": "actor_cross:send_value/2",
+      "native_module": "cross_ffi",
+      "native_function": "send_value"
+    },
+    {
+      "arity": 0,
+      "target": "erlang",
+      "gleam": "actor_cross:start/0",
+      "native_module": "cross_ffi",
+      "native_function": "start"
+    }
+  ],
+  "native_operations": [
+    {
+      "args": "[{:fun, 3, {:clauses, [{:clause, 3, [], [], [{:call, 3, {:atom, 3, :loop}, [{:op, 3, :-, {:integer, 3, 1}}]}]}]}}]",
+      "line": "3",
+      "owner": "start/0",
+      "kind": "spawn"
+    },
+    {
+      "line": "4",
+      "message": "{:tuple, 4, [{:atom, 4, :put}, {:var, 4, :X}]}",
+      "owner": "send_value/2",
+      "kind": "send",
+      "destination": "{:var, 4, :Pid}"
+    },
+    {
+      "line": "6",
+      "message": "{:tuple, 6, [{:atom, 6, :get}, {:call, 6, {:atom, 6, :self}, []}, {:var, 6, :Ref}]}",
+      "owner": "read_value/1",
+      "kind": "send",
+      "destination": "{:var, 6, :Pid}"
+    },
+    {
+      "timeout": "{:integer, 7, 5000}",
+      "line": "7",
+      "owner": "read_value/1",
+      "clauses": "[{:clause, 7, [{:tuple, 7, [{:var, 7, :Ref}, {:var, 7, :X}]}], [], [{:var, 7, :X}]}]",
+      "kind": "receive"
+    },
+    {
+      "line": "8",
+      "message": "{:atom, 8, :stop}",
+      "owner": "stop/1",
+      "kind": "send",
+      "destination": "{:var, 8, :Pid}"
+    },
+    {
+      "line": "10",
+      "owner": "loop/1",
+      "clauses": "[{:clause, 11, [{:tuple, 11, [{:atom, 11, :put}, {:var, 11, :X}]}], [], [{:call, 11, {:atom, 11, :loop}, [{:var, 11, :X}]}]}, {:clause, 12, [{:tuple, 12, [{:atom, 12, :get}, {:var, 12, :From}, {:var, 12, :Ref}]}], [], [{:op, 12, :!, {:var, 12, :From}, {:tuple, 12, [{:var, 12, :Ref}, {:var, 12, :Value}]}}, {:call, 12, {:atom, 12, :loop}, [{:op, 12, :-, {:integer, 12, 1}}]}]}, {:clause, 13, [{:atom, 13, :stop}], [], [{:atom, 13, :ok}]}]",
+      "kind": "receive"
+    },
+    {
+      "line": "12",
+      "message": "{:tuple, 12, [{:var, 12, :Ref}, {:var, 12, :Value}]}",
+      "owner": "loop/1",
+      "kind": "send",
+      "destination": "{:var, 12, :From}"
+    }
+  ],
+  "limitations": [
+    "simple direct forwarding function only",
+    "public caller universe not closed",
+    "operation sites are not proven communication edges"
+  ]
+}
