@@ -43,7 +43,7 @@ pub fn verify_claim_sequence(claims: &[u8]) -> Result<(), String> {
             estimated_wall_seconds: 60,
             claims: vec![Claim { meter_id: "core".into(), amount }],
             paid_spend_cap_micros: None, paid_spend_cap_currency: None,
-            forecast_context: None,
+            forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None,
         };
         let before_events = store.event_log(None).map_err(|e| e.to_string())?.len();
         let before_balance = store.balances(at).map_err(|e| e.to_string())?
@@ -85,7 +85,7 @@ pub fn verify_claim_sequence(claims: &[u8]) -> Result<(), String> {
         job_id: "wrong-revision".into(), account_id: "acct-property".into(),
         project_id: "assurance".into(), environment_id: "env".into(),
         estimated_wall_seconds: 60, claims: vec![Claim { meter_id: "core".into(), amount: 1 }],
-        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None,
+        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None,
     };
     let events_before = store.event_log(None).map_err(|e| e.to_string())?.len();
     if store.reserve(&stale, revision + 1, at).is_ok() {

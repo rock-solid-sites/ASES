@@ -23,7 +23,7 @@ fn proposal(id:&str,amount:u64)->Proposal{
                  vec![Claim{meter_id:"core".into(),amount}] },
              paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:Some(serde_json::json!({
                "estimated_minutes":45,"cores":2,"origin":"pre-execution forecast"
-             }))}
+             })),attempt_id:None,request_fingerprint:None,discovery_fingerprint:None}
 }
 fn setup(limit:u64,slots:u32)->(TempDir,PathBuf,Store) {
     let dir=tempfile::tempdir().unwrap();
@@ -324,6 +324,29 @@ fn launch_intent_is_one_use_durable_and_observations_are_idempotent() {
     assert_eq!(balance(&mut s).active_reserved_remaining,40,"exit evidence alone holds reservation");
     s.finalize("intent","completed",now()).unwrap();
     reserve(&mut s,&proposal("after-intent",100));
+}
+
+#[test]
+fn launch_permit_requires_exact_attempt_request_and_discovery_identity() {
+    use ases_resource_control::{BeginLaunchResult, LaunchIdentity};
+    let (_d,path,mut s)=setup(100,1);
+    let mut p=proposal("bound-attempt-job",40);
+    p.attempt_id=Some("attempt-a".into());
+    p.request_fingerprint=Some("a".repeat(64));
+    p.discovery_fingerprint=Some("b".repeat(64));
+    let revision=s.catalog_version().unwrap();
+    s.reserve(&p,revision,now()).unwrap();
+    s.acknowledge(&p.job_id,"ack-bound",revision,now()).unwrap();
+    let exact=LaunchIdentity{attempt_id:"attempt-a".into(),request_fingerprint:"a".repeat(64),discovery_fingerprint:"b".repeat(64)};
+    let wrong=LaunchIdentity{request_fingerprint:"c".repeat(64),..exact.clone()};
+    assert_error_contains(s.begin_launch_with_identity(&p.job_id,"attempt-a",Some(&wrong),revision,now()),"identity mismatch");
+    assert_eq!(s.job(&p.job_id).unwrap()["state"],"AUTHORIZED");
+    assert!(s.event_log(Some(&p.job_id)).unwrap().iter().all(|e|e["kind"]!="LAUNCH_INTENT"));
+    assert!(matches!(s.begin_launch_with_identity(&p.job_id,"attempt-a",Some(&exact),revision,now()).unwrap(),BeginLaunchResult::DispatchGranted(_)));
+    drop(s);
+    let mut s=Store::open(&path).unwrap();
+    assert!(matches!(s.begin_launch_with_identity(&p.job_id,"attempt-a",Some(&exact),revision,now()).unwrap(),BeginLaunchResult::PendingObservation{..}));
+    assert_error_contains(s.begin_launch_with_identity(&p.job_id,"attempt-a",Some(&wrong),revision,now()),"identity mismatch");
 }
 
 #[test]

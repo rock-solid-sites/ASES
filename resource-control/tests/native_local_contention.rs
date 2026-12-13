@@ -18,7 +18,7 @@ const ACCOUNT: &str = "contention-account";
 const PROJECT: &str = "contention-project";
 const ENVIRONMENT: &str = "contention-environment";
 
-fn admin_policy() -> Policy { Policy { administrators: vec![unsafe {libc::geteuid()}], callers: vec![] } }
+fn admin_policy() -> Policy { Policy { bindings: vec![], administrators: vec![unsafe {libc::geteuid()}], callers: vec![] } }
 fn account() -> Account { Account { id:ACCOUNT.into(), provider:"local".into(), payer_ref:"test-only".into(),
     registration_status:"verified".into(), credential_status:"working".into(), entitlement_status:"active".into(),
     allowed_projects:vec![PROJECT.into()], source:"synthetic-native-local-contention".into(), observed_at:now(), ttl_seconds:3600 } }
@@ -30,7 +30,7 @@ fn environment() -> Environment { Environment { id:ENVIRONMENT.into(), account:A
     max_parallel:1, observed_at:now(), ttl_seconds:3600, source:"synthetic-native-local-contention".into() } }
 fn proposal(job:&str)->Proposal { Proposal { job_id:job.into(), account_id:ACCOUNT.into(), project_id:PROJECT.into(),
     environment_id:ENVIRONMENT.into(), estimated_wall_seconds:60, claims:vec![Claim{meter_id:"contention-meter".into(),amount:50}],
-    paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None } }
+    paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None } }
 fn setup(dir:&Path,job:&str)->(PathBuf,i64){
     let db=dir.join("control.sqlite");let mut store=Store::open(&db).unwrap();
     store.register_account(&account()).unwrap();store.register_meter(&meter()).unwrap();store.register_environment(&environment()).unwrap();

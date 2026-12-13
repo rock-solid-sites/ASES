@@ -31,7 +31,7 @@ fn proposal(job_id: &str) -> Proposal {
         estimated_wall_seconds: 300,
         claims: vec![Claim { meter_id: "meter-native".into(), amount: 50 }],
         paid_spend_cap_micros: None, paid_spend_cap_currency: None,
-        forecast_context: None,
+        forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None,
     }
 }
 

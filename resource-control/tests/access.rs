@@ -10,7 +10,7 @@ use std::thread;
 use std::time::Duration;
 
 fn policy(uid:u32)->Policy {
-    Policy{administrators:vec![],callers:vec![Grant{
+    Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{
         uid,role:"orchestrator".into(),accounts:vec!["acct-a".into()],
         projects:vec!["project-a".into()
     ]}]}
@@ -38,7 +38,7 @@ fn p(id:&str)->Proposal{
     Proposal{job_id:id.into(),account_id:"acct-a".into(),project_id:"project-a".into(),
         environment_id:"codespace".into(),estimated_wall_seconds:60,
         claims:vec![Claim{meter_id:"core".into(),amount:10}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None}
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None}
 }
 #[test]
 fn role_and_project_scope_are_enforced_on_actual_controller_state(){
@@ -66,7 +66,7 @@ fn administrative_privileges_are_explicit_and_unscoped(){
     let db=d.path().join("state.db");
     bootstrap(&db);
     let s=Store::open(&db).unwrap();
-    let p=Policy{administrators:vec![555],callers:vec![]};
+    let p=Policy{bindings:vec![],administrators:vec![555],callers:vec![]};
     assert_eq!(p.authorize(555,&json!({"op":"register_account"}),&s).unwrap().role,"admin");
     assert!(p.authorize(556,&json!({"op":"snapshot"}),&s).is_err());
 }
@@ -104,9 +104,45 @@ fn unix_gateway_refuses_admin_operations_from_orchestrator_uid(){
     let allowed=send(json!({"op":"quote","proposal":p("socket-job")}));
     assert_eq!(allowed["ok"],true);
     assert_eq!(allowed["result"]["eligible"],true);
+    let mut store=Store::open(&db).unwrap();
+    let revision=store.catalog_version().unwrap();
+    store.reserve(&p("socket-job"),revision,now()).unwrap();
+    store.acknowledge("socket-job","socket-ack",revision,now()).unwrap();
+    drop(store);
+    let first=send(json!({"op":"begin_launch","job_id":"socket-job","launch_id":"socket-launch",
+        "identity":null,"expected_catalog":revision}));
+    assert_eq!(first["ok"],true);
+    assert_eq!(first["result"]["status"],"DispatchGranted");
+    let replay=send(json!({"op":"begin_launch","job_id":"socket-job","launch_id":"socket-launch",
+        "identity":null,"expected_catalog":revision}));
+    assert_eq!(replay["result"]["status"],"PendingObservation");
     let snapshot=send(json!({"op":"snapshot"}));
     assert_eq!(snapshot["ok"],true);
     assert_eq!(snapshot["result"]["balances"].as_array().unwrap().len(),1);
     child.kill().unwrap();
     child.wait().unwrap();
+    fs::remove_file(&socket).unwrap();
+    let collector_policy=Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{
+        uid,role:"collector".into(),accounts:vec!["acct-a".into()],projects:vec!["project-a".into()]}]};
+    fs::write(&config,serde_json::to_vec(&collector_policy).unwrap()).unwrap();
+    let mut collector=Command::new(gateway).arg(&db).arg(&socket).arg(&config).arg(controller)
+        .stdout(Stdio::null()).stderr(Stdio::piped()).spawn().unwrap();
+    for _ in 0..100 { if socket.exists(){break;} thread::sleep(Duration::from_millis(15)); }
+    assert!(socket.exists(),"collector gateway failed to create Unix socket");
+    let observe=|message:serde_json::Value|{
+        let mut stream=UnixStream::connect(&socket).unwrap();
+        stream.write_all(serde_json::to_string(&message).unwrap().as_bytes()).unwrap();
+        stream.shutdown(std::net::Shutdown::Write).unwrap();
+        let mut out=String::new();stream.read_to_string(&mut out).unwrap();
+        serde_json::from_str::<serde_json::Value>(&out).unwrap()
+    };
+    let process=json!({"pid":1234,"start_token":"gateway-test-start"});
+    let started=observe(json!({"op":"observe_launch","job_id":"socket-job","launch_id":"socket-launch",
+        "observation":{"result":"started","process":process.clone()}}));
+    assert_eq!(started["ok"],true);
+    let exited=observe(json!({"op":"observe_launch_exit","job_id":"socket-job","launch_id":"socket-launch",
+        "observation":{"process":process,"status":{"kind":"code","code":0}}}));
+    assert_eq!(exited["ok"],true);
+    collector.kill().unwrap();
+    collector.wait().unwrap();
 }

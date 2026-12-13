@@ -41,7 +41,7 @@ fn proposal(job: &str) -> Proposal {
         environment_id: ENVIRONMENT.into(), estimated_wall_seconds: 30,
         claims: vec![Claim { meter_id: METER.into(), amount: 5 }],
         paid_spend_cap_micros: None, paid_spend_cap_currency: None,
-        forecast_context: None,
+        forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None,
     }
 }
 

@@ -22,7 +22,7 @@ fn setup(path:&Path)->(Store,i64){
 fn start(store:&mut Store,revision:i64,job:&str)->ProcessIdentity{
     let proposal=ases_resource_control::Proposal{job_id:job.into(),account_id:"acct-exit".into(),project_id:"project-exit".into(),
         environment_id:"env-exit".into(),estimated_wall_seconds:60,claims:vec![Claim{meter_id:"meter-exit".into(),amount:60}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None};
     store.reserve(&proposal,revision,now()).unwrap();
     store.acknowledge(job,&format!("ack-{job}"),revision,now()).unwrap();
     assert!(matches!(store.begin_launch(job,&format!("launch-{job}"),revision,now()).unwrap(),
@@ -49,7 +49,7 @@ fn exact_wait_evidence_holds_capacity_until_finalization_and_replays_after_reope
     assert_eq!(events(&store,"job-exit"),before);
     let contender=ases_resource_control::Proposal{job_id:"contender".into(),account_id:"acct-exit".into(),project_id:"project-exit".into(),
         environment_id:"env-exit".into(),estimated_wall_seconds:60,claims:vec![Claim{meter_id:"meter-exit".into(),amount:10}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None};
     assert_error(store.reserve(&contender,revision,now()),"concurrency exhausted");
 
     let exit=LaunchExitObservation{process:process.clone(),status:ProcessExitStatus::Code{code:7}};
@@ -114,7 +114,7 @@ fn exit_observation_cannot_replace_pending_outcome_or_mock_profile(){
     let (mut store,revision)=setup(&path);
     let pending=ases_resource_control::Proposal{job_id:"pending-job".into(),account_id:"acct-exit".into(),project_id:"project-exit".into(),
         environment_id:"env-exit".into(),estimated_wall_seconds:60,claims:vec![Claim{meter_id:"meter-exit".into(),amount:20}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None};
     store.reserve(&pending,revision,now()).unwrap();
     store.acknowledge("pending-job","ack-pending",revision,now()).unwrap();
     store.begin_launch("pending-job","launch-pending",revision,now()).unwrap();
@@ -126,7 +126,7 @@ fn exit_observation_cannot_replace_pending_outcome_or_mock_profile(){
     let (mut mock_store,mock_revision)=setup(&mock_path);
     let mock=ases_resource_control::Proposal{job_id:"mock-job".into(),account_id:"acct-exit".into(),project_id:"project-exit".into(),
         environment_id:"env-exit".into(),estimated_wall_seconds:60,claims:vec![Claim{meter_id:"meter-exit".into(),amount:20}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None};
     mock_store.reserve(&mock,mock_revision,now()).unwrap();
     mock_store.acknowledge("mock-job","ack-mock",mock_revision,now()).unwrap();
     mock_store.launch_mock("mock-job","launch-mock",now()).unwrap();

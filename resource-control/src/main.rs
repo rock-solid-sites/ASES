@@ -1,5 +1,6 @@
 //! Trusted local command adapter; NOT a public network API or external launcher.
-use ases_resource_control::{archive::verify_archive, now, Environment, Meter, Proposal, Store};
+use ases_resource_control::{archive::verify_archive, now, BeginLaunchResult, Environment,
+    LaunchIdentity, LaunchObservation, LaunchExitObservation, Meter, Proposal, Store};
 use ases_resource_control::catalog::{Account, CatalogImport};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -22,6 +23,9 @@ enum Request {
     Quote { proposal: Proposal },
     Reserve { proposal: Proposal, expected_catalog: i64 },
     Acknowledge { job_id:String, acknowledgement_id:String, expected_catalog:i64 },
+    BeginLaunch { job_id:String, launch_id:String, identity:Option<LaunchIdentity>, expected_catalog:i64 },
+    ObserveLaunch { job_id:String, launch_id:String, observation:LaunchObservation },
+    ObserveLaunchExit { job_id:String, launch_id:String, observation:LaunchExitObservation },
     LaunchMock { job_id:String, launch_id:String },
     ObserveUsage { event_id:String, job_id:Option<String>, meter_id:String, amount:u64,
                    occurred_at:Option<i64>, source:String },
@@ -84,6 +88,32 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
         Request::Acknowledge{job_id,acknowledgement_id,expected_catalog}=>json!({
             "authorization":store.acknowledge(&job_id,&acknowledgement_id,expected_catalog,time)?
         }),
+        Request::BeginLaunch{job_id,launch_id,identity,expected_catalog}=>{
+            let result=store.begin_launch_with_identity(&job_id,&launch_id,identity.as_ref(),expected_catalog,time)?;
+            let (status,job,launch)=match result {
+                BeginLaunchResult::DispatchGranted(grant)=>("DispatchGranted",grant.job_id().to_string(),grant.launch_id().to_string()),
+                BeginLaunchResult::PendingObservation{job_id,launch_id}=>("PendingObservation",job_id,launch_id),
+                BeginLaunchResult::RunningObservation{job_id,launch_id}=>("RunningObservation",job_id,launch_id),
+            };
+            json!({"status":status,"job_id":job,"launch_id":launch})
+        },
+        Request::ObserveLaunch{job_id,launch_id,observation}=>{
+            let result=store.observe_launch(&job_id,&launch_id,&observation,time)?;
+            let status=match result {
+                ases_resource_control::RecordLaunchObservationResult::Started=>"Started",
+                ases_resource_control::RecordLaunchObservationResult::DefinitelyNotCreated=>"DefinitelyNotCreated",
+                ases_resource_control::RecordLaunchObservationResult::Replay=>"Replay",
+            };
+            json!({"observation":status})
+        },
+        Request::ObserveLaunchExit{job_id,launch_id,observation}=>{
+            let result=store.observe_launch_exit(&job_id,&launch_id,&observation,time)?;
+            let status=match result {
+                ases_resource_control::RecordLaunchExitResult::Recorded=>"Recorded",
+                ases_resource_control::RecordLaunchExitResult::Replay=>"Replay",
+            };
+            json!({"observation":status})
+        },
         Request::LaunchMock{job_id,launch_id}=>json!({
             "execution":store.launch_mock(&job_id,&launch_id,time)?
         }),

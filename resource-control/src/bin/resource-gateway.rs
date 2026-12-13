@@ -68,7 +68,9 @@ fn handle(mut conn:UnixStream,db:&Path,policy:&Policy,controller:&Path,profile:O
         if input.len() as u64>MAX_MESSAGE {return Err("request exceeds 1 MiB".into());}
         let message:Value=serde_json::from_slice(&input)?;
         let mut store=Store::open(db)?;
-        let grant=policy.authorize(uid,&message,&store)?;
+        // Keep role and object-scope denials indistinguishable to the caller.
+        let grant=policy.authorize(uid,&message,&store)
+            .map_err(|_|std::io::Error::new(std::io::ErrorKind::PermissionDenied,"operation prohibited for caller role or scope"))?;
         let op=message.get("op").and_then(Value::as_str).ok_or("operation missing")?;
         if op.starts_with("local_") {
             if grant.role!="admin" {return Err("local operations require gateway administrator".into());}

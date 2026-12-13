@@ -22,11 +22,11 @@ const JOB: &str = "cold-loss-job";
 const LAUNCH: &str = "cold-loss-launch";
 
 fn admin_policy() -> Policy {
-    Policy { administrators: vec![unsafe { libc::geteuid() }], callers: vec![] }
+    Policy { bindings: vec![], administrators: vec![unsafe { libc::geteuid() }], callers: vec![] }
 }
 
 fn viewer_policy() -> Policy {
-    Policy { administrators: vec![], callers: vec![Grant {
+    Policy { bindings: vec![], administrators: vec![], callers: vec![Grant {
         uid: unsafe { libc::geteuid() }, role: "viewer".into(),
         accounts: vec![ACCOUNT.into()], projects: vec![PROJECT.into()],
     }] }
@@ -57,7 +57,7 @@ fn proposal(job: &str) -> Proposal {
     Proposal { job_id: job.into(), account_id: ACCOUNT.into(), project_id: PROJECT.into(),
         environment_id: ENVIRONMENT.into(), estimated_wall_seconds: 60,
         claims: vec![Claim { meter_id: "cold-test-meter".into(), amount: 50 }],
-        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None }
+        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None }
 }
 
 fn setup(dir: &Path, job: &str) -> (PathBuf, i64) {

@@ -66,7 +66,7 @@ fn proposal(job: &str) -> Proposal {
         job_id: job.into(), account_id: "term-account".into(), project_id: "term-project".into(),
         environment_id: "term-env".into(), estimated_wall_seconds: 300,
         claims: vec![Claim { meter_id: "term-meter".into(), amount: 50 }],
-        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None,
+        paid_spend_cap_micros: None, paid_spend_cap_currency: None, forecast_context: None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None,
     }
 }
 

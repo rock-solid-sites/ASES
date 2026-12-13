@@ -30,7 +30,7 @@ fn proposal(job:&str,account_id:&str,project:&str,env:&str)->Proposal{
     Proposal{job_id:job.into(),account_id:account_id.into(),project_id:project.into(),
         environment_id:env.into(),estimated_wall_seconds:120,
         claims:vec![Claim{meter_id:"meter-resume".into(),amount:30}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None}
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None}
 }
 fn setup(dir:&Path)->(Store,i64){
     let mut store=Store::open(dir.join("resume.sqlite")).unwrap();

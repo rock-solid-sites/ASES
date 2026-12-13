@@ -19,7 +19,7 @@ fn setup(account_ttl:i64,m:Meter)->(tempfile::TempDir,Store,Proposal) {
     s.register_environment(&Environment{id:"env".into(),account:"a".into(),provider:"github".into(),max_parallel:2,observed_at:T,ttl_seconds:2000,source:"synthetic".into()}).unwrap();
     let p=Proposal{job_id:"j".into(),account_id:"a".into(),project_id:"project".into(),environment_id:"env".into(),
         estimated_wall_seconds:60,claims:vec![Claim{meter_id:m.id,amount:40}],
-        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None};
+        paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None};
     (d,s,p)
 }
 fn authorize(s:&mut Store,p:&Proposal)->i64 {

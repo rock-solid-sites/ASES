@@ -174,8 +174,30 @@ pub struct Proposal {
     pub paid_spend_cap_currency: Option<String>,
     #[serde(default)]
     pub forecast_context: Option<Value>,
+    /// Falsework's durable attempt identity. All three fields must be present
+    /// together when a reservation is bound to the optional permit seam.
+    #[serde(default)]
+    pub attempt_id: Option<String>,
+    #[serde(default)]
+    pub request_fingerprint: Option<String>,
+    #[serde(default)]
+    pub discovery_fingerprint: Option<String>,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct LaunchIdentity {
+    pub attempt_id: String,
+    pub request_fingerprint: String,
+    pub discovery_fingerprint: String,
 }
 impl Proposal {
+    pub fn launch_identity(&self) -> Option<LaunchIdentity> {
+        Some(LaunchIdentity {
+            attempt_id: self.attempt_id.clone()?,
+            request_fingerprint: self.request_fingerprint.clone()?,
+            discovery_fingerprint: self.discovery_fingerprint.clone()?,
+        })
+    }
     fn verify(&self) -> Result<()> {
         check_id(&self.job_id, "job")?;
         check_id(&self.account_id, "proposal account")?;
@@ -184,6 +206,21 @@ impl Proposal {
         if self.estimated_wall_seconds == 0 { return Err(Error::Invalid("estimated wall duration must be positive".into())); }
         as_i64(self.estimated_wall_seconds, "duration")?;
         if let Some(cap) = self.paid_spend_cap_micros { as_i64(cap, "spend cap")?; }
+        let identity_count = self.attempt_id.is_some() as usize
+            + self.request_fingerprint.is_some() as usize
+            + self.discovery_fingerprint.is_some() as usize;
+        if identity_count != 0 && identity_count != 3 {
+            return Err(Error::Invalid("attempt, request and discovery identity must be bound together".into()));
+        }
+        if let Some(identity) = self.launch_identity() {
+            check_id(&identity.attempt_id, "attempt")?;
+            for (name, value) in [("request", identity.request_fingerprint.as_str()),
+                                  ("discovery", identity.discovery_fingerprint.as_str())] {
+                if value.len() != 64 || !value.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    return Err(Error::Invalid(format!("{name} fingerprint must be a SHA-256 hex digest")));
+                }
+            }
+        }
         let mut seen = std::collections::HashSet::new();
         for c in &self.claims {
             check_id(&c.meter_id, "claim meter")?;
@@ -436,6 +473,12 @@ impl Store {
         let raw:String=self.db.query_row("SELECT data FROM meters WHERE id=?1",[id],|r|r.get(0))
             .optional()?.ok_or_else(||Error::Invalid("unknown meter".into()))?;
         Ok(serde_json::from_str::<Meter>(&raw)?.account)
+    }
+    pub fn meter_info(&self,id:&str)->Result<Meter>{
+        check_id(id,"meter")?;
+        let raw:String=self.db.query_row("SELECT data FROM meters WHERE id=?1",[id],|r|r.get(0))
+            .optional()?.ok_or_else(||Error::Invalid("unknown meter".into()))?;
+        Ok(serde_json::from_str(&raw)?)
     }
     pub fn catalog_version(&self) -> Result<i64> {
         Ok(self.db.query_row("SELECT value FROM meta WHERE key='catalog_version'", [], |r| r.get(0))?)
@@ -709,9 +752,17 @@ impl Store {
         let prior:Option<(String,String)>=tx.query_row(
             "SELECT kind,payload FROM events WHERE id=?1",[id],
             |r|Ok((r.get(0)?,r.get(1)?))).optional()?;
-        Ok(prior.is_some_and(|(kind,payload)|kind=="LAUNCH_INTENT" &&
-            serde_json::from_str::<Value>(&payload).ok().and_then(|v|v["launch_id"].as_str().map(str::to_string))
-                .as_deref()==Some(launch_id)))
+        let Some((kind,raw))=prior else { return Ok(false); };
+        if kind!="LAUNCH_INTENT" {return Ok(false);}
+        let payload:Value=serde_json::from_str(&raw)?;
+        if payload["launch_id"].as_str()!=Some(launch_id) {return Ok(false);}
+        let proposal_raw:Option<String>=tx.query_row("SELECT proposal FROM jobs WHERE id=?1",[job],|r|r.get(0)).optional()?;
+        let Some(proposal_raw)=proposal_raw else {return Ok(false);};
+        let proposal:Proposal=serde_json::from_str(&proposal_raw)?;
+        let identity=proposal.launch_identity();
+        let recorded=payload.get("identity").cloned().filter(|v|!v.is_null())
+            .map(serde_json::from_value::<LaunchIdentity>).transpose()?;
+        Ok(recorded==identity)
     }
 
     fn started_process(tx:&Transaction<'_>,job:&str,launch_id:&str)->Result<ProcessIdentity>{
@@ -774,12 +825,26 @@ impl Store {
     /// spawn. Only DispatchGranted authorizes that one adapter attempt. Replays
     /// are observations and never issue another dispatch capability.
     pub fn begin_launch(&mut self,job:&str,launch_id:&str,expected_catalog:i64,at:i64)->Result<BeginLaunchResult>{
+        self.begin_launch_with_identity(job,launch_id,None,expected_catalog,at)
+    }
+
+    /// Consume the one-use permit using the exact identity captured at reserve.
+    /// The non-serializable dispatch capability is returned only for the first
+    /// successful transaction; replays are observations.
+    pub fn begin_launch_with_identity(&mut self,job:&str,launch_id:&str,identity:Option<&LaunchIdentity>,expected_catalog:i64,at:i64)->Result<BeginLaunchResult>{
         check_id(job,"job")?;check_id(launch_id,"launch")?;
         let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let row:Option<(String,Option<String>,i64,Option<String>,Option<String>)>=tx.query_row(
             "SELECT state,ack_id,catalog_version,launch_id,proposal FROM jobs WHERE id=?1",[job],
             |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
         let (state,ack,version,prior,proposal)=row.ok_or_else(||Error::Invalid("unknown job".into()))?;
+        let p:Proposal=serde_json::from_str(&proposal.ok_or_else(||Error::Conflict("launch proposal missing".into()))?)?;
+        if p.launch_identity().as_ref()!=identity {
+            return Err(Error::Conflict("launch attempt/request/discovery identity mismatch".into()));
+        }
+        if identity.is_some_and(|identity|identity.attempt_id!=launch_id) {
+            return Err(Error::Conflict("launch ID must equal the bound attempt ID".into()));
+        }
         match state.as_str() {
             "LAUNCHING"=>{
                 if prior.as_deref()!=Some(launch_id) {return Err(Error::Conflict("launch identity conflicts with pending intent".into()));}
@@ -800,11 +865,10 @@ impl Store {
         let expiry:i64=tx.query_row("SELECT expires_at FROM jobs WHERE id=?1",[job],|r|r.get(0))?;
         if expiry<=at {return Err(Error::Conflict("authorization expired".into()));}
         if expected_catalog!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
-        let p:Proposal=serde_json::from_str(&proposal.ok_or_else(||Error::Conflict("launch proposal missing".into()))?)?;
         Self::validate_launch_current(&tx,&p,version,at)?;
         tx.execute("UPDATE jobs SET state='LAUNCHING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
         Self::log(&tx,&format!("launch-intent:{job}"),Some(job),"LAUNCH_INTENT",at,
-                  json!({"launch_id":launch_id,"catalog_version":version,"dispatch_granted":true}))?;
+                  json!({"launch_id":launch_id,"identity":identity,"catalog_version":version,"dispatch_granted":true}))?;
         tx.commit()?;
         Ok(BeginLaunchResult::DispatchGranted(LaunchDispatch{job_id:job.into(),launch_id:launch_id.into()}))
     }
