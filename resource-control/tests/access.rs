@@ -1,6 +1,6 @@
 use ases_resource_control::{access::{Grant,Policy}, now, Claim, Environment, Meter, Proposal, Store};
 use ases_resource_control::catalog::Account;
-use serde_json::json;
+use serde_json::{json,Value};
 use std::fs;
 use std::io::{Read,Write};
 use std::os::unix::net::UnixStream;
@@ -39,6 +39,40 @@ fn p(id:&str)->Proposal{
         environment_id:"codespace".into(),estimated_wall_seconds:60,
         claims:vec![Claim{meter_id:"core".into(),amount:10}],
         paid_spend_cap_micros:None,paid_spend_cap_currency:None,forecast_context:None, attempt_id: None, request_fingerprint: None, discovery_fingerprint: None}
+}
+fn route_evaluation_request(at: i64) -> Value {
+    let identity = json!({
+        "provider_id": "provider-x", "account_or_egress_id": "acct-a",
+        "route_id": "included-route", "model_id": "model-x", "effort": "standard"
+    });
+    let evidence = |value: Value| json!({
+        "value": value, "source": "synthetic-qualified-observation",
+        "observed_at": at, "ttl_seconds": 3600
+    });
+    json!({
+        "op": "evaluate_route",
+        "request": {
+            "requirements": {
+                "project_id": "project-a", "role": "builder",
+                "expected_identity": identity.clone(), "data_class": "synthetic",
+                "required_capabilities": [], "independent_family_required": false,
+                "reference_family": null, "fallback_declared": false, "claim": null
+            },
+            "route": {
+                "identity": identity,
+                "qualified": evidence(json!(true)),
+                "family": evidence(json!({"state": "known", "family": "family-a"})),
+                "funding": evidence(json!("included")),
+                "entitlement": evidence(json!("active")),
+                "allowed_data": evidence(json!(["synthetic"])),
+                "capabilities": evidence(json!(["write_environment", "test_environment"])),
+                "allowance": {
+                    "measurement": evidence(json!({"kind": "percentage_only", "remaining_percent": 42})),
+                    "resets_at": at + 1800, "expires_at": at + 3600
+                }
+            }
+        }
+    })
 }
 #[test]
 fn role_and_project_scope_are_enforced_on_actual_controller_state(){
@@ -104,6 +138,12 @@ fn unix_gateway_refuses_admin_operations_from_orchestrator_uid(){
     let allowed=send(json!({"op":"quote","proposal":p("socket-job")}));
     assert_eq!(allowed["ok"],true);
     assert_eq!(allowed["result"]["eligible"],true);
+    let evaluation=send(route_evaluation_request(now()));
+    assert_eq!(evaluation["ok"],true,"{evaluation}");
+    assert_eq!(evaluation["result"]["role_suitability"],"eligible");
+    assert_eq!(evaluation["result"]["reservability"],"unreservable");
+    assert_eq!(evaluation["result"]["reservation_created"],false);
+    assert_eq!(evaluation["result"]["dispatch_authorized"],false);
     let mut store=Store::open(&db).unwrap();
     let revision=store.catalog_version().unwrap();
     store.reserve(&p("socket-job"),revision,now()).unwrap();
@@ -136,6 +176,8 @@ fn unix_gateway_refuses_admin_operations_from_orchestrator_uid(){
         let mut out=String::new();stream.read_to_string(&mut out).unwrap();
         serde_json::from_str::<serde_json::Value>(&out).unwrap()
     };
+    let denied_evaluation=observe(route_evaluation_request(now()));
+    assert_eq!(denied_evaluation["ok"],false);
     let process=json!({"pid":1234,"start_token":"gateway-test-start"});
     let started=observe(json!({"op":"observe_launch","job_id":"socket-job","launch_id":"socket-launch",
         "observation":{"result":"started","process":process.clone()}}));
