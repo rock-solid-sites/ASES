@@ -13,7 +13,7 @@ if [[ "${1:-}" == "--issue-title" ]]; then
     [[ -n "$revision" ]] || { echo 'Empty revision suffix' >&2; exit 1; }
   fi
 else
-  [[ $# -ge 2 && $# -le 3 ]] || { echo 'Usage: owner/repository question [revision]' >&2; exit 1; }
+  [[ $# -ge 2 && $# -le 3 ]] || { echo 'Usage: owner/repository or approved HTTPS forge URL, question [revision]' >&2; exit 1; }
   repo="$1"
   question="$2"
   revision="${3:-}"
@@ -40,10 +40,9 @@ case "$portable_mode" in
   *) echo 'Invalid portable archive mode' >&2; exit 1 ;;
 esac
 
-if [[ ! "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ || "${repo%%/*}" == . || "${repo%%/*}" == .. || "${repo#*/}" == . || "${repo#*/}" == .. ]]; then
-  echo 'Invalid repository: use owner/repository' >&2
-  exit 1
-fi
+# Preserve legacy GitHub identities; non-GitHub sources are forge-qualified.
+source_selector="$(python3 "$script_dir/codegraph-source.py" normalize "$repo")"
+IFS=$'\t' read -r repo canonical_url cache_repo <<<"$source_selector"
 if [[ -z "${question//[[:space:]]/}" || ${#question} -gt 24000 ]]; then
   echo 'Invalid request body' >&2
   exit 1
@@ -51,12 +50,12 @@ fi
 
 # Only full object IDs or explicit branch/tag refs, never revision expressions or refspecs.
 if [[ -n "$revision" ]]; then
-  if [[ "$revision" =~ ^[0-9a-fA-F]{40}$ ]]; then
+  if [[ "$revision" =~ ^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$ ]]; then
     revision_kind=sha
   elif [[ ${#revision} -le 255 && "$revision" =~ ^refs/(heads|tags)/[A-Za-z0-9._/-]+$ ]] && git check-ref-format "$revision"; then
     revision_kind=ref
   else
-    echo 'Invalid revision: use refs/heads/..., refs/tags/... or a full 40-hex commit SHA' >&2
+    echo 'Invalid revision: use refs/heads/..., refs/tags/... or a full 40- or 64-hex commit ID' >&2
     exit 1
   fi
 fi
@@ -92,17 +91,26 @@ cg() {
   env -i PATH="$PATH" HOME="$temp_root/home" TMPDIR="$temp_root/tmp" LANG=C.UTF-8 NO_COLOR=1 CODEGRAPH_NO_DAEMON=1 CODEGRAPH_NO_WATCH=1 CODEGRAPH_TELEMETRY=0 "$engine" "$@"
 }
 
-# No checkout credentials or credential helper: the target must be public.
-public_git() {
-  git -c credential.helper= -c http.https://github.com/.extraheader= "$@"
-}
-url="https://github.com/${repo}.git"
+# No checkout credentials or credential helper: targets must be public.
+# New forge transport is explicitly resolved and may not follow Git redirects.
+if [[ "$canonical_url" == https://github.com/* ]]; then
+  url="$canonical_url"
+  public_git() {
+    git -c credential.helper= -c http.https://github.com/.extraheader= "$@"
+  }
+else
+  url="$(env -i PATH="$PATH" HOME="$temp_root/home" LANG=C.UTF-8 python3 "$script_dir/codegraph-source.py" resolve "$repo")"
+  public_git() {
+    env -i PATH="$PATH" HOME="$temp_root/home" TMPDIR="$temp_root/tmp" LANG=C.UTF-8 \
+      GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+      git -c credential.helper= -c http.extraHeader= -c http.followRedirects=false \
+      -c protocol.allow=never -c protocol.https.allow=always -c core.hooksPath=/dev/null "$@"
+  }
+fi
 if [[ -z "$revision" ]]; then
   public_git clone --quiet --depth 1 --no-tags "$url" "$source_dir"
-  commit="$(git -C "$source_dir" rev-parse --verify HEAD^{commit})"
+  commit="$(public_git -C "$source_dir" rev-parse --verify HEAD^{commit})"
 else
-  git -C "$source_dir" init --quiet
-  git -C "$source_dir" remote add origin "$url"
   fetch_revision="$revision"
   if [[ "$revision_kind" == sha ]]; then
     expected_object="${revision,,}"
@@ -114,15 +122,19 @@ else
       exit 1
     }
     expected_object="$(awk -v ref="$revision" '$2 == ref {print $1}' <<<"$advertised")"
-    [[ "$expected_object" =~ ^[0-9a-f]{40}$ ]] || { echo 'Requested ref is missing or ambiguous' >&2; exit 1; }
+    [[ "$expected_object" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]] || { echo 'Requested ref is missing or ambiguous' >&2; exit 1; }
   fi
+  object_format=sha1
+  [[ ${#expected_object} -ne 64 ]] || object_format=sha256
+  public_git -C "$source_dir" init --quiet --object-format="$object_format"
+  public_git -C "$source_dir" remote add origin "$url"
   public_git -C "$source_dir" fetch --quiet --depth 1 --no-tags origin "$fetch_revision" || {
     echo 'Requested revision unavailable; no fallback to HEAD' >&2
     exit 1
   }
-  actual_object="$(git -C "$source_dir" rev-parse --verify FETCH_HEAD)"
+  actual_object="$(public_git -C "$source_dir" rev-parse --verify FETCH_HEAD)"
   [[ "$actual_object" == "$expected_object" ]] || { echo 'Requested ref moved during resolution; refusing a different snapshot' >&2; exit 1; }
-  commit="$(git -C "$source_dir" rev-parse --verify 'FETCH_HEAD^{commit}')" || {
+  commit="$(public_git -C "$source_dir" rev-parse --verify 'FETCH_HEAD^{commit}')" || {
     echo 'Requested revision is not a commit' >&2
     exit 1
   }
@@ -130,10 +142,10 @@ else
     echo 'Requested SHA does not identify a commit' >&2
     exit 1
   fi
-  git -C "$source_dir" checkout --quiet --detach "$commit"
+  public_git -C "$source_dir" checkout --quiet --detach "$commit"
 fi
-if [[ ! "$commit" =~ ^[0-9a-f]{40}$ || "$(git -C "$source_dir" rev-parse --verify HEAD)" != "$commit" ]]; then
-  echo 'Checkout returned an invalid or mismatched commit SHA' >&2
+if [[ ! "$commit" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ || "$(public_git -C "$source_dir" rev-parse --verify HEAD)" != "$commit" ]]; then
+  echo 'Checkout returned an invalid or mismatched commit ID' >&2
   exit 1
 fi
 
@@ -142,7 +154,7 @@ if [[ ! -x "$engine" || "$(cg --version)" != "$cli_version" ]]; then
   exit 1
 fi
 
-cache_key="codegraph/v1/${repo}/${commit}/codegraph-${cli_version}-linux-x64"
+cache_key="codegraph/v1/${cache_repo}/${commit}/codegraph-${cli_version}-linux-x64"
 archive_key="${cache_key}.tar.gz"
 cache_hit=false
 cache_object_exists=false
