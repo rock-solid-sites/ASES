@@ -67,6 +67,29 @@ class SourceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             source.resolve(TANGLED, lookup=lambda host: None, request=lambda url: (200, None, "text/html"))
 
+    def test_native_did_clone(self):
+        did = "did:plc:example123"
+        canonical = "https://tangled.org/" + did
+        direct = "https://knot1.tangled.sh/" + did
+        self.assertEqual(source.normalize(canonical), source.normalize(direct))
+        doc = {"id":did, "service":[
+            {"id":"#atproto_pds","type":"AtprotoPersonalDataServer","serviceEndpoint":"https://knot1.tangled.sh"},
+            {"id":"#tangled_knot","type":"TangledKnot","serviceEndpoint":"https://knot1.tangled.sh/repo/example"}]}
+        hosts, urls = [], []
+        def probe(url):
+            urls.append(url)
+            return (200, None, MEDIA)
+        self.assertEqual(source.resolve(canonical, lookup=hosts.append, request=probe, read_document=lambda _:doc), direct)
+        self.assertEqual(hosts, ["plc.directory", "knot1.tangled.sh"])
+        self.assertEqual(urls, [direct+SUFFIX])
+        with self.assertRaises(ValueError):
+            source.resolve(canonical, lookup=lambda _:None, request=probe, read_document=lambda _:dict(doc,id="did:plc:other"))
+        with self.assertRaises(ValueError):
+            source.resolve(canonical, lookup=lambda _:None, request=lambda _: (307, "https://knot1.tangled.sh/did:plc:other"+SUFFIX,""), read_document=lambda _:doc)
+        doc["service"][1]["serviceEndpoint"] = "https://unapproved.example/repo/example"
+        with self.assertRaises(ValueError):
+            source.resolve(canonical, lookup=lambda _:None, request=probe, read_document=lambda _:doc)
+
     def test_dns_rejects_private_and_mapped(self):
         from unittest.mock import patch
         for ip in ["127.0.0.1", "10.0.0.1", "169.254.1.1", "192.168.0.1", "100.64.0.1", "::1", "fc00::1", "fe80::1", "::ffff:8.8.8.8", "224.0.0.1"]:
