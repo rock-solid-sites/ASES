@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - name: Generate transient lock for nested crate
+        working-directory: resource-control
+        run: cargo generate-lockfile
       - name: Route evaluator unit and integration tests
         working-directory: resource-control
         run: cargo test --locked --test route_evaluation
