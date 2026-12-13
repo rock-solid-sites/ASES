@@ -81,11 +81,9 @@ class SourceTest(unittest.TestCase):
             return (200, None, MEDIA)
         self.assertEqual(source.resolve(canonical, lookup=hosts.append, request=probe, read_document=lambda _:doc), direct)
         self.assertEqual(hosts, ["plc.directory", "knot1.tangled.sh"])
-        self.assertEqual(urls, [direct+SUFFIX])
+        self.assertEqual(urls, [])  # native Git, not an extra HTTP probe
         with self.assertRaises(ValueError):
             source.resolve(canonical, lookup=lambda _:None, request=probe, read_document=lambda _:dict(doc,id="did:plc:other"))
-        with self.assertRaises(ValueError):
-            source.resolve(canonical, lookup=lambda _:None, request=lambda _: (307, "https://knot1.tangled.sh/did:plc:other"+SUFFIX,""), read_document=lambda _:doc)
         doc["service"][1]["serviceEndpoint"] = "https://unapproved.example/repo/example"
         with self.assertRaises(ValueError):
             source.resolve(canonical, lookup=lambda _:None, request=probe, read_document=lambda _:doc)

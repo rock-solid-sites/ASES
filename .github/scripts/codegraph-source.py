@@ -131,18 +131,20 @@ def resolve(source, lookup=public_dns, request=probe, read_document=read_did_doc
     direct_did = base.path[1:] if base.netloc == "tangled.org" and DID.fullmatch(base.path[1:]) else None
     # This is Tangled's documented native public Git route, chosen explicitly
     # by repository DID, not an automatic fallback after a denied request.
-    transport = did_knot(direct_did, lookup, read_document) if direct_did else canonical
-    endpoint = transport + GIT_SUFFIX + "?" + QUERY
+    if direct_did:
+        transport = did_knot(direct_did, lookup, read_document)
+        lookup(urllib.parse.urlsplit(transport).netloc)
+        # Native Git performs the Git-protocol request with redirects disabled.
+        # An extra generic HTTP GET is not a reliable Git capability check.
+        return transport
+    endpoint = canonical + GIT_SUFFIX + "?" + QUERY
     for _ in range(4):
         u = urllib.parse.urlsplit(endpoint)
         require(u.scheme == "https" and u.netloc in allowed and not u.fragment
                 and u.query == QUERY and u.path.endswith(GIT_SUFFIX),
                 "refused unapproved Git transport destination")
         path = u.path.removesuffix(GIT_SUFFIX)
-        if direct_did:
-            require(u.netloc == urllib.parse.urlsplit(transport).netloc and path == "/" + direct_did,
-                    "redirect changed repository DID or knot")
-        elif u.netloc == base.netloc:
+        if u.netloc == base.netloc:
             require(path in {base.path, base.path + ".git", base.path + "/"},
                     "redirect changed repository")
         else:
