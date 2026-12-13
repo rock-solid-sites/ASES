@@ -95,6 +95,7 @@ jobs:
           cp -r fixture results/source
       - name: Official compiler and runtime controls
         run: |
+          set +e
           set -u
           cd fixture
           for target in erlang javascript; do
@@ -115,6 +116,7 @@ jobs:
           cp /tmp/orphan-good src/orphan.gleam
           cat ../results/compiler-status.txt
       - name: Glimpse typechecking and import-closure controls
+        if: always()
         run: |
           set -eu
           export FIXTURE_ROOT="$PWD/fixture/src"
@@ -135,17 +137,37 @@ jobs:
           fn load(name: String) -> Result(String, Nil)
           pub fn main() {
             case glimpse.load_package("fixture", load) {
-              Error(e) -> { io.println("LOAD_ERROR") io.debug(e) Nil }
+              Error(e) -> {
+                  io.println("LOAD_ERROR")
+                  io.debug(e)
+                  Nil
+                }
               Ok(p) -> {
                 io.println("MODULES")
                 io.debug(dict.keys(p.modules))
                 case typecheck.package(p, target.Erlang) {
-                  Error(e) -> { io.println("ERLANG_ERROR") io.debug(e) Nil }
-                  Ok(q) -> { io.println("ERLANG_OK") io.debug(q) Nil }
+                  Error(e) -> {
+                  io.println("ERLANG_ERROR")
+                  io.debug(e)
+                  Nil
+                }
+                  Ok(q) -> {
+                  io.println("ERLANG_OK")
+                  io.debug(q)
+                  Nil
+                }
                 }
                 case typecheck.package(p, target.Javascript) {
-                  Error(e) -> { io.println("JS_ERROR") io.debug(e) Nil }
-                  Ok(q) -> { io.println("JS_OK") io.debug(q) Nil }
+                  Error(e) -> {
+                  io.println("JS_ERROR")
+                  io.debug(e)
+                  Nil
+                }
+                  Ok(q) -> {
+                  io.println("JS_OK")
+                  io.debug(q)
+                  Nil
+                }
                 }
               }
             }
