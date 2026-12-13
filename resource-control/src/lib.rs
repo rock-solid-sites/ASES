@@ -636,6 +636,9 @@ impl Store {
         let mut owners=std::collections::HashSet::from([p.account_id.clone()]);
         for claim in &p.claims {owners.insert(Self::meter(tx,&claim.meter_id)?.account);}
         let mixed_accounts=owners.len()>1;
+        if mixed_accounts && p.launch_identity().is_none() {
+            return Err(Error::Invalid("meter account mismatch: mixed-account proposal requires a bound attempt".into()));
+        }
         if mixed_accounts && (p.paid_spend_cap_micros.is_some() || p.paid_spend_cap_currency.is_some()) {
             return Err(Error::Invalid("mixed-account qualification is limited to free-only claims".into()));
         }
@@ -797,6 +800,9 @@ impl Store {
         let mut owners=std::collections::HashSet::from([p.account_id.clone()]);
         for claim in &p.claims {owners.insert(Self::meter(tx,&claim.meter_id)?.account);}
         let mixed_accounts=owners.len()>1;
+        if mixed_accounts && p.launch_identity().is_none() {
+            return Err(Error::Conflict("mixed-account launch requires a bound attempt".into()));
+        }
         if mixed_accounts && (p.paid_spend_cap_micros.is_some() || p.paid_spend_cap_currency.is_some()) {
             return Err(Error::Conflict("mixed-account qualification is limited to free-only claims".into()));
         }
