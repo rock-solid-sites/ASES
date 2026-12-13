@@ -150,3 +150,16 @@ deployment, paid usage, provider call, or other model was used. No independent
 review was performed. Results establish candidate implementation behavior
 under these deterministic tests; they do not establish live provider authority,
 production readiness, cross-database atomicity, or financial settlement.
+
+## Role-aware route evaluation continuation
+
+Continuation source: `be65d06450939fdd18422dbabec74757e6c68172`; first
+implementation checkpoint: `ab279389283b53fe857ed0631afd81566bd66161`.
+
+Public workflow run `49117366825` executed on `ubuntu-26.04` with Rust/Cargo
+`1.100.1`. The frozen A1 replay passed. The candidate step failed before
+running candidate targets with Rust `E0308` in
+`resource-control/src/route_evaluation.rs`: heterogeneous evidence types were
+placed in one inferred array (`expected &Evidence<bool>`, found
+`&Evidence<FamilyIdentity>`). The code now records metadata with a generic
+helper; the failed run is retained and a rerun is pending.

@@ -152,6 +152,10 @@ fn current_value<'a,T>(e:&'a Evidence<T>,at:i64,unknown:&mut Vec<String>,name:&s
     if e.is_current(at) { e.value.as_ref() }
     else { unknown.push(format!("{name} evidence is missing, future-dated, stale, or lacks provenance")); None }
 }
+fn record_evidence<T>(e:&Evidence<T>,at:i64,sources:&mut BTreeSet<String>,valid_until:&mut Vec<i64>){
+    if let Some(source)=e.source.as_deref().filter(|s|!s.trim().is_empty()) {sources.insert(source.to_string());}
+    if e.is_current(at) {if let Some(until)=e.valid_until(){valid_until.push(until);}}
+}
 fn required_capabilities(role:TaskRole,extra:&[String])->BTreeSet<String>{
     let mut required:BTreeSet<String>=match role {
         TaskRole::Builder=>["write_environment","test_environment"].into_iter().map(str::to_string).collect(),
@@ -231,19 +235,13 @@ pub fn evaluate_route(req:&RouteEvaluationRequest,at:i64)->RouteEvaluationResult
     let mut unknown=Vec::new();
     let mut sources=BTreeSet::new();
     let mut valid_until=Vec::new();
-    let evidence_refs=[
-        &req.route.qualified,
-        &req.route.family,
-        &req.route.funding,
-        &req.route.entitlement,
-        &req.route.allowed_data,
-        &req.route.capabilities,
-        &req.route.allowance.measurement,
-    ];
-    for e in evidence_refs {
-        if let Some(source)=e.source.as_deref().filter(|s|!s.trim().is_empty()) {sources.insert(source.to_string());}
-        if e.is_current(at) {if let Some(until)=e.valid_until(){valid_until.push(until);}}
-    }
+    record_evidence(&req.route.qualified,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.family,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.funding,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.entitlement,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.allowed_data,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.capabilities,at,&mut sources,&mut valid_until);
+    record_evidence(&req.route.allowance.measurement,at,&mut sources,&mut valid_until);
     if !identity_complete(&req.route.identity)||!identity_complete(&req.requirements.expected_identity){
         unknown.push("exact provider/account-or-egress/route/model/effort identity is incomplete".into());
     } else if req.route.identity!=req.requirements.expected_identity {

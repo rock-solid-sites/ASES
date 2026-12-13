@@ -60,8 +60,11 @@ canonical_repository: ASES
   `unreservable`; stale or absent allowance evidence is `unknown`. Evaluation
   never authorizes allocation, creates a reservation, or authorizes dispatch.
 - Added synthetic Rust integration cases, including a real controller request
-  and gateway role/project checks. External public runner execution is pending;
-  its final run and result will be recorded in `receipts/qualification.md`.
+  and gateway role/project checks. First continuation run `49117366825` reached
+  candidate compilation and failed with Rust `E0308`: heterogeneous evidence
+  fields had been grouped in one inferred array. Metadata collection now uses
+  a generic helper; the failed evidence and rerun result are in
+  `receipts/qualification.md`.
 - No live provider route was queried and no live route capacity was inferred.
 - No merge, deployment, paid usage, or other-model review occurred.
 
