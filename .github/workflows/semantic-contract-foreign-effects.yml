@@ -1,0 +1,26 @@
+name: Semantic contract foreign effects adapter
+on:
+  push:
+    branches: [research/reach-glimpse-fixtures-20261213]
+    paths: [.github/workflows/semantic-contract-foreign-effects.yml]
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Adapt retained Phase 5 source and native operation evidence
+        run: |
+          set -euo pipefail
+          mkdir results
+          cd research/reach-glimpse-fixtures/semantic-contract
+          python3 adapt_phase5.py ../phase5/qualified.zip > ../../../results/foreign-effects-contract.json
+          python3 -c 'import json,collections; p=json.load(open("../../../results/foreign-effects-contract.json")); c=collections.Counter(r["kind"] for r in p["relationships"]); print(c); assert c=={"candidate_target":2,"unknown_target":1,"foreign_binding":4,"effect_operation":7}; assert all(r.get("resource") is None for r in p["relationships"] if r["kind"]=="effect_operation")' | tee ../../../results/foreign-effects-counts.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: semantic-foreign-effects-results
+          path: results
+
