@@ -1,0 +1,367 @@
+name: Gleam native semantic extraction and Reach repair
+on:
+  push:
+    branches: [research/reach-glimpse-fixtures-20261213]
+    paths: [.github/workflows/gleam-native-reach-repair.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      REACH_SHA: b4123f70bbb51de7d77019b8964f62e50e36e6ec
+      GLANCE_SHA: a35f96711945b6541fc476ad13bed18428d0374e
+    steps:
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124
+        with:
+          otp-version: '28'
+          elixir-version: '1.19'
+      - uses: gleam-lang/setup-gleam@878921dcd2d242262b80a6e10e0dd12af285298c
+        with:
+          gleam-version: '1.19.2'
+      - name: Prepare fixed positive and negative controls
+        run: |
+          set -euo pipefail
+          mkdir -p results fixture/src runner/src
+          gleam --version > results/versions.txt
+          printf 'Reach %s\nGlance %s\nGlimpse 1.1.0\n' "$REACH_SHA" "$GLANCE_SHA" >> results/versions.txt
+          cat > fixture/gleam.toml <<'EOF'
+          name = "fixture"
+          version = "0.0.0"
+          EOF
+          cat > fixture/src/left.gleam <<'EOF'
+          pub fn value(x: Int) -> Int { x + 10 }
+          EOF
+          cat > fixture/src/right.gleam <<'EOF'
+          pub fn value(x: Int) -> Int { x + 20 }
+          EOF
+          cat > fixture/src/orphan.gleam <<'EOF'
+          pub fn unused(x: Int) -> Int { x + 100 }
+          EOF
+          cat > fixture/src/fixture.gleam <<'EOF'
+          import left as l
+          import right.{value as other_value}
+          import ffi
+          pub fn aliased(x: Int) -> Int { l.value(x) }
+          pub fn unqualified(x: Int) -> Int { other_value(x) }
+          pub fn shadow(x: Int) -> Int {
+            let other_value = fn(y) { y + 30 }
+            other_value(x)
+          }
+          pub fn indirect(f: fn(Int) -> Int, x: Int) -> Int { f(x) }
+          pub fn closure(x: Int) -> fn(Int) -> Int {
+            fn(y) { l.value(x + y) }
+          }
+          pub fn effect_a(x: Int) -> Int { ffi.put(x) }
+          pub fn effect_b() -> Int { ffi.get() }
+          pub fn original(x: Int) -> Int { indirect(l.value, x) }
+          pub fn specialized(x: Int) -> Int { x + 10 }
+          pub fn main() {
+            let assert 11 = aliased(1)
+            let assert 21 = unqualified(1)
+            let assert 31 = shadow(1)
+            let assert 13 = indirect(closure(1), 2)
+            let assert 7 = effect_a(7)
+            let assert 7 = effect_b()
+            let assert True = original(4) == specialized(4)
+            Nil
+          }
+          EOF
+          cat > fixture/src/ffi.gleam <<'EOF'
+          @external(erlang, "fixture_ffi", "put")
+          @external(javascript, "./fixture_ffi.mjs", "put")
+          pub fn put(x: Int) -> Int
+          @external(erlang, "fixture_ffi", "get")
+          @external(javascript, "./fixture_ffi.mjs", "get")
+          pub fn get() -> Int
+          @target(erlang)
+          pub fn platform() -> Int { 1 }
+          @target(javascript)
+          pub fn platform() -> Int { 2 }
+          EOF
+          cat > fixture/src/fixture_ffi.erl <<'EOF'
+          -module(fixture_ffi).
+          -export([put/1,get/0]).
+          put(X) -> erlang:put(fixture_value,X), X.
+          get() -> erlang:get(fixture_value).
+          EOF
+          cat > fixture/src/fixture_ffi.mjs <<'EOF'
+          let state = 0;
+          export function put(x) { state = x; return x; }
+          export function get() { return state; }
+          EOF
+          cp -r fixture results/source
+      - name: Native Gleam definition queries
+        run: |
+          set -euo pipefail
+          (cd fixture && gleam check)
+          cat > lsp.py <<'PYCODE'
+          import json, pathlib, subprocess, sys, time, threading, queue
+          root=pathlib.Path("fixture").resolve()
+          source=root/"src/fixture.gleam"
+          lines=source.read_text().splitlines()
+          sites=[
+           ("alias", "l.value(x)", "value", "left.gleam", "pub fn value"),
+           ("unqualified", "{ other_value(x) }", "other_value", "right.gleam", "pub fn value"),
+           ("shadow", "    other_value(x)", "other_value", "fixture.gleam", "let other_value"),
+           ("parameter", "{ f(x) }", "f", "fixture.gleam", "pub fn indirect"),
+           ("closure", "l.value(x + y)", "value", "left.gleam", "pub fn value"),
+           ("function_value", "indirect(l.value, x)", "value", "left.gleam", "pub fn value"),
+           ("local", "indirect(l.value, x)", "indirect", "fixture.gleam", "pub fn indirect"),
+           ("ffi_put", "ffi.put(x)", "put", "ffi.gleam", "pub fn put"),
+           ("ffi_get", "ffi.get()", "get", "ffi.gleam", "pub fn get"),
+          ]
+          p=subprocess.Popen(["gleam","lsp"],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open("results/lsp-stderr.log","wb"))
+          q=queue.Queue()
+          trace=[]
+          def read():
+              try:
+                  while True:
+                      headers={}
+                      while True:
+                          line=p.stdout.readline()
+                          if not line: return
+                          if line in (b"\r\n",b"\n"): break
+                          k,v=line.decode().split(":",1);headers[k.lower()]=v.strip()
+                      obj=json.loads(p.stdout.read(int(headers["content-length"])))
+                      q.put(obj)
+              finally:q.put(None)
+          threading.Thread(target=read,daemon=True).start()
+          def send(obj):
+              trace.append({"sent":obj})
+              b=json.dumps(obj).encode()
+              p.stdin.write(("Content-Length: %d\r\n\r\n"%len(b)).encode()+b);p.stdin.flush()
+          def wait(i):
+              end=time.monotonic()+90
+              while True:
+                  msg=q.get(timeout=max(0.1,end-time.monotonic()))
+                  if msg is None: raise RuntimeError("LSP exited")
+                  trace.append({"received":msg})
+                  if msg.get("id")==i and ("result" in msg or "error" in msg):return msg
+                  if "method" in msg and "id" in msg:
+                      send({"jsonrpc":"2.0","id":msg["id"],"result":None})
+          def request(i,method,params):
+              send({"jsonrpc":"2.0","id":i,"method":method,"params":params});return wait(i)
+          def notify(method,params):send({"jsonrpc":"2.0","method":method,"params":params})
+          rows=[]
+          try:
+              init=request(1,"initialize",{"processId":None,"rootUri":root.as_uri(),"capabilities":{},"workspaceFolders":[{"uri":root.as_uri(),"name":"fixture"}]})
+              notify("initialized",{})
+              for f in sorted((root/"src").glob("*.gleam")):
+                  notify("textDocument/didOpen",{"textDocument":{"uri":f.as_uri(),"languageId":"gleam","version":1,"text":f.read_text()}})
+              for i,(name,needle,token,dest,decl) in enumerate(sites,2):
+                  matches=[(n,line.index(needle)+needle.index(token)) for n,line in enumerate(lines) if needle in line]
+                  assert len(matches)==1,(name,matches)
+                  line,col=matches[0]
+                  msg=request(i,"textDocument/definition",{"textDocument":{"uri":source.as_uri()},"position":{"line":line,"character":col}})
+                  result=msg.get("result")
+                  locs=result if isinstance(result,list) else [result] if result else []
+                  found=[]
+                  for loc in locs:
+                      if not isinstance(loc,dict):continue
+                      uri=loc.get("uri") or loc.get("targetUri")
+                      rg=loc.get("range") or loc.get("targetSelectionRange")
+                      if not uri or not rg:continue
+                      from urllib.parse import urlparse,unquote
+                      f=pathlib.Path(unquote(urlparse(uri).path))
+                      n=rg["start"]["line"]
+                      target_line=f.read_text().splitlines()[n] if f.exists() else ""
+                      found.append({"file":f.name,"line":n,"text":target_line,"range":rg})
+                  ok=any(f["file"]==dest and decl in f["text"] for f in found)
+                  rows.append({"site":name,"source_line":line,"source_col":col,"expected_file":dest,"expected_decl":decl,"found":found,"pass":ok,"response":msg})
+              request(99,"shutdown",None)
+              notify("exit",None)
+          finally:
+              pathlib.Path("results/lsp-trace.json").write_text(json.dumps(trace,indent=2))
+              pathlib.Path("results/native-bindings.json").write_text(json.dumps(rows,indent=2))
+              p.terminate()
+          print(json.dumps([{k:v for k,v in row.items() if k in ["site","pass","found"]} for row in rows],indent=2))
+          assert len(rows)==len(sites) and all(row["pass"] for row in rows)
+          PYCODE
+          cp lsp.py results/
+          python3 lsp.py
+      - name: Apply and qualify isolated Reach frontend patch
+        if: always()
+        run: |
+          set -euo pipefail
+          export FIXTURE_ROOT="$PWD/fixture/src" RESULTS="$PWD/results"
+          git init -q /tmp/glance
+          git -C /tmp/glance fetch --depth=1 https://github.com/lpil/glance.git "$GLANCE_SHA"
+          git -C /tmp/glance checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/glance rev-parse HEAD)" = "$GLANCE_SHA"
+          (cd /tmp/glance && gleam build --target erlang)
+          mkdir -p /tmp/analyzer
+          cd /tmp/analyzer
+          cat > mix.exs <<'EOF'
+          defmodule FixtureResearch.MixProject do
+            use Mix.Project
+            def project do
+              [app: :fixture_research, version: "0.0.1", deps: [
+                {:reach, git: "https://github.com/elixir-vibe/reach.git", ref: "b4123f70bbb51de7d77019b8964f62e50e36e6ec"},
+                {:jason, "~> 1.4"}
+              ]]
+            end
+          end
+          EOF
+          mix local.hex --force
+          mix local.rebar --force
+          mix deps.get
+          cp mix.lock "$RESULTS/mix.lock"
+          cp /tmp/glance/manifest.toml "$RESULTS/glance-manifest.toml"
+          cat > patch.py <<'PYCODE'
+          import pathlib
+          r=pathlib.Path("/tmp/analyzer/deps/reach")
+          f=r/"lib/reach/frontend/gleam.ex"
+          s=f.read_text()
+          def rep(s,a,b):
+              assert s.count(a)==1,(a,s.count(a))
+              return s.replace(a,b,1)
+          s=rep(s,'{:ok, {:module, _imports, _types, _aliases, _consts, functions}} ->','{:ok, {:module, imports, _types, _aliases, _consts, functions}} ->')
+          s=rep(s,'        counter = Keyword.get(opts, :counter, Counter.new())','''        counter = Keyword.get(opts, :counter, Counter.new())
+                  context = binding_context(imports, functions, file, opts, line_offsets)''')
+          s=rep(s,'translate_function(func, counter, file, line_offsets)','translate_function(func, counter, file, context)')
+          s=rep(s,'  defp span(offsets, {:span, start, end_byte}, file) do','''  defp span(%{lines: lines}, loc, file), do: span(lines, loc, file)
+            defp span(offsets, {:span, start, end_byte}, file) do''')
+          s=rep(s,'    param_nodes =\n      params\n      |> Enum.map(&translate_param(&1, counter, file, offsets))','''    offsets = Map.put(offsets, :bound, bound_names([params, body]))
+              param_nodes =
+                params
+                |> Enum.map(&translate_param(&1, counter, file, offsets))''')
+          s=rep(s,'        publicity: publicity\n','        publicity: publicity,\n        gleam_module: offsets.module\n')
+          s=rep(s,'    {module, function} = extract_call_info(func_expr)','    {module, function, resolution} = extract_call_info(func_expr, offsets)')
+          s=rep(s,'        kind: if(module, do: :remote, else: :local)','        kind: if(module, do: :remote, else: :local),\n        gleam_resolution: resolution')
+          s=rep(s,'      type: :call,\n      meta: %{function: String.to_atom(label), kind: :field_access},','''      type: :access,
+                meta: %{field: String.to_atom(label), kind: :field_access,
+                        gleam_reference: extract_call_info({:field_access, loc, container, label}, offsets)},''')
+          a=s.index('  defp extract_call_info(')
+          b=s.index('  defp parse_int',a)
+          s=s[:a]+'''  # Explicit source root is required for stable Gleam module identity.
+            def module_identity(file, opts) do
+              case Keyword.get(opts, :gleam_source_root) do
+                nil -> nil
+                root ->
+                  rel = Path.relative_to(Path.expand(file), Path.expand(root))
+                  if Path.type(rel) == :relative and not String.starts_with?(rel, "../") and rel != "..",
+                    do: rel |> Path.rootname() |> String.to_atom(),
+                    else: nil
+              end
+            end
+
+            defp binding_context(imports, functions, file, opts, lines) do
+              {modules, values} =
+                Enum.reduce(imports, {%{}, %{}}, fn
+                  {:definition, _, {:import, _, path, name, _, imported}}, {mods, vals} ->
+                    mod = String.to_atom(path)
+                    mods = case name do
+                      {:some, {:named, alias_name}} -> Map.put(mods, alias_name, mod)
+                      :none -> Map.put(mods, List.last(String.split(path, "/")), mod)
+                      _ -> mods
+                    end
+                    vals = Enum.reduce(imported, vals, fn
+                      {:unqualified_import, value, alias_name}, acc ->
+                        local = case alias_name do {:some, n} -> n; :none -> value end
+                        Map.put(acc, local, {mod, String.to_atom(value)})
+                    end)
+                    {mods, vals}
+                  _, acc -> acc
+                end)
+              defined = MapSet.new(for {:definition, _, {:function, _, name, _, _, _, _}} <- functions, do: name)
+              %{lines: lines, module: module_identity(file, opts), modules: modules,
+                values: values, defined: defined, bound: MapSet.new()}
+            end
+
+            # Conservative function-wide shadow guard. It deliberately abstains even
+            # before a later shadowing binding or in disjoint lexical branches.
+            defp bound_names(value), do: collect_bound(value, MapSet.new())
+            defp collect_bound({:named, name}, acc) when is_binary(name), do: MapSet.put(acc, name)
+            defp collect_bound({:pattern_variable, _, name}, acc), do: MapSet.put(acc, name)
+            defp collect_bound({:pattern_assignment, _, pattern, name}, acc),
+              do: collect_bound(pattern, MapSet.put(acc, name))
+            defp collect_bound({:shorthand_field, name, _}, acc), do: MapSet.put(acc, name)
+            defp collect_bound(value, acc) when is_tuple(value),
+              do: collect_bound(Tuple.to_list(value), acc)
+            defp collect_bound(value, acc) when is_list(value),
+              do: Enum.reduce(value, acc, &collect_bound/2)
+            defp collect_bound(_, acc), do: acc
+
+            defp extract_call_info({:field_access, _, {:variable, _, mod}, func}, ctx) do
+              case {MapSet.member?(ctx.bound, mod), Map.get(ctx.modules, mod)} do
+                {false, target} when not is_nil(target) -> {target, String.to_atom(func), :imported}
+                _ -> {nil, :unknown, :unresolved}
+              end
+            end
+
+            defp extract_call_info({:variable, _, name}, ctx) do
+              cond do
+                MapSet.member?(ctx.bound, name) -> {nil, :unknown, :indirect}
+                MapSet.member?(ctx.defined, name) and not is_nil(ctx.module) ->
+                  {ctx.module, String.to_atom(name), :local}
+                Map.has_key?(ctx.values, name) ->
+                  {mod, fun} = Map.fetch!(ctx.values, name)
+                  {mod, fun, :imported}
+                true -> {nil, :unknown, :unresolved}
+              end
+            end
+            defp extract_call_info(_, _), do: {nil, :unknown, :indirect}
+
+          '''+s[b:]
+          f.write_text(s)
+          f=r/"lib/reach/project.ex";s=f.read_text()
+          s=rep(s,'    module_name = module_from_path(path)','''    module_name =
+                if Path.extname(path) == ".gleam" and Keyword.has_key?(opts, :gleam_source_root) do
+                  Reach.Frontend.Gleam.module_identity(path, opts)
+                else
+                  module_from_path(path)
+                end''')
+          f.write_text(s)
+          f=r/"lib/reach/call_graph.ex";s=f.read_text()
+          s=rep(s,'        call_node.type == :call,','        call_node.type == :call,\n        call_node.meta[:gleam_resolution] not in [:indirect, :unresolved],')
+          s=rep(s,'      caller_id = {nil, caller_def.meta[:name], caller_def.meta[:arity]}','      caller_id = {caller_def.meta[:gleam_module], caller_def.meta[:name], caller_def.meta[:arity]}')
+          f.write_text(s)
+          PYCODE
+          cp patch.py "$RESULTS/"
+          python3 patch.py
+          git -C deps/reach diff > "$RESULTS/reach.patch"
+          mix deps.compile
+          cat > analyze.exs <<'EXCODE'
+          for p <- Path.wildcard("/tmp/glance/build/dev/erlang/*/ebin"), do: :code.add_patha(to_charlist(p))
+          root = System.fetch_env!("FIXTURE_ROOT")
+          out = System.fetch_env!("RESULTS")
+          files = Path.wildcard(root <> "/*.gleam") |> Enum.sort()
+          p = Reach.Project.from_sources(files, gleam_source_root: root, retain_module_sdgs: false, parse_concurrency: 2, build_concurrency: 2)
+          edges = Graph.edges(p.call_graph)
+          actual = MapSet.new(Enum.map(edges, &{&1.v1, &1.v2}))
+          expected = [
+            {{:fixture,:aliased,1},{:left,:value,1}},
+            {{:fixture,:unqualified,1},{:right,:value,1}},
+            {{:fixture,:closure,1},{:left,:value,1}},
+            {{:fixture,:original,1},{:fixture,:indirect,2}},
+            {{:fixture,:effect_a,1},{:ffi,:put,1}},
+            {{:fixture,:effect_b,0},{:ffi,:get,0}}
+          ]
+          nodes = Map.values(p.nodes)
+          unknown = Enum.filter(nodes, &(&1.type == :call and &1.meta[:gleam_resolution] in [:indirect,:unresolved]))
+          controls = [
+            {"six direct edges", Enum.all?(expected, &MapSet.member?(actual,&1))},
+            {"no nil caller", Enum.all?(edges, &(elem(&1.v1,0) != nil))},
+            {"no fake indirect/shadow direct edges", Enum.all?(edges, &(elem(&1.v1,1) not in [:shadow,:indirect]))},
+            {"no reference-as-call", Enum.all?(edges, &(&1.v2 != {nil,:value,0} and &1.v2 != {:left,:value,0}))},
+            {"explicit indirect sites", Enum.count(unknown, &(&1.meta[:gleam_resolution] == :indirect)) >= 2},
+            {"distinct same-name modules", Map.has_key?(p.modules,:left) and Map.has_key?(p.modules,:right)}
+          ]
+          File.write!(Path.join(out,"reach-patched-calls.txt"),inspect(edges,limit: :infinity,pretty: true))
+          File.write!(Path.join(out,"reach-unresolved.txt"),inspect(unknown,limit: :infinity,pretty: true))
+          File.write!(Path.join(out,"reach-controls.txt"),inspect(controls,limit: :infinity,pretty: true))
+          IO.inspect(controls)
+          unless Enum.all?(controls,fn {_,ok} -> ok end), do: raise("Reach controls failed")
+          EXCODE
+          cp analyze.exs "$RESULTS/"
+          mix run --no-start analyze.exs
+      - name: Retain raw controls and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-gleam-reach-repair-evidence
+          path: results
+          retention-days: 14
