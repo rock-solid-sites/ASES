@@ -28,8 +28,8 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/albedo" rev-parse HEAD)" = "$ALBEDO_SHA"
           git -C "$RUNNER_TEMP/albedo" ls-files > "$RUNNER_TEMP/results/tracked-files.txt"
           printf 'Albedo %s\nReach %s\nGlance %s\n' "$ALBEDO_SHA" "$REACH_SHA" "$GLANCE_SHA" > "$RUNNER_TEMP/results/provenance.txt"
-          git -C "$RUNNER_TEMP/albedo" archive --format=tar.gz "$ALBEDO_SHA" apps/albedo/src > "$RUNNER_TEMP/results/albedo-daemon-source.tar.gz"
-          sha256sum "$RUNNER_TEMP/results/albedo-daemon-source.tar.gz"
+          git -C "$RUNNER_TEMP/albedo" archive --format=tar.gz "$ALBEDO_SHA" apps/albedo/src packages extensions > "$RUNNER_TEMP/results/albedo-production-source.tar.gz"
+          sha256sum "$RUNNER_TEMP/results/albedo-production-source.tar.gz"
       - name: Retain exact source evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -70,7 +70,7 @@ jobs:
           mix deps.compile
           cp mix.lock "$RUNNER_TEMP/results/mix.lock"
           cp /tmp/glance/manifest.toml "$RUNNER_TEMP/results/glance-manifest.toml"
-      - name: Graph only Albedo Gleam source and record coverage
+      - name: Graph first-party Albedo Gleam source and record coverage
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/analyzer"
@@ -78,7 +78,7 @@ jobs:
           root = Path.join(System.fetch_env!("RUNNER_TEMP"), "albedo")
           out = Path.join(System.fetch_env!("RUNNER_TEMP"), "results")
           for p <- Path.wildcard("/tmp/glance/build/dev/erlang/*/ebin"), do: :code.add_patha(to_charlist(p))
-          files = Path.wildcard(Path.join(root, "apps/albedo/src/**/*.gleam")) |> Enum.sort()
+          files = ["apps/albedo/src/**/*.gleam", "packages/*/src/**/*.gleam", "extensions/*/src/**/*.gleam"] |> Enum.flat_map(&Path.wildcard(Path.join(root, &1))) |> Enum.uniq() |> Enum.sort()
           true = length(files) > 0
           checks = Enum.map(files, fn file ->
             result = try do
@@ -110,10 +110,10 @@ jobs:
           end)
           for {name, rows} <- [{"nodes", nodes}, {"dependence-edges", edges}, {"call-edges", calls}] do
             File.open!(Path.join(out, name <> ".jsonl"), [:write], fn io ->
-              Enum.each(rows, fn row -> IO.puts(io, Jason.encode!(row)) end)
+              Enum.each(rows, fn row -> :ok = IO.binwrite(io, [Jason.encode!(row), "\n"]) end)
             end)
           end
-          stats = %{source_files: length(files), parsed_files: length(accepted), nodes: length(nodes), dependence_edges: length(edges), call_edges: length(calls), node_types: Enum.frequencies_by(nodes, & &1.type)}
+          stats = %{scope: "first-party production Gleam source (daemon, packages, extensions; excludes tests, tools and vendor)", source_files: length(files), parsed_files: length(accepted), nodes: length(nodes), dependence_edges: length(edges), call_edges: length(calls), node_types: Enum.frequencies_by(nodes, & &1.type)}
           File.write!(Path.join(out, "summary.json"), Jason.encode!(stats, pretty: true))
           IO.inspect(stats, label: "Albedo graph")
           EOF
