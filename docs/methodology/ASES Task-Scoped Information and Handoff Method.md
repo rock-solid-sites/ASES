@@ -1,6 +1,6 @@
 ---
 title: ASES Task-Scoped Information and Handoff Method
-version: 1.1.13
+version: 1.1.14
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -21,7 +21,7 @@ related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
   - research/agent-information-topology/greenfield-task-context/TASK-VIEW-CONTRACT.md
   - research/agent-information-topology/greenfield-task-context/comparison/RESULTS-2026-11-20.md
-last_updated: 2026-12-02
+last_updated: 2026-12-13
 ---
 
 # ASES Task-Scoped Information and Handoff Method
@@ -44,6 +44,15 @@ For each task, the coordinator determines:
 6. **Exceptions and conflicts:** include only approved scoped overrides and extensions. An approved *complete override* excludes the original rule body from the effective context; retain original identity/revision in the provenance record. A new extension has a distinct rule ID. Contradictory applicable authoritative rules with no approved resolution block the affected action, not unrelated work.
 
 Possible outcomes for each candidate source are **read/apply**, **reference**, **omit**, and **unavailable/unresolved**. Do not use a historical document as an implicit fallback when an applicable current source is unavailable.
+
+### Instruction supersession and discoverability
+
+**Make the correct path easy to find and follow; make superseded instructions difficult to find and unmistakably invalid as operating authority.** A supersession is incomplete while a receiver can discover the obsolete procedure as an ordinary current instruction. Do not rely on a warning appended to competing instructions, a filename, a date, or an agent noticing a conflict.
+
+- Give each operational decision or procedure a clear current entry point in the relevant indexes, task handoffs and startup/discovery surfaces. Link the current procedure rather than duplicating its body. Keep prerequisites, operation-specific admission checks and recoverable configuration at the point of use.
+- When a procedure is replaced or withdrawn, remove its actionable body from active discovery, including autoloaded skills, injected instructions, current runbooks and active task descriptions. Redirect those surfaces to the current authority. Preserve the original bytes, provenance and reasoning in immutable revision history or an intentionally retrieved archive; mark any retained obsolete-instruction entry point **WRONG — DO NOT USE AS OPERATING INSTRUCTIONS**. This marks obsolete operating guidance, not the truth of historical observations in their original context. Do not destroy evidence or remove still-required executable controls.
+- Inspect the actual discovery paths and known consumers, not just the edited document. Read back the published current entry point, verify that ordinary discovery resolves it, and verify that obsolete instructions cannot be obtained through the checked active surfaces. Record untested or uncontrolled surfaces; a documentation change is not proof of mechanical exclusion. Where the host permits, enforce the separation rather than depending on prompt compliance.
+- Apply this rule to the operation being performed: do not transfer a diagnostic result or admission gate from one execution route to a different qualified operation. Recheck actual availability and authority of the selected route; retain legitimate permissions and safety controls.
 
 ### Reconciliation of project-local adaptations
 
@@ -156,7 +165,7 @@ For a small edit, collapse this method to target → relevant source → change 
 
 The methodology does **not** require `AGENTS.md`, `SESSION-START.md`, `SESSION-END.md`, particular agent-role files, a graph database, daemon, service or always-loaded skill catalog. A launcher may still need a thin compatibility adapter; verify that launcher requirement separately. An adapter should route to current sources and must not become another independently maintained copy of the methodology.
 
-Existing historical documents are **not deleted or declared mechanically non-loaded** by this decision. Retirement, actual runtime exposure tests, source-policy publication, and any multi-project distribution service are separate compatibility/engineering work, not prerequisites for applying the information method.
+Historical evidence is retained, not destroyed. The instruction supersession rule above requires removing obsolete operating guidance from active discovery when it is retired. Actual runtime exposure tests, source-policy publication and any multi-project distribution service are separate compatibility/engineering work; do not claim mechanically non-loaded status without verification.
 
 ## Evidence and limits
 

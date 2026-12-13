@@ -1,6 +1,6 @@
 ---
 name: agent-launch
-version: 1.0.14
+version: 1.0.15
 description: Resolve and verify ASES agent execution routes across GitHub Actions, Codespaces, Modal, and authorized model providers before launching.
 status: current
 ---
@@ -8,6 +8,10 @@ status: current
 # Agent launch and route selection
 
 Resolve **controller**, **execution host**, **launcher**, **target provider/model**, **permissions**, **source revision**, **authorized funding and any justified resource/time safeguards** and **durable result location** before launch. For retained artifacts, establish the final home/status separately from any temporary workspace and its disposition; apply the [canonical destination-first handoff method](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#destination-first-execution-and-recovery). Model identity belongs in trusted caller-side settings, not in the recipient's self-identification prompt. Never silently substitute models or execution hosts.
+
+## Current route discovery
+
+Apply the [instruction supersession and discoverability rule](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#instruction-supersession-and-discoverability). Start at the current operation-specific route entry point, not historical commands, transcripts or diagnostic archives. Select the actual operation before applying its admission checks: deterministic remote CI and a model-invoking launch are separate operations even when they use the same provider. Never use a failed or obsolete preflight for a different operation as a substitute for checking the selected route. Historical instructions marked WRONG — DO NOT USE are not launch alternatives.
 
 ## Mandatory live model and reasoning preflight (all providers)
 
