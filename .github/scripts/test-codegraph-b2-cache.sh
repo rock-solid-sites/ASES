@@ -229,3 +229,18 @@ reject_without_b2 run_fixture refs/heads/racing
 grep -Fq 'Requested ref moved' "$root/rejected.txt"
 unset MOVE_REF_ON_FETCH
 echo 'PASS: invalid, unavailable, ambiguous, noncommit and moved revisions rejected before cache access'
+
+# Local SHA-256 repository exercises the real worker, not merely validation.
+mkdir -p "$root/fixture256"
+git -C "$root/fixture256" init --object-format=sha256 -q -b default
+cp "$root/fixture/region.ts" "$root/fixture256/region.ts"
+git -C "$root/fixture256" -c user.name=Fixture -c user.email=fixture@example.invalid add .
+git -C "$root/fixture256" -c user.name=Fixture -c user.email=fixture@example.invalid commit -qm 'SHA-256 fixture'
+export FIXTURE_REPO="$root/fixture256"
+sha256_commit="$(git -C "$FIXTURE_REPO" rev-parse HEAD)"
+[[ ${#sha256_commit} -eq 64 ]]
+run_fixture "$sha256_commit" > "$root/sha256.txt"
+assert_result "$root/sha256.txt" "$sha256_commit" "$sha256_commit" fresh
+run_fixture refs/heads/default > "$root/sha256-restored.txt"
+assert_result "$root/sha256-restored.txt" refs/heads/default "$sha256_commit" restored
+echo 'PASS: SHA-256 immutable source selection and verified cache restore'

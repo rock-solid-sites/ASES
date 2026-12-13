@@ -1,6 +1,6 @@
 ---
 name: codegraph-repository-research
-version: 2.0.0
+version: 2.1.0
 status: current
 description: Public repository structural code research using the portable CodeGraph executor, authenticated VPS-to-Codex Cloud SSH, verified graph archives and complete native operation receipts.
 ---
@@ -11,11 +11,11 @@ description: Public repository structural code research using the portable CodeG
 
 Use the portable common executor through the VPS controller. For an available, authorized Codex Cloud instance, execute directly over its SSH transport; no model turn is needed to run the workload. Other qualified providers can execute the same worker when admitted under the provider-neutral resource policy. Resource Solver integration and automatic provisioning are not yet qualified. Do not invent an execution route or claim a launch succeeded without a receipt.
 
-Use this skill for public GitHub source structure, definitions, callers, callees, implementations, execution flow and impact. For prose or exact source evidence use pinned Git reads. Private source, uncommitted work, arbitrary shell requests and source changes are outside this worker's scope.
+Use this skill for public Git source structure, definitions, callers, callees, implementations, execution flow and impact. For prose or exact source evidence use pinned Git reads. Private source, uncommitted work, arbitrary shell requests and source changes are outside this worker's scope.
 
 ## Controller procedure
 
-1. Retrieve the [portable worker contract](../../../research/codegraph-ci/README.md) and the [Codex Cloud runbook](../../../research/codegraph-ci/CODEX-CLOUD.md). Resolve the public target to a full commit SHA; record approved ASES worker commit and release manifest digest. Choose native operations and batch related questions.
+1. Retrieve the [portable worker contract](../../../research/codegraph-ci/README.md) and the [Codex Cloud runbook](../../../research/codegraph-ci/CODEX-CLOUD.md). Resolve the public target to a full commit ID; record approved ASES worker commit and release manifest digest. Choose native operations and batch related questions.
 2. Via VPS Control, connect to the authorized existing Cloud task using its private controller-side SSH profile and independently verified host fingerprint. Check reachability, effective cgroup limits, disk, source and engine identity. If unavailable, request normal task setup/resume or use another admitted portable provider. Do not assume a seven-day saved state window guarantees continuous uptime. No persistent keepalive is required.
 3. Run the exact common worker `.github/scripts/codegraph-public-explore.sh` in the isolated remote workspace, with a separate unique result directory and the structured request passed as data. The canonical manifest specifies the approved engine; install the verified standalone bundle if missing. Use an exact already-attested approved digest on a credential-free worker; record whether live attestation ran.
 4. Select a verified stored archive by exact repository/commit/engine/producer identity. Transfer it through the controller, verify the trusted expected SHA-256, and run explicit restore mode; never silently rebuild on restore failure. For a genuinely absent graph, select export mode and publish the verified graph to authorized private durable storage via the controller. Do not expose storage or controller credentials to the worker. Use the current storage inventory to select the exact object; do not guess its key or digest.
@@ -50,7 +50,7 @@ All operations except explore and node return JSON. File paths must be exact rep
 
 ## Source revision selection
 
-The common executor accepts `owner/repository`, a nonempty structured request, and an optional exact 40-hex commit SHA or explicit `refs/heads/...` / `refs/tags/...`. Default selection resolves the remote default branch; for reproducibility resolve and record the full commit. Reject moved, unavailable or malformed revisions without substituting another snapshot. Annotated tags resolve to commits. Public PRs use the public source repository and explicit source ref/SHA, not an implicit merge ref.
+The common executor accepts the backward-compatible GitHub `owner/repository` shorthand or a public HTTPS repository URL on github.com, gitlab.com, codeberg.org, git.sr.ht or tangled.org; a nonempty structured request; and an optional exact 40- or 64-hex commit ID or explicit `refs/heads/...` / `refs/tags/...`. Tangled transport resolves approved DID-addressed knot redirects separately from the canonical repository identity. Prefer its stable public `https://tangled.org/did:plc:...` repository permalink or documented `https://knot1.tangled.sh/did:plc:...` clone URL, with the repository DID document independently binding the approved hosting knot. Named and DID identities are not assumed equivalent for cache reuse; the native knot and DID permalink share one canonical identity. Other hosts and redirects fail closed; use no credentials for the public Git transport. Existing GitHub cache keys are retained; other sources are forge-qualified. GitHub-only retention/deletion inference is not applied to non-GitHub graphs. Real public SHA-256 and additional self-hosted knots require separate verification. Default selection resolves the remote default branch; for reproducibility resolve and record the full commit. Reject moved, unavailable or malformed revisions without substituting another snapshot. Annotated tags resolve to commits. Public PRs use the public source repository and explicit source ref/commit, not an implicit merge ref.
 
 ## Release maintenance and integrity
 

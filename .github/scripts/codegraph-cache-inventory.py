@@ -9,7 +9,10 @@ from collections import defaultdict
 
 PREFIX = "codegraph/v1/"
 LIMIT = 5_000_000_000
-KEY = re.compile(r"codegraph/v1/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/([0-9a-f]{40})/codegraph-([0-9]+\.[0-9]+\.[0-9]+)-linux-x64\.tar\.gz\Z")
+KEY = re.compile(r"codegraph/v1/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/([0-9a-f]{40}|[0-9a-f]{64})/codegraph-([0-9]+\.[0-9]+\.[0-9]+)-linux-x64\.tar\.gz\Z")
+
+FORGE_KEY = re.compile(r"codegraph/v1/forges/(tangled\.org|gitlab\.com|codeberg\.org|git\.sr\.ht)/([A-Za-z0-9_.~:/-]+)/([0-9a-f]{40}|[0-9a-f]{64})/codegraph-([0-9]+\.[0-9]+\.[0-9]+)-linux-x64\.tar\.gz\Z")
+
 
 def inventory(payload):
     if not isinstance(payload, dict) or payload.get("IsTruncated") or any(
@@ -32,11 +35,20 @@ def inventory(payload):
         if latest:
             current += size
         match = KEY.fullmatch(key)
-        if not match:
-            unknown += size
-            continue
+        if match:
+            repo, commit, cli = match.groups()
+        else:
+            forge = FORGE_KEY.fullmatch(key)
+            if not forge:
+                unknown += size
+                continue
+            host, path, commit, cli = forge.groups()
+            # No GitHub ancestry or automatic deletion inference for other forges.
+            if any(part in ("", ".", "..") for part in path.split("/")):
+                unknown += size
+                continue
+            repo = "https://" + host + "/" + path
         # Only normalized, known public-cache identifiers are exported, not version IDs.
-        repo, commit, cli = match.groups()
         if any(part in (".", "..") for part in repo.split("/")):
             unknown += size
             continue
@@ -85,6 +97,12 @@ class TestInventory(unittest.TestCase):
         result = inventory({"Versions": [self.version(10, key=PREFIX+"unknown")]})
         self.assertEqual(result["unknown_layout_bytes"], 10)
         self.assertEqual(result["indexes"], [])
+    def test_forge_and_sha256_inventory(self):
+        key = PREFIX+"forges/tangled.org/example.test/repo/"+"b"*64+"/codegraph-1.6.7-linux-x64.tar.gz"
+        result = inventory({"Versions":[self.version(10, key=key)]})
+        self.assertEqual(result["unknown_layout_bytes"], 0)
+        self.assertEqual(result["indexes"][0]["repository"], "https://tangled.org/example.test/repo")
+        self.assertEqual(result["indexes"][0]["commit"], "b"*64)
     def test_incomplete(self):
         for value in ({"IsTruncated": True}, {"NextToken": "x"}, {"NextKeyMarker": "x"}):
             with self.assertRaises(ValueError):
