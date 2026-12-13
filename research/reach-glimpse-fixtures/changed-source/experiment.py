@@ -24,7 +24,7 @@ def variant(file,a,b):
 # Keep the original upstream module intact in the control. Actual source variants.
 cases={
 "original":original,
-"unrelated_equivalent":variant(mod,"  option != None","  !(option == None)"),
+"unrelated_equivalent":variant(mod,"  option != None","  !{option == None}"),
 "unrelated_bad_behavior":variant(mod,"  option != None","  option == None"),
 "ffi_effect_change":variant("probe_ffi.mjs","n++;return x;","n+=2;return x;"),
 "then_duplicate":variant(mod,"    Some(x) -> fun(x)\n    None -> None","    Some(x) -> { let _ = fun(x) fun(x) }\n    None -> None"),
@@ -151,9 +151,9 @@ for name,d in cases.items():
     commands=execute(dest)
     exits=[c["exit"]==0 for c in commands]
     want={"original":[True,True],"unrelated_equivalent":[True,True],"unrelated_bad_behavior":[False,False],"ffi_effect_change":[True,False],"then_duplicate":[False,False],"flatten_drops":[False,False],"binding_change":[False,False],"new_invalid_module":[False,False],"restore":[True,True]}[name]
-    assert exits==want,(name,commands)
     runtime.append({"snapshot":name,"runtime_pass":exits,"commands":commands})
     (out/"runtime.json").write_text(json.dumps(runtime,indent=2))
+    assert exits==want,(name,commands)
 summary={}
 for strategy in ("full","scoped"):
     r=[x for x in rows if x["strategy"]==strategy]
