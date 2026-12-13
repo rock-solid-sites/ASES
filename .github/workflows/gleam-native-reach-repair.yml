@@ -105,7 +105,7 @@ jobs:
           sites=[
            ("alias", "l.value(x)", "value", "left.gleam", "pub fn value"),
            ("unqualified", "{ other_value(x) }", "other_value", "right.gleam", "pub fn value"),
-           ("shadow", "    other_value(x)", "other_value", "fixture.gleam", "let other_value"),
+           ("shadow", "  other_value(x)", "other_value", "fixture.gleam", "let other_value"),
            ("parameter", "{ f(x) }", "f", "fixture.gleam", "pub fn indirect"),
            ("closure", "l.value(x + y)", "value", "left.gleam", "pub fn value"),
            ("function_value", "indirect(l.value, x)", "value", "left.gleam", "pub fn value"),
@@ -230,10 +230,12 @@ jobs:
                 |> Enum.map(&translate_param(&1, counter, file, offsets))''')
           s=rep(s,'        publicity: publicity\n','        publicity: publicity,\n        gleam_module: offsets.module\n')
           s=rep(s,'    {module, function} = extract_call_info(func_expr)','    {module, function, resolution} = extract_call_info(func_expr, offsets)')
-          s=rep(s,'        kind: if(module, do: :remote, else: :local)','        kind: if(module, do: :remote, else: :local),\n        gleam_resolution: resolution')
-          s=rep(s,'      type: :call,\n      meta: %{function: String.to_atom(label), kind: :field_access},','''      type: :access,
-                meta: %{field: String.to_atom(label), kind: :field_access,
-                        gleam_reference: extract_call_info({:field_access, loc, container, label}, offsets)},''')
+          s=rep(s,'        kind: if(module, do: :remote, else: :local)','        kind: if(module, do: :remote, else: :local),\n        gleam_resolution: resolution,\n        gleam_callee_span: elem(func_expr, 1),\n        gleam_callee_name: callee_name(func_expr)')
+          s=rep(s,'      type: :call,\n      meta: %{function: String.to_atom(label), kind: :field_access},','''      type: if(offsets.module, do: :access, else: :call),
+                meta: if(offsets.module,
+                  do: %{field: String.to_atom(label), kind: :field_access,
+                        gleam_reference: extract_call_info({:field_access, loc, container, label}, offsets)},
+                  else: %{function: String.to_atom(label), kind: :field_access}),''')
           a=s.index('  defp extract_call_info(')
           b=s.index('  defp parse_int',a)
           s=s[:a]+'''  # Explicit source root is required for stable Gleam module identity.
@@ -285,6 +287,16 @@ jobs:
               do: Enum.reduce(value, acc, &collect_bound/2)
             defp collect_bound(_, acc), do: acc
 
+            defp callee_name({:variable, _, name}), do: name
+            defp callee_name({:field_access, _, {:variable, _, mod}, name}), do: mod <> "." <> name
+            defp callee_name(_), do: nil
+
+            defp extract_call_info({:field_access, _, {:variable, _, mod}, func}, %{module: nil}),
+              do: {String.to_atom(mod), String.to_atom(func), :legacy}
+            defp extract_call_info({:variable, _, name}, %{module: nil}),
+              do: {nil, String.to_atom(name), :legacy}
+            defp extract_call_info(_, %{module: nil}), do: {nil, :unknown, :legacy}
+
             defp extract_call_info({:field_access, _, {:variable, _, mod}, func}, ctx) do
               case {MapSet.member?(ctx.bound, mod), Map.get(ctx.modules, mod)} do
                 {false, target} when not is_nil(target) -> {target, String.to_atom(func), :imported}
@@ -329,7 +341,7 @@ jobs:
           root = System.fetch_env!("FIXTURE_ROOT")
           out = System.fetch_env!("RESULTS")
           files = Path.wildcard(root <> "/*.gleam") |> Enum.sort()
-          p = Reach.Project.from_sources(files, gleam_source_root: root, retain_module_sdgs: false, parse_concurrency: 2, build_concurrency: 2)
+          p = Reach.Project.from_sources(files, gleam_source_root: root, retain_module_sdgs: true, parse_concurrency: 2, build_concurrency: 2)
           edges = Graph.edges(p.call_graph)
           actual = MapSet.new(Enum.map(edges, &{&1.v1, &1.v2}))
           expected = [
@@ -342,7 +354,11 @@ jobs:
           ]
           nodes = Map.values(p.nodes)
           unknown = Enum.filter(nodes, &(&1.type == :call and &1.meta[:gleam_resolution] in [:indirect,:unresolved]))
+          legacy = Reach.Project.from_sources(files, retain_module_sdgs: false, parse_concurrency: 2, build_concurrency: 2)
+          legacy_edges = MapSet.new(Enum.map(Graph.edges(legacy.call_graph), &{&1.v1, &1.v2}))
           controls = [
+            {"legacy call edges retained", length(Graph.edges(legacy.call_graph)) == 18 and MapSet.member?(legacy_edges, {{nil,:aliased,1},{:l,:value,1}})},
+            {"indirect callee names retained", MapSet.subset?(MapSet.new(["f","other_value"]), MapSet.new(Enum.map(unknown,& &1.meta[:gleam_callee_name])))},
             {"six direct edges", Enum.all?(expected, &MapSet.member?(actual,&1))},
             {"no nil caller", Enum.all?(edges, &(elem(&1.v1,0) != nil))},
             {"no fake indirect/shadow direct edges", Enum.all?(edges, &(elem(&1.v1,1) not in [:shadow,:indirect]))},
