@@ -31,6 +31,13 @@ paid usage, model inference, production promotion, and cross-database
 atomicity are out of scope. Verification receipts and Paperclips process notes
 are retained under this packet directory.
 
+The continuation adds a read-only role-aware route evaluation request to the
+controller/gateway. It evaluates a supplied, provenance-bound route observation
+for a requested role. Suitability and reservability remain separate: a fresh
+percentage-only allowance can be suitable but unreservable, and missing or
+stale evidence remains unknown. No current live route observation was available
+or queried, so the route behavior is qualified with synthetic fixtures only.
+
 Implementation and deterministic verification for A1–A11 are complete on the
 candidate branch. The candidate remains unmerged and is not production
 authority. Independent review was not run because the operator prohibited
@@ -39,13 +46,18 @@ outputs and limits, and `PAPERCLIPS-NOTES.md` for coordinator/builder notes.
 
 ## Verification identity
 
-- Rust candidate source verified at `5cfbf2b4d5a91782109df2565b83fcf24814773c`.
-- Public GitHub Actions run `49108678108` passed the frozen A1 replay and all
-  four current candidate test targets: `control` (49),
-  `launch_boundary_compare` (9), `access` (3), and
-  `resource_solver_functional` (4).
+- Rust candidate source verified at `744f538ae092e0f99f9a752b7ffb8830a552718f`.
+- Public GitHub Actions run `49117889072` passed the frozen A1 replay and all
+  five candidate test targets: `control` (49), `launch_boundary_compare` (9),
+  `access` (3), `resource_solver_functional` (4), and `route_evaluation` (7).
+- The run used public `ubuntu-26.04` with Rust/Cargo `1.100.1`; its generated
+  lockfile SHA-256 was
+  `e645c61ce7b21bc481ec161b8f8d1b677d6b18ea054e6b33641b3464a4d40143`.
+- Earlier continuation runs exposed two compile errors in the new evaluator
+  and fixture. Both failures and fixes are retained in the qualification
+  receipt; the final run passed on the corrected commit.
 - Falsework adapter branch `codex/resource-solver-permit-adapter-a11-20261213`
   passed 307 local Python tests at `3fb2528f97ca596f5f19008c7906f49c0df8d78d`.
 - The Rust toolchain is unavailable in this workspace; Rust execution used the
-  public `ubuntu-latest` runner. The workflow generates and hashes the lockfile
-  in CI before the current candidate tests.
+  public runner. The workflow generates and hashes the lockfile in CI before
+  candidate tests.

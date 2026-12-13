@@ -170,4 +170,39 @@ existing candidate targets (`control` 49, `launch_boundary_compare` 9,
 `access` 3, and `resource_solver_functional` 4), then failed compiling the new
 target with Rust `E0061`: the percentage allowance fixture omitted its `at`
 argument to `evidence_at`. The fixture now supplies the timestamp; this red
-run is retained and the next external rerun is pending.
+run is retained.
+
+Final public workflow run `49117889072` passed on
+`744f538ae092e0f99f9a752b7ffb8830a552718f` using `ubuntu-26.04`, `rustc
+1.100.1`, and Cargo `1.100.1`. Generated lockfile SHA-256:
+`e645c61ce7b21bc481ec161b8f8d1b677d6b18ea054e6b33641b3464a4d40143`.
+
+Exact candidate commands and observed results:
+
+```text
+$ cargo test --locked --test control
+test result: ok. 49 passed; 0 failed; exit=0
+
+$ cargo test --locked --test launch_boundary_compare
+test result: ok. 9 passed; 0 failed; exit=0
+
+$ cargo test --locked --test access
+test result: ok. 3 passed; 0 failed; exit=0
+
+$ cargo test --locked --test resource_solver_functional
+test result: ok. 4 passed; 0 failed; exit=0
+
+$ cargo test --locked --test route_evaluation
+test result: ok. 7 passed; 0 failed; exit=0
+```
+
+The frozen pinned control passed 48 tests. Its unpatched boundary comparison
+produced the expected red result (5 passed, 4 failed); after applying the
+retained boundary patch, all 9 comparison tests passed. Run URL:
+https://github.com/rock-solid-sites/ASES/actions/runs/49117889072
+
+The route integration tests use synthetic observations and assert the
+controller/gateway request path, role and project scoping, exact identity,
+freshness, data/funding/family/fallback checks, and absence of allocation,
+reservation, and dispatch authority. No current live included-route
+observation was available or queried. Results do not authorize a live route.
