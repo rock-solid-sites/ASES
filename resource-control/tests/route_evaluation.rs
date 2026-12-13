@@ -212,7 +212,7 @@ fn allowance_negative_boundaries_do_not_reject_role_suitability() {
         unit: Some("units".into()),
         atomic_reservation_supported: Some(false),
     });
-    assert_case(&req, Reservability::Unreservable, "no atomic reservation boundary");
+    assert_case(&req, Reservability::Unreservable, "does not expose an atomic reservation boundary");
 
     req.route.allowance.measurement = evidence(AllowanceMeasurement::ExactUnits {
         remaining: Some(9),
