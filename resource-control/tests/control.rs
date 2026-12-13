@@ -537,6 +537,11 @@ fn archive_roundtrip_verification_and_corruption_detection() {
     assert!(m.local_recovery_verified);
     assert!(!m.offsite_recovery_verified);
     assert_eq!(verify_archive(&file,&m.sha256,m.records).unwrap(),m.records);
+    let (_restore_dir,_restore_path,mut restored)=setup(100,2);
+    assert_eq!(restored.restore_session(&file,&m.sha256,m.records).unwrap(),m.records);
+    assert_eq!(restored.job("archive").unwrap(),s.job("archive").unwrap());
+    assert_eq!(restored.event_log(Some("archive")).unwrap(),s.event_log(Some("archive")).unwrap());
+    assert_eq!(restored.balances(now()).unwrap()[0].local_observed,s.balances(now()).unwrap()[0].local_observed);
     assert_error_contains(s.export_session("archive",&file),"never overwrite");
     let mut bytes=std::fs::read(&file).unwrap();
     bytes[0]^=0x01;

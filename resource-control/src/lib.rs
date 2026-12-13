@@ -190,6 +190,29 @@ pub struct LaunchIdentity {
     pub request_fingerprint: String,
     pub discovery_fingerprint: String,
 }
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct ReceiptBinding {
+    pub meter_id:String,
+    pub owner:String,
+    pub payer_ref:String,
+    pub provider:String,
+    pub product:String,
+    pub period:String,
+    pub unit:String,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct UsageReceipt {
+    pub id:String,
+    pub job_id:String,
+    pub attempt_id:String,
+    pub binding:ReceiptBinding,
+    pub amount:u64,
+    pub occurred_at:i64,
+    pub received_at:i64,
+    pub source:String,
+}
 impl Proposal {
     pub fn launch_identity(&self) -> Option<LaunchIdentity> {
         Some(LaunchIdentity {
@@ -607,10 +630,26 @@ impl Store {
         if slots >= i64::from(env.max_parallel) {
             return Err(Error::Conflict("environment concurrency exhausted".into()));
         }
+        let mut owners=std::collections::HashSet::from([p.account_id.clone()]);
+        for claim in &p.claims {owners.insert(Self::meter(tx,&claim.meter_id)?.account);}
+        let mixed_accounts=owners.len()>1;
+        if mixed_accounts && (p.paid_spend_cap_micros.is_some() || p.paid_spend_cap_currency.is_some()) {
+            return Err(Error::Invalid("mixed-account qualification is limited to free-only claims".into()));
+        }
         let mut quoted = 0i64;
         for claim in &p.claims {
             let m=Self::meter(tx,&claim.meter_id)?;
-            if m.account != p.account_id || m.provider!=account.provider { return Err(Error::Invalid("meter account mismatch or unauthorized borrowing".into())); }
+            let owner_raw:Option<String>=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&m.account],|r|r.get(0)).optional()?;
+            let owner_raw=owner_raw.ok_or_else(||Error::Invalid("meter owner account is unregistered".into()))?;
+            let owner:crate::catalog::Account=serde_json::from_str(&owner_raw)?;
+            if owner.registration_status!="verified" || owner.credential_status!="working" ||
+               owner.entitlement_status!="active" || !owner.fresh(at) ||
+               !owner.allowed_projects.contains(&p.project_id) || owner.provider!=m.provider {
+                return Err(Error::Invalid("meter owner entitlement or provider is unverified".into()));
+            }
+            if mixed_accounts && (m.chargeable || m.price_per_unit_micros!=0 || m.price_currency.is_some()) {
+                return Err(Error::Invalid("mixed-account qualification requires free-only meters".into()));
+            }
             if !m.fresh(at) {
                 return Err(Error::Invalid(format!("meter {} stale or unverified",m.id)));
             }
@@ -687,7 +726,22 @@ impl Store {
             |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)))
             .optional()?.ok_or_else(||Error::Invalid("unknown job".into()))?;
         if ["AUTHORIZED","RUNNING","CLOSED"].contains(&state.as_str()) && prior.as_deref()==Some(ack_id) {
-            tx.commit()?;return Ok("AUTHORIZED_REPLAY".into());
+            if state!="AUTHORIZED" || (version==current && expected_catalog==current) {
+                tx.commit()?;return Ok("AUTHORIZED_REPLAY".into());
+            }
+            return Err(Error::Conflict("catalog changed; fresh acknowledgement required".into()));
+        }
+        if state=="AUTHORIZED" {
+            if expected_catalog!=current {return Err(Error::Conflict("fresh acknowledgement requires current catalog revision".into()));}
+            if expiry<=at {return Err(Error::Conflict("authorization expired".into()));}
+            let raw:String=tx.query_row("SELECT proposal FROM jobs WHERE id=?1",[job],|r|r.get(0))?;
+            let p:Proposal=serde_json::from_str(&raw)?;
+            Self::validate_launch_current(&tx,&p,current,at)?;
+            tx.execute("UPDATE jobs SET catalog_version=?2,ack_id=?3 WHERE id=?1",params![job,current,ack_id])?;
+            Self::log(&tx,&format!("{job}:revalidated:{ack_id}"),Some(job),"AUTHORIZED_REVALIDATED",at,
+                json!({"ack_id":ack_id,"previous_ack_id":prior,"catalog_version":current}))?;
+            tx.commit()?;
+            return Ok("AUTHORIZED_REVALIDATED".into());
         }
         if state!="RESERVED" {return Err(Error::Conflict(format!("cannot acknowledge state {state}")));}
         if version!=expected_catalog || version!=current {
@@ -732,9 +786,22 @@ impl Store {
         if env.account!=p.account_id || env.provider!=account.provider || !env.fresh(at) {
             return Err(Error::Conflict("environment observation stale or unauthorized at launch".into()));
         }
+        let mut owners=std::collections::HashSet::from([p.account_id.clone()]);
+        for claim in &p.claims {owners.insert(Self::meter(tx,&claim.meter_id)?.account);}
+        let mixed_accounts=owners.len()>1;
+        if mixed_accounts && (p.paid_spend_cap_micros.is_some() || p.paid_spend_cap_currency.is_some()) {
+            return Err(Error::Conflict("mixed-account qualification is limited to free-only claims".into()));
+        }
         for claim in &p.claims {
             let meter=Self::meter(tx,&claim.meter_id)?;
-            if meter.account!=p.account_id || meter.provider!=account.provider || !meter.fresh(at) ||
+            let owner_raw:Option<String>=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&meter.account],|r|r.get(0)).optional()?;
+            let owner_raw=owner_raw.ok_or_else(||Error::Conflict("meter owner account missing at launch".into()))?;
+            let owner:crate::catalog::Account=serde_json::from_str(&owner_raw)?;
+            if owner.registration_status!="verified" || owner.credential_status!="working" ||
+               owner.entitlement_status!="active" || !owner.fresh(at) ||
+               !owner.allowed_projects.contains(&p.project_id) || owner.provider!=meter.provider ||
+               (mixed_accounts && (meter.chargeable || meter.price_per_unit_micros!=0 || meter.price_currency.is_some())) ||
+               !meter.fresh(at) ||
                !meter.covers_forecast(at,p.estimated_wall_seconds) {
                 return Err(Error::Conflict(format!("meter {} stale or cannot cover launch forecast",meter.id)));
             }
@@ -763,6 +830,15 @@ impl Store {
         let recorded=payload.get("identity").cloned().filter(|v|!v.is_null())
             .map(serde_json::from_value::<LaunchIdentity>).transpose()?;
         Ok(recorded==identity)
+    }
+
+    fn receipt_binding(tx:&Transaction<'_>,meter_id:&str)->Result<ReceiptBinding>{
+        let meter=Self::meter(tx,meter_id)?;
+        let raw:Option<String>=tx.query_row("SELECT data FROM accounts WHERE id=?1",[&meter.account],|r|r.get(0)).optional()?;
+        let raw=raw.ok_or_else(||Error::Invalid("meter owner account is unregistered".into()))?;
+        let account:crate::catalog::Account=serde_json::from_str(&raw)?;
+        Ok(ReceiptBinding{meter_id:meter.id,owner:meter.account,payer_ref:account.payer_ref,
+            provider:meter.provider,product:meter.product,period:meter.period,unit:meter.unit})
     }
 
     fn started_process(tx:&Transaction<'_>,job:&str,launch_id:&str)->Result<ProcessIdentity>{
@@ -866,9 +942,12 @@ impl Store {
         if expiry<=at {return Err(Error::Conflict("authorization expired".into()));}
         if expected_catalog!=version {return Err(Error::Conflict("launch catalog revision stale".into()));}
         Self::validate_launch_current(&tx,&p,version,at)?;
+        let mut meter_bindings=Vec::with_capacity(p.claims.len());
+        for claim in &p.claims {meter_bindings.push(Self::receipt_binding(&tx,&claim.meter_id)?);}
         tx.execute("UPDATE jobs SET state='LAUNCHING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
         Self::log(&tx,&format!("launch-intent:{job}"),Some(job),"LAUNCH_INTENT",at,
-                  json!({"launch_id":launch_id,"identity":identity,"catalog_version":version,"dispatch_granted":true}))?;
+                  json!({"launch_id":launch_id,"identity":identity,"meter_bindings":meter_bindings,
+                         "catalog_version":version,"dispatch_granted":true}))?;
         tx.commit()?;
         Ok(BeginLaunchResult::DispatchGranted(LaunchDispatch{job_id:job.into(),launch_id:launch_id.into()}))
     }
@@ -1004,12 +1083,17 @@ impl Store {
                 return Err(Error::Invalid("cross-account usage cannot be attributed to this job; record as external".into()));
             }
         }
+        let result=Self::record_usage_tx(&tx,id,job,meter,n,at,source)?;
+        tx.commit()?;
+        Ok(result)
+    }
+    fn record_usage_tx(tx:&Transaction<'_>,id:&str,job:Option<&str>,meter:&str,n:i64,at:i64,source:&str) -> Result<String> {
         let prior:Option<(Option<String>,String,i64,i64,String)>=tx.query_row(
             "SELECT job_id,meter_id,amount,occurred_at,source FROM usage_events WHERE id=?1",[id],
             |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
         if let Some(p)=prior {
             if p==(job.map(str::to_string),meter.to_string(),n,at,source.to_string()) {
-                tx.commit()?;return Ok("USAGE_REPLAY".into());
+                return Ok("USAGE_REPLAY".into());
             }
             return Err(Error::Conflict("same usage event ID with different payload".into()));
         }
@@ -1017,8 +1101,73 @@ impl Store {
                     VALUES (?1,?2,?3,?4,?5,?6)",params![id,job,meter,n,at,source])?;
         Self::log(&tx,&format!("obs:{id}"),job,"USAGE_OBSERVED",at,
                   json!({"meter":meter,"amount":n,"source":source,"event_id":id}))?;
-        tx.commit()?;
         Ok("USAGE_RECORDED".into())
+    }
+    /// Record a collector receipt only when its attempt and complete meter
+    /// owner/payer/provider/product/period/unit envelope match the durable
+    /// launch intent. The ordinary unassigned usage path remains available.
+    pub fn observe_usage_receipt(&mut self,receipt:&UsageReceipt)->Result<String>{
+        check_id(&receipt.id,"usage receipt")?;
+        check_id(&receipt.job_id,"job")?;
+        check_id(&receipt.attempt_id,"attempt")?;
+        check_id(&receipt.binding.meter_id,"meter")?;
+        nonblank(&receipt.source,"usage receipt source")?;
+        if receipt.amount==0 || receipt.occurred_at>receipt.received_at {
+            return Err(Error::Invalid("usage receipt amount or timestamps are invalid".into()));
+        }
+        let amount=as_i64(receipt.amount,"receipt amount")?;
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let row:Option<(String,String,Option<String>)>=tx.query_row(
+            "SELECT proposal,state,launch_id FROM jobs WHERE id=?1",[&receipt.job_id],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?))).optional()?;
+        let (raw,state,launch)=row.ok_or_else(||Error::Invalid("unknown receipt job".into()))?;
+        let proposal:Proposal=serde_json::from_str(&raw)?;
+        let identity=proposal.launch_identity().ok_or_else(||Error::Conflict("receipt job has no bound attempt".into()))?;
+        if identity.attempt_id!=receipt.attempt_id || launch.as_deref()!=Some(receipt.attempt_id.as_str()) ||
+           !matches!(state.as_str(),"RUNNING"|"CLOSED") ||
+           !proposal.claims.iter().any(|c|c.meter_id==receipt.binding.meter_id) ||
+           !Self::has_launch_intent(&tx,&receipt.job_id,&receipt.attempt_id)? {
+            return Err(Error::Conflict("receipt does not match an observed attempt".into()));
+        }
+        let intent_id=format!("launch-intent:{}",receipt.job_id);
+        let (intent_at,intent_raw):(i64,String)=tx.query_row(
+            "SELECT at,payload FROM events WHERE id=?1 AND kind='LAUNCH_INTENT'",[&intent_id],
+            |r|Ok((r.get(0)?,r.get(1)?)))?;
+        if receipt.occurred_at<intent_at || receipt.received_at<intent_at {
+            return Err(Error::Conflict("receipt predates its launch intent".into()));
+        }
+        let intent:Value=serde_json::from_str(&intent_raw)?;
+        let bindings:Vec<ReceiptBinding>=serde_json::from_value(intent.get("meter_bindings").cloned()
+            .ok_or_else(||Error::Conflict("launch intent lacks meter binding snapshot".into()))?)?;
+        if bindings.iter().filter(|b|b.meter_id==receipt.binding.meter_id).count()!=1 ||
+           !bindings.iter().any(|binding|binding==&receipt.binding) {
+            return Err(Error::Conflict("receipt meter identity differs from launch snapshot".into()));
+        }
+        let envelope=serde_json::to_value(receipt)?;
+        let receipt_event=format!("usage-receipt:{}",receipt.id);
+        let old:Option<String>=tx.query_row(
+            "SELECT payload FROM events WHERE id=?1 AND job_id=?2 AND kind='USAGE_RECEIPT'",
+            params![receipt_event,receipt.job_id],|r|r.get(0)).optional()?;
+        if let Some(old)=old {
+            let prior:Value=serde_json::from_str(&old)?;
+            let usage:Option<(Option<String>,String,i64,i64,String)>=tx.query_row(
+                "SELECT job_id,meter_id,amount,occurred_at,source FROM usage_events WHERE id=?1",
+                [&receipt.id],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+            if prior!=envelope || usage!=Some((Some(receipt.job_id.clone()),receipt.binding.meter_id.clone(),
+                amount,receipt.occurred_at,receipt.source.clone())) {
+                return Err(Error::Conflict("receipt ID replay changed its envelope".into()));
+            }
+            tx.commit()?;
+            return Ok("USAGE_REPLAY".into());
+        }
+        let existing:i64=tx.query_row("SELECT EXISTS(SELECT 1 FROM usage_events WHERE id=?1)",
+            [&receipt.id],|r|r.get(0))?;
+        if existing!=0 {return Err(Error::Conflict("receipt ID already records a different usage event".into()));}
+        let result=Self::record_usage_tx(&tx,&receipt.id,Some(&receipt.job_id),&receipt.binding.meter_id,
+            amount,receipt.occurred_at,&receipt.source)?;
+        Self::log(&tx,&receipt_event,Some(&receipt.job_id),"USAGE_RECEIPT",receipt.received_at,envelope)?;
+        tx.commit()?;
+        Ok(result)
     }
     pub fn provider_report(&mut self,id:&str,meter:&str,used:u64,complete_through:Option<i64>,at:i64,source:&str)->Result<String> {
         check_id(id,"provider report")?;check_id(meter,"meter")?;nonblank(source,"provider source")?;

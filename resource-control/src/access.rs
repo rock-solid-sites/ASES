@@ -1,6 +1,6 @@
 //! Least-privilege rules for a local Unix-socket gateway.
 //! Caller identity must come from OS peer credentials, never the request JSON.
-use crate::{Error, LaunchIdentity, Proposal, Result, Store};
+use crate::{Error, LaunchIdentity, Proposal, Result, Store, UsageReceipt};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -58,7 +58,7 @@ impl Policy {
             "orchestrator" => ["snapshot","quote","reserve","acknowledge",
                "begin_launch","launch_mock","job","events","timeline","catalog_states","catalog_models"].contains(&op),
             "collector" => ["snapshot","job","events","timeline","observe_usage",
-               "observe_lifecycle","observe_launch","observe_launch_exit","provider_report","finalize","reconcile"].contains(&op),
+               "observe_lifecycle","observe_launch","observe_launch_exit","observe_receipt","provider_report","finalize","reconcile"].contains(&op),
             "viewer" => ["snapshot","job","events","timeline",
                "catalog_states","catalog_models"].contains(&op),
             _ => false,
@@ -108,6 +108,19 @@ impl Policy {
                         return Err(Error::Invalid("usage meter outside job scope".into()));
                     }
                 }
+            }
+            "observe_receipt" => {
+                let raw=request.get("receipt").ok_or_else(||Error::Invalid("receipt required".into()))?;
+                let receipt:UsageReceipt=serde_json::from_value(raw.clone())?;
+                let p=self.job_proposal(store,&receipt.job_id)?;
+                let owner=store.account_for_meter(&receipt.binding.meter_id)?;
+                if owner!=receipt.binding.owner || !grant.accounts.contains(&owner) ||
+                   !grant.projects.contains(&p.project_id) ||
+                   !p.claims.iter().any(|c|c.meter_id==receipt.binding.meter_id) ||
+                   p.attempt_id.as_deref()!=Some(receipt.attempt_id.as_str()) {
+                    return Err(Error::Invalid("receipt outside collector attempt and meter scope".into()));
+                }
+                self.validate_route_bindings(&p,store)?;
             }
             "provider_report" => {
                 let meter=request.get("meter_id").and_then(Value::as_str).unwrap_or("");

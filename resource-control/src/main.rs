@@ -1,6 +1,6 @@
 //! Trusted local command adapter; NOT a public network API or external launcher.
 use ases_resource_control::{archive::verify_archive, now, BeginLaunchResult, Environment,
-    LaunchIdentity, LaunchObservation, LaunchExitObservation, Meter, Proposal, Store};
+    LaunchIdentity, LaunchObservation, LaunchExitObservation, Meter, Proposal, Store, UsageReceipt};
 use ases_resource_control::catalog::{Account, CatalogImport};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -29,6 +29,7 @@ enum Request {
     LaunchMock { job_id:String, launch_id:String },
     ObserveUsage { event_id:String, job_id:Option<String>, meter_id:String, amount:u64,
                    occurred_at:Option<i64>, source:String },
+    ObserveReceipt { receipt:UsageReceipt },
     ProviderReport { event_id:String, meter_id:String, total_used:u64,
                      complete_through:Option<i64>, observed_at:Option<i64>, source:String },
     ObserveLifecycle { event_id:String, job_id:String, kind:String, subject:String,
@@ -121,6 +122,10 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
             "observation":store.observe_usage(&event_id,job_id.as_deref(),&meter_id,amount,
                                                occurred_at.unwrap_or(time),&source)?
         }),
+        Request::ObserveReceipt{mut receipt}=>{
+            receipt.received_at=time;
+            json!({"observation":store.observe_usage_receipt(&receipt)?})
+        },
         Request::ProviderReport{event_id,meter_id,total_used,complete_through,observed_at,source}=>json!({
             "provider_observation":store.provider_report(&event_id,&meter_id,total_used,
                                                          complete_through,observed_at.unwrap_or(time),&source)?
