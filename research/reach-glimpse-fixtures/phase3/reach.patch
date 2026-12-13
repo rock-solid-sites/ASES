@@ -1,0 +1,206 @@
+diff --git a/lib/reach/call_graph.ex b/lib/reach/call_graph.ex
+index 9fa5d89..ab75100 100644
+--- a/lib/reach/call_graph.ex
++++ b/lib/reach/call_graph.ex
+@@ -82,9 +82,10 @@ defmodule Reach.CallGraph do
+ 
+     for call_node <- all_nodes,
+         call_node.type == :call,
++        call_node.meta[:gleam_resolution] not in [:indirect, :unresolved],
+         caller_def = Map.get(parent_map, call_node.id),
+         caller_def != nil do
+-      caller_id = {nil, caller_def.meta[:name], caller_def.meta[:arity]}
++      caller_id = {caller_def.meta[:gleam_module], caller_def.meta[:name], caller_def.meta[:arity]}
+       callee_id = call_target(call_node)
+       {caller_id, callee_id, call_node.id}
+     end
+diff --git a/lib/reach/frontend/gleam.ex b/lib/reach/frontend/gleam.ex
+index b17a2b7..6754123 100644
+--- a/lib/reach/frontend/gleam.ex
++++ b/lib/reach/frontend/gleam.ex
+@@ -49,14 +49,15 @@ defmodule Reach.Frontend.Gleam do
+   defp parse_with_glance(source, file, opts) do
+     # credo:disable-for-next-line Credo.Check.Refactor.Apply
+     case apply(:glance, :module, [source]) do
+-      {:ok, {:module, _imports, _types, _aliases, _consts, functions}} ->
++      {:ok, {:module, imports, _types, _aliases, _consts, functions}} ->
+         line_offsets = build_line_offsets(source)
+         counter = Keyword.get(opts, :counter, Counter.new())
++        context = binding_context(imports, functions, file, opts, line_offsets)
+ 
+         nodes =
+           functions
+           |> Enum.map(fn {:definition, _attrs, func} ->
+-            translate_function(func, counter, file, line_offsets)
++            translate_function(func, counter, file, context)
+           end)
+ 
+         populate_def_cache(file, functions, line_offsets)
+@@ -96,6 +97,7 @@ defmodule Reach.Frontend.Gleam do
+     Enum.find_index(offsets, fn start -> start > byte_offset end) || length(offsets)
+   end
+ 
++  defp span(%{lines: lines}, loc, file), do: span(lines, loc, file)
+   defp span(offsets, {:span, start, end_byte}, file) do
+     %{
+       file: file,
+@@ -116,6 +118,7 @@ defmodule Reach.Frontend.Gleam do
+          file,
+          offsets
+        ) do
++    offsets = Map.put(offsets, :bound, bound_names([params, body]))
+     param_nodes =
+       params
+       |> Enum.map(&translate_param(&1, counter, file, offsets))
+@@ -139,7 +142,8 @@ defmodule Reach.Frontend.Gleam do
+       meta: %{
+         name: String.to_atom(name),
+         arity: length(params),
+-        publicity: publicity
++        publicity: publicity,
++        gleam_module: offsets.module
+       },
+       children: [clause],
+       source_span: func_span
+@@ -315,7 +319,7 @@ defmodule Reach.Frontend.Gleam do
+           }
+       end)
+ 
+-    {module, function} = extract_call_info(func_expr)
++    {module, function, resolution} = extract_call_info(func_expr, offsets)
+ 
+     %Node{
+       id: Counter.next(counter),
+@@ -324,7 +328,10 @@ defmodule Reach.Frontend.Gleam do
+         module: module,
+         function: function,
+         arity: length(arg_nodes),
+-        kind: if(module, do: :remote, else: :local)
++        kind: if(module, do: :remote, else: :local),
++        gleam_resolution: resolution,
++        gleam_callee_span: elem(func_expr, 1),
++        gleam_callee_name: callee_name(func_expr)
+       },
+       children: arg_nodes,
+       source_span: span(offsets, loc, file)
+@@ -336,8 +343,11 @@ defmodule Reach.Frontend.Gleam do
+ 
+     %Node{
+       id: Counter.next(counter),
+-      type: :call,
+-      meta: %{function: String.to_atom(label), kind: :field_access},
++      type: if(offsets.module, do: :access, else: :call),
++      meta: if(offsets.module,
++        do: %{field: String.to_atom(label), kind: :field_access,
++              gleam_reference: extract_call_info({:field_access, loc, container, label}, offsets)},
++        else: %{function: String.to_atom(label), kind: :field_access}),
+       children: [cont],
+       source_span: span(offsets, loc, file)
+     }
+@@ -734,12 +744,84 @@ defmodule Reach.Frontend.Gleam do
+ 
+   # ── Helpers ──
+ 
+-  defp extract_call_info({:field_access, _, {:variable, _, mod}, func}) do
+-    {String.to_atom(mod), String.to_atom(func)}
++  # Explicit source root is required for stable Gleam module identity.
++  def module_identity(file, opts) do
++    case Keyword.get(opts, :gleam_source_root) do
++      nil -> nil
++      root ->
++        rel = Path.relative_to(Path.expand(file), Path.expand(root))
++        if Path.type(rel) == :relative and not String.starts_with?(rel, "../") and rel != "..",
++          do: rel |> Path.rootname() |> String.to_atom(),
++          else: nil
++    end
++  end
++
++  defp binding_context(imports, functions, file, opts, lines) do
++    {modules, values} =
++      Enum.reduce(imports, {%{}, %{}}, fn
++        {:definition, _, {:import, _, path, name, _, imported}}, {mods, vals} ->
++          mod = String.to_atom(path)
++          mods = case name do
++            {:some, {:named, alias_name}} -> Map.put(mods, alias_name, mod)
++            :none -> Map.put(mods, List.last(String.split(path, "/")), mod)
++            _ -> mods
++          end
++          vals = Enum.reduce(imported, vals, fn
++            {:unqualified_import, value, alias_name}, acc ->
++              local = case alias_name do {:some, n} -> n; :none -> value end
++              Map.put(acc, local, {mod, String.to_atom(value)})
++          end)
++          {mods, vals}
++        _, acc -> acc
++      end)
++    defined = MapSet.new(for {:definition, _, {:function, _, name, _, _, _, _}} <- functions, do: name)
++    %{lines: lines, module: module_identity(file, opts), modules: modules,
++      values: values, defined: defined, bound: MapSet.new()}
++  end
++
++  # Conservative function-wide shadow guard. It deliberately abstains even
++  # before a later shadowing binding or in disjoint lexical branches.
++  defp bound_names(value), do: collect_bound(value, MapSet.new())
++  defp collect_bound({:named, name}, acc) when is_binary(name), do: MapSet.put(acc, name)
++  defp collect_bound({:pattern_variable, _, name}, acc), do: MapSet.put(acc, name)
++  defp collect_bound({:pattern_assignment, _, pattern, name}, acc),
++    do: collect_bound(pattern, MapSet.put(acc, name))
++  defp collect_bound({:shorthand_field, name, _}, acc), do: MapSet.put(acc, name)
++  defp collect_bound(value, acc) when is_tuple(value),
++    do: collect_bound(Tuple.to_list(value), acc)
++  defp collect_bound(value, acc) when is_list(value),
++    do: Enum.reduce(value, acc, &collect_bound/2)
++  defp collect_bound(_, acc), do: acc
++
++  defp callee_name({:variable, _, name}), do: name
++  defp callee_name({:field_access, _, {:variable, _, mod}, name}), do: mod <> "." <> name
++  defp callee_name(_), do: nil
++
++  defp extract_call_info({:field_access, _, {:variable, _, mod}, func}, %{module: nil}),
++    do: {String.to_atom(mod), String.to_atom(func), :legacy}
++  defp extract_call_info({:variable, _, name}, %{module: nil}),
++    do: {nil, String.to_atom(name), :legacy}
++  defp extract_call_info(_, %{module: nil}), do: {nil, :unknown, :legacy}
++
++  defp extract_call_info({:field_access, _, {:variable, _, mod}, func}, ctx) do
++    case {MapSet.member?(ctx.bound, mod), Map.get(ctx.modules, mod)} do
++      {false, target} when not is_nil(target) -> {target, String.to_atom(func), :imported}
++      _ -> {nil, :unknown, :unresolved}
++    end
+   end
+ 
+-  defp extract_call_info({:variable, _, name}), do: {nil, String.to_atom(name)}
+-  defp extract_call_info(_), do: {nil, :unknown}
++  defp extract_call_info({:variable, _, name}, ctx) do
++    cond do
++      MapSet.member?(ctx.bound, name) -> {nil, :unknown, :indirect}
++      MapSet.member?(ctx.defined, name) and not is_nil(ctx.module) ->
++        {ctx.module, String.to_atom(name), :local}
++      Map.has_key?(ctx.values, name) ->
++        {mod, fun} = Map.fetch!(ctx.values, name)
++        {mod, fun, :imported}
++      true -> {nil, :unknown, :unresolved}
++    end
++  end
++  defp extract_call_info(_, _), do: {nil, :unknown, :indirect}
+ 
+   defp parse_int(s) do
+     s
+diff --git a/lib/reach/project.ex b/lib/reach/project.ex
+index e20377b..ddfa57a 100644
+--- a/lib/reach/project.ex
++++ b/lib/reach/project.ex
+@@ -324,7 +324,12 @@ defmodule Reach.Project do
+   end
+ 
+   defp parse_path(path, counter, opts) do
+-    module_name = module_from_path(path)
++    module_name =
++      if Path.extname(path) == ".gleam" and Keyword.has_key?(opts, :gleam_source_root) do
++        Reach.Frontend.Gleam.module_identity(path, opts)
++      else
++        module_from_path(path)
++      end
+     parse_opts = Keyword.merge(opts, file: path, counter: counter)
+ 
+     case parse_source_file(path, parse_opts) do
