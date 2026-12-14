@@ -75,3 +75,5 @@ A trusted owner, a common indivisible acceptance point or previously transferred
 **Research consequence.** The candidate minimum for this profile is protected enforcement of conflict and precedence where the contract requires them. No global coordination opcode, whole-engine total order or wait-free service follows. Conversely, removing all protected dependence would change the observable contract. The next proof target is the exact batch criterion over reachable views, including the repeated-call controls. A separate refinement obligation must connect actual concurrent publication and its observers to that criterion.
 
 **Status.** Source-based paper derivation. No new execution, mechanized proof or adoption decision.
+
+[Settlement across arbitrary fixed-owner histories](Settlement-across-owner-histories.md) examines a separate obligation. An unrelated increment must preserve both active and settled claims across the entire history.
