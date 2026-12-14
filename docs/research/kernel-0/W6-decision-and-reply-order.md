@@ -67,3 +67,5 @@ For ordinary history consistency require L(H,E) nonempty. For a claim about what
 **Priority.** Correct the review inputs and discriminators before extrapolating from the solver or trace counts. The smallest additional W6 case is an accepted X effect with its unread reply spanning replacement, paired with the existing parked-offer control. Keep the original fixed-route assumptions. Dynamic reassignment, physical deadlines and externally settled effects require separate contracts.
 
 **Evidence status.** Source and retained-record inspection on main at 2c95ae8. The counterexamples are hand deductions. No new solver, worker, independent replay or model review was executed. The frozen implementation and its original evidence are unchanged.
+
+**Follow-up:** [W6 verification repair and guarded-owner discriminators](W6-verification-repair.md) reproduces both protected orders against the unchanged owner and supplies the revised checker, proof inputs, controls and local evidence. The original findings and frozen inputs remain historical evidence. Independent replay, panel review and adoption remain open.
