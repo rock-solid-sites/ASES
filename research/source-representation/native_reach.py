@@ -68,12 +68,12 @@ def graph(a,o):
     env=dict(os.environ,B2_CACHE_ENABLED="false",CODEGRAPH_PORTABLE_ARCHIVE=str(archive),CODEGRAPH_RESULT_DIR=str(o/"codegraph"),CODEGRAPH_PORTABLE_MODE="restore" if a.digest else "export")
     if a.digest:env["CODEGRAPH_PORTABLE_SHA256"]=a.digest
     else:env.pop("CODEGRAPH_PORTABLE_SHA256",None)
-    body="codegraph-v1\n"+json.dumps({"requests":[{"op":"status"},{"op":"files","filter":a.root,"pattern":"**/*.gleam"}]})
+    body="codegraph-v1\n"+json.dumps({"requests":[{"op":"status"}]})
     t=time.perf_counter()
     subprocess.run(["bash",str(w/".github/scripts/codegraph-public-explore.sh"),a.repo,body,a.revision],check=True,env=env)
     cgtime=time.perf_counter()-t
     receipts=read(o/"codegraph/receipts.json")
-    check(len(receipts)==2 and all(r["status"]=="ok" for r in receipts),"failed CodeGraph operations")
+    check(len(receipts)==1 and all(r["status"]=="ok" for r in receipts),"failed CodeGraph operations")
     digest=sha(archive.read_bytes());check(digest==(a.digest or read(o/"codegraph/portable-archive-receipt.json")["sha256"]),"archive mismatch")
     with tarfile.open(archive,"r:gz") as tar:
         ms=[m for m in tar.getmembers() if m.isfile() and m.name.removeprefix("./")==".codegraph/codegraph.db"]
