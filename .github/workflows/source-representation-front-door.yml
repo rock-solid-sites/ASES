@@ -1,0 +1,22 @@
+name: Source representation console front door
+on:
+  push:
+    branches: [research/source-representation-console-20261215]
+    paths: ['research/source-representation/console.py', 'research/source-representation/qualify-console.sh', '.github/workflows/source-representation-front-door.yml']
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash research/source-representation/qualify-console.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: console-front-door-evidence
+          path: console-results/
+          retention-days: 14
