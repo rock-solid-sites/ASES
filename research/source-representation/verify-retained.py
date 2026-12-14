@@ -27,8 +27,11 @@ with verified(native,"1fd7616ea82110c2d9e0e91b6adbc9ff0d0d3ed59c3ed08a6718f76ece
     result={"source":v["source"],"native_modules":c["native_modules"],"native_sites":c["native_sites"],"rejected_sites":c["rejected_sites"],"codegraph_native_gleam_paths":0,"selected":v["comparison"],"metrics":read("metrics.json"),"setup_seconds_rss":z.read("setup-metric.txt").decode().strip(),"controls":{"exact_source_hash":True,"named_call_controls":2,"callback_unknown_controls":2,"fresh_console_route":True},"prior_run":"49422618950","note":"Original extraction and CodeGraph export completed; original harness failed on wrong callback token f. This recheck verifies exact retained results without repeating extraction."}
 with verified(front,"eafd41bb3787af8262f20025a7a6ef8dbaff9e9b81bc9e166ccf73a51c0b437f") as z:
     prior=o/"prior";prior.mkdir();(prior/"full").mkdir()
-    for n in ("receipt.json","full/view.json"):
-        (prior/n).write_bytes(z.read("call/"+n))
+    for n in z.namelist():
+        if not n.startswith("call/") or n.endswith("/"):continue
+        rel=P(n.removeprefix("call/"));check(not rel.is_absolute() and ".." not in rel.parts,"unsafe retained member")
+        path=prior/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(z.read(n))
+    original_view=(prior/"full/view.json").read_bytes()
     r=json.loads(z.read("call/receipt.json"))["request"];r["max_rows"]=2;r["max_bytes"]=2048
     req=o/"request.json";req.write_text(json.dumps(r))
     args=[sys.executable,str(here/"reproject.py"),"--prior",str(prior),"--receipt-sha256",sha((prior/"receipt.json").read_bytes()),"--request",str(req),"--out",str(o/"projection")]
@@ -46,5 +49,7 @@ with verified(front,"eafd41bb3787af8262f20025a7a6ef8dbaff9e9b81bc9e166ccf73a51c0
             r["focus"]=json.loads((prior/"receipt.json").read_text())["request"]["focus"];req.write_text(json.dumps(r));(prior/"full/view.json").write_text("{}");bad=args.copy()
         bad[bad.index("--out")+1]=str(o/("bad-"+label))
         check(subprocess.run(bad,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0,"accepted bad "+label)
+    (prior/"full/view.json").write_bytes(original_view)
+    check(sha(original_view)==json.loads((prior/"receipt.json").read_text())["full_view_sha256"],"restored evidence mismatch")
     result["projection_reuse"]={"extractors_invoked":0,"omitted_rows":a["omitted_rows"],"bytes":(o/"projection/answer.json").stat().st_size,"negative_controls":3}
 (o/"qualification.json").write_text(json.dumps(result,indent=2)+"\n");print(json.dumps(result,indent=2))
