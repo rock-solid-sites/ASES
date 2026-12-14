@@ -18,7 +18,7 @@ v=read("view.json");c=v["coverage"];s=v["groups"][1]["rows"]
 assert c["native_modules"]>1 and c["native_codegraph_node_paths"]==[],c
 assert any(x["from"]=="gleam/option:all_loop/2" and x["to"]=="gleam/option:reverse/1" for x in s),s
 assert any(x["from"]=="gleam/option:values_loop/2" and x["to"]=="gleam/option:reverse/1" for x in s),s
-assert any(x["site"]=="f" and x["kind"]=="unknown_target" for x in s),s
+assert any(x["site"]=="fun" and x["kind"]=="unknown_target" for x in s),s
 assert not any(x["file"]=="gleam/option.gleam" for x in read("rejected-sites.json")),"selected source span rejected"
 assert json.loads((o/"console/answer.json").read_text())["route"]=="reach-native+codegraph-coverage"
 result={"coverage":{k:v for k,v in c.items() if k!="native_codegraph_node_paths"},"comparison":v["comparison"],"metrics":read("metrics.json"),"setup_seconds_rss":(o/"setup-metric.txt").read_text().strip(),"controls":{"source_named_calls":2,"dynamic_unknown":True,"native_codegraph_no_gleam_nodes":True,"selected_spans_valid":True}}

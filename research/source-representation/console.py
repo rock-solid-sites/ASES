@@ -41,10 +41,10 @@ def structural(a,r,out):
         rows.append({"op":x["op"],"request":x["request"],"raw_file":"full/codegraph/"+x["stdout"],"raw_bytes":len(b),"upstream_limited":x["upstream_limit_indicated"],"ambiguous":x["ambiguous"],"empty":x["empty_indicated"],"excerpt":b[:1000].decode("utf-8",errors="replace"),"excerpt_truncated":len(b)>1000})
     dump(out/"view.json",{"source":r["repository"]+"@"+r["revision"],"notes":["CodeGraph structural evidence only; excerpts may be truncated; raw native results retained."],"groups":[{"name":"Native operations","rows":rows}],"archive_sha256":digest})
     dump(out/"metrics.json",{"codegraph_seconds":time.perf_counter()-t})
-def compact(out,view,r,route):
+def compact(out,view,r,route,raw_prefix='full/'):
     """Bound rows and bytes mechanically. No omitted row is represented as absence."""
     groups=[{"name":g["name"],"rows":[],"total_rows":len(g["rows"])} for g in view["groups"]]
-    result={"schema":"source-representation-view-v1","source":view["source"],"route":route,"notes":view["notes"],"coverage":view.get("coverage",{}),"full_view":"full/view.json","raw_evidence":"full/","groups":groups}
+    result={"schema":"source-representation-view-v1","source":view["source"],"route":route,"notes":view["notes"],"coverage":view.get("coverage",{}),"full_view":raw_prefix+"view.json","raw_evidence":raw_prefix,"groups":groups}
     encode=lambda:json.dumps(result,ensure_ascii=False,separators=(",",":")).encode("utf-8")
     # Preserve scope metadata; report an explicit reference when metadata exceeds budget.
     if len(encode())>r["max_bytes"]//2:
@@ -53,7 +53,8 @@ def compact(out,view,r,route):
     for index in range(max((g["total_rows"] for g in groups),default=0)):
         for n,g in enumerate(groups):
             if index>=g["total_rows"] or count>=r["max_rows"]:continue
-            row=view["groups"][n]["rows"][index]
+            row=dict(view["groups"][n]["rows"][index])
+            if "raw_file" in row and row["raw_file"].startswith("full/"):row["raw_file"]=raw_prefix+row["raw_file"][5:]
             g["rows"].append(row)
             if len(encode())+512>r["max_bytes"]:g["rows"].pop();continue
             count+=1
@@ -70,7 +71,7 @@ def compact(out,view,r,route):
             elif "symbol" in x:lines.append("- "+str(x["symbol"])+(" — "+str(x.get("file",""))+":"+str(x.get("line","")) if "file" in x else ""))
             elif "op" in x:lines.append("- "+str(x["op"])+" — "+x["raw_file"]+" ("+str(x["raw_bytes"])+" bytes; raw output retained)")
             else:lines.append("- "+json.dumps(x,ensure_ascii=False,separators=(",",":")))
-    lines+=["","Full view: full/view.json; full provider receipts and evidence: full/."]
+    lines+=["","Full view: "+raw_prefix+"view.json; full provider receipts and evidence: "+raw_prefix+"."]
     (out/"answer.md").write_text("\n".join(lines)+"\n")
 def main():
     p=argparse.ArgumentParser()
