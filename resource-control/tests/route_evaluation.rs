@@ -326,3 +326,21 @@ fn controller_exposes_read_only_evaluation_and_gateway_scope_limits_it_to_orches
     let wrong_project = json!({"op":"evaluate_route","request":req});
     assert!(orchestrator.authorize(55, &wrong_project, &store).is_err());
 }
+
+/// Optional cross-repository replay. Only the exact PJS shadow input is accepted.
+#[test]
+fn falsework_shadow_occurrence() {
+    use sha2::{Digest, Sha256};
+    let Ok(raw) = std::env::var("FW_SHADOW_INPUT") else { return };
+    let pin = format!("{:x}", Sha256::digest(format!("{raw}\n")));
+    assert_eq!(pin, "8e4262de215052ca217c57433811cb9e4e053d12649f0d0cb30aae2609d8ea96");
+    let run: serde_json::Value = serde_json::from_str(&raw).unwrap();
+    let at = run["Slot"].as_i64().unwrap();
+    let mut req = request_at(TaskRole::Builder, at);
+    req.requirements.project_id = format!("falsework-shadow/{pin}");
+    let result = evaluate_route(&req, at);
+    assert_eq!(result.reservability, Reservability::Unreservable);
+    assert!(!result.dispatch_authorized && !result.reservation_created && !result.allocation_authorized);
+    println!("FW_ASSESSMENT={}", json!({"occurrence_sha256":pin, "role":"builder",
+        "mode":"fixture", "result":result}));
+}
