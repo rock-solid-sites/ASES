@@ -1,0 +1,7 @@
+# Guarded owner and Work Unit implementation review
+
+Does the supplied fixed-route owner-local candidate satisfy the W1–W6 requirements within the declared operating envelope, with the recorded effects and durability claims following from the actual sources?
+
+The review subject is the owner, trace checker and launcher fixture in the frozen manifest and the unchanged PR42 local gateway and Store at `27bcc552cecb8bbb456b9db3a0a77da1513b31ab`. W and the position identifiers are stable. The process and its fixed route can change. A fresh effect requires current scoped authority at the actual protected cut. A replay can observe an exact accepted binding. Selection must preserve the unrelated position and must not finalize a separate active custody claim. Trust the supervisor and qualified owner storage for the stated process-crash envelope. Dynamic route reuse, storage rollback and unmanaged effects are outside the claim.
+
+Attempt falsification independently using the supplied code, formal inputs and recorded native effects. For each material finding identify the requirement, exact source or evidence location, a concrete countertrace or check, and its consequence for acceptance. Distinguish a demonstrated failure, an unresolved claim and a limit outside the declared envelope. Give a concise acceptance judgment with the evidence that supports it. Retain contradictory observations and assess the validity of the trace or checker before relying on a pass marker.
