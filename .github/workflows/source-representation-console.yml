@@ -1,0 +1,22 @@
+name: Source representation console qualification
+on:
+  push:
+    branches: [research/source-representation-console-20261215]
+    paths: ['research/source-representation/**', '.github/workflows/source-representation-console.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash research/source-representation/qualify.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: source-representation-evidence
+          path: representation-results/
+          retention-days: 14
