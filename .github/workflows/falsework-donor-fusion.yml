@@ -13,10 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: exporter
-            repo: pionxzh/chatgpt-exporter
-            revision: 84952cf52baef55e8d8d003650331edcfe1fcab2
-            run: '49487697747'
           - name: voyager
             repo: voyager-crew/voyager
             revision: 01b5ea09f6b813ba81d50c4dcca9fdee24225422
@@ -59,14 +55,38 @@ jobs:
           index=json.loads(z.read('index-status.json')); assert index['index']['state']=='complete'
           question=r['request']['question']
           out=Path('out');out.mkdir()
-          inventory,files,bytes_read=source(repo,rev,Path(os.environ['RUNNER_TEMP'])/'source.git')
-          store={'repository':repo,'revision':rev,'files':files}
+          # Explicit bounded subsystem scope, not whole-repository coverage.
+          from discover import EXT
+          prefixes=('src/core/chatgpt/','src/core/conversation/','src/features/plugins/builtin/chatgptLocalBridge/','src/features/plugins/catalog/sites/chatgpt/')
+          source_dir=Path(os.environ['RUNNER_TEMP'])/'source.git'
+          env=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_SYSTEM='/dev/null')
+          env.pop('GH_TOKEN',None)
+          def git(*a):return subprocess.check_output(['git',*map(str,a)],env=env)
+          git('init','-q','--bare',source_dir)
+          git('-C',source_dir,'-c','credential.helper=','fetch','--depth=1','--no-tags','https://github.com/'+repo+'.git',rev)
+          assert git('-C',source_dir,'rev-parse','FETCH_HEAD').decode().strip()==rev
+          inventory=[];files={};bytes_read=0
+          for entry in git('-C',source_dir,'ls-tree','-rl','-z',rev).split(b'\0'):
+              if not entry:continue
+              meta,p=entry.split(b'\t',1);mode,kind,oid,size=meta.split();p=p.decode()
+              n=int(size) if size!=b'-' else None
+              inventory.append({'path':p,'oid':oid.decode(),'mode':mode.decode(),'size':n})
+              if not p.startswith(prefixes) or mode not in (b'100644',b'100755') or n is None or n>512*1024 or Path(p).suffix.casefold() not in EXT:continue
+              if len(files)>=4000 or bytes_read+n>40*1024*1024:raise ValueError('subsystem exceeds scope')
+              raw=git('-C',source_dir,'cat-file','blob',oid.decode())
+              assert len(raw)==n and hashlib.sha1(b'blob '+str(n).encode()+b'\0'+raw).hexdigest()==oid.decode()
+              try:text=raw.decode()
+              except UnicodeDecodeError:continue
+              if '\0' in text:continue
+              files[p]={'sha256':hashlib.sha256(raw).hexdigest(),'lines':text.splitlines()};bytes_read+=n
+          assert files
+          store={'repository':repo,'revision':rev,'source_scope':prefixes,'files':files}
           for name,value in [('source-store.json',store),('inventory.json',inventory)]:
               (out/name).write_text(json.dumps(value,ensure_ascii=False))
           packet,audit=fused(files,question,repo,rev,graph.decode(),16384);verify(packet,files)
-          (out/'packet.json').write_bytes(encode(packet));(out/'prompt.txt').write_text(render(packet))
+          (out/'packet.json').write_bytes(encode(packet));(out/'prompt.txt').write_text('Admitted subsystem prefixes: '+', '.join(prefixes)+'; not whole-repository source.\n'+render(packet))
           (out/'native-result.zip').write_bytes(raw)
-          result={'repository':repo,'revision':rev,'run':run,'native_artifact':a['id'],'native_digest':a['digest'],'source_bytes':bytes_read,'eligible_files':len(files),'index_files':index['fileCount'],'packet_bytes':len(encode(packet)),'scope':packet['scope'],'audit':audit,'paths':[x['path'] for x in packet['source']]}
+          result={'repository':repo,'revision':rev,'run':run,'native_artifact':a['id'],'native_digest':a['digest'],'source_scope':prefixes,'source_bytes':bytes_read,'eligible_files':len(files),'index_files':index['fileCount'],'packet_bytes':len(encode(packet)),'scope':packet['scope'],'audit':audit,'paths':[x['path'] for x in packet['source']]}
           result['digests']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()}
           (out/'receipt.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result))
