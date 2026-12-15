@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: controller routes do not expose Apps or plugins
+ok 1 - controller routes do not expose Apps or plugins
+  ---
+  duration_ms: 2.482826
+  type: 'test'
+  ...
+# Subtest: exact tool selection with deny defaults, no unrelated configured app
+ok 2 - exact tool selection with deny defaults, no unrelated configured app
+  ---
+  duration_ms: 1.249335
+  type: 'test'
+  ...
+# Subtest: plugin selection is independent of Apps
+ok 3 - plugin selection is independent of Apps
+  ---
+  duration_ms: 0.256445
+  type: 'test'
+  ...
+# Subtest: mixed operation set is deterministic and does not authorize effects
+ok 4 - mixed operation set is deterministic and does not authorize effects
+  ---
+  duration_ms: 0.611347
+  type: 'test'
+  ...
+# Subtest: reject missing inventory
+ok 5 - reject missing inventory
+  ---
+  duration_ms: 0.33344
+  type: 'test'
+  ...
+# Subtest: reject unknown runtime
+ok 6 - reject unknown runtime
+  ---
+  duration_ms: 0.108983
+  type: 'test'
+  ...
+# Subtest: reject missing tool
+ok 7 - reject missing tool
+  ---
+  duration_ms: 0.229114
+  type: 'test'
+  ...
+# Subtest: reject cross-app alias
+ok 8 - reject cross-app alias
+  ---
+  duration_ms: 0.124977
+  type: 'test'
+  ...
+# Subtest: reject inaccessible app
+ok 9 - reject inaccessible app
+  ---
+  duration_ms: 0.287782
+  type: 'test'
+  ...
+# Subtest: reject disabled app
+ok 10 - reject disabled app
+  ---
+  duration_ms: 0.457857
+  type: 'test'
+  ...
+# Subtest: reject disabled default
+ok 11 - reject disabled default
+  ---
+  duration_ms: 0.180721
+  type: 'test'
+  ...
+# Subtest: reject existing tool policy
+ok 12 - reject existing tool policy
+  ---
+  duration_ms: 0.12681
+  type: 'test'
+  ...
+# Subtest: reject closed tool default
+ok 13 - reject closed tool default
+  ---
+  duration_ms: 0.111828
+  type: 'test'
+  ...
+# Subtest: reject duplicate operation
+ok 14 - reject duplicate operation
+  ---
+  duration_ms: 0.153982
+  type: 'test'
+  ...
+# Subtest: reject unqualified direct MCP
+ok 15 - reject unqualified direct MCP
+  ---
+  duration_ms: 0.087081
+  type: 'test'
+  ...
+# Subtest: reject unexpected route
+ok 16 - reject unexpected route
+  ---
+  duration_ms: 0.123676
+  type: 'test'
+  ...
+# Subtest: reject injection in tool key
+ok 17 - reject injection in tool key
+  ---
+  duration_ms: 0.084306
+  type: 'test'
+  ...
+# Subtest: reject no relevance rationale
+ok 18 - reject no relevance rationale
+  ---
+  duration_ms: 0.082724
+  type: 'test'
+  ...
+# Subtest: reject disabled plugin
+ok 19 - reject disabled plugin
+  ---
+  duration_ms: 0.104316
+  type: 'test'
+  ...
+# Subtest: readback rejects wrong digest
+ok 20 - readback rejects wrong digest
+  ---
+  duration_ms: 0.208813
+  type: 'test'
+  ...
+# Subtest: readback rejects open app default
+ok 21 - readback rejects open app default
+  ---
+  duration_ms: 0.142374
+  type: 'test'
+  ...
+# Subtest: readback rejects extra configured app
+ok 22 - readback rejects extra configured app
+  ---
+  duration_ms: 0.137186
+  type: 'test'
+  ...
+# Subtest: readback rejects open tool default
+ok 23 - readback rejects open tool default
+  ---
+  duration_ms: 0.998107
+  type: 'test'
+  ...
+# Subtest: readback rejects extra tool
+ok 24 - readback rejects extra tool
+  ---
+  duration_ms: 0.200841
+  type: 'test'
+  ...
+# Subtest: readback rejects missing tool
+ok 25 - readback rejects missing tool
+  ---
+  duration_ms: 0.210155
+  type: 'test'
+  ...
+# Subtest: readback rejects plugins not disabled
+ok 26 - readback rejects plugins not disabled
+  ---
+  duration_ms: 0.14704
+  type: 'test'
+  ...
+# Subtest: plugin status must match the selected plugin, not just config
+ok 27 - plugin status must match the selected plugin, not just config
+  ---
+  duration_ms: 0.215083
+  type: 'test'
+  ...
+# Subtest: raw server tool inventory never establishes model-facing availability
+ok 28 - raw server tool inventory never establishes model-facing availability
+  ---
+  duration_ms: 0.208362
+  type: 'test'
+  ...
+# Subtest: surface must be complete and exact
+ok 29 - surface must be complete and exact
+  ---
+  duration_ms: 0.231187
+  type: 'test'
+  ...
+# Subtest: mutated plan rejected
+ok 30 - mutated plan rejected
+  ---
+  duration_ms: 0.190896
+  type: 'test'
+  ...
+# Subtest: plugin readback requires explicit selected entry
+ok 31 - plugin readback requires explicit selected entry
+  ---
+  duration_ms: 0.163696
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.791362
