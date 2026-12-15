@@ -1,0 +1,98 @@
+[
+  {
+    "id": "tokenizer-special",
+    "repo": "openai/tiktoken",
+    "rev": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "question": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+    "checks": [
+      [
+        "tiktoken/core.py",
+        "allowed_special = self.special_tokens_set"
+      ],
+      [
+        "tiktoken/core.py",
+        "disallowed_special = self.special_tokens_set - allowed_special"
+      ],
+      [
+        "tiktoken/core.py",
+        "raise_disallowed_special_token(match.group())"
+      ],
+      [
+        "tiktoken/core.py",
+        "return self._core_bpe.encode(text, allowed_special)"
+      ],
+      [
+        "tiktoken/core.py",
+        "text.encode(\"utf-16\", \"surrogatepass\").decode(\"utf-16\", \"replace\")"
+      ]
+    ]
+  },
+  {
+    "id": "retrieval-flow",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "rev": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "question": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+    "checks": [
+      [
+        "server/main.py",
+        "credentials.credentials != BEARER_TOKEN"
+      ],
+      [
+        "server/main.py",
+        "app = FastAPI(dependencies=[Depends(validate_token)])"
+      ],
+      [
+        "datastore/datastore.py",
+        "document_id=document.id"
+      ],
+      [
+        "datastore/datastore.py",
+        "chunks = get_document_chunks(documents, chunk_token_size)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._upsert(chunks)"
+      ],
+      [
+        "datastore/datastore.py",
+        "query_embeddings = get_embeddings(query_texts)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._query(queries_with_embeddings)"
+      ]
+    ]
+  },
+  {
+    "id": "guardrail-registry",
+    "repo": "openai/openai-guardrails-js",
+    "rev": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "question": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+    "checks": [
+      [
+        "src/registry.ts",
+        "const config = configSchema ||"
+      ],
+      [
+        "src/registry.ts",
+        "const context = ctxRequirements ||"
+      ],
+      [
+        "src/registry.ts",
+        "const spec = new GuardrailSpec("
+      ],
+      [
+        "src/registry.ts",
+        "this.specs.set(name, spec as unknown as GuardrailSpec)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.get(name)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.delete(name)"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+name: Source fusion holdout
+on:
+  push:
+    branches: [research/source-representation-holdout-v3-20261215]
+    paths: ['research/source-representation/corpus/fusion_holdout.py','research/source-representation/corpus/fusion-holdout-cases.json','.github/workflows/source-representation-fusion-holdout.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [tokenizer-special,retrieval-flow,guardrail-registry]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup qualified worker
+        run: |
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/corpus-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          bin="$(bash "$RUNNER_TEMP/corpus-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/corpus-engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+      - run: python3 research/source-representation/corpus/fusion_holdout.py --case "${{ matrix.case }}" --worker "$RUNNER_TEMP/corpus-worker" --out holdout-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fusion-holdout-${{ matrix.case }}
+          path: holdout-results/
+          retention-days: 14
