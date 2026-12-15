@@ -1,0 +1,365 @@
+{
+  "method": "Coordinator semantic rubric review (not blinded, not independent). Four frozen items per question; 2 all substantive details, 1 partially explained, 0 absent or materially wrong. Strictly judge expressed claims; unknowns not credit. Score malformed answer readable text; format and citation checks separate. Scoring protocol selected after answer outputs, before independent reviewer attempts. Subjective and small-sample, not promotion proof.",
+  "grades": [
+    {
+      "model": "nemotron",
+      "case": "mcp-jwt",
+      "arm": "focused-16384",
+      "scores": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "note": "No server wiring; key lookup failures but not token shape/header rejection; missing RS256/iat; correct scope/scp and AccessToken."
+    },
+    {
+      "model": "nemotron",
+      "case": "mcp-jwt",
+      "arm": "focused-8192",
+      "scores": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "note": "No app wiring; describes key lookup/header but no invalid-token rejection; most decode options but no algorithm; scopes returned but extraction unknown."
+    },
+    {
+      "model": "nemotron",
+      "case": "mcp-jwt",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "note": "No FastMCP wiring; token shape and key lookup not all rejection paths; no RS256/iat; correct scope extraction/return."
+    },
+    {
+      "model": "nemotron",
+      "case": "mcp-jwt",
+      "arm": "known-files",
+      "scores": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "note": "Partial server AuthSettings and verifier setup, no JWKS derivation; key lookup but missing rejection details; no RS256; scope/scp returned."
+    },
+    {
+      "model": "nemotron",
+      "case": "mcp-jwt",
+      "arm": "use-bridge-16384",
+      "scores": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "note": "Verifier initialization only, no FastMCP wiring; shape/key lookup but incomplete rejection; no RS256; scope extraction and AccessToken."
+    },
+    {
+      "model": "solar",
+      "case": "mcp-jwt",
+      "arm": "focused-16384",
+      "scores": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "note": "No Python app wiring; token shape/header/key lookup incomplete rejection details; full decode config and scope extraction. Extraneous TS claims."
+    },
+    {
+      "model": "solar",
+      "case": "mcp-jwt",
+      "arm": "focused-8192",
+      "scores": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "note": "No app wiring; structure/header/key lookup but incomplete failure paths; full decode configuration; extracted scopes returned but not scope/scp method."
+    },
+    {
+      "model": "solar",
+      "case": "mcp-jwt",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "Wiring and required scopes, JWKS construction not explained; shape/header/key lookup but incomplete rejection paths; full decode and scope/scp. Extraneous TS."
+    },
+    {
+      "model": "solar",
+      "case": "mcp-jwt",
+      "arm": "known-files",
+      "scores": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "note": "Full app wiring/JWKS; token shape/key failure but malformed-header failure not explicit; full decode and scope/scp."
+    },
+    {
+      "model": "solar",
+      "case": "mcp-jwt",
+      "arm": "use-bridge-16384",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "Wiring/issuer/scopes but JWKS derivation missing; token shape/header/key lookup but incomplete failure details; full decode and scope extraction; separates framework auth."
+    },
+    {
+      "model": "nemotron",
+      "case": "chatkit-custom-actions",
+      "arm": "focused-16384",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Malformed JSON, readable semantic content: item loading but optional/thread details incomplete; ErrorEvent/return but no code/no-retry; action yields, no explicit _process_events; sync serialized, missing optional loading details."
+    },
+    {
+      "model": "nemotron",
+      "case": "chatkit-custom-actions",
+      "arm": "focused-8192",
+      "scores": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "note": "No streaming thread/item loading; describes STREAM_ERROR/no retry but says raise and omits return; action yields but no _process_events dispatch; sync loading/error/serialize, optional sender unclear."
+    },
+    {
+      "model": "nemotron",
+      "case": "chatkit-custom-actions",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "note": "No sender load/rejection evidence explained; abstract action yield only; sync serialization partial. Material false return type StreamOptions."
+    },
+    {
+      "model": "nemotron",
+      "case": "chatkit-custom-actions",
+      "arm": "known-files",
+      "scores": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "note": "Thread and sender validation but optional item not explicit; yields ErrorEvent missing code/no-retry/return; _process_events/action clear; sync full except optional sender loading."
+    },
+    {
+      "model": "nemotron",
+      "case": "chatkit-custom-actions",
+      "arm": "use-bridge-16384",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Malformed JSON, readable claims: loads thread but streaming optional item omitted; STREAM_ERROR but no allow_retry/return; action yields but no _process_events; sync error and serialization incomplete optional loading."
+    },
+    {
+      "model": "solar",
+      "case": "chatkit-custom-actions",
+      "arm": "focused-16384",
+      "scores": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "note": "Explicit optional loading and streaming failure details; action yields but _process_events not named; sync loading, error and serialize clear."
+    },
+    {
+      "model": "solar",
+      "case": "chatkit-custom-actions",
+      "arm": "focused-8192",
+      "scores": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": "Both paths optional loading, streaming failure and _process_events/action, sync failure and serialize; eight claims exceeds requested seven (format separately)."
+    },
+    {
+      "model": "solar",
+      "case": "chatkit-custom-actions",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "note": "No actual sender load/streaming failure; abstract action yields; sync error and serialize partial. Material false sync_action return type and misleading sender requirement."
+    },
+    {
+      "model": "solar",
+      "case": "chatkit-custom-actions",
+      "arm": "known-files",
+      "scores": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": "All four rubric distinctions, including optional item, no-retry, _process_events/action, sync serialized; extra accurate event details."
+    },
+    {
+      "model": "solar",
+      "case": "chatkit-custom-actions",
+      "arm": "use-bridge-16384",
+      "scores": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "note": "Both paths and streaming failure clear; action yields but not explicit _process_events link; sync optional item/error/serialization clear; eight claims format issue."
+    },
+    {
+      "model": "nemotron",
+      "case": "realtime-codec",
+      "arm": "focused-16384",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "URL default/ref but missing lowercase/no-window, incorrectly claims ConnectOptions carries URL value; callback before offer but wrapper/ref/return incomplete; unmatched only; audio tracks but error logging omitted."
+    },
+    {
+      "model": "nemotron",
+      "case": "realtime-codec",
+      "arm": "focused-8192",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "URL default but no ref/lowercase; callback but no ref/return; matching/unmatched but missing capability and MIME detail; audio sender filter but no logging."
+    },
+    {
+      "model": "nemotron",
+      "case": "realtime-codec",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "URL default but no ref/lowercase; callback before offer but missing wrapper/return; MIME match and unmatched but missing capability/case-insensitive detail; audio sender but no logging."
+    },
+    {
+      "model": "nemotron",
+      "case": "realtime-codec",
+      "arm": "known-files",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "URL default no ref/lowercase; wrapper/callback before offer but no explicit return pc; match/unmatched but no missing capability/MIME; audio filter but no logging."
+    },
+    {
+      "model": "nemotron",
+      "case": "realtime-codec",
+      "arm": "use-bridge-16384",
+      "scores": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "URL ref and default but no lowercase/no-window; callback before offer missing wrapper/return; match/unmatched but not capability/MIME detail; audio track but no logging."
+    },
+    {
+      "model": "solar",
+      "case": "realtime-codec",
+      "arm": "focused-16384",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "URL default/ref/lowercase but no no-window fallback; wrapper and before-offer callback but no return pc; complete capability/MIME/no-match and audio filter/error logging. Extraneous UI monkey-patch comment distinguished."
+    },
+    {
+      "model": "solar",
+      "case": "realtime-codec",
+      "arm": "focused-8192",
+      "scores": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "note": "URL default/ref/lowercase but no no-window fallback; wrapper/callback returns pc before offer; complete capability/MIME and audio filter/error logging."
+    },
+    {
+      "model": "solar",
+      "case": "realtime-codec",
+      "arm": "fusion-v3-16384",
+      "scores": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "note": "App URL default but no ref initialization/lowercase; wrapper and callback return pc but timing unknown; full capabilities/MIME and audio filter/logging."
+    },
+    {
+      "model": "solar",
+      "case": "realtime-codec",
+      "arm": "known-files",
+      "scores": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "note": "URL default/ref/lowercase but no no-window fallback; wrapper and before-offer return; missing MIME-side case normalization explicitly; audio filter/logging."
+    },
+    {
+      "model": "solar",
+      "case": "realtime-codec",
+      "arm": "use-bridge-16384",
+      "scores": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "note": "URL default/ref/lowercase but no no-window fallback; wrapper and callback return before offer; capability/MIME and audio filter/logging complete."
+    }
+  ]
+}
