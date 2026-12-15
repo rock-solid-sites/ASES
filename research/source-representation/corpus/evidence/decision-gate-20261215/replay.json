@@ -1,0 +1,1132 @@
+[
+  {
+    "route": "ministral3",
+    "case": "cc-import-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "stop",
+    "target": "stop",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 5676,
+    "output": 206,
+    "seconds": 2.254766224999912,
+    "cost": 0.0005882,
+    "initial_bytes": 16171,
+    "final_bytes": 16171
+  },
+  {
+    "route": "ministral3",
+    "case": "cc-import-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 2705,
+    "output": 243,
+    "seconds": 1.6633730019675568,
+    "cost": 0.0002948,
+    "initial_bytes": 7970,
+    "final_bytes": 16171
+  },
+  {
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "search",
+    "target": "stop",
+    "policy": "search",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [
+      {
+        "query": "search src/registry.ts for metadata extraction logic that explicitly handles default schemas (NO_CONFIG/NO_CONTEXT_REQUIREMENTS) in metadata generation",
+        "results": [
+          {
+            "path": "src/spec.ts",
+            "window": [
+              6,
+              37
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1443,
+            "delta_sha256": "1c9c0cf0ba39170c4f5a6d84f92845e4b3c036fece8d794b5c055f82af993ff5"
+          },
+          {
+            "path": "src/checks/moderation.ts",
+            "window": [
+              53,
+              84
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1183,
+            "delta_sha256": "a688ccf3676cfbe04c86adb46f7f32b261cae46f12434a970f2953a83c4286ab"
+          },
+          {
+            "path": "src/utils/content.ts",
+            "window": [
+              1,
+              32
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1211,
+            "delta_sha256": "1c55528ca21135da046cc2dc9f4422dcc970cdcd855275eefc3397b73c6b9b33"
+          }
+        ]
+      }
+    ],
+    "input": 5171,
+    "output": 278,
+    "seconds": 1.7713882030220702,
+    "cost": 0.00053338,
+    "initial_bytes": 16128,
+    "final_bytes": 20030
+  },
+  {
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "search",
+    "target": "search",
+    "policy": "search",
+    "initial_hits": [
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      3,
+      4
+    ],
+    "checks": 6,
+    "events": [
+      {
+        "query": "search for explicit schema/validation logic in registry for default config and context requirements",
+        "results": [
+          {
+            "path": "src/checks/hallucination-detection.ts",
+            "window": [
+              33,
+              64
+            ],
+            "new_lines": 32,
+            "new_file": false,
+            "bytes": 1528,
+            "delta_sha256": "b2c8f5ca3dc563580591bd9bc7e326206ba14096f08255d76faddf9ccf9417c1"
+          },
+          {
+            "path": "src/checks/moderation.ts",
+            "window": [
+              53,
+              84
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1183,
+            "delta_sha256": "a688ccf3676cfbe04c86adb46f7f32b261cae46f12434a970f2953a83c4286ab"
+          },
+          {
+            "path": "src/checks/jailbreak.ts",
+            "window": [
+              2,
+              33
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1097,
+            "delta_sha256": "f73df49edae3da476871a77e7578cb99c991e1935b0ff269a01862474b30b0c2"
+          }
+        ]
+      }
+    ],
+    "input": 2417,
+    "output": 191,
+    "seconds": 2.3171610749559477,
+    "cost": 0.00024928,
+    "initial_bytes": 7964,
+    "final_bytes": 11657
+  },
+  {
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 4872,
+    "output": 337,
+    "seconds": 1.8465888780774549,
+    "cost": 0.00050938,
+    "initial_bytes": 16160,
+    "final_bytes": 32557
+  },
+  {
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [],
+    "wider_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 2419,
+    "output": 252,
+    "seconds": 1.648433580994606,
+    "cost": 0.00024406,
+    "initial_bytes": 7996,
+    "final_bytes": 16160
+  },
+  {
+    "route": "ministral3",
+    "case": "swarm-tool-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 4897,
+    "output": 228,
+    "seconds": 1.801910332054831,
+    "cost": 0.00048946,
+    "initial_bytes": 16185,
+    "final_bytes": 30338
+  },
+  {
+    "route": "ministral3",
+    "case": "swarm-tool-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 2554,
+    "output": 215,
+    "seconds": 1.5490682501113042,
+    "cost": 0.00026538,
+    "initial_bytes": 8000,
+    "final_bytes": 16185
+  },
+  {
+    "route": "ministral3",
+    "case": "symphony-workspace-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 5161,
+    "output": 482,
+    "seconds": 2.4332868380006403,
+    "cost": 0.00055278,
+    "initial_bytes": 14484,
+    "final_bytes": 29555
+  },
+  {
+    "route": "ministral3",
+    "case": "symphony-workspace-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "search",
+    "target": "search",
+    "policy": "search",
+    "initial_hits": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": 6,
+    "events": [
+      {
+        "query": "search `maybe_run_after_create_hook` in `symphony_elixir/workspace.ex` or related files",
+        "results": [
+          {
+            "path": "elixir/lib/symphony_elixir/workspace.ex",
+            "window": [
+              280,
+              311
+            ],
+            "new_lines": 32,
+            "new_file": false,
+            "bytes": 1068,
+            "delta_sha256": "61e904d1d1e1449486d10bab9522a4a4a2eea5748862a78250ed38e51ab9d461"
+          },
+          {
+            "path": "elixir/lib/symphony_elixir/agent_runner.ex",
+            "window": [
+              41,
+              72
+            ],
+            "new_lines": 25,
+            "new_file": false,
+            "bytes": 861,
+            "delta_sha256": "ed5a12d4466e977f87a88f330e5a78fe1a9fc2444970b6f9145447d87c7fdfd9"
+          },
+          {
+            "path": "elixir/lib/symphony_elixir/config/schema.ex",
+            "window": [
+              228,
+              259
+            ],
+            "new_lines": 23,
+            "new_file": false,
+            "bytes": 769,
+            "delta_sha256": "2380b1a5b3fb057be629f57d396b4194388cd71c7263fd0665b8f0d42a7a00c2"
+          }
+        ]
+      }
+    ],
+    "input": 2216,
+    "output": 399,
+    "seconds": 2.2282891389913857,
+    "cost": 0.00023846,
+    "initial_bytes": 6719,
+    "final_bytes": 8908
+  },
+  {
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "stop",
+    "target": "stop",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": 5,
+    "events": [],
+    "input": 5325,
+    "output": 211,
+    "seconds": 1.6020664570387453,
+    "cost": 0.00053056,
+    "initial_bytes": 16100,
+    "final_bytes": 16100
+  },
+  {
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "stop",
+    "target": "stop",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": 5,
+    "events": [],
+    "input": 2452,
+    "output": 184,
+    "seconds": 1.6947405779501423,
+    "cost": 0.00025208,
+    "initial_bytes": 7939,
+    "final_bytes": 7939
+  },
+  {
+    "route": "nemotron",
+    "case": "cc-import-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 5689,
+    "output": 139,
+    "seconds": 2.1117532389471307,
+    "cost": 0,
+    "initial_bytes": 16171,
+    "final_bytes": 32299
+  },
+  {
+    "route": "nemotron",
+    "case": "cc-import-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "stop",
+    "target": "search",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 2718,
+    "output": 151,
+    "seconds": 2.0891153420088813,
+    "cost": 0,
+    "initial_bytes": 7970,
+    "final_bytes": 7970
+  },
+  {
+    "route": "nemotron",
+    "case": "guardrail-registry",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 5184,
+    "output": 208,
+    "seconds": 2.000473291031085,
+    "cost": 0,
+    "initial_bytes": 16128,
+    "final_bytes": 30847
+  },
+  {
+    "route": "nemotron",
+    "case": "guardrail-registry",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 2430,
+    "output": 181,
+    "seconds": 3.2946381779620424,
+    "cost": 0,
+    "initial_bytes": 7964,
+    "final_bytes": 16128
+  },
+  {
+    "route": "nemotron",
+    "case": "retrieval-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "search",
+    "target": "search",
+    "policy": "search",
+    "initial_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [
+      {
+        "query": "authentication mechanism datastore provider azure search qdrant pinecone cosmosdb",
+        "results": [
+          {
+            "path": "datastore/factory.py",
+            "window": [
+              50,
+              81
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1414,
+            "delta_sha256": "74236285c38b28ea49c97c35add0acfb7a4db24a534942fec1aff9918df8d2e4"
+          },
+          {
+            "path": "pyproject.toml",
+            "window": [
+              25,
+              56
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 946,
+            "delta_sha256": "bec3e5eaa86b8b12303938e6a146070caa2bfb7838789e9a3f36b094b7929baa"
+          },
+          {
+            "path": "README.md",
+            "window": [
+              34,
+              65
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1376,
+            "delta_sha256": "61317c8659feb3d687d5122b867e3461be4899e06f3cbb4d815461b0d3b74b08"
+          }
+        ]
+      }
+    ],
+    "input": 4885,
+    "output": 148,
+    "seconds": 1.659409472020343,
+    "cost": 0,
+    "initial_bytes": 16160,
+    "final_bytes": 19990
+  },
+  {
+    "route": "nemotron",
+    "case": "retrieval-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "search",
+    "target": "search",
+    "policy": "search",
+    "initial_hits": [],
+    "wider_hits": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [],
+    "checks": 7,
+    "events": [
+      {
+        "query": "search qdrant_datastore authentication mechanism or api_key or api_key environment variable usage in data store providers",
+        "results": [
+          {
+            "path": "datastore/factory.py",
+            "window": [
+              37,
+              68
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1349,
+            "delta_sha256": "d26d84b044091f4e813560d9ed3031cafb61d13d4b18da42f70d1c2dde7dddd6"
+          },
+          {
+            "path": "datastore/providers/qdrant_datastore.py",
+            "window": [
+              1,
+              32
+            ],
+            "new_lines": 32,
+            "new_file": false,
+            "bytes": 1152,
+            "delta_sha256": "35b901dc769146805abf3e36bd43c387811a22ec96b5f2882e3e8e49a1f6754e"
+          },
+          {
+            "path": "datastore/providers/weaviate_datastore.py",
+            "window": [
+              136,
+              167
+            ],
+            "new_lines": 32,
+            "new_file": true,
+            "bytes": 1692,
+            "delta_sha256": "c88b67c4b6569aaa058d1980e74102c3492d7c96095d9eed4cf20516306961b6"
+          }
+        ]
+      }
+    ],
+    "input": 2432,
+    "output": 121,
+    "seconds": 1.6091111450223252,
+    "cost": 0,
+    "initial_bytes": 7996,
+    "final_bytes": 12124
+  },
+  {
+    "route": "nemotron",
+    "case": "swarm-tool-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 4910,
+    "output": 127,
+    "seconds": 1.978045662981458,
+    "cost": 0,
+    "initial_bytes": 16185,
+    "final_bytes": 30338
+  },
+  {
+    "route": "nemotron",
+    "case": "swarm-tool-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "checks": 7,
+    "events": [],
+    "input": 2567,
+    "output": 176,
+    "seconds": 1.617716617998667,
+    "cost": 0,
+    "initial_bytes": 8000,
+    "final_bytes": 16185
+  },
+  {
+    "route": "nemotron",
+    "case": "symphony-workspace-flow",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "stop",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 5174,
+    "output": 338,
+    "seconds": 4.081057833973318,
+    "cost": 0,
+    "initial_bytes": 14484,
+    "final_bytes": 29555
+  },
+  {
+    "route": "nemotron",
+    "case": "symphony-workspace-flow",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "abstain",
+    "target": "search",
+    "policy": "widen",
+    "initial_hits": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checks": 6,
+    "events": [],
+    "input": 2229,
+    "output": 140,
+    "seconds": 1.5279527860693634,
+    "cost": 0,
+    "initial_bytes": 6719,
+    "final_bytes": 14484
+  },
+  {
+    "route": "nemotron",
+    "case": "tokenizer-special",
+    "budget": 16384,
+    "status": "complete",
+    "decision": "stop",
+    "target": "stop",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": 5,
+    "events": [],
+    "input": 5338,
+    "output": 208,
+    "seconds": 2.042492015985772,
+    "cost": 0,
+    "initial_bytes": 16100,
+    "final_bytes": 16100
+  },
+  {
+    "route": "nemotron",
+    "case": "tokenizer-special",
+    "budget": 8192,
+    "status": "complete",
+    "decision": "stop",
+    "target": "stop",
+    "policy": "stop",
+    "initial_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wider_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "final_hits": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": 5,
+    "events": [],
+    "input": 2465,
+    "output": 112,
+    "seconds": 1.410113880992867,
+    "cost": 0,
+    "initial_bytes": 7939,
+    "final_bytes": 7939
+  }
+]
