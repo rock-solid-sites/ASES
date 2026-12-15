@@ -1,0 +1,55 @@
+name: Design tool source examination
+on:
+  push:
+    branches: [research/design-tool-source-examination-20261215]
+    paths: ['.github/workflows/design-tool-source-examination.yml','research/design-tool-source-examination/investigate.py']
+permissions:
+  contents: read
+jobs:
+  examine:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pattern
+            repo: donaldrichard19-LVD/pattern-mcp
+            rev: ed12b0f12835a64e680e274b310f645182c9b00f
+          - name: sand
+            repo: kno-raziel/sand-canvas
+            rev: 0e57d527d2cd5561d34a6fa1ca9253b2c299f869
+          - name: opendesign
+            repo: smctrader/OpenDesign
+            rev: 2e96ba366873c04c94ead14d8d1c0576ea97713c
+          - name: invariant
+            repo: invariant-ui/cli
+            rev: f64dfe9b4499fed107cd714f35656b7f3b51efd0
+          - name: doop
+            repo: doop-design/doop
+            rev: 664f922fe1c82f05e69f784f8d38ed548d6955d9
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore pinned qualified worker and toolkit
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034 c41a8f8d18f8d626c753b5b4debec2b2368b023d
+          git worktree add --detach "$RUNNER_TEMP/worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/toolkit" c41a8f8d18f8d626c753b5b4debec2b2368b023d
+          test "$(sha256sum "$RUNNER_TEMP/worker/.github/codegraph-release.json" | cut -d' ' -f1)" = 068d84dc0e3243b9a27ffbd911dc9c3061b57940da97a265444ce83daa3b3ad3
+          bin="$(bash "$RUNNER_TEMP/worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$RUNNER_TEMP/toolkit/research/source-representation/corpus" >> "$GITHUB_ENV"
+      - name: Execute public-source examination (no target execution)
+        env:
+          TARGET_REPO: ${{ matrix.repo }}
+          TARGET_REV: ${{ matrix.rev }}
+        run: python3 research/design-tool-source-examination/investigate.py "$TARGET_REPO" "$TARGET_REV" "$RUNNER_TEMP/worker" result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: design-tool-${{ matrix.name }}
+          path: result/
+          retention-days: 14
