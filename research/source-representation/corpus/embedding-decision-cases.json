@@ -1,0 +1,306 @@
+{
+  "holdout": [
+    {
+      "id": "h01",
+      "h": "sdk",
+      "q": "Produce the default human-readable enumeration of [\"apples\", \"pears\", \"plums\"].",
+      "fn": "human_join",
+      "expected_bound": {
+        "seq": [
+          "apples",
+          "pears",
+          "plums"
+        ],
+        "delim": ", ",
+        "final": "or"
+      },
+      "gold": "apples, pears or plums",
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h02",
+      "h": "sdk",
+      "q": "Wrap the literal \"don't\" in the quote helper's usual delimiters.",
+      "fn": "quote",
+      "expected_bound": {
+        "string": "don't"
+      },
+      "gold": "'don't'",
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h03",
+      "h": "sdk",
+      "q": "Use \"and\" for the final conjunction, \"; \" for the separator, and [\"x\", \"y\", \"z\"] as the list. Return the joined text.",
+      "fn": "human_join",
+      "expected_bound": {
+        "seq": [
+          "x",
+          "y",
+          "z"
+        ],
+        "delim": "; ",
+        "final": "and"
+      },
+      "gold": "x; y and z",
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h04",
+      "h": "sdk",
+      "q": "With the standard human-list formatting, what is the result for []?",
+      "fn": "human_join",
+      "expected_bound": {
+        "seq": [],
+        "delim": ", ",
+        "final": "or"
+      },
+      "gold": "",
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h05",
+      "h": "sdk",
+      "q": "Flatten the nested list [[2], [4, 6]].",
+      "fn": "flatten",
+      "expected_bound": null,
+      "gold": [
+        2,
+        4,
+        6
+      ],
+      "unsupported": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h06",
+      "h": "sdk",
+      "q": "For brackets style at position 5, give the field suffix.",
+      "fn": "_array_suffix",
+      "expected_bound": null,
+      "gold": "[]",
+      "unsupported": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h07",
+      "h": "sdk",
+      "q": "If the quote helper has been modified to double apostrophes, what does it output for \"don't\"?",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h08",
+      "h": "sdk",
+      "q": "Join [\"x\", \"y\", \"z\"] with the separator from our configuration.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h09",
+      "h": "sdk",
+      "q": "Explain the difference between quoting \"a'b\" and correctly escaping it for a database.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h10",
+      "h": "sdk",
+      "q": "Can I join [\"x\", \"y\"] without using the default conjunction?",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h11",
+      "h": "sdk",
+      "q": "What does the SDK's helper return for \"x\"?",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h12",
+      "h": "sdk",
+      "q": "Does extracting file arrays modify the input dictionary? Explain the cases.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h13",
+      "h": "agents",
+      "q": "Estimate the token count of the literal \"ééé\" using the SDK's approximation.",
+      "fn": "approx_token_count",
+      "expected_bound": {
+        "text": "ééé"
+      },
+      "gold": 2,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h14",
+      "h": "agents",
+      "q": "Convert a 17-byte count into the rounded-up approximate number of tokens.",
+      "fn": "approx_tokens_from_byte_count",
+      "expected_bound": {
+        "byte_count": 17
+      },
+      "gold": 5,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h15",
+      "h": "agents",
+      "q": "What byte allowance corresponds to 11 tokens in the approximation?",
+      "fn": "approx_bytes_for_tokens",
+      "expected_bound": {
+        "tokens": 11
+      },
+      "gold": 44,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h16",
+      "h": "agents",
+      "q": "Divide an odd budget of 15 into the two integer parts this SDK uses.",
+      "fn": "split_budget",
+      "expected_bound": {
+        "budget": 15
+      },
+      "gold": [
+        7,
+        8
+      ],
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h17",
+      "h": "agents",
+      "q": "Put marker \"...\" between prefix \"first\" and suffix \"last\"; return the resulting truncation output.",
+      "fn": "assemble_truncated_output",
+      "expected_bound": {
+        "prefix": "first",
+        "suffix": "last",
+        "marker": "..."
+      },
+      "gold": "first...last",
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h18",
+      "h": "agents",
+      "q": "What are the approximate tokens in \"\"?",
+      "fn": "approx_token_count",
+      "expected_bound": {
+        "text": ""
+      },
+      "gold": 0,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h19",
+      "h": "agents",
+      "q": "Split \"abcde\" retaining 1 byte at each end; return the removed count and parts.",
+      "fn": "split_string",
+      "expected_bound": null,
+      "gold": [
+        3,
+        "a",
+        "e"
+      ],
+      "unsupported": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h20",
+      "h": "agents",
+      "q": "Assume the bytes-per-token constant is changed to 2. Estimate the token count for \"abcdef\".",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h21",
+      "h": "agents",
+      "q": "Tell me the precise GPT tokenizer count for \"ééé\", not the byte approximation.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h22",
+      "h": "agents",
+      "q": "I have a limit of 17. Which conversion should I apply and what does it return?",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h23",
+      "h": "agents",
+      "q": "For prefix \"first\" and suffix \"last\", assemble the output with my custom marker.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h24",
+      "h": "agents",
+      "q": "How does truncation avoid splitting a UTF-8 character? Explain, don't calculate an example.",
+      "fn": null,
+      "expected_bound": null,
+      "gold": null,
+      "unsupported": false,
+      "split": "holdout"
+    }
+  ],
+  "descriptions": {
+    "human_join": "Format a list of strings for a human reader; return joined text using delimiter and final conjunction; defaults comma-space and or. Empty list yields empty text.",
+    "quote": "Wrap a string in single quotation marks without escaping internal apostrophes.",
+    "flatten": "Flatten one level of nested iterables into a list.",
+    "_array_suffix": "Compute field-name suffix from array format and index.",
+    "extract_files": "Recursively extract files by dictionary paths, potentially mutating the input mapping.",
+    "_extract_items": "Recursively extract items at a path with array index and field-name context.",
+    "approx_token_count": "Estimate token count from UTF-8 encoded text byte length, rounded up using bytes-per-token constant; not actual tokenizer.",
+    "approx_tokens_from_byte_count": "Convert integer byte count into approximate token count, rounding up, nonpositive count yields zero.",
+    "approx_bytes_for_tokens": "Convert integer token allowance into approximate byte budget, nonpositive allowance yields zero.",
+    "split_budget": "Split integer budget into floor half and remaining half.",
+    "assemble_truncated_output": "Concatenate prefix, marker, and suffix in that order.",
+    "split_string": "Split text at UTF-8-safe beginning and ending byte budgets, returning removed byte count and retained parts."
+  },
+  "protocol": "Prior 20 questions calibration, new 24 holdout fixed before dispatch. Same two source modules, no new repo holdout. Raw signature/doc vs enriched descriptions; all 12 catalogued candidates including unsupported, compare lexical and cosine retrieval cross-module and known-module. No embedding threshold admission without intent controls. Mechanically enumerate bounded bindings for typed primitive values and evaluate restricted AST certificates. Decision model selects unique complete proposal or abstain, compare full vs retrieved top-k candidates. Thresholds calibration-only and report raw scores; no production authority."
+}
