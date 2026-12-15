@@ -1,0 +1,25 @@
+name: Natural-language applicability scoring
+on:
+  push:
+    branches: [research/source-representation-natural-applicability-20261215]
+    paths: ['research/source-representation/corpus/evidence/natural-applicability-20261215/answer-trials.zip']
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cd research/source-representation/corpus/evidence/natural-applicability-20261215
+          sha256sum -c INPUT-SHA256SUMS
+          cd ../..
+          python3 score_natural_applicability.py evidence/natural-applicability-20261215
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: natural-applicability-scored
+          path: research/source-representation/corpus/evidence/natural-applicability-20261215/scored.json
+          retention-days: 14
