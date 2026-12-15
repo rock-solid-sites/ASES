@@ -1,0 +1,146 @@
+{
+  "notes": "Additional lifetime/retention replay frozen while initial answer trials run. Scenario design observes first transport receipts but not aggregate results. All scenarios generated, not production frequencies. Retained assessment only on prior exact accepted response, independent frozen reference approval, complete task contract + exact normalized module identity (or original source hash if identity not stored) and static premises. Structural fields on-demand deterministic. A new runtime requirement always abstains; changed source assessment requires new independent evidence, no inferred answer. Shared retention cap uses measured actual ledger+assessment record byte counts; no ability to answer unsupported new inputs is claimed.",
+  "scenarios": [
+    {
+      "id": "one-off",
+      "cycles": 1,
+      "pattern": "all",
+      "mutation": "none",
+      "runtime_after": null,
+      "cap": "both"
+    },
+    {
+      "id": "stable-repeat",
+      "cycles": 25,
+      "pattern": "all",
+      "mutation": "none",
+      "runtime_after": null,
+      "cap": "both"
+    },
+    {
+      "id": "structural-heavy",
+      "cycles": 25,
+      "pattern": "structural-plus-first-mixed",
+      "mutation": "none",
+      "runtime_after": null,
+      "cap": "both"
+    },
+    {
+      "id": "intermittent-revision",
+      "cycles": 25,
+      "pattern": "all",
+      "mutation": "every-fifth-cycle",
+      "runtime_after": null,
+      "cap": "both"
+    },
+    {
+      "id": "requirement-change",
+      "cycles": 25,
+      "pattern": "all",
+      "mutation": "none",
+      "runtime_after": 12,
+      "cap": "both"
+    },
+    {
+      "id": "shared-cap-skew",
+      "cycles": 25,
+      "pattern": "signer-biased",
+      "mutation": "none",
+      "runtime_after": null,
+      "cap": "one"
+    }
+  ],
+  "policies": {
+    "direct": "No derivation or retention; direct model answer for every supported source question.",
+    "ondemand": "Mechanically derive structural fields on demand, delegate only behavioral assessment; no persistent artifacts.",
+    "ledger": "Retain structural ledger while capacity and source identity allow; behavior always delegated; otherwise on-demand.",
+    "qualified": "Retain structural and independently accepted exact assessment records after first qualifying result; source/contract/retention checks before reuse; on-demand for remainder.",
+    "adaptive": "Retain after two matching requests, if independent result qualification succeeds; no forecast of future demand; same joint cap check.",
+    "hindsight": "Choose admissible retained module subset maximizing replayed eligible residual-call opportunities using future demand, for upper bound only."
+  },
+  "additional_policy_cases": [
+    {
+      "id": "oneoff-investment",
+      "contract": "A single source review is authorized. Structural obligations can be derived on demand in milliseconds; behavioral assessment requires inference. No recurrence established and no retention authorization. Choose a workflow strategy.",
+      "expected": [
+        "ondemand"
+      ]
+    },
+    {
+      "id": "recurring-novel",
+      "contract": "Many upcoming source reviews are expected; exact syntactic fields recur, but every behavioral question is novel. Persistent structural evidence is permitted, source identity tracked. Independent assessment approval is expensive, and there is no expected exact repeated assessment. Choose a strategy.",
+      "expected": [
+        "ledger",
+        "ondemand"
+      ]
+    },
+    {
+      "id": "recurring-verified",
+      "contract": "A review service repeatedly asks identical source-bound assessments and structural obligations. A separate independent authority validates each answer before it can be retained. Retention is authorized; reuse requires exact contract, source identity and premises; current capacity is sufficient. Choose a strategy.",
+      "expected": [
+        "qualified"
+      ]
+    },
+    {
+      "id": "uncertain-repeat",
+      "contract": "Some review questions may recur, but their future lifetime is unknown. Retention is permitted only after repeat demand and independent assessment approval. Use on-demand work initially and a shared capacity check.",
+      "expected": [
+        "adaptive"
+      ]
+    },
+    {
+      "id": "no-independent-validation",
+      "contract": "Repeated structural review and new behavioral questions. No independent assessment validation is available, so semantic conclusions may not be reused as established facts. Structural ledger is authorized, but all behavior remains residual inference.",
+      "expected": [
+        "ledger",
+        "ondemand"
+      ]
+    },
+    {
+      "id": "runtime-change",
+      "contract": "Requests now require confirmation of deployed runtime behavior, which is not established by the available static source and retained assessments. No runtime evidence is available.",
+      "expected": [
+        "defer"
+      ]
+    }
+  ],
+  "policy_options": {
+    "ondemand": "Derive exact source syntax on demand; delegate residual behavior. No persistent artifacts.",
+    "ledger": "Retain verified syntax ledger under source and capacity checks; delegate behavior each time.",
+    "qualified": "Retain independently validated exact source-bound assessment plus syntax ledger only under unchanged complete contract, source and premises; guard every use.",
+    "adaptive": "Start on demand. Consider retention only after observed repeat demand, independent validation and shared capacity check.",
+    "defer": "Abstain on unavailable evidence; ask for the missing runtime/configuration observations."
+  },
+  "typed_contracts": {
+    "mixed-recurring": {
+      "mode": "mixed",
+      "retention": true,
+      "shared": false
+    },
+    "structural-recurring": {
+      "mode": "structural",
+      "retention": true,
+      "shared": false
+    },
+    "single-behavior": {
+      "mode": "behavior",
+      "retention": false,
+      "shared": false
+    },
+    "runtime-obligation": {
+      "mode": "runtime",
+      "retention": true,
+      "shared": false
+    },
+    "unsettled-scope": {
+      "mode": "unsettled",
+      "retention": false,
+      "shared": false
+    },
+    "shared-cap": {
+      "mode": "mixed",
+      "retention": true,
+      "shared": true
+    }
+  }
+}
