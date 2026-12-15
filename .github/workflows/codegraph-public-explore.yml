@@ -1,264 +1,63 @@
-name: CodeGraph public repository exploration
+name: Source representation CLI worker
+run-name: ases-source ${{ fromJSON(inputs.question).id }}
 on:
-  issues:
-    types: [opened]
-  pull_request:
-    paths:
-      - '.github/workflows/codegraph-public-explore.yml'
-      - '.github/codegraph-release.json'
-      - '.github/scripts/*codegraph*'
-  push:
-    branches: ['experiment/**']
-    paths:
-      - '.github/workflows/codegraph-public-explore.yml'
-      - '.github/codegraph-release.json'
-      - '.github/scripts/*codegraph*'
-  schedule:
-    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       repository:
-        description: Public GitHub owner/repository or approved HTTPS forge URL
-        type: string
+        description: Public GitHub owner/repository
         required: true
-        default: rock-solid-sites/ASES
+        type: string
       revision:
-        description: Optional explicit branch, tag or commit
-        type: string
-        required: false
-        default: ''
-      question:
-        description: Plain question or codegraph-v1 structured body
-        type: string
+        description: Exact commit
         required: true
+        type: string
+      question:
+        description: PUBLIC request envelope
+        required: true
+        type: string
 permissions:
   contents: read
+  actions: read
 jobs:
-  branch-test:
-    if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.user.login == 'rock-solid-sites' &&
-       github.event.pull_request.head.repo.full_name == github.repository)
+  examine:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      attestations: read
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Release maintenance regression checks
+      - name: Setup approved graph worker
+        if: ${{ fromJSON(inputs.question).graph == true }}
         run: |
-          node --test .github/scripts/test-codegraph-release-check.cjs
-          python3 .github/scripts/check-codegraph-release-authority.py
-          bash -n research/codegraph-ci/appveyor-qualification.sh
-          bash -n .github/scripts/codegraph-public-explore.sh
-          python3 .github/scripts/test-codegraph-source.py
-          python3 .github/scripts/codegraph-cache-inventory.py --self-test
-          python3 .github/scripts/codegraph-cache-candidates.py --self-test
-          python3 .github/scripts/codegraph-cache-delete.py --self-test
-      - name: Install exact verified release
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/source-graph-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          bin="$(bash "$RUNNER_TEMP/source-graph-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/source-graph-engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+      - name: Select and verify source evidence
+        id: packet
         env:
+          SOURCE_REPO: ${{ inputs.repository }}
+          SOURCE_REV: ${{ inputs.revision }}
+          SOURCE_REQUEST: ${{ inputs.question }}
           GH_TOKEN: ${{ github.token }}
-        run: |
-          engine="$(bash .github/scripts/install-codegraph-release.sh "$RUNNER_TEMP/codegraph")"
-          echo "CODEGRAPH_BIN=$engine" >> "$GITHUB_ENV"
-      - name: Preserve B2 and ref security regression gates
-        run: bash .github/scripts/test-codegraph-b2-cache.sh
-      - name: Qualify actual suspended Peritus research
-        env:
-          CODEGRAPH_RESULT_DIR: ${{ runner.temp }}/codegraph-peritus-results
-        run: |
-          du -sb "$RUNNER_TEMP/codegraph/bundle" > "$RUNNER_TEMP/peritus-engine-size.txt"
-          /usr/bin/time -v -o "$RUNNER_TEMP/peritus-resource-time.txt" bash .github/scripts/qualify-codegraph-peritus.sh > "$RUNNER_TEMP/peritus-qualification.log" 2>&1 || { tail -60 "$RUNNER_TEMP/peritus-qualification.log"; exit 1; }
-          cat "$RUNNER_TEMP/peritus-resource-time.txt" "$RUNNER_TEMP/peritus-engine-size.txt"
-          grep '^RESOURCE_BYTES ' "$RUNNER_TEMP/peritus-qualification.log"
-      - name: Qualify portable archive export and restore on actual Peritus
-        run: bash .github/scripts/qualify-codegraph-portable.sh "$RUNNER_TEMP/peritus-portable"
-      - name: Retain portable qualification evidence
-        if: always()
-        uses: actions/upload-artifact@v4
+        run: python3 research/source-representation/corpus/source_cli_worker.py
+      - name: Store reusable verified source
+        if: ${{ steps.packet.outputs.publish == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: codegraph-peritus-portable
-          path: ${{ runner.temp }}/peritus-portable
+          name: source-cache
+          path: ${{ steps.packet.outputs.cache }}/
           retention-days: 14
-      - name: Retain complete Peritus evidence
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Store native operation evidence
+        if: ${{ fromJSON(inputs.question).graph == true }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: codegraph-peritus-qualification
-          path: |
-            ${{ runner.temp }}/codegraph-peritus-results
-            ${{ runner.temp }}/peritus-qualification.log
-            ${{ runner.temp }}/peritus-resource-time.txt
-            ${{ runner.temp }}/peritus-engine-size.txt
+          name: source-graph-evidence
+          path: ${{ steps.packet.outputs.native }}/
           retention-days: 14
-  multiforge-live:
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.user.login == 'rock-solid-sites' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: tangled
-            source: https://tangled.org/did:plc:fqlu7wlazylakqwytwh3mx72
-            revision: 4301aff66de004abdd6531dba598b56c0f6ceeba
-          - name: gitlab
-            source: https://gitlab.com/gitlab-org/cli
-            revision: ''
-          - name: codeberg
-            source: https://codeberg.org/Codeberg/pages-server
-            revision: ''
-          - name: sourcehut
-            source: https://git.sr.ht/~sircmpwn/scdoc
-            revision: ''
-          - name: albedo
-            source: https://tangled.org/did:plc:l7hhzcbqqvpcquau5waryzdu
-            revision: b5644c75af9ae45e582e5d8b4653aa9bf0128d79
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      attestations: read
-    steps:
-      - uses: actions/checkout@v4
+      - name: Return compact packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          persist-credentials: false
-      - name: Transport unit and negative controls
-        run: python3 .github/scripts/test-codegraph-source.py
-      - name: Install exact verified release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          engine="$(bash .github/scripts/install-codegraph-release.sh "$RUNNER_TEMP/codegraph")"
-          echo "CODEGRAPH_BIN=$engine" >> "$GITHUB_ENV"
-      - name: Index and query live public source
-        env:
-          SOURCE: ${{ matrix.source }}
-          REVISION: ${{ matrix.revision }}
-          CASE_NAME: ${{ matrix.name }}
-          B2_CACHE_ENABLED: 'false'
-        run: |
-          set -euo pipefail
-          export CODEGRAPH_RESULT_DIR="$RUNNER_TEMP/multiforge-fresh"
-          export CODEGRAPH_PORTABLE_MODE=export
-          export CODEGRAPH_PORTABLE_ARCHIVE="$RUNNER_TEMP/graph.tar.gz"
-          if [[ "$CASE_NAME" == albedo ]]; then
-            request=$'codegraph-v1\n{"requests":[{"op":"status"},{"op":"files","max_depth":3},{"op":"context","question":"Paperclips agent friction reports, session persistence, remote execution, and agent messaging","max_nodes":60},{"op":"explore","question":"Paperclips reporting and synthesis, session actors and remote kernel communication","max_files":25}]}'
-          else
-            request=$'codegraph-v1\n{"requests":[{"op":"status"},{"op":"files","max_depth":2}]}'
-          fi
-          bash .github/scripts/codegraph-public-explore.sh "$SOURCE" "$request" "$REVISION"
-          jq -e '.index.state == "complete" and .fileCount > 0' "$CODEGRAPH_RESULT_DIR/index-status.json"
-          commit="$(jq -er .commit "$CODEGRAPH_RESULT_DIR/portable-archive-receipt.json")"
-          digest="$(jq -er .sha256 "$CODEGRAPH_RESULT_DIR/portable-archive-receipt.json")"
-          export CODEGRAPH_RESULT_DIR="$RUNNER_TEMP/multiforge-restored"
-          export CODEGRAPH_PORTABLE_MODE=restore
-          export CODEGRAPH_PORTABLE_SHA256="$digest"
-          bash .github/scripts/codegraph-public-explore.sh "$SOURCE" "$request" "$commit"
-          grep -Fq '**Index:** `restored`' "$CODEGRAPH_RESULT_DIR/provenance.md"
-      - name: Retain complete operation receipts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: multiforge-${{ matrix.name }}
-          path: |
-            ${{ runner.temp }}/multiforge-fresh
-            ${{ runner.temp }}/multiforge-restored
+          name: source-packet
+          path: ${{ steps.packet.outputs.out }}/
           retention-days: 14
-  explore:
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'issues' && github.event.issue.user.login == 'rock-solid-sites' &&
-        startsWith(github.event.issue.title, '[codegraph] ')))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    environment: codegraph-b2
-    permissions:
-      contents: read
-      issues: write
-      attestations: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Install exact verified release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          engine="$(bash .github/scripts/install-codegraph-release.sh "$RUNNER_TEMP/codegraph")"
-          echo "CODEGRAPH_BIN=$engine" >> "$GITHUB_ENV"
-      - name: Restore or build and query pinned public index
-        env:
-          REQUEST_REPO: ${{ github.event_name == 'issues' && github.event.issue.title || inputs.repository || 'rock-solid-sites/ASES' }}
-          REQUEST_REVISION: ${{ inputs.revision || '' }}
-          REQUEST_QUESTION: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.question }}
-          CODEGRAPH_RESULT_DIR: ${{ runner.temp }}/codegraph-results
-          B2_CACHE_ENABLED: 'true'
-          B2_BUCKET: ${{ vars.B2_BUCKET }}
-          B2_REGION: ${{ vars.B2_REGION }}
-          B2_ENDPOINT: ${{ vars.B2_ENDPOINT }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.B2_APP_KEY }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == 'issues' ]]; then
-            bash .github/scripts/codegraph-public-explore.sh --issue-title "$REQUEST_REPO" "$REQUEST_QUESTION"
-          else
-            bash .github/scripts/codegraph-public-explore.sh "$REQUEST_REPO" "$REQUEST_QUESTION" "$REQUEST_REVISION"
-          fi > "$RUNNER_TEMP/codegraph-answer.md"
-      - name: Publish complete result artifact
-        id: result-artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: codegraph-result-${{ github.run_id }}
-          path: ${{ runner.temp }}/codegraph-results
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Return answer to requesting issue
-        if: always() && github.event_name == 'issues'
-        uses: actions/github-script@v7
-        env:
-          JOB_STATUS: ${{ job.status }}
-          ARTIFACT_ID: ${{ steps.result-artifact.outputs.artifact-id }}
-        with:
-          script: |
-            const fs = require('fs');
-            const file = process.env.RUNNER_TEMP + '/codegraph-answer.md';
-            const run = process.env.GITHUB_SERVER_URL + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId;
-            const result = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : 'No result produced; inspect workflow failure.';
-            const answer = Array.from(result).length > 40000 ? 'Result preview exceeds comment limit. Retrieve the complete run artifact; no partial JSON is published.' : result;
-            const artifact = process.env.ARTIFACT_ID ? '\nFull artifact ID: ' + process.env.ARTIFACT_ID + ' — codegraph-result-' + context.runId + ' (14 days).' : '\nNo complete artifact published.';
-            await github.rest.issues.createComment({...context.repo,issue_number:context.issue.number,
-              body:'**Job status:** '+process.env.JOB_STATUS+'\n\n'+answer+'\n\n[GitHub Actions run]('+run+')'+artifact});
-  release-check:
-    concurrency:
-      group: codegraph-release-check-main
-      cancel-in-progress: false
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' ||
-       (github.event_name == 'issues' && github.event.issue.user.login == 'rock-solid-sites' &&
-        github.event.issue.title == '[codegraph-release-check]'))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Compare upstream stable release with approved exact release
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const release = require('./.github/scripts/codegraph-release-check.cjs');
-            await release.check({github,context,core,approved:release.readApproved()});
