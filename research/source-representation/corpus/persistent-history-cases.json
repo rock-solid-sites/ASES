@@ -1,0 +1,159 @@
+{
+  "repo": "openai/tiktoken",
+  "revisions": [
+    "4187ba33e48b7c554de02c17149ff0c5e50ddf38",
+    "212b893ba940cba53476851103d2e5c1d0020c6e",
+    "79dc2c0533685b893616c78160b5d9e40876e724"
+  ],
+  "protocol": "One bounded chronological source history, five matched strategies; two exact free model families. Closed structured answers only; no general semantic quality claim. Known-file and named-symbol controls deliberately give competent oracle scope. Actual messages and usage recorded per call. One oracle-triggered repair at most (failed keys disclosed, no gold values); count all tokens, not a production repair policy. No target execution. Fact arm bypasses closed queries and supplies locally verified facts to mixed queries. Same source scope for focused arms. Source revisions real; no invented edits. Source revision 2 aggregate packaging/release changes outside scoped model.py and registry.py; identity only proves those files unaffected.",
+  "arms": [
+    "full-persistent",
+    "fusion-fresh",
+    "focus-persistent",
+    "focus-fresh",
+    "facts-fresh"
+  ],
+  "models": {
+    "nemotron": "nvidia/nemotron-3.5-lightning:free",
+    "solar": "upstage/solar-mini-4-5-free"
+  },
+  "tasks": [
+    {
+      "id": "01-lookup",
+      "rev": 0,
+      "question": "For each model name, what exact string does encoding_name_for_model return, or does it raise KeyError? Return the names as JSON keys; values are exact encoding names or 'KeyError'. Names: gpt-5, gpt-5-preview, gpt-5x, gpt-oss-77, unrelated-model.",
+      "lookup": [
+        "gpt-5",
+        "gpt-5-preview",
+        "gpt-5x",
+        "gpt-oss-77",
+        "unrelated-model"
+      ],
+      "closed": true,
+      "scopes": [
+        "model_tables",
+        "model_resolver"
+      ],
+      "gold": {
+        "gpt-5": "o200k_base",
+        "gpt-5-preview": "o200k_base",
+        "gpt-5x": "KeyError",
+        "gpt-oss-77": "o200k_harmony",
+        "unrelated-model": "KeyError"
+      }
+    },
+    {
+      "id": "02-cache",
+      "rev": 0,
+      "question": "Explain the exact cache and constructor behavior of encoding_for_model and get_encoding using these JSON fields. wrapper_calls: 'get_encoding' or 'Encoding'; invalid_type_error: exception class name or 'none'; cache_fast_path: boolean (checks ENCODINGS before locking); lock_recheck: boolean (checks ENCODINGS again under lock); discovery: 'lazy' or 'eager'; unknown_encoding_error: exception class name or 'none'; stores_constructed_encoding: boolean.",
+      "lookup": [],
+      "closed": false,
+      "scopes": [
+        "model_wrapper",
+        "registry_get"
+      ],
+      "gold": {
+        "wrapper_calls": "get_encoding",
+        "invalid_type_error": "ValueError",
+        "cache_fast_path": true,
+        "lock_recheck": true,
+        "discovery": "lazy",
+        "unknown_encoding_error": "ValueError",
+        "stores_constructed_encoding": true
+      }
+    },
+    {
+      "id": "03-failure",
+      "rev": 0,
+      "question": "New follow-up: when discovering plugin constructors, how are missing plugin ENCODING_CONSTRUCTORS and duplicate encoding names handled, and what happens on failure? Return JSON keys missing_attribute_error and duplicate_name_error (exception class or 'none'); failure_state ('None', 'empty_dict', or 'partial_dict'); rethrows_failure (boolean); list_uses_lock (boolean); list_initializes_if_none (boolean).",
+      "lookup": [],
+      "closed": false,
+      "scopes": [
+        "registry_find",
+        "registry_list"
+      ],
+      "gold": {
+        "missing_attribute_error": "ValueError",
+        "duplicate_name_error": "ValueError",
+        "failure_state": "None",
+        "rethrows_failure": true,
+        "list_uses_lock": true,
+        "list_initializes_if_none": true
+      }
+    },
+    {
+      "id": "04-revision",
+      "rev": 1,
+      "question": "At this new revision, independently resolve these model names using encoding_name_for_model; return exact encoding names or 'KeyError', keyed by model name: gpt-5, gpt-5-preview, gpt-5x, gpt-4x, ft:gpt-4o:abc, unrelated-model.",
+      "lookup": [
+        "gpt-5",
+        "gpt-5-preview",
+        "gpt-5x",
+        "gpt-4x",
+        "ft:gpt-4o:abc",
+        "unrelated-model"
+      ],
+      "closed": true,
+      "scopes": [
+        "model_tables",
+        "model_resolver"
+      ],
+      "gold": {
+        "gpt-5": "o200k_base",
+        "gpt-5-preview": "o200k_base",
+        "gpt-5x": "o200k_base",
+        "gpt-4x": "KeyError",
+        "ft:gpt-4o:abc": "o200k_base",
+        "unrelated-model": "KeyError"
+      }
+    },
+    {
+      "id": "05-unrelated-revision",
+      "rev": 2,
+      "question": "At this later revision, combine model resolution and the registry behavior. JSON fields 'gpt-5x' and 'ft:gpt-4:my' must be the exact returned encoding name or 'KeyError'; unknown_encoding_error is the exception class from get_encoding for an unregistered encoding name or 'none'; lock_recheck and stores_constructed_encoding are booleans describing get_encoding.",
+      "lookup": [
+        "gpt-5x",
+        "ft:gpt-4:my"
+      ],
+      "closed": false,
+      "scopes": [
+        "model_tables",
+        "model_resolver",
+        "registry_get"
+      ],
+      "gold": {
+        "gpt-5x": "o200k_base",
+        "ft:gpt-4:my": "cl100k_base",
+        "unknown_encoding_error": "ValueError",
+        "lock_recheck": true,
+        "stores_constructed_encoding": true
+      }
+    },
+    {
+      "id": "06-transfer",
+      "rev": 2,
+      "question": "Final unanticipated lookup: return the exact encoding name or 'KeyError' for each of these literal model names, using each model name as a JSON key: GPT-5, gpt-4x, gpt-5-not-real, ft:gpt-4o-foo, gpt2, gpt-5x.",
+      "lookup": [
+        "GPT-5",
+        "gpt-4x",
+        "gpt-5-not-real",
+        "ft:gpt-4o-foo",
+        "gpt2",
+        "gpt-5x"
+      ],
+      "closed": true,
+      "scopes": [
+        "model_tables",
+        "model_resolver"
+      ],
+      "gold": {
+        "GPT-5": "KeyError",
+        "gpt-4x": "KeyError",
+        "gpt-5-not-real": "o200k_base",
+        "ft:gpt-4o-foo": "o200k_base",
+        "gpt2": "gpt2",
+        "gpt-5x": "o200k_base"
+      }
+    }
+  ]
+}
