@@ -1,7 +1,8 @@
 """Replay a decision gate policy against archived source packets.
 No model calls. Gold checks measure coverage after the decision, not select it.
 """
-import json,pathlib,sys,zipfile
+import json,pathlib,sys,zipfile,tempfile
+from discover import source
 from decision_gate import evaluate,prompt
 from discovery_session import DiscoverySession,sha
 from fusion import encode,hits
@@ -23,9 +24,12 @@ for file in sorted(dec.glob("*.json")):
     init=hits(p,checks);wider=packets[b*2];events=[];action=v["action"];policy=action;final=p
     if action=="abstain":final=wider;policy="widen"
     elif action=="search":
-        if store is None:policy="search_unavailable";final=None
-        else:
-            session=DiscoverySession(p,store);events=session.search(v["queries"]);final=session.packet
+        if store is None:
+            with tempfile.TemporaryDirectory() as td:
+                _,files,_=source(p["repository"],p["revision"],P(td)/"source.git")
+            store={"repository":p["repository"],"revision":p["revision"],"files":files}
+            cases[case]=(packets,checks,store)
+        session=DiscoverySession(p,store);events=session.search(v["queries"]);final=session.packet
     u=r.get("usage") or {}
     record={"route":r["route"],"case":case,"budget":b,"status":r["status"],"decision":action,"target":"stop" if len(init)==len(checks) else "search","policy":policy,"initial_hits":init,"wider_hits":hits(wider,checks),"final_hits":hits(final,checks) if final is not None else None,"checks":len(checks),"events":events,"input":u.get("prompt_tokens",0),"output":u.get("completion_tokens",0),"seconds":r["seconds"],"cost":u.get("cost",0),"initial_bytes":len(encode(p)),"final_bytes":len(encode(final)) if final is not None else None}
     records.append(record)
