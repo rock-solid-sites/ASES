@@ -1,0 +1,21 @@
+name: Recurring source decision preparation
+on:
+  push:
+    branches: [research/source-representation-recurring-decision-20261215]
+    paths: ['research/source-representation/corpus/prepare_recurring_decisions.py','.github/workflows/source-representation-recurring-decision.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/prepare_recurring_decisions.py recurring-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recurring-decision-inputs
+          path: recurring-results/
+          retention-days: 14
