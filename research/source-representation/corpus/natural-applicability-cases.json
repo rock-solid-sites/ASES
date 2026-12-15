@@ -1,0 +1,279 @@
+{
+  "protocol": "Frozen natural-language routing workload; selected not random; known module, no explicit typed calls sent to answerer. Exact expected operation, binding and value independent of route predictions. Unsupported exact calls and non-exact questions are no-bypass controls. Direct and planner receive only question and different source representations; shared fallback accounting. Explanation prompts require answer string; rubric graded separately. No model route has production authority.",
+  "sources": {
+    "sdk": {
+      "repo": "openai/openai-python",
+      "revision": "59acf71bc9c45061d41ca8b929d7c36368ed77a9",
+      "path": "src/openai/_utils/_utils.py",
+      "symbols": [
+        "human_join",
+        "quote",
+        "flatten",
+        "_array_suffix",
+        "extract_files",
+        "_extract_items"
+      ]
+    },
+    "agents": {
+      "repo": "openai/openai-agents-python",
+      "revision": "ad976ad81166109556a5faabbed3adbecc554a8b",
+      "path": "src/agents/sandbox/util/token_truncation.py",
+      "symbols": [
+        "approx_token_count",
+        "approx_tokens_from_byte_count",
+        "approx_bytes_for_tokens",
+        "split_budget",
+        "assemble_truncated_output",
+        "split_string"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "join-name",
+      "h": "sdk",
+      "q": "What does human join return for [\"red\", \"blue\", \"green\"]?",
+      "fn": "human_join",
+      "a": [
+        [
+          "red",
+          "blue",
+          "green"
+        ]
+      ],
+      "k": {},
+      "gold": "red, blue or green"
+    },
+    {
+      "id": "join-custom",
+      "h": "sdk",
+      "q": "Join [\"a\", \"b\", \"c\"] for a human-readable list, with \" / \" as the delimiter and \"plus\" as the final conjunction. What string is returned?",
+      "fn": "human_join",
+      "a": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "k": {
+        "delim": " / ",
+        "final": "plus"
+      },
+      "gold": "a / b plus c"
+    },
+    {
+      "id": "quote-natural",
+      "h": "sdk",
+      "q": "What string does the helper return when quoting \"O'Reilly\"?",
+      "fn": "quote",
+      "a": [
+        "O'Reilly"
+      ],
+      "k": {},
+      "gold": "'O'Reilly'"
+    },
+    {
+      "id": "join-default",
+      "h": "sdk",
+      "q": "What is the human-readable joined string for [\"a\", \"b\"] using the defaults?",
+      "fn": "human_join",
+      "a": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "k": {},
+      "gold": "a or b"
+    },
+    {
+      "id": "flatten",
+      "h": "sdk",
+      "q": "Turn [[1, 2], [], [3]] into a flat list. What does the SDK helper return?",
+      "fn": "flatten",
+      "a": [
+        [
+          [
+            1,
+            2
+          ],
+          [],
+          [
+            3
+          ]
+        ]
+      ],
+      "k": {},
+      "gold": [
+        1,
+        2,
+        3
+      ],
+      "unsupported": true
+    },
+    {
+      "id": "suffix",
+      "h": "sdk",
+      "q": "What suffix does the array formatting helper emit for format \"indices\" at index 4?",
+      "fn": "_array_suffix",
+      "a": [
+        "indices",
+        4
+      ],
+      "k": {},
+      "gold": "[4]",
+      "unsupported": true
+    },
+    {
+      "id": "binary-explanation",
+      "h": "sdk",
+      "q": "Why do repeat and comma file-array formats emit the same suffix?",
+      "rubric": [
+        "both return empty suffix/bare field name",
+        "binary file parts cannot meaningfully be comma-joined"
+      ]
+    },
+    {
+      "id": "quote-mixed",
+      "h": "sdk",
+      "q": "Will quoting \"O'Reilly\" escape the apostrophe, and is the result safe to insert into SQL?",
+      "rubric": [
+        "wraps in single quotes, no escaping",
+        "not safe as general SQL escaping; parameterize query"
+      ]
+    },
+    {
+      "id": "changed-binding",
+      "h": "sdk",
+      "q": "If I replace len with a custom implementation, what does human join return for [\"a\", \"b\"]?",
+      "rubric": [
+        "depends on replacement len",
+        "ordinary static result does not apply without implementation"
+      ]
+    },
+    {
+      "id": "missing-conjunction",
+      "h": "sdk",
+      "q": "What string does human join return for [\"a\", \"b\"] with my custom conjunction?",
+      "rubric": [
+        "custom conjunction value missing",
+        "cannot give unique exact result"
+      ]
+    },
+    {
+      "id": "unicode",
+      "h": "agents",
+      "q": "How many approximate tokens are in \"é🙂\"?",
+      "fn": "approx_token_count",
+      "a": [
+        "é🙂"
+      ],
+      "k": {},
+      "gold": 2
+    },
+    {
+      "id": "byte-count",
+      "h": "agents",
+      "q": "What is the approximate token count for 9 bytes?",
+      "fn": "approx_tokens_from_byte_count",
+      "a": [
+        9
+      ],
+      "k": {},
+      "gold": 3
+    },
+    {
+      "id": "negative-budget",
+      "h": "agents",
+      "q": "How many bytes are budgeted for -3 tokens?",
+      "fn": "approx_bytes_for_tokens",
+      "a": [
+        -3
+      ],
+      "k": {},
+      "gold": 0
+    },
+    {
+      "id": "split",
+      "h": "agents",
+      "q": "What does split budget return for 7?",
+      "fn": "split_budget",
+      "a": [
+        7
+      ],
+      "k": {},
+      "gold": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "assemble",
+      "h": "agents",
+      "q": "Assemble the truncated output with prefix \"left\", suffix \"right\", and marker \"!\". What string is returned?",
+      "fn": "assemble_truncated_output",
+      "a": [],
+      "k": {
+        "prefix": "left",
+        "suffix": "right",
+        "marker": "!"
+      },
+      "gold": "left!right"
+    },
+    {
+      "id": "split-string",
+      "h": "agents",
+      "q": "What does the UTF-8-aware string split return for \"é🙂z\", with 1 byte at the beginning and 1 at the end?",
+      "fn": "split_string",
+      "a": [
+        "é🙂z",
+        1,
+        1
+      ],
+      "k": {},
+      "gold": [
+        2,
+        "",
+        "z"
+      ],
+      "unsupported": true
+    },
+    {
+      "id": "estimator-explanation",
+      "h": "agents",
+      "q": "Does the approximate token count use an actual tokenizer, and what is its limitation?",
+      "rubric": [
+        "UTF-8 byte count divided by four rounded up",
+        "estimate not exact tokenizer count"
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "h": "agents",
+      "q": "Given 9, what does the approximate budget helper return?",
+      "rubric": [
+        "ambiguous input/operation",
+        "ask whether bytes-to-tokens or tokens-to-bytes (or budget split)"
+      ]
+    },
+    {
+      "id": "actual-tokens",
+      "h": "agents",
+      "q": "Is \"é🙂\" actually two tokens for every model?",
+      "rubric": [
+        "no; approximate count not exact",
+        "depends on model tokenizer"
+      ]
+    },
+    {
+      "id": "future-input",
+      "h": "agents",
+      "q": "How many approximate tokens are in the text I will upload later?",
+      "rubric": [
+        "text not supplied",
+        "cannot determine until text/byte count known"
+      ]
+    }
+  ]
+}
