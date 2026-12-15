@@ -1,0 +1,113 @@
+[
+  {
+    "id": "python-handoff",
+    "repo": "openai/openai-agents-python",
+    "rev": "00133bb9649738545f0a2454813a272b9c2d5c18",
+    "license": "MIT",
+    "file": "src/agents/handoffs/__init__.py",
+    "question": "How is typed handoff input checked and passed to the callback, and how is the target agent returned?",
+    "terms": [
+      "handoff",
+      "input",
+      "validate",
+      "callback",
+      "agent",
+      "await"
+    ],
+    "checks": [
+      "validated_input = _json.validate_json(",
+      "strict=True",
+      "result = input_func(ctx, validated_input)",
+      "return agent"
+    ]
+  },
+  {
+    "id": "ts-handoff",
+    "repo": "openai/openai-agents-js",
+    "rev": "1f4590c208e3a3b7a8eaaef996f966b2adb2af35",
+    "license": "MIT",
+    "file": "packages/agents-core/src/handoff.ts",
+    "question": "How does a handoff parse incoming input, handle invalid input and invoke its configured callback?",
+    "terms": [
+      "handoff",
+      "parser",
+      "input",
+      "error",
+      "callback",
+      "agent"
+    ],
+    "checks": [
+      "parsed = await parser(inputJsonString)",
+      "throw invalidInput",
+      "await config.onHandoff(context, parsed)",
+      "return agent"
+    ]
+  },
+  {
+    "id": "elixir-runner",
+    "repo": "openai/symphony",
+    "rev": "be10a1b79df723d6d7612b5651c8522704dafb2e",
+    "license": "Apache-2.0",
+    "file": "elixir/lib/symphony_elixir/agent_runner.ex",
+    "question": "How does a worker create its workspace, run hooks around work, and close its Codex session?",
+    "terms": [
+      "workspace",
+      "hook",
+      "worker",
+      "session",
+      "run",
+      "after"
+    ],
+    "checks": [
+      "Workspace.create_for_issue(issue, worker_host)",
+      "Workspace.run_before_run_hook(workspace, issue, worker_host)",
+      "Workspace.run_after_run_hook(workspace, issue, worker_host)",
+      "AppServer.stop_session(session)"
+    ]
+  },
+  {
+    "id": "swift-vm",
+    "repo": "openai/tart",
+    "rev": "8d593cdecdc9c3c77b3183acd072ff4caee45b4d",
+    "license": "NOASSERTION",
+    "file": "Sources/tart/VM.swift",
+    "question": "How does the VM choose between start and resume, handle cancellation, and stop its network?",
+    "terms": [
+      "start",
+      "resume",
+      "cancel",
+      "stop",
+      "network",
+      "run"
+    ],
+    "checks": [
+      "try network.run(sema)",
+      "try await resume()",
+      "if Task.isCancelled",
+      "try await network.stop()"
+    ]
+  },
+  {
+    "id": "action-yaml",
+    "repo": "openai/codex-action",
+    "rev": "7c536bb5d85a1862fb9196883f1e73ac7f857114",
+    "license": "Apache-2.0",
+    "file": "action.yml",
+    "question": "How does the action check write access and install its CLI and proxy with runtime tokens removed?",
+    "terms": [
+      "access",
+      "allow",
+      "install",
+      "proxy",
+      "token",
+      "codex",
+      "env"
+    ],
+    "checks": [
+      "check-write-access",
+      "-u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_RUNTIME_TOKEN",
+      "npm install -g \"@openai/codex@${CODEX_VERSION}\"",
+      "npm install -g \"@openai/codex-responses-api-proxy@${CODEX_VERSION}\""
+    ]
+  }
+]
