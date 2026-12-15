@@ -1,0 +1,40 @@
+name: Implementation-use locality
+on:
+  push:
+    branches: [research/source-representation-implementation-use-20261215]
+    paths: ['research/source-representation/corpus/implementation_use.py','research/source-representation/corpus/compare_implementation_use.py','.github/workflows/source-representation-implementation-use.yml']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/test_implementation_use.py
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [mcp-jwt,chatkit-custom-actions,realtime-codec,airline-listeners,support-tool-dispatch,custom-chunking,guardrail-config-loader,tokenizer-registration,retrieval-upload,guardrail-execution,tokenizer-special,retrieval-flow,guardrail-registry]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup pinned graph worker for new questions
+        if: ${{ contains(fromJSON('["mcp-jwt","chatkit-custom-actions","realtime-codec"]'), matrix.case) }}
+        run: |
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/corpus-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          bin="$(bash "$RUNNER_TEMP/corpus-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/corpus-engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+      - run: python3 research/source-representation/corpus/compare_implementation_use.py --case "${{ matrix.case }}" --worker "$RUNNER_TEMP/corpus-worker" --out use-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: use-${{ matrix.case }}
+          path: use-results/
+          retention-days: 14
