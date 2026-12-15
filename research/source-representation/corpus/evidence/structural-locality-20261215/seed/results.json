@@ -1,0 +1,5995 @@
+[
+  {
+    "case": "airline-listeners",
+    "repo": "openai/openai-cs-agents-demo",
+    "revision": "bd7bfca0f5abf50529370814c3e7c88542011925",
+    "checks": [
+      [
+        "python-backend/main.py",
+        "queue = server.register_listener(thread.id)"
+      ],
+      [
+        "python-backend/main.py",
+        "initial = await server.snapshot(thread.id, {\"request\": None})"
+      ],
+      [
+        "python-backend/main.py",
+        "data = await queue.get()"
+      ],
+      [
+        "python-backend/main.py",
+        "server.unregister_listener(thread.id, queue)"
+      ],
+      [
+        "python-backend/server.py",
+        "self._listeners.setdefault(thread_id, []).append(q)"
+      ],
+      [
+        "python-backend/server.py",
+        "last = self._last_snapshot.get(thread_id)"
+      ],
+      [
+        "python-backend/server.py",
+        "listeners.remove(queue)"
+      ],
+      [
+        "python-backend/server.py",
+        "delta = snap.get(\"events\", [])[last_idx:]"
+      ],
+      [
+        "python-backend/server.py",
+        "q.put_nowait(payload)"
+      ]
+    ],
+    "question": "How does a client subscribe to streamed thread state, receive an initial snapshot and later event updates, and unregister its listener when the connection ends?",
+    "index_seconds": 0.0806963100003486,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7849,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "python-backend/airline/agents.py",
+          "ui/components/runner-output.tsx",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011204431999885855
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 4487,
+        "paths": [
+          "python-backend/server.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011204431999885855
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7713,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "python-backend/airline/agents.py",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011204431999885855
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7547,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/airline/context.py",
+          "python-backend/main.py"
+        ],
+        "bridge": [
+          {
+            "path": "python-backend/airline/context.py",
+            "start": 34,
+            "end": 40,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/context.py",
+              "start": 40,
+              "end": 40,
+              "text": "from airline.context import AirlineAgentChatContext, AirlineAgentContext, create_initial_context, public_context",
+              "module": "airline.context",
+              "names": [
+                "AirlineAgentChatContext",
+                "AirlineAgentContext",
+                "create_initial_context",
+                "public_context"
+              ],
+              "references": [
+                142,
+                326,
+                327,
+                442,
+                487
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 1.203896728677347
+          },
+          {
+            "path": "python-backend/airline/context.py",
+            "start": 43,
+            "end": 61,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/context.py",
+              "start": 40,
+              "end": 40,
+              "text": "from airline.context import AirlineAgentChatContext, AirlineAgentContext, create_initial_context, public_context",
+              "module": "airline.context",
+              "names": [
+                "AirlineAgentChatContext",
+                "AirlineAgentContext",
+                "create_initial_context",
+                "public_context"
+              ],
+              "references": [
+                142,
+                326,
+                327,
+                442,
+                487
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.4012989095591156
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 26,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.011204431999885855
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15868,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx",
+          "python-backend/airline/tools.py",
+          "python-backend/airline/agents.py",
+          "ui/components/runner-output.tsx",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008441099999799917
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 9422,
+        "paths": [
+          "python-backend/server.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008441099999799917
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15868,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx",
+          "python-backend/airline/tools.py",
+          "python-backend/airline/agents.py",
+          "ui/components/runner-output.tsx",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008441099999799917
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15427,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "python-backend/airline/agents.py",
+          "python-backend/airline/context.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx"
+        ],
+        "bridge": [
+          {
+            "path": "python-backend/main.py",
+            "start": 77,
+            "end": 95,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 12.944591630514646
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 62,
+            "end": 67,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 4.415145747878936
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 34,
+            "end": 57,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.6931065370789575
+          },
+          {
+            "path": "python-backend/airline/agents.py",
+            "start": 45,
+            "end": 68,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/agents.py",
+              "start": 41,
+              "end": 48,
+              "text": "from airline.agents import (\n    booking_cancellation_agent,\n    faq_agent,\n    flight_information_agent,\n    refunds_compensation_agent,\n    seat_special_services_agent,\n    triage_agent,\n)",
+              "module": "airline.agents",
+              "names": [
+                "booking_cancellation_agent",
+                "faq_agent",
+                "flight_information_agent",
+                "refunds_compensation_agent",
+                "seat_special_services_agent",
+                "triage_agent"
+              ],
+              "references": [
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                80,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                143
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.4862772587311417
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 70,
+            "end": 74,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.1557017446160556
+          },
+          {
+            "path": "python-backend/airline/context.py",
+            "start": 34,
+            "end": 40,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/context.py",
+              "start": 40,
+              "end": 40,
+              "text": "from airline.context import AirlineAgentChatContext, AirlineAgentContext, create_initial_context, public_context",
+              "module": "airline.context",
+              "names": [
+                "AirlineAgentChatContext",
+                "AirlineAgentContext",
+                "create_initial_context",
+                "public_context"
+              ],
+              "references": [
+                142,
+                326,
+                327,
+                442,
+                487
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 1.203896728677347
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 85,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.008441099999799917
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32310,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx",
+          "python-backend/airline/tools.py",
+          "python-backend/airline/agents.py",
+          "ui/components/runner-output.tsx",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0123521420000543
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 9831,
+        "paths": [
+          "python-backend/server.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0123521420000543
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32310,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx",
+          "python-backend/airline/tools.py",
+          "python-backend/airline/agents.py",
+          "ui/components/runner-output.tsx",
+          "python-backend/memory_store.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0123521420000543
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 31436,
+        "paths": [
+          "python-backend/server.py",
+          "python-backend/main.py",
+          "python-backend/airline/agents.py",
+          "ui/components/chatkit-panel.tsx",
+          "ui/app/page.tsx",
+          "python-backend/airline/tools.py",
+          "ui/components/runner-output.tsx"
+        ],
+        "bridge": [
+          {
+            "path": "python-backend/main.py",
+            "start": 77,
+            "end": 95,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 12.944591630514646
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 62,
+            "end": 67,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 4.415145747878936
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 34,
+            "end": 57,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.6931065370789575
+          },
+          {
+            "path": "python-backend/airline/agents.py",
+            "start": 45,
+            "end": 68,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/agents.py",
+              "start": 41,
+              "end": 48,
+              "text": "from airline.agents import (\n    booking_cancellation_agent,\n    faq_agent,\n    flight_information_agent,\n    refunds_compensation_agent,\n    seat_special_services_agent,\n    triage_agent,\n)",
+              "module": "airline.agents",
+              "names": [
+                "booking_cancellation_agent",
+                "faq_agent",
+                "flight_information_agent",
+                "refunds_compensation_agent",
+                "seat_special_services_agent",
+                "triage_agent"
+              ],
+              "references": [
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                80,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                143
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.4862772587311417
+          },
+          {
+            "path": "python-backend/airline/agents.py",
+            "start": 102,
+            "end": 125,
+            "edge": {
+              "from": "python-backend/server.py",
+              "to": "python-backend/airline/agents.py",
+              "start": 41,
+              "end": 48,
+              "text": "from airline.agents import (\n    booking_cancellation_agent,\n    faq_agent,\n    flight_information_agent,\n    refunds_compensation_agent,\n    seat_special_services_agent,\n    triage_agent,\n)",
+              "module": "airline.agents",
+              "names": [
+                "booking_cancellation_agent",
+                "faq_agent",
+                "flight_information_agent",
+                "refunds_compensation_agent",
+                "seat_special_services_agent",
+                "triage_agent"
+              ],
+              "references": [
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                80,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                143
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.451795470212588
+          },
+          {
+            "path": "python-backend/main.py",
+            "start": 70,
+            "end": 74,
+            "edge": {
+              "from": "python-backend/main.py",
+              "to": "python-backend/server.py",
+              "start": 26,
+              "end": 26,
+              "text": "from server import AirlineServer",
+              "module": "server",
+              "names": [
+                "AirlineServer"
+              ],
+              "references": [
+                42,
+                45,
+                51,
+                65,
+                72,
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.1557017446160556
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 102,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.0123521420000543
+      }
+    ]
+  },
+  {
+    "case": "custom-chunking",
+    "repo": "openai/openai-knowledge-retrieval",
+    "revision": "f62c5dd49955d2bc793e0a55989863dca61f1ead",
+    "checks": [
+      [
+        "ingestion/pipeline.py",
+        "if cfg.chunking.strategy == \"custom\":"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "run_custom_chunker("
+      ],
+      [
+        "ingestion/pipeline.py",
+        "class_name=cfg.custom_chunker.class_name"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "texts = [c.text for c in chunks]"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "embeddings = embed_texts_concurrent("
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "spec = importlib.util.spec_from_file_location(\"user_chunker\", module_path)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "spec.loader.exec_module(module)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "ChunkerCls = getattr(module, class_name)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "chunker: CustomChunkerProtocol = ChunkerCls(**init_args)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "for rec in chunker.chunk(docs):"
+      ]
+    ],
+    "question": "How does ingestion choose a configured custom chunker, load its implementation and instantiate it, and pass the resulting chunks into the embedding stage?",
+    "index_seconds": 0.2467783379999844,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          3,
+          4
+        ],
+        "bytes": 7821,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.012167134000009128
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          3,
+          4
+        ],
+        "bytes": 4519,
+        "paths": [
+          "ingestion/pipeline.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.012167134000009128
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          3,
+          4
+        ],
+        "bytes": 7821,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.012167134000009128
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          3,
+          4
+        ],
+        "bytes": 7588,
+        "paths": [
+          "ingestion/pipeline.py",
+          "stores/base.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py"
+        ],
+        "bridge": [
+          {
+            "path": "stores/base.py",
+            "start": 34,
+            "end": 62,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "stores/base.py",
+              "start": 18,
+              "end": 18,
+              "text": "from stores.base import make_store_from_config",
+              "module": "stores.base",
+              "names": [
+                "make_store_from_config"
+              ],
+              "references": [
+                227,
+                316
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.3924835706751186
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 29,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.012167134000009128
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 15849,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py",
+          "evals/generator/corpus_iter.py",
+          "extensions/my_chunker.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007276778999994349
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "bytes": 7788,
+        "paths": [
+          "ingestion/pipeline.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007276778999994349
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 15849,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py",
+          "evals/generator/corpus_iter.py",
+          "extensions/my_chunker.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007276778999994349
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 15830,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "stores/base.py",
+          "cli/main.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py"
+        ],
+        "bridge": [
+          {
+            "path": "ingestion/custom_chunker_runner.py",
+            "start": 14,
+            "end": 25,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "ingestion/custom_chunker_runner.py",
+              "start": 16,
+              "end": 16,
+              "text": "from ingestion.custom_chunker_runner import run_custom_chunker",
+              "module": "ingestion.custom_chunker_runner",
+              "names": [
+                "run_custom_chunker"
+              ],
+              "references": [
+                260
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 4.275215953819545
+          },
+          {
+            "path": "stores/base.py",
+            "start": 34,
+            "end": 62,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "stores/base.py",
+              "start": 18,
+              "end": 18,
+              "text": "from stores.base import make_store_from_config",
+              "module": "stores.base",
+              "names": [
+                "make_store_from_config"
+              ],
+              "references": [
+                227,
+                316
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.3924835706751186
+          },
+          {
+            "path": "cli/main.py",
+            "start": 98,
+            "end": 112,
+            "edge": {
+              "from": "cli/main.py",
+              "to": "ingestion/pipeline.py",
+              "start": 13,
+              "end": 13,
+              "text": "from ingestion.pipeline import run_ingestion",
+              "module": "ingestion.pipeline",
+              "names": [
+                "run_ingestion"
+              ],
+              "references": [
+                102
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.7145413354276116
+          },
+          {
+            "path": "stores/base.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "stores/base.py",
+              "start": 17,
+              "end": 17,
+              "text": "from stores.base import Chunk",
+              "module": "stores.base",
+              "names": [
+                "Chunk"
+              ],
+              "references": [
+                317,
+                321,
+                348
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.3762958871473305
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 80,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.007276778999994349
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32315,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py",
+          "evals/generator/corpus_iter.py",
+          "extensions/my_chunker.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.01042562699998939
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "bytes": 7788,
+        "paths": [
+          "ingestion/pipeline.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.01042562699998939
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32315,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "stores/base.py",
+          "cli/main.py",
+          "evals/generator/corpus_iter.py",
+          "extensions/my_chunker.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.01042562699998939
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32315,
+        "paths": [
+          "ingestion/pipeline.py",
+          "ingestion/custom_chunker_runner.py",
+          "stores/base.py",
+          "cli/main.py",
+          "retrieval/pipeline.py",
+          "stores/custom_qdrant.py",
+          "evals/generator/corpus_iter.py",
+          "extensions/my_chunker.py"
+        ],
+        "bridge": [
+          {
+            "path": "ingestion/custom_chunker_runner.py",
+            "start": 14,
+            "end": 25,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "ingestion/custom_chunker_runner.py",
+              "start": 16,
+              "end": 16,
+              "text": "from ingestion.custom_chunker_runner import run_custom_chunker",
+              "module": "ingestion.custom_chunker_runner",
+              "names": [
+                "run_custom_chunker"
+              ],
+              "references": [
+                260
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 4.275215953819545
+          },
+          {
+            "path": "stores/base.py",
+            "start": 34,
+            "end": 62,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "stores/base.py",
+              "start": 18,
+              "end": 18,
+              "text": "from stores.base import make_store_from_config",
+              "module": "stores.base",
+              "names": [
+                "make_store_from_config"
+              ],
+              "references": [
+                227,
+                316
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.3924835706751186
+          },
+          {
+            "path": "cli/main.py",
+            "start": 98,
+            "end": 112,
+            "edge": {
+              "from": "cli/main.py",
+              "to": "ingestion/pipeline.py",
+              "start": 13,
+              "end": 13,
+              "text": "from ingestion.pipeline import run_ingestion",
+              "module": "ingestion.pipeline",
+              "names": [
+                "run_ingestion"
+              ],
+              "references": [
+                102
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.7145413354276116
+          },
+          {
+            "path": "stores/base.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "ingestion/pipeline.py",
+              "to": "stores/base.py",
+              "start": 17,
+              "end": 17,
+              "text": "from stores.base import Chunk",
+              "module": "stores.base",
+              "names": [
+                "Chunk"
+              ],
+              "references": [
+                317,
+                321,
+                348
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.3762958871473305
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 80,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.01042562699998939
+      }
+    ]
+  },
+  {
+    "case": "guardrail-config-loader",
+    "repo": "openai/openai-guardrails-python",
+    "revision": "3ab9f216609ae92d48980a9eb7a8a883e06542bc",
+    "checks": [
+      [
+        "src/guardrails/runtime.py",
+        "case _ if isinstance(source, model):"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_dict(source, model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_json(_read_text(path), model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "case JsonString(content=text):"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_json(text, model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "raise ConfigError(f\"Unsupported source type"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return model.model_validate(data)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return model.model_validate_json(text)"
+      ]
+    ],
+    "question": "How does guardrail configuration loading distinguish an already validated bundle, a dictionary, a file path, and an explicit JSON string, and reject unsupported source types?",
+    "index_seconds": 1.0073167709999993,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 7813,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010530676000001904
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 4413,
+        "paths": [
+          "src/guardrails/runtime.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010530676000001904
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 7222,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/__init__.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010530676000001904
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 7663,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/checks/text/hallucination_detection.py"
+        ],
+        "bridge": [
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 38,
+            "end": 61,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 7.155614338227973
+          },
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 48,
+            "end": 71,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 6.527334032095268
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 34,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.010530676000001904
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15988,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/agents.py",
+          "src/guardrails/evals/guardrail_evals.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/checks/text/urls.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009724081000001661
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 8623,
+        "paths": [
+          "src/guardrails/runtime.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009724081000001661
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15988,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/agents.py",
+          "src/guardrails/evals/guardrail_evals.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/checks/text/urls.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009724081000001661
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15792,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/agents.py"
+        ],
+        "bridge": [
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 38,
+            "end": 61,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 7.155614338227973
+          },
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 48,
+            "end": 71,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 6.527334032095268
+          },
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 54,
+            "end": 76,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 6.527334032095268
+          },
+          {
+            "path": "src/guardrails/cli.py",
+            "start": 52,
+            "end": 97,
+            "edge": {
+              "from": "src/guardrails/cli.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 15,
+              "end": 15,
+              "text": "from .runtime import instantiate_guardrails, load_pipeline_bundles",
+              "module": ".runtime",
+              "names": [
+                "instantiate_guardrails",
+                "load_pipeline_bundles"
+              ],
+              "references": [
+                73,
+                78
+              ],
+              "kind": "python-relative"
+            },
+            "score": 4.939066126782561
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 85,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.009724081000001661
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 32382,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/agents.py",
+          "src/guardrails/evals/guardrail_evals.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/checks/text/urls.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011045619000000784
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 8623,
+        "paths": [
+          "src/guardrails/runtime.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011045619000000784
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 32382,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/agents.py",
+          "src/guardrails/evals/guardrail_evals.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/checks/text/urls.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.011045619000000784
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 31964,
+        "paths": [
+          "src/guardrails/runtime.py",
+          "src/guardrails/__init__.py",
+          "src/guardrails/cli.py",
+          "src/guardrails/agents.py",
+          "src/guardrails/evals/core/jsonl_loader.py",
+          "src/guardrails/evals/guardrail_evals.py",
+          "src/guardrails/checks/text/hallucination_detection.py",
+          "src/guardrails/checks/text/urls.py"
+        ],
+        "bridge": [
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 38,
+            "end": 61,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 7.155614338227973
+          },
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 48,
+            "end": 71,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 6.527334032095268
+          },
+          {
+            "path": "src/guardrails/__init__.py",
+            "start": 54,
+            "end": 76,
+            "edge": {
+              "from": "src/guardrails/__init__.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 32,
+              "end": 41,
+              "text": "from .runtime import (\n    ConfigSource,\n    ConfiguredGuardrail,\n    JsonString,\n    check_plain_text,\n    instantiate_guardrails,\n    load_config_bundle,\n    load_pipeline_bundles,\n    run_guardrails,\n)",
+              "module": ".runtime",
+              "names": [
+                "ConfigSource",
+                "ConfiguredGuardrail",
+                "JsonString",
+                "check_plain_text",
+                "instantiate_guardrails",
+                "load_config_bundle",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                46,
+                56,
+                58,
+                59,
+                60,
+                62,
+                63,
+                64
+              ],
+              "kind": "python-relative"
+            },
+            "score": 6.527334032095268
+          },
+          {
+            "path": "src/guardrails/cli.py",
+            "start": 52,
+            "end": 97,
+            "edge": {
+              "from": "src/guardrails/cli.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 15,
+              "end": 15,
+              "text": "from .runtime import instantiate_guardrails, load_pipeline_bundles",
+              "module": ".runtime",
+              "names": [
+                "instantiate_guardrails",
+                "load_pipeline_bundles"
+              ],
+              "references": [
+                73,
+                78
+              ],
+              "kind": "python-relative"
+            },
+            "score": 4.939066126782561
+          },
+          {
+            "path": "src/guardrails/agents.py",
+            "start": 446,
+            "end": 469,
+            "edge": {
+              "from": "src/guardrails/agents.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 658,
+              "end": 658,
+              "text": "        from .runtime import instantiate_guardrails, load_pipeline_bundles",
+              "module": ".runtime",
+              "names": [
+                "instantiate_guardrails",
+                "load_pipeline_bundles"
+              ],
+              "references": [
+                454,
+                457,
+                464,
+                663,
+                669
+              ],
+              "kind": "python-relative"
+            },
+            "score": 4.675488639038105
+          },
+          {
+            "path": "src/guardrails/agents.py",
+            "start": 456,
+            "end": 479,
+            "edge": {
+              "from": "src/guardrails/agents.py",
+              "to": "src/guardrails/runtime.py",
+              "start": 454,
+              "end": 454,
+              "text": "    from .runtime import instantiate_guardrails, load_pipeline_bundles, run_guardrails",
+              "module": ".runtime",
+              "names": [
+                "instantiate_guardrails",
+                "load_pipeline_bundles",
+                "run_guardrails"
+              ],
+              "references": [
+                243,
+                267,
+                326,
+                457,
+                464,
+                513,
+                658,
+                663,
+                669
+              ],
+              "kind": "python-relative"
+            },
+            "score": 4.675488639038105
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 119,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.011045619000000784
+      }
+    ]
+  },
+  {
+    "case": "guardrail-execution",
+    "repo": "openai/openai-guardrails-js",
+    "revision": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "checks": [
+      [
+        "src/runtime.ts",
+        "defaultSpecRegistry.get(guardrailConfig.name)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.configSchema.parse(guardrailConfig.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.instantiate(validatedConfig)"
+      ],
+      [
+        "src/runtime.ts",
+        "this.ensureAsync(this.definition.checkFn, ctx, data, this.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "const promises = guardrails.map(async (guardrail) =>"
+      ],
+      [
+        "src/runtime.ts",
+        "await Promise.all(promises)"
+      ],
+      [
+        "src/runtime.ts",
+        "tripwireTriggered: false"
+      ],
+      [
+        "src/runtime.ts",
+        "executionFailed: true"
+      ],
+      [
+        "src/runtime.ts",
+        "throw executionFailures[0].originalException"
+      ],
+      [
+        "src/runtime.ts",
+        "results.filter((r) => r.tripwireTriggered)"
+      ]
+    ],
+    "question": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+    "index_seconds": 0.2257129749999649,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 7886,
+        "paths": [
+          "src/runtime.ts",
+          "src/checks/llm-base.ts",
+          "src/types.ts",
+          "src/base-client.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010333331999959228
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 4424,
+        "paths": [
+          "src/runtime.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010333331999959228
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 7754,
+        "paths": [
+          "src/runtime.ts",
+          "src/checks/llm-base.ts",
+          "src/types.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.010333331999959228
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 7503,
+        "paths": [
+          "src/runtime.ts",
+          "src/base-client.ts",
+          "src/spec.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/base-client.ts",
+            "start": 373,
+            "end": 396,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.5990083088056568
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 68,
+            "end": 79,
+            "edge": {
+              "from": "src/spec.ts",
+              "to": "src/runtime.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { ConfiguredGuardrail } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail"
+              ],
+              "references": [
+                76,
+                77
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.4909027009571172
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 36,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.010333331999959228
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 16016,
+        "paths": [
+          "src/runtime.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts",
+          "src/checks/llm-base.ts",
+          "src/streaming.ts",
+          "src/types.ts",
+          "src/base-client.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005171531999963008
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 7232,
+        "paths": [
+          "src/runtime.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005171531999963008
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 16016,
+        "paths": [
+          "src/runtime.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts",
+          "src/checks/llm-base.ts",
+          "src/streaming.ts",
+          "src/types.ts",
+          "src/base-client.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005171531999963008
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 16003,
+        "paths": [
+          "src/runtime.ts",
+          "src/base-client.ts",
+          "src/spec.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/base-client.ts",
+            "start": 373,
+            "end": 396,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.5990083088056568
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 68,
+            "end": 79,
+            "edge": {
+              "from": "src/spec.ts",
+              "to": "src/runtime.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { ConfiguredGuardrail } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail"
+              ],
+              "references": [
+                76,
+                77
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.4909027009571172
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 120,
+            "end": 143,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.7622463782551951
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 129,
+            "end": 152,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.7622463782551951
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 302,
+            "end": 325,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.353646463640233
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 93,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.005171531999963008
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32317,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts",
+          "src/checks/llm-base.ts",
+          "src/streaming.ts",
+          "src/types.ts",
+          "src/base-client.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009034641000027932
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 7232,
+        "paths": [
+          "src/runtime.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009034641000027932
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32317,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts",
+          "src/checks/llm-base.ts",
+          "src/streaming.ts",
+          "src/types.ts",
+          "src/base-client.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.009034641000027932
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 31976,
+        "paths": [
+          "src/runtime.ts",
+          "src/base-client.ts",
+          "src/spec.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/exceptions.ts",
+          "src/checks/moderation.ts",
+          "src/checks/llm-base.ts",
+          "src/streaming.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/base-client.ts",
+            "start": 373,
+            "end": 396,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.5990083088056568
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 68,
+            "end": 79,
+            "edge": {
+              "from": "src/spec.ts",
+              "to": "src/runtime.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { ConfiguredGuardrail } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail"
+              ],
+              "references": [
+                76,
+                77
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.4909027009571172
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 120,
+            "end": 143,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.7622463782551951
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 129,
+            "end": 152,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.7622463782551951
+          },
+          {
+            "path": "src/base-client.ts",
+            "start": 302,
+            "end": 325,
+            "edge": {
+              "from": "src/base-client.ts",
+              "to": "src/runtime.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { type ConfiguredGuardrail, type GuardrailBundle, instantiateGuardrails } from './runtime';",
+              "module": "./runtime",
+              "names": [
+                "ConfiguredGuardrail",
+                "GuardrailBundle",
+                "instantiateGuardrails"
+              ],
+              "references": [
+                128,
+                129,
+                130,
+                137,
+                138,
+                139,
+                310,
+                381
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.353646463640233
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 93,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.009034641000027932
+      }
+    ]
+  },
+  {
+    "case": "guardrail-registry",
+    "repo": "openai/openai-guardrails-js",
+    "revision": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "checks": [
+      [
+        "src/registry.ts",
+        "const config = configSchema ||"
+      ],
+      [
+        "src/registry.ts",
+        "const context = ctxRequirements ||"
+      ],
+      [
+        "src/registry.ts",
+        "const spec = new GuardrailSpec("
+      ],
+      [
+        "src/registry.ts",
+        "this.specs.set(name, spec as unknown as GuardrailSpec)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.get(name)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.delete(name)"
+      ]
+    ],
+    "question": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+    "index_seconds": 0.1958610660000062,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 7745,
+        "paths": [
+          "src/registry.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005643124000002331
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 4511,
+        "paths": [
+          "src/registry.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005643124000002331
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 7745,
+        "paths": [
+          "src/registry.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005643124000002331
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 7197,
+        "paths": [
+          "src/registry.ts",
+          "src/__tests__/unit/registry.test.ts",
+          "src/client.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 40,
+            "end": 63,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.54852951605259
+          },
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 47,
+            "end": 70,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.2384798342174452
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 31,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.005643124000002331
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 15906,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005015008000000876
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 6031,
+        "paths": [
+          "src/registry.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005015008000000876
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 15906,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005015008000000876
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 15492,
+        "paths": [
+          "src/registry.ts",
+          "src/__tests__/unit/registry.test.ts",
+          "src/spec.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 40,
+            "end": 63,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.54852951605259
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 16,
+            "end": 39,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.4578849064265584
+          },
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 47,
+            "end": 70,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.2384798342174452
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 47,
+            "end": 70,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.1248685814925141
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 32,
+            "end": 55,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.0231401883069857
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 86,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.005015008000000876
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 32343,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00942761400000336
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 6031,
+        "paths": [
+          "src/registry.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00942761400000336
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 32343,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts",
+          "src/checks/keywords.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00942761400000336
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 32123,
+        "paths": [
+          "src/registry.ts",
+          "src/__tests__/unit/registry.test.ts",
+          "src/spec.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/moderation.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/client.ts",
+          "src/checks/jailbreak.ts"
+        ],
+        "bridge": [
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 40,
+            "end": 63,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.54852951605259
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 16,
+            "end": 39,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.4578849064265584
+          },
+          {
+            "path": "src/__tests__/unit/registry.test.ts",
+            "start": 47,
+            "end": 70,
+            "edge": {
+              "from": "src/__tests__/unit/registry.test.ts",
+              "to": "src/registry.ts",
+              "start": 14,
+              "end": 14,
+              "text": "import { GuardrailRegistry } from '../../registry';",
+              "module": "../../registry",
+              "names": [
+                "GuardrailRegistry"
+              ],
+              "references": [
+                48,
+                51,
+                55
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.2384798342174452
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 47,
+            "end": 70,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.1248685814925141
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 32,
+            "end": 55,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 1.0231401883069857
+          },
+          {
+            "path": "src/spec.ts",
+            "start": 1,
+            "end": 23,
+            "edge": {
+              "from": "src/registry.ts",
+              "to": "src/spec.ts",
+              "start": 11,
+              "end": 11,
+              "text": "import { GuardrailSpec, type GuardrailSpecMetadata } from './spec';",
+              "module": "./spec",
+              "names": [
+                "GuardrailSpec",
+                "GuardrailSpecMetadata"
+              ],
+              "references": [
+                2,
+                46,
+                56,
+                76,
+                81,
+                91,
+                100,
+                128,
+                156
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 0.7653796342367365
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 101,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.00942761400000336
+      }
+    ]
+  },
+  {
+    "case": "retrieval-flow",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "revision": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "checks": [
+      [
+        "server/main.py",
+        "credentials.credentials != BEARER_TOKEN"
+      ],
+      [
+        "server/main.py",
+        "app = FastAPI(dependencies=[Depends(validate_token)])"
+      ],
+      [
+        "datastore/datastore.py",
+        "document_id=document.id"
+      ],
+      [
+        "datastore/datastore.py",
+        "chunks = get_document_chunks(documents, chunk_token_size)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._upsert(chunks)"
+      ],
+      [
+        "datastore/datastore.py",
+        "query_embeddings = get_embeddings(query_texts)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._query(queries_with_embeddings)"
+      ]
+    ],
+    "question": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+    "index_seconds": 0.30248571100000277,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7825,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008172855000005086
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 4526,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008172855000005086
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7825,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008172855000005086
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7825,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {
+          "added_lines": 0,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.008172855000005086
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 15959,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00562287900000058
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 7844,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00562287900000058
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 15959,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00562287900000058
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 15959,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {
+          "added_lines": 0,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.00562287900000058
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 32287,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008259596000002034
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 7844,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008259596000002034
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 32287,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008259596000002034
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 32287,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "server/main.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {
+          "added_lines": 0,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.008259596000002034
+      }
+    ]
+  },
+  {
+    "case": "retrieval-upload",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "revision": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "checks": [
+      [
+        "server/main.py",
+        "DocumentMetadata.parse_raw(metadata)"
+      ],
+      [
+        "server/main.py",
+        "metadata_obj = DocumentMetadata(source=Source.file)"
+      ],
+      [
+        "server/main.py",
+        "document = await get_document_from_file(file, metadata_obj)"
+      ],
+      [
+        "server/main.py",
+        "ids = await datastore.upsert([document])"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = await extract_text_from_form_file(file)"
+      ],
+      [
+        "services/file.py",
+        "doc = Document(text=extracted_text, metadata=metadata)"
+      ],
+      [
+        "services/file.py",
+        "file_stream = await file.read()"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = extract_text_from_filepath(temp_file_path, mimetype)"
+      ],
+      [
+        "services/file.py",
+        "os.remove(temp_file_path)\n        raise e"
+      ]
+    ],
+    "question": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+    "index_seconds": 0.1619011530000023,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7875,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0028910970000026737
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 4429,
+        "paths": [
+          "services/file.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0028910970000026737
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7875,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0028910970000026737
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7625,
+        "paths": [
+          "services/file.py",
+          "local_server/main.py",
+          "models/models.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py"
+        ],
+        "bridge": [
+          {
+            "path": "local_server/main.py",
+            "start": 63,
+            "end": 87,
+            "edge": {
+              "from": "local_server/main.py",
+              "to": "services/file.py",
+              "start": 17,
+              "end": 17,
+              "text": "from services.file import get_document_from_file",
+              "module": "services.file",
+              "names": [
+                "get_document_from_file"
+              ],
+              "references": [
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.6171791272384897
+          },
+          {
+            "path": "models/models.py",
+            "start": 8,
+            "end": 31,
+            "edge": {
+              "from": "services/file.py",
+              "to": "models/models.py",
+              "start": 12,
+              "end": 12,
+              "text": "from models.models import Document, DocumentMetadata",
+              "module": "models.models",
+              "names": [
+                "Document",
+                "DocumentMetadata"
+              ],
+              "references": [
+                16,
+                17,
+                20
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.5456747424201001
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 49,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.0028910970000026737
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15993,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/mongodb_atlas_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00233648100000039
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 4639,
+        "paths": [
+          "services/file.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00233648100000039
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15993,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/mongodb_atlas_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00233648100000039
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 15610,
+        "paths": [
+          "services/file.py",
+          "local_server/main.py",
+          "server/main.py",
+          "scripts/process_zip/process_zip.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py"
+        ],
+        "bridge": [
+          {
+            "path": "local_server/main.py",
+            "start": 63,
+            "end": 87,
+            "edge": {
+              "from": "local_server/main.py",
+              "to": "services/file.py",
+              "start": 17,
+              "end": 17,
+              "text": "from services.file import get_document_from_file",
+              "module": "services.file",
+              "names": [
+                "get_document_from_file"
+              ],
+              "references": [
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.6171791272384897
+          },
+          {
+            "path": "server/main.py",
+            "start": 47,
+            "end": 71,
+            "edge": {
+              "from": "server/main.py",
+              "to": "services/file.py",
+              "start": 18,
+              "end": 18,
+              "text": "from services.file import get_document_from_file",
+              "module": "services.file",
+              "names": [
+                "get_document_from_file"
+              ],
+              "references": [
+                64
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.6124071474500203
+          },
+          {
+            "path": "scripts/process_zip/process_zip.py",
+            "start": 33,
+            "end": 56,
+            "edge": {
+              "from": "scripts/process_zip/process_zip.py",
+              "to": "services/file.py",
+              "start": 13,
+              "end": 13,
+              "text": "from services.file import extract_text_from_filepath",
+              "module": "services.file",
+              "names": [
+                "extract_text_from_filepath"
+              ],
+              "references": [
+                41
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.8307115525847848
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 74,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.00233648100000039
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32373,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/mongodb_atlas_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004247109999994336
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 4639,
+        "paths": [
+          "services/file.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004247109999994336
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32373,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/qdrant_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/mongodb_atlas_datastore.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004247109999994336
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 31590,
+        "paths": [
+          "services/file.py",
+          "local_server/main.py",
+          "server/main.py",
+          "scripts/process_zip/process_zip.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/qdrant_datastore.py",
+          "services/extract_metadata.py"
+        ],
+        "bridge": [
+          {
+            "path": "local_server/main.py",
+            "start": 63,
+            "end": 87,
+            "edge": {
+              "from": "local_server/main.py",
+              "to": "services/file.py",
+              "start": 17,
+              "end": 17,
+              "text": "from services.file import get_document_from_file",
+              "module": "services.file",
+              "names": [
+                "get_document_from_file"
+              ],
+              "references": [
+                80
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 3.6171791272384897
+          },
+          {
+            "path": "server/main.py",
+            "start": 47,
+            "end": 71,
+            "edge": {
+              "from": "server/main.py",
+              "to": "services/file.py",
+              "start": 18,
+              "end": 18,
+              "text": "from services.file import get_document_from_file",
+              "module": "services.file",
+              "names": [
+                "get_document_from_file"
+              ],
+              "references": [
+                64
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 2.6124071474500203
+          },
+          {
+            "path": "scripts/process_zip/process_zip.py",
+            "start": 33,
+            "end": 56,
+            "edge": {
+              "from": "scripts/process_zip/process_zip.py",
+              "to": "services/file.py",
+              "start": 13,
+              "end": 13,
+              "text": "from services.file import extract_text_from_filepath",
+              "module": "services.file",
+              "names": [
+                "extract_text_from_filepath"
+              ],
+              "references": [
+                41
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.8307115525847848
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 74,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.004247109999994336
+      }
+    ]
+  },
+  {
+    "case": "support-tool-dispatch",
+    "repo": "openai/openai-support-agent-demo",
+    "revision": "7ad1a7e8941caf429b3661444359e62a25a33823",
+    "checks": [
+      [
+        "lib/assistant.ts",
+        "agentTools.includes(toolCallMessage.name)"
+      ],
+      [
+        "lib/assistant.ts",
+        "setRecommendedActions(["
+      ],
+      [
+        "lib/assistant.ts",
+        "const toolResult = await handleTool("
+      ],
+      [
+        "lib/assistant.ts",
+        "call_id: toolCallMessage.call_id"
+      ],
+      [
+        "lib/assistant.ts",
+        "await processMessages();"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "if (agentTools.includes(toolName))"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "if (mode === \"suggestion\")"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "const result = await functionsMap[toolName](parameters)"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "return await functionsMap[toolName](parameters)"
+      ]
+    ],
+    "question": "How does the support assistant turn a completed function call into a recommended human action or automatic execution, and correlate the output with the original call before continuing the conversation?",
+    "index_seconds": 0.06687104400000266,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7838,
+        "paths": [
+          "lib/assistant.ts",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007657626000000306
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4521,
+        "paths": [
+          "lib/assistant.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007657626000000306
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7886,
+        "paths": [
+          "lib/assistant.ts",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007657626000000306
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7225,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "config/tools-list.ts"
+        ],
+        "bridge": [
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 41,
+            "end": 64,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "stores/useConversationStore.ts",
+              "start": 4,
+              "end": 4,
+              "text": "import useConversationStore from \"@/stores/useConversationStore\";",
+              "module": "@/stores/useConversationStore",
+              "names": [
+                "useConversationStore"
+              ],
+              "references": [
+                120
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 8.796761368076456
+          },
+          {
+            "path": "config/tools-list.ts",
+            "start": 178,
+            "end": 191,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "config/tools-list.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { agentTools } from \"@/config/tools-list\";",
+              "module": "@/config/tools-list",
+              "names": [
+                "agentTools"
+              ],
+              "references": [
+                264
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 4.252133394785378
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 38,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.007657626000000306
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16036,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/RecommendedActions.tsx",
+          "components/ToolCall.tsx",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0034876900000000433
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 6845,
+        "paths": [
+          "lib/assistant.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0034876900000000433
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16036,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/RecommendedActions.tsx",
+          "components/ToolCall.tsx",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.0034876900000000433
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15947,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/Action.tsx",
+          "config/tools-list.ts",
+          "components/RecommendedActions.tsx",
+          "config/demoData.ts"
+        ],
+        "bridge": [
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 6,
+            "end": 29,
+            "edge": {
+              "from": "stores/useConversationStore.ts",
+              "to": "lib/assistant.ts",
+              "start": 2,
+              "end": 2,
+              "text": "import { ChatMessage, Item } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "ChatMessage",
+                "Item"
+              ],
+              "references": [
+                14,
+                23,
+                34,
+                36,
+                39
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 9.319409419195093
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 15,
+            "end": 38,
+            "edge": {
+              "from": "stores/useConversationStore.ts",
+              "to": "lib/assistant.ts",
+              "start": 2,
+              "end": 2,
+              "text": "import { ChatMessage, Item } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "ChatMessage",
+                "Item"
+              ],
+              "references": [
+                14,
+                23,
+                34,
+                36,
+                39
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 9.319409419195093
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 41,
+            "end": 64,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "stores/useConversationStore.ts",
+              "start": 4,
+              "end": 4,
+              "text": "import useConversationStore from \"@/stores/useConversationStore\";",
+              "module": "@/stores/useConversationStore",
+              "names": [
+                "useConversationStore"
+              ],
+              "references": [
+                120
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 8.796761368076456
+          },
+          {
+            "path": "components/Action.tsx",
+            "start": 37,
+            "end": 60,
+            "edge": {
+              "from": "components/Action.tsx",
+              "to": "lib/assistant.ts",
+              "start": 17,
+              "end": 17,
+              "text": "import { processMessages } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "processMessages"
+              ],
+              "references": [
+                45
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 6.839152796247105
+          },
+          {
+            "path": "config/tools-list.ts",
+            "start": 178,
+            "end": 191,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "config/tools-list.ts",
+              "start": 9,
+              "end": 9,
+              "text": "import { agentTools } from \"@/config/tools-list\";",
+              "module": "@/config/tools-list",
+              "names": [
+                "agentTools"
+              ],
+              "references": [
+                264
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 4.252133394785378
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 80,
+            "end": 84,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "stores/useConversationStore.ts",
+              "start": 4,
+              "end": 4,
+              "text": "import useConversationStore from \"@/stores/useConversationStore\";",
+              "module": "@/stores/useConversationStore",
+              "names": [
+                "useConversationStore"
+              ],
+              "references": [
+                120
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 2.6296313494605856
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 100,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.0034876900000000433
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 30209,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/Action.tsx",
+          "components/RecommendedActions.tsx",
+          "components/ToolCall.tsx",
+          "config/constants.ts",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004983106000000959
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 6845,
+        "paths": [
+          "lib/assistant.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004983106000000959
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 30209,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/Action.tsx",
+          "components/RecommendedActions.tsx",
+          "components/ToolCall.tsx",
+          "config/constants.ts",
+          "lib/tools/tools-handling.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.004983106000000959
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 30209,
+        "paths": [
+          "lib/assistant.ts",
+          "stores/useConversationStore.ts",
+          "components/Action.tsx",
+          "lib/tools/tools-handling.ts",
+          "components/RecommendedActions.tsx",
+          "components/ToolCall.tsx",
+          "config/constants.ts",
+          "config/demoData.ts"
+        ],
+        "bridge": [
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 6,
+            "end": 29,
+            "edge": {
+              "from": "stores/useConversationStore.ts",
+              "to": "lib/assistant.ts",
+              "start": 2,
+              "end": 2,
+              "text": "import { ChatMessage, Item } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "ChatMessage",
+                "Item"
+              ],
+              "references": [
+                14,
+                23,
+                34,
+                36,
+                39
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 9.319409419195093
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 15,
+            "end": 38,
+            "edge": {
+              "from": "stores/useConversationStore.ts",
+              "to": "lib/assistant.ts",
+              "start": 2,
+              "end": 2,
+              "text": "import { ChatMessage, Item } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "ChatMessage",
+                "Item"
+              ],
+              "references": [
+                14,
+                23,
+                34,
+                36,
+                39
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 9.319409419195093
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 41,
+            "end": 64,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "stores/useConversationStore.ts",
+              "start": 4,
+              "end": 4,
+              "text": "import useConversationStore from \"@/stores/useConversationStore\";",
+              "module": "@/stores/useConversationStore",
+              "names": [
+                "useConversationStore"
+              ],
+              "references": [
+                120
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 8.796761368076456
+          },
+          {
+            "path": "components/Action.tsx",
+            "start": 37,
+            "end": 60,
+            "edge": {
+              "from": "components/Action.tsx",
+              "to": "lib/assistant.ts",
+              "start": 17,
+              "end": 17,
+              "text": "import { processMessages } from \"@/lib/assistant\";",
+              "module": "@/lib/assistant",
+              "names": [
+                "processMessages"
+              ],
+              "references": [
+                45
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 6.839152796247105
+          },
+          {
+            "path": "lib/tools/tools-handling.ts",
+            "start": 2,
+            "end": 25,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "lib/tools/tools-handling.ts",
+              "start": 3,
+              "end": 3,
+              "text": "import { handleTool } from \"@/lib/tools/tools-handling\";",
+              "module": "@/lib/tools/tools-handling",
+              "names": [
+                "handleTool"
+              ],
+              "references": [
+                315
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 5.413893064890661
+          },
+          {
+            "path": "stores/useConversationStore.ts",
+            "start": 80,
+            "end": 84,
+            "edge": {
+              "from": "lib/assistant.ts",
+              "to": "stores/useConversationStore.ts",
+              "start": 4,
+              "end": 4,
+              "text": "import useConversationStore from \"@/stores/useConversationStore\";",
+              "module": "@/stores/useConversationStore",
+              "names": [
+                "useConversationStore"
+              ],
+              "references": [
+                120
+              ],
+              "kind": "ts-static-import-candidate"
+            },
+            "score": 2.6296313494605856
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 110,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.004983106000000959
+      }
+    ]
+  },
+  {
+    "case": "tokenizer-registration",
+    "repo": "openai/tiktoken",
+    "revision": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "checks": [
+      [
+        "tiktoken/model.py",
+        "if model_name in MODEL_TO_ENCODING:"
+      ],
+      [
+        "tiktoken/model.py",
+        "if model_name.startswith(model_prefix):"
+      ],
+      [
+        "tiktoken/model.py",
+        "return get_encoding(encoding_name_for_model(model_name))"
+      ],
+      [
+        "tiktoken/registry.py",
+        "pkgutil.iter_modules(tiktoken_ext.__path__"
+      ],
+      [
+        "tiktoken/registry.py",
+        "mod = importlib.import_module(mod_name)"
+      ],
+      [
+        "tiktoken/registry.py",
+        "if enc_name in ENCODING_CONSTRUCTORS:"
+      ],
+      [
+        "tiktoken/registry.py",
+        "enc = Encoding(**constructor())"
+      ],
+      [
+        "tiktoken/registry.py",
+        "ENCODINGS[encoding_name] = enc"
+      ]
+    ],
+    "question": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+    "index_seconds": 0.04234491199997592,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          2
+        ],
+        "bytes": 7829,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "tiktoken/registry.py",
+          "src/py.rs",
+          "src/lib.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007064332000027207
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 4392,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007064332000027207
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          2
+        ],
+        "bytes": 7065,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "tiktoken/registry.py",
+          "src/py.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.007064332000027207
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          2,
+          5
+        ],
+        "bytes": 7286,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/registry.py",
+            "start": 43,
+            "end": 66,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 1.8275776520223452
+          },
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 1.3639136497724718
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 30,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.007064332000027207
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          2
+        ],
+        "bytes": 15961,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "README.md",
+          "src/py.rs",
+          "src/lib.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005708821999974134
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 9344,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005708821999974134
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          2
+        ],
+        "bytes": 15961,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "README.md",
+          "src/py.rs",
+          "src/lib.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.005708821999974134
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15830,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/registry.py",
+            "start": 43,
+            "end": 66,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 1.8275776520223452
+          },
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 1.3639136497724718
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.4911820192969755
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 63,
+            "end": 88,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.4911820192969755
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 78,
+            "end": 96,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.3864663867009131
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 84,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.005708821999974134
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "bytes": 32215,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "README.md",
+          "src/py.rs",
+          "src/lib.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00745512299999973
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 9532,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00745512299999973
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "bytes": 32215,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "README.md",
+          "src/py.rs",
+          "src/lib.rs"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.00745512299999973
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 32023,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "tiktoken/model.py",
+          "tiktoken/load.py",
+          "scripts/benchmark.py",
+          "README.md",
+          "src/py.rs"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/registry.py",
+            "start": 43,
+            "end": 66,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 1.8275776520223452
+          },
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 1.3639136497724718
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.4911820192969755
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 63,
+            "end": 88,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.4911820192969755
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 78,
+            "end": 96,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.3864663867009131
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 84,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.00745512299999973
+      }
+    ]
+  },
+  {
+    "case": "tokenizer-special",
+    "repo": "openai/tiktoken",
+    "revision": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "checks": [
+      [
+        "tiktoken/core.py",
+        "allowed_special = self.special_tokens_set"
+      ],
+      [
+        "tiktoken/core.py",
+        "disallowed_special = self.special_tokens_set - allowed_special"
+      ],
+      [
+        "tiktoken/core.py",
+        "raise_disallowed_special_token(match.group())"
+      ],
+      [
+        "tiktoken/core.py",
+        "return self._core_bpe.encode(text, allowed_special)"
+      ],
+      [
+        "tiktoken/core.py",
+        "text.encode(\"utf-16\", \"surrogatepass\").decode(\"utf-16\", \"replace\")"
+      ]
+    ],
+    "question": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+    "index_seconds": 0.043452702000003285,
+    "rows": [
+      {
+        "arm": "rank8-focus",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7835,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008312955999997484
+      },
+      {
+        "arm": "seed",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4425,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008312955999997484
+      },
+      {
+        "arm": "seed-control",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7835,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008312955999997484
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7608,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/_educational.py",
+          "tests/test_encoding.py"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 0.24022998066155504
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.17016290296860148
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 30,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.008312955999997484
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15978,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "CHANGELOG.md",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.006475651999998888
+      },
+      {
+        "arm": "seed",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 8581,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.006475651999998888
+      },
+      {
+        "arm": "seed-control",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15978,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "CHANGELOG.md",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.006475651999998888
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15739,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 0.24022998066155504
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.17016290296860148
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 63,
+            "end": 88,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.17016290296860148
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 43,
+            "end": 66,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.11344193531240099
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 78,
+            "end": 96,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.11344193531240099
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 84,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.006475651999998888
+      },
+      {
+        "arm": "rank8-focus",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 32344,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "CHANGELOG.md",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008495603000000074
+      },
+      {
+        "arm": "seed",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 8581,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008495603000000074
+      },
+      {
+        "arm": "seed-control",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 32344,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tests/test_encoding.py",
+          "tiktoken_ext/openai_public.py",
+          "CHANGELOG.md",
+          "tiktoken/load.py"
+        ],
+        "bridge": [],
+        "bridge_admission": {},
+        "variant_seconds": 0.008495603000000074
+      },
+      {
+        "arm": "seed-bridge",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 31664,
+        "paths": [
+          "tiktoken/core.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tests/test_encoding.py"
+        ],
+        "bridge": [
+          {
+            "path": "tiktoken/model.py",
+            "start": 109,
+            "end": 114,
+            "edge": {
+              "from": "tiktoken/model.py",
+              "to": "tiktoken/core.py",
+              "start": 3,
+              "end": 3,
+              "text": "from .core import Encoding",
+              "module": ".core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                109
+              ],
+              "kind": "python-relative"
+            },
+            "score": 0.24022998066155504
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 7,
+            "end": 30,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.17016290296860148
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 63,
+            "end": 88,
+            "edge": {
+              "from": "tiktoken/registry.py",
+              "to": "tiktoken/core.py",
+              "start": 12,
+              "end": 12,
+              "text": "from tiktoken.core import Encoding",
+              "module": "tiktoken.core",
+              "names": [
+                "Encoding"
+              ],
+              "references": [
+                15,
+                63,
+                86
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.17016290296860148
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 43,
+            "end": 66,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.11344193531240099
+          },
+          {
+            "path": "tiktoken/registry.py",
+            "start": 78,
+            "end": 96,
+            "edge": {
+              "from": "tiktoken/core.py",
+              "to": "tiktoken/registry.py",
+              "start": 410,
+              "end": 410,
+              "text": "        import tiktoken.registry",
+              "module": "tiktoken.registry",
+              "names": [
+                "tiktoken"
+              ],
+              "references": [
+                7,
+                413,
+                423,
+                426
+              ],
+              "kind": "python-unique-suffix"
+            },
+            "score": 0.11344193531240099
+          }
+        ],
+        "bridge_admission": {
+          "added_lines": 84,
+          "skipped_spans": 0
+        },
+        "variant_seconds": 0.008495603000000074
+      }
+    ]
+  }
+]
