@@ -1,0 +1,1958 @@
+[
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "guardrail-registry",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "citations": 6,
+          "valid_citations": 6
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "citations": 6,
+          "valid_citations": 6,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          3,
+          4
+        ]
+      },
+      {
+        "turn": 1,
+        "original": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "citations": 6,
+          "valid_citations": 6
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "citations": 6,
+          "valid_citations": 6,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [
+      {
+        "request": {
+          "path": "src/registry.ts",
+          "start": 53,
+          "end": 90
+        },
+        "added_lines": 20,
+        "bytes": 877,
+        "delta_sha256": "9a160a2b930a226f6057531ea2f4ea9f1dcae64a189842339182de5a2104f90c"
+      },
+      {
+        "request": {
+          "path": "src/registry.ts",
+          "start": 103,
+          "end": 142
+        },
+        "added_lines": 35,
+        "bytes": 1022,
+        "delta_sha256": "f9cca86830c8c379bcf0601fcaf6ee00aec98ecdc2524795d149c08b36d3db58"
+      }
+    ],
+    "rejected_request": "out of scope/range",
+    "input": 6354,
+    "output": 5224
+  },
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "guardrail-registry",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 4,
+          "citations": 4,
+          "valid_citations": 3
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 4,
+          "citations": 4,
+          "valid_citations": 3,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          4,
+          5
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5554,
+    "output": 2959
+  },
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      },
+      {
+        "turn": 1,
+        "original": {
+          "valid": true,
+          "errors": [],
+          "claims": 2,
+          "citations": 2,
+          "valid_citations": 2
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 2,
+          "citations": 2,
+          "valid_citations": 2,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "turn": 2,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 0 citation 1: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch"
+          ],
+          "claims": 3,
+          "citations": 4,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 0 citation 1: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch"
+          ],
+          "claims": 3,
+          "citations": 4,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [
+      {
+        "request": {
+          "path": "datastore/providers/qdrant_datastore.py",
+          "start": 121,
+          "end": 160
+        },
+        "added_lines": 21,
+        "bytes": 906,
+        "delta_sha256": "4653cd7b802c9a8e0c39871e8a7cf73e7371ff3f5d2e32d0e0df1f5ac79051d4"
+      },
+      {
+        "request": {
+          "path": "datastore/datastore.py",
+          "start": 18,
+          "end": 57
+        },
+        "added_lines": 39,
+        "bytes": 1680,
+        "delta_sha256": "890e9b96839c7e26810d81ff802b8bb18dc0e9d05fe07aebb4bdd1aa5a56d44b"
+      },
+      {
+        "request": {
+          "path": "datastore/providers/azuresearch_datastore.py",
+          "start": 1,
+          "end": 40
+        },
+        "added_lines": 31,
+        "bytes": 1320,
+        "delta_sha256": "b8dece62e5f4bc135ff059ff53ed46814e1c8ca36a61f299d9cafa35824a1234"
+      },
+      {
+        "request": {
+          "path": "datastore/datastore.py",
+          "start": 50,
+          "end": 86
+        },
+        "added_lines": 29,
+        "bytes": 1337,
+        "delta_sha256": "7c4ba3aa64e733fd2161a5a352b0e63b511df8d03a1d24cf8ba7a6fd6a65fe1a"
+      }
+    ],
+    "rejected_request": null,
+    "input": 10983,
+    "output": 5896
+  },
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "retrieval-flow",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 2,
+          "citations": 2,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 2,
+          "citations": 2,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5776,
+    "output": 2544
+  },
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "tokenizer-special",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 4 citation 0: quote mismatch"
+          ],
+          "claims": 5,
+          "citations": 5,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 4 citation 0: quote mismatch"
+          ],
+          "claims": 5,
+          "citations": 5,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": "out of scope/range",
+    "input": 3007,
+    "output": 3700
+  },
+  {
+    "phase": "responses",
+    "route": "inklingmini",
+    "case": "tokenizer-special",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: path/range",
+            "claim 1 citation 0: quote mismatch",
+            "claim 1 citation 1: quote mismatch",
+            "claim 2 citation 0: path/range",
+            "claim 3 citation 0: quote mismatch"
+          ],
+          "claims": 5,
+          "citations": 6,
+          "valid_citations": 1
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: path/range",
+            "claim 1 citation 0: quote mismatch",
+            "claim 1 citation 1: quote mismatch",
+            "claim 2 citation 0: path/range",
+            "claim 3 citation 0: quote mismatch"
+          ],
+          "claims": 5,
+          "citations": 6,
+          "valid_citations": 1,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 6003,
+    "output": 4610
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 3 citation 1: quote mismatch",
+            "claim 4 citation 0: quote mismatch"
+          ],
+          "claims": 5,
+          "citations": 6,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2554,
+    "output": 1082
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: path/range",
+            "claim 2 citation 0: path/range",
+            "claim 3 citation 0: path/range",
+            "claim 4 citation 0: path/range",
+            "claim 5 citation 0: unread range or gap",
+            "claim 6 citation 0: quote mismatch"
+          ],
+          "claims": 7,
+          "citations": 7,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4799,
+    "output": 1032
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 3,
+          "citations": 3,
+          "valid_citations": 1,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2385,
+    "output": 765
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 0 citation 1: quote mismatch",
+            "claim 0 citation 2: quote mismatch",
+            "claim 1 citation 0: path/range",
+            "claim 2 citation 0: path/range"
+          ],
+          "claims": 3,
+          "citations": 5,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4594,
+    "output": 642
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch"
+          ],
+          "claims": 2,
+          "citations": 2,
+          "valid_citations": 0,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2494,
+    "output": 541
+  },
+  {
+    "phase": "responses",
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: path/range",
+            "claim 1 citation 1: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 3 citation 1: quote mismatch"
+          ],
+          "claims": 4,
+          "citations": 6,
+          "valid_citations": 1,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4969,
+    "output": 997
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "guardrail-registry",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 3 citation 0: quote mismatch",
+            "claim 6 citation 2: quote mismatch",
+            "claim 7 citation 0: quote mismatch",
+            "claim 8 citation 0: quote mismatch",
+            "claim 8 citation 1: quote mismatch"
+          ],
+          "claims": 10,
+          "citations": 14,
+          "valid_citations": 9,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          3
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2283,
+    "output": 2263
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "guardrail-registry",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 1 citation 1: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 4 citation 0: quote mismatch",
+            "claim 5 citation 0: unread range or gap",
+            "claim 6 citation 0: quote mismatch",
+            "claim 7 citation 0: quote mismatch",
+            "claim 7 citation 1: quote mismatch",
+            "claim 8 citation 1: quote mismatch"
+          ],
+          "claims": 11,
+          "citations": 14,
+          "valid_citations": 3,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4411,
+    "output": 2195
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 5 citation 0: quote mismatch",
+            "claim 6 citation 0: quote mismatch"
+          ],
+          "claims": 8,
+          "citations": 8,
+          "valid_citations": 4
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 5 citation 0: quote mismatch",
+            "claim 6 citation 0: quote mismatch"
+          ],
+          "claims": 8,
+          "citations": 8,
+          "valid_citations": 4,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": "out of scope/range",
+    "input": 2164,
+    "output": 1383
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "retrieval-flow",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: unread range or gap",
+            "claim 2 citation 1: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 5 citation 0: quote mismatch",
+            "claim 5 citation 1: quote mismatch",
+            "claim 6 citation 0: quote mismatch",
+            "claim 7 citation 0: quote mismatch",
+            "claim 8: schema",
+            "claim 9 citation 1: quote mismatch"
+          ],
+          "claims": 10,
+          "citations": 12,
+          "valid_citations": 2,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4178,
+    "output": 2100
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "tokenizer-special",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 4 citation 0: quote mismatch",
+            "claim 6 citation 0: quote mismatch",
+            "claim 9 citation 0: quote mismatch",
+            "claim 10 citation 0: quote mismatch",
+            "claim 11 citation 0: quote mismatch"
+          ],
+          "claims": 12,
+          "citations": 13,
+          "valid_citations": 4,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2211,
+    "output": 1856
+  },
+  {
+    "phase": "responses",
+    "route": "nwglm",
+    "case": "tokenizer-special",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 0 citation 0: quote mismatch",
+            "claim 1 citation 0: quote mismatch",
+            "claim 2 citation 0: quote mismatch",
+            "claim 2 citation 1: quote mismatch",
+            "claim 3 citation 0: quote mismatch",
+            "claim 3 citation 1: quote mismatch",
+            "claim 5 citation 0: quote mismatch",
+            "claim 7 citation 0: quote mismatch",
+            "claim 11 citation 0: quote mismatch",
+            "claim 12: schema"
+          ],
+          "claims": 13,
+          "citations": 14,
+          "valid_citations": 5,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          4
+        ]
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 4413,
+    "output": 2640
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "guardrail-registry",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 5: unknown reference",
+            "claim 9: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 5: schema",
+            "claim 10: schema"
+          ],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 12
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 16,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          3,
+          4
+        ]
+      },
+      {
+        "turn": 1,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 10: unknown reference",
+            "claim 11: unknown reference",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 8: schema",
+            "claim 9: schema",
+            "claim 10: schema",
+            "claim 11: schema"
+          ],
+          "claims": 12,
+          "citations": 13,
+          "valid_citations": 6
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 13,
+          "valid_citations": 13,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "turn": 2,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 11: unknown reference",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 9: schema",
+            "claim 11: schema"
+          ],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 6
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 16,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [
+      {
+        "request": {
+          "path": "src/spec.ts",
+          "start": 1,
+          "end": 40
+        },
+        "added_lines": 40,
+        "bytes": 1781,
+        "delta_sha256": "790909d012b5b643c15dd75bcc1eeaa661740fd21e4888eba71c87e5eb94aa43"
+      },
+      {
+        "request": {
+          "path": "src/registry.ts",
+          "start": 104,
+          "end": 140
+        },
+        "added_lines": 33,
+        "bytes": 1013,
+        "delta_sha256": "6862a6a0ca447bfd966139c8d4791a204cd6fae27b773b9489574c9b96294478"
+      },
+      {
+        "request": {
+          "path": "src/spec.ts",
+          "start": 40,
+          "end": 79
+        },
+        "added_lines": 39,
+        "bytes": 1627,
+        "delta_sha256": "5bc3543b6fc63d70499204617f33131b96eaa06fec22622141426709841d16ae"
+      },
+      {
+        "request": {
+          "path": "src/registry.ts",
+          "start": 30,
+          "end": 49
+        },
+        "added_lines": 15,
+        "bytes": 728,
+        "delta_sha256": "242c7a7a1208d692703ba10fdf4205cf07a042c1d34a4d15c91b9f1131ec0ecc"
+      }
+    ],
+    "rejected_request": null,
+    "input": 9973,
+    "output": 5993
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "guardrail-registry",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 10: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema",
+            "claim 10: schema"
+          ],
+          "claims": 11,
+          "citations": 13,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 11,
+          "citations": 13,
+          "valid_citations": 13,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5389,
+    "output": 2186
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": true,
+          "errors": [],
+          "claims": 4,
+          "citations": 6,
+          "valid_citations": 6
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 4,
+          "citations": 6,
+          "valid_citations": 6,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      },
+      {
+        "turn": 1,
+        "original": {
+          "valid": false,
+          "errors": [
+            "limits/schema",
+            "claim 0: unknown reference",
+            "claim 0: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 9: unknown reference",
+            "read schema",
+            "read schema",
+            "claim 0: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema"
+          ],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 5
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 16,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [
+      {
+        "request": {
+          "path": ".well-known/openapi.yaml",
+          "start": 1,
+          "end": 40
+        },
+        "added_lines": 40,
+        "bytes": 1488,
+        "delta_sha256": "35cdc8dd85cb92cc333266a7fb628163c78f680addd6fe84d437ffc362036f92"
+      },
+      {
+        "request": {
+          "path": "datastore/providers/qdrant_datastore.py",
+          "start": 120,
+          "end": 159
+        },
+        "added_lines": 22,
+        "bytes": 930,
+        "delta_sha256": "306d2a2f44b0b4c64229641318408837df809698a44226c84665f50e55aa3aa4"
+      }
+    ],
+    "rejected_request": "reference protocol admission",
+    "input": 5913,
+    "output": 3234
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "retrieval-flow",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 7: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema"
+          ],
+          "claims": 8,
+          "citations": 11,
+          "valid_citations": 1
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 8,
+          "citations": 11,
+          "valid_citations": 11,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5220,
+    "output": 1516
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "tokenizer-special",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "limits/schema",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 11: unknown reference",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema",
+            "claim 11: schema"
+          ],
+          "claims": 13,
+          "citations": 17,
+          "valid_citations": 3
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 13,
+          "citations": 17,
+          "valid_citations": 17,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": "reference protocol admission",
+    "input": 2589,
+    "output": 2259
+  },
+  {
+    "phase": "ref-responses",
+    "route": "inklingmini",
+    "case": "tokenizer-special",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 2: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 9: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 9: schema"
+          ],
+          "claims": 10,
+          "citations": 14,
+          "valid_citations": 3
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 10,
+          "citations": 14,
+          "valid_citations": 14,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5451,
+    "output": 1427
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "limits/schema",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 8: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 10: unknown reference",
+            "claim 11: unknown reference",
+            "output limits/schema",
+            "claim 0: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 8: schema",
+            "claim 10: schema",
+            "claim 11: schema"
+          ],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 3
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 10: invalid reference"
+          ],
+          "claims": 12,
+          "citations": 16,
+          "valid_citations": 15,
+          "parseable": true
+        },
+        "packet_hits": [
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          3,
+          4
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": "reference protocol admission",
+    "input": 2502,
+    "output": 819
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "guardrail-registry",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: schema",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 5: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: schema",
+            "claim 10: unknown reference",
+            "claim 10: unknown reference",
+            "claim 11: unknown reference",
+            "claim 11: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema"
+          ],
+          "claims": 10,
+          "citations": 15,
+          "valid_citations": 1
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 2 schema",
+            "claim 9 schema"
+          ],
+          "claims": 12,
+          "citations": 15,
+          "valid_citations": 15,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cited_literal_hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "checks": 6,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5332,
+    "output": 1048
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "limits/schema",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 12: schema",
+            "output limits/schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema",
+            "claim 10: schema"
+          ],
+          "claims": 12,
+          "citations": 12,
+          "valid_citations": 3
+        },
+        "recheck": {
+          "valid": false,
+          "errors": [
+            "claim 12 schema"
+          ],
+          "claims": 13,
+          "citations": 12,
+          "valid_citations": 12,
+          "parseable": true
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": "reference protocol admission",
+    "input": 2533,
+    "output": 865
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "retrieval-flow",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 7: unknown reference",
+            "claim 8: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 10: unknown reference",
+            "claim 11: unknown reference",
+            "claim 11: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 5: schema",
+            "claim 6: schema",
+            "claim 7: schema",
+            "claim 8: schema",
+            "claim 9: schema",
+            "claim 10: schema",
+            "claim 11: schema"
+          ],
+          "claims": 12,
+          "citations": 20,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 20,
+          "valid_citations": 20,
+          "parseable": true
+        },
+        "packet_hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cited_literal_hits": [
+          2,
+          5
+        ]
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5004,
+    "output": 962
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "schema"
+          ],
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0
+        },
+        "recheck": {
+          "parseable": false,
+          "valid": false,
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0,
+          "errors": [
+            "schema"
+          ]
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2546,
+    "output": 935
+  },
+  {
+    "phase": "ref-responses",
+    "route": "ministral3",
+    "case": "tokenizer-special",
+    "arm": "static16",
+    "turns": [
+      {
+        "turn": 0,
+        "original": {
+          "valid": false,
+          "errors": [
+            "claim 0: unknown reference",
+            "claim 1: unknown reference",
+            "claim 1: unknown reference",
+            "claim 2: unknown reference",
+            "claim 3: unknown reference",
+            "claim 3: unknown reference",
+            "claim 4: unknown reference",
+            "claim 4: unknown reference",
+            "claim 5: unknown reference",
+            "claim 6: unknown reference",
+            "claim 8: unknown reference",
+            "claim 9: unknown reference",
+            "claim 10: unknown reference",
+            "claim 11: unknown reference",
+            "claim 11: unknown reference",
+            "claim 0: schema",
+            "claim 1: schema",
+            "claim 2: schema",
+            "claim 3: schema",
+            "claim 4: schema",
+            "claim 6: schema",
+            "claim 8: schema",
+            "claim 10: schema",
+            "claim 11: schema"
+          ],
+          "claims": 12,
+          "citations": 19,
+          "valid_citations": 4
+        },
+        "recheck": {
+          "valid": true,
+          "errors": [],
+          "claims": 12,
+          "citations": 19,
+          "valid_citations": 19,
+          "parseable": true
+        },
+        "packet_hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_literal_hits": [
+          0,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "checks": 5,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 5436,
+    "output": 847
+  },
+  {
+    "phase": "ref-responses",
+    "route": "nwglm",
+    "case": "retrieval-flow",
+    "arm": "adaptive8",
+    "turns": [
+      {
+        "turn": 0,
+        "original": null,
+        "recheck": {
+          "parseable": false,
+          "valid": false,
+          "claims": 0,
+          "citations": 0,
+          "valid_citations": 0,
+          "errors": [
+            "schema"
+          ]
+        },
+        "packet_hits": [],
+        "cited_literal_hits": []
+      }
+    ],
+    "checks": 7,
+    "read_events": [],
+    "rejected_request": null,
+    "input": 2118,
+    "output": 3000
+  }
+]
