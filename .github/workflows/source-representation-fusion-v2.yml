@@ -1,0 +1,26 @@
+name: Source preservation-first fusion
+on:
+  push:
+    branches: [research/source-representation-fusion-20261215]
+    paths: ['research/source-representation/corpus/fusion_v2.py','.github/workflows/source-representation-fusion-v2.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [swarm-tool-flow,cc-import-flow,symphony-workspace-flow]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/fusion_v2.py --case "${{ matrix.case }}" --out fusion-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fusion-v2-${{ matrix.case }}
+          path: fusion-results/
+          retention-days: 14
