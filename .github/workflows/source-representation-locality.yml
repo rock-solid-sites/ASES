@@ -1,0 +1,39 @@
+name: Structural locality holdout
+on:
+  push:
+    branches: [research/source-representation-structural-locality-20261215]
+    paths: ['research/source-representation/corpus/structural_locality.py','research/source-representation/corpus/locality_holdout.py','.github/workflows/source-representation-locality.yml']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/test_locality.py
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [airline-listeners,support-tool-dispatch,custom-chunking,guardrail-config-loader]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup qualified worker
+        run: |
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/corpus-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          bin="$(bash "$RUNNER_TEMP/corpus-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/corpus-engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+      - run: python3 research/source-representation/corpus/locality_holdout.py --case "${{ matrix.case }}" --worker "$RUNNER_TEMP/corpus-worker" --out locality-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: locality-${{ matrix.case }}
+          path: locality-results/
+          retention-days: 14
