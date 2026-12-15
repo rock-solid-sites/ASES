@@ -40,7 +40,7 @@ def classify(k,i):
             d=body(i["Signer.derive_key"]);v=body(i["Signer.verify_signature"])
             if d is None or v is None:return None
             ifs=[x for x in d if isinstance(x,ast.If) and norm(x.test)==expr("secret_key is None")]
-            loops=[x for x in v if isinstance(x,ast.For) and norm(x.target)==expr("secret_key")]
+            loops=[x for x in v if isinstance(x,ast.For) and isinstance(x.target,ast.Name) and x.target.id=="secret_key" and isinstance(x.target.ctx,ast.Store)]
             if len(ifs)!=1 or len(loops)!=1:return None
             if [norm(x) for x in ifs[0].body]!=stmts("secret_key = self.secret_keys[-1]"):return None
             it=norm(loops[0].iter)
