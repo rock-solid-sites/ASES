@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.5.3
+version: 0.5.4
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -17,7 +17,7 @@ related_documents:
   - tools/researcher-harness/REVIEW.md
   - tools/researcher-harness/OPERATIONS.md
   - scripts/knowledge_index/README.md
-last_updated: 2026-12-11
+last_updated: 2026-12-15
 ---
 
 # Local context and preparation console
@@ -25,6 +25,10 @@ last_updated: 2026-12-11
 This implementation guide describes one experimental Research Console realization. The [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console) and [role-specific specialization](../../docs/methodology/AI%20Orchestration%20Guide.md#role-specific-consoles) are defined in the ASES methodology. Console capabilities do not constitute model or Agent identity, authority, or evidence of automatic enforcement.
 
 The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision. Apply the current [research relevance procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) during preparation and resume: identify the parent objective, in-scope question and trusted boundaries. This is coordinator/researcher judgment, not a new mandatory JSON field or a claim that the mechanical preflight checks semantic scope.
+
+## Observation and preservation
+
+For sustained research, do not include a periodic researcher checkpoint requirement in the prepared task. The coordinator observes emitted outputs and authorized artifact state, while the controller maintains session/turn identity, lifecycle receipts, source/assignment provenance and verified publication through the existing [recovery operation](RECOVERY.md). Preserve incomplete and provisional material without asserting scientific completion or access to unexpressed reasoning. Interrupt only for a substantive request, scope/authority decision, genuine completion, or a natural-boundary preservation exception justified by material loss risk. Do not send routine feedback or checkpoint receipts into the researcher context. This is the current operating policy; the native CLI stream and external publication have been exercised, not a fully integrated live observer or automatic publication service.
 
 ## Use
 

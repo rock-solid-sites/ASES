@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.8.6
+version: 0.8.7
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -13,7 +13,7 @@ depends_on:
 related_documents:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
   - skills/current/README.md
-last_updated: 2026-12-01
+last_updated: 2026-12-15
 ---
 
 # Researcher operation card
@@ -33,7 +33,11 @@ For an already qualified public deterministic operation, use [the instrument req
 
 ## Checkpoint and recovery
 
-At material transitions use [save and continue](RECOVERY.md#save-and-continue-from-codex-cloud) when the caller has established the qualified Codex Cloud route and exact checkpoint scope. Retain the active question, current reasoning, material rejected alternatives and next obligation with the verified Git artifact. Continue the assignment after the receipt or reconcile the reported partial state. For a known public instrument request, [read-only recovery](RECOVERY.md#recover-without-redispatch) can retrieve the exact result from provider records or the retained Git receipt.
+**Default: coordinator/controller-owned passive custody, not researcher-owned periodic checkpoints.** The coordinator observes available emitted research outputs, artifact changes and substantive requests without injecting routine summaries, asking for progress reports or stopping an active derivation. The controller preserves the exact assignment and amendments, governing source pins, session/turn position, emitted outputs and authorized artifacts, open support requests, and the latest established or provisional claims with assumptions and unresolved obligations. Record partial, incomplete, provisional and established material distinctly; scientific completion and remote custody are independent. Use the existing [P3 controller checkpoint](RECOVERY.md#general-research-checkpoint--p3-candidate-contract) for authorized verified publication, and retain exact partial state if publication fails. Do not presume that an active session's unexpressed reasoning is observable or recoverable.
+
+The researcher communicates at genuine completion, a substantive blocker, a necessary source or experiment request, a material contradiction or decision requiring Strategy, or an intrinsically useful scientific transition. No routine checkpoint response is required merely because time elapsed, a branch completed or a coordinator checked progress. Where material interruption-loss risk cannot otherwise be mitigated, the coordinator may request a compact preservation point at a natural mathematical boundary. This is an exception, not a cadence; do not make the worker await a receipt before continuing independent useful research. The earlier [worker-initiated save route](RECOVERY.md#save-and-continue-from-codex-cloud) remains available when necessary and qualified, not the default. For known public instruments use [read-only recovery](RECOVERY.md#recover-without-redispatch).
+
+Evidence: the 15 December 2026 source-only Astra research campaign and same-thread retrospective/follow-up support passive custody qualitatively. Emitted native CLI results were preserved externally with verified Git readback; uninterrupted unpublished reasoning, automatic live publication, scientific correctness and causal allowance savings are not thereby qualified.
 
 ## Manual handoff format
 
@@ -75,7 +79,7 @@ Supply only the relevant established facts and source pins, unresolved question 
 
 Use the existing Work Notes assignment body as the worker-facing task view; the launch message is a pointer to that issue. Store controller-only launch settings, model/provider selection, entitlement, allowance, external duration, reset, account telemetry and actual usage separately in the owning coordination record. Do not append controller state to the worker prompt or ask the worker to establish its own model identity, usage, elapsed time or billing. A duration or resource constraint appears in the task view only if it is intrinsic to the work (for example, the timeout of an authorized deterministic instrument). No claim of confidentiality from prompt separation: the worker may have access to coordination records; do not direct it to unrelated metadata, and keep sensitive material in its approved access boundary.
 
-Strategy and researchers/builders share scientific judgment and implementation decisions. Strategy owns conceptual blocker disposition and research direction; orchestration owns dispatch, resource coordination, monitoring, external stopping and recovery. Researchers/builders own practical blocker resolution and escalation of fundamental issues. For each launch the caller chooses allowance-driven, duration-driven or bounded-work execution (with applicable authority and external resource limits). All modes permit early genuine completion or required escalation. An external exhaustion/interruption is not a scientific result or completion; preserve the last verified checkpoint and resume under fresh authorization. Do not require a worker to predict an external stop or generate a closing response before it.
+Strategy and researchers/builders share scientific judgment and implementation decisions. Strategy owns conceptual blocker disposition and research direction; orchestration owns dispatch, resource coordination, monitoring, external stopping and recovery. Researchers/builders own practical blocker resolution and escalation of fundamental issues. For each launch the caller chooses allowance-driven, duration-driven or bounded-work execution (with applicable authority and external resource limits). All modes permit early genuine completion of the parent objective or required escalation. For duration- or allowance-driven research, an intermediate result or completed turn is not completion of the campaign: continue relevant successor reasoning within the authorized scope and remaining envelope. The controller observes terminal state, reconciles the exact session and resumes only when appropriate; it does not manufacture work merely to spend an allowance. An external exhaustion/interruption is not a scientific result or completion; preserve the last verified checkpoint and resume under fresh authorization. Do not require a worker to predict an external stop or generate a closing response before it.
 
 The prepared assignment identifies the current decision and a small set of promising independent or dependent successor obligations, including relevant source pins, assumptions and open evidence. They are starting points, not a compulsory task graph or limit on discovery. On practical friction, repair or use an authorized alternate route if useful. If a missing prerequisite affects one obligation, retain the exact missing premise and request the needed evidence/check through the existing Work Notes record, then continue independent valid work. If a credible finding calls a fundamental premise, objective or applicable authority into question, halt affected research and ask strategy for clarification; do not silently substitute a premise. When no useful authorized path remains, report the substantive blocker or genuine completion. Do not treat an unadmitted experiment as permission to execute it.
 
