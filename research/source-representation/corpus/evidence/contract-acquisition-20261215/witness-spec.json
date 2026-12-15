@@ -1,0 +1,103 @@
+{
+  "notes": "Post-initial follow-up. Coordinator has seen source revisions and scope results; authors see initial catalogue only. Atom witnesses establish specified source-syntax claims, not runtime behavior. Hidden reference atoms and order constraints frozen before witness author dispatch. Missing predicate yields abstain, never false.",
+  "requirements": {
+    "registration": [
+      {
+        "unit": "hooks:HOOKS",
+        "kind": "decl"
+      },
+      {
+        "unit": "hooks:default_hooks",
+        "kind": "top",
+        "text": "return {event: [] for event in HOOKS}"
+      },
+      {
+        "unit": "models:@import:default_hooks",
+        "kind": "decl"
+      },
+      {
+        "unit": "models:PreparedRequest@bases",
+        "kind": "decl"
+      },
+      {
+        "unit": "models:PreparedRequest.__init__",
+        "kind": "top",
+        "text": "self.hooks = default_hooks()"
+      },
+      {
+        "unit": "models:RequestHooksMixin.register_hook",
+        "kind": "top",
+        "text": "if event not in self.hooks:\n    raise ValueError(f'Unsupported event specified, with event name \"{event}\"')"
+      }
+    ],
+    "dispatch": [
+      {
+        "unit": "sessions:@import:dispatch_hook",
+        "kind": "decl"
+      },
+      {
+        "unit": "sessions:Session.send",
+        "kind": "top",
+        "text": "hooks = request.hooks"
+      },
+      {
+        "unit": "sessions:Session.send",
+        "kind": "top",
+        "text": "r = adapter.send(request, **kwargs)"
+      },
+      {
+        "unit": "sessions:Session.send",
+        "kind": "top",
+        "text": "r = dispatch_hook(\"response\", hooks, r, **kwargs)"
+      },
+      {
+        "unit": "sessions:Session.send",
+        "kind": "top",
+        "text": "extract_cookies_to_jar(self.cookies, request, r.raw)"
+      },
+      {
+        "unit": "hooks:dispatch_hook",
+        "kind": "loop",
+        "target": "hook",
+        "texts": [
+          "_hook_data = hook(hook_data, **kwargs)",
+          "if _hook_data is not None:\n    hook_data = _hook_data"
+        ]
+      },
+      {
+        "unit": "hooks:dispatch_hook",
+        "kind": "top",
+        "text": "return hook_data"
+      }
+    ]
+  },
+  "order": [
+    "hooks = request.hooks",
+    "r = adapter.send(request, **kwargs)",
+    "r = dispatch_hook(\"response\", hooks, r, **kwargs)",
+    "extract_cookies_to_jar(self.cookies, request, r.raw)"
+  ],
+  "extra_controls": [
+    {
+      "id": "dispatch-order",
+      "file": "sessions",
+      "false": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch-unconditional",
+      "file": "hooks",
+      "false": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "default-list",
+      "file": "hooks",
+      "false": [
+        "registration"
+      ]
+    }
+  ]
+}
