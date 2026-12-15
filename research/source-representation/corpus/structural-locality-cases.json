@@ -1,0 +1,178 @@
+[
+  {
+    "id": "airline-listeners",
+    "repo": "openai/openai-cs-agents-demo",
+    "rev": "bd7bfca0f5abf50529370814c3e7c88542011925",
+    "question": "How does a client subscribe to streamed thread state, receive an initial snapshot and later event updates, and unregister its listener when the connection ends?",
+    "checks": [
+      [
+        "python-backend/main.py",
+        "queue = server.register_listener(thread.id)"
+      ],
+      [
+        "python-backend/main.py",
+        "initial = await server.snapshot(thread.id, {\"request\": None})"
+      ],
+      [
+        "python-backend/main.py",
+        "data = await queue.get()"
+      ],
+      [
+        "python-backend/main.py",
+        "server.unregister_listener(thread.id, queue)"
+      ],
+      [
+        "python-backend/server.py",
+        "self._listeners.setdefault(thread_id, []).append(q)"
+      ],
+      [
+        "python-backend/server.py",
+        "last = self._last_snapshot.get(thread_id)"
+      ],
+      [
+        "python-backend/server.py",
+        "listeners.remove(queue)"
+      ],
+      [
+        "python-backend/server.py",
+        "delta = snap.get(\"events\", [])[last_idx:]"
+      ],
+      [
+        "python-backend/server.py",
+        "q.put_nowait(payload)"
+      ]
+    ]
+  },
+  {
+    "id": "support-tool-dispatch",
+    "repo": "openai/openai-support-agent-demo",
+    "rev": "7ad1a7e8941caf429b3661444359e62a25a33823",
+    "question": "How does the support assistant turn a completed function call into a recommended human action or automatic execution, and correlate the output with the original call before continuing the conversation?",
+    "checks": [
+      [
+        "lib/assistant.ts",
+        "agentTools.includes(toolCallMessage.name)"
+      ],
+      [
+        "lib/assistant.ts",
+        "setRecommendedActions(["
+      ],
+      [
+        "lib/assistant.ts",
+        "const toolResult = await handleTool("
+      ],
+      [
+        "lib/assistant.ts",
+        "call_id: toolCallMessage.call_id"
+      ],
+      [
+        "lib/assistant.ts",
+        "await processMessages();"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "if (agentTools.includes(toolName))"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "if (mode === \"suggestion\")"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "const result = await functionsMap[toolName](parameters)"
+      ],
+      [
+        "lib/tools/tools-handling.ts",
+        "return await functionsMap[toolName](parameters)"
+      ]
+    ]
+  },
+  {
+    "id": "custom-chunking",
+    "repo": "openai/openai-knowledge-retrieval",
+    "rev": "f62c5dd49955d2bc793e0a55989863dca61f1ead",
+    "question": "How does ingestion choose a configured custom chunker, load its implementation and instantiate it, and pass the resulting chunks into the embedding stage?",
+    "checks": [
+      [
+        "ingestion/pipeline.py",
+        "if cfg.chunking.strategy == \"custom\":"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "run_custom_chunker("
+      ],
+      [
+        "ingestion/pipeline.py",
+        "class_name=cfg.custom_chunker.class_name"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "texts = [c.text for c in chunks]"
+      ],
+      [
+        "ingestion/pipeline.py",
+        "embeddings = embed_texts_concurrent("
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "spec = importlib.util.spec_from_file_location(\"user_chunker\", module_path)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "spec.loader.exec_module(module)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "ChunkerCls = getattr(module, class_name)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "chunker: CustomChunkerProtocol = ChunkerCls(**init_args)"
+      ],
+      [
+        "ingestion/custom_chunker_runner.py",
+        "for rec in chunker.chunk(docs):"
+      ]
+    ]
+  },
+  {
+    "id": "guardrail-config-loader",
+    "repo": "openai/openai-guardrails-python",
+    "rev": "3ab9f216609ae92d48980a9eb7a8a883e06542bc",
+    "question": "How does guardrail configuration loading distinguish an already validated bundle, a dictionary, a file path, and an explicit JSON string, and reject unsupported source types?",
+    "checks": [
+      [
+        "src/guardrails/runtime.py",
+        "case _ if isinstance(source, model):"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_dict(source, model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_json(_read_text(path), model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "case JsonString(content=text):"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return _validate_from_json(text, model)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "raise ConfigError(f\"Unsupported source type"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return model.model_validate(data)"
+      ],
+      [
+        "src/guardrails/runtime.py",
+        "return model.model_validate_json(text)"
+      ]
+    ]
+  }
+]
