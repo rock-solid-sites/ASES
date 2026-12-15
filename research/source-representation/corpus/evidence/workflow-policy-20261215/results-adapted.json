@@ -1,0 +1,2935 @@
+{
+  "answer_results": {
+    "beam": {
+      "direct": {
+        "usage": {
+          "calls": 8,
+          "complete": 8,
+          "unknown_usage": 0,
+          "input": 8072,
+          "output": 7345,
+          "tokens": 15417,
+          "reasoning_reported": 6445,
+          "reported_cost": 0.0
+        },
+        "strict": 1,
+        "equiv": 2,
+        "tasks": 8,
+        "strict_fields": 33,
+        "equiv_fields": 34,
+        "fields": 37,
+        "behavior_correct": 4
+      },
+      "hybrid": {
+        "usage": {
+          "calls": 4,
+          "complete": 4,
+          "unknown_usage": 0,
+          "input": 4035,
+          "output": 891,
+          "tokens": 4926,
+          "reasoning_reported": 854,
+          "reported_cost": 0.0
+        },
+        "strict": 8,
+        "tasks": 8,
+        "strict_fields": 37,
+        "fields": 37,
+        "behavior_correct": 4,
+        "mechanical_bypasses": 4
+      }
+    },
+    "nemotron": {
+      "direct": {
+        "usage": {
+          "calls": 8,
+          "complete": 8,
+          "unknown_usage": 0,
+          "input": 8101,
+          "output": 987,
+          "tokens": 9088,
+          "reasoning_reported": 0,
+          "reported_cost": 0.0
+        },
+        "strict": 0,
+        "equiv": 0,
+        "tasks": 8,
+        "strict_fields": 12,
+        "equiv_fields": 12,
+        "fields": 37,
+        "behavior_correct": 3
+      },
+      "hybrid": {
+        "usage": {
+          "calls": 4,
+          "complete": 4,
+          "unknown_usage": 0,
+          "input": 4053,
+          "output": 8,
+          "tokens": 4061,
+          "reasoning_reported": 0,
+          "reported_cost": 0.0
+        },
+        "strict": 8,
+        "tasks": 8,
+        "strict_fields": 37,
+        "fields": 37,
+        "behavior_correct": 4,
+        "mechanical_bypasses": 4
+      }
+    },
+    "all": {
+      "direct": {
+        "usage": {
+          "calls": 16,
+          "complete": 16,
+          "unknown_usage": 0,
+          "input": 16173,
+          "output": 8332,
+          "tokens": 24505,
+          "reasoning_reported": 6445,
+          "reported_cost": 0.0
+        },
+        "strict": 1,
+        "equiv": 2,
+        "tasks": 16,
+        "strict_fields": 45,
+        "equiv_fields": 46,
+        "fields": 74,
+        "behavior_correct": 7
+      },
+      "hybrid": {
+        "usage": {
+          "calls": 8,
+          "complete": 8,
+          "unknown_usage": 0,
+          "input": 8088,
+          "output": 899,
+          "tokens": 8987,
+          "reasoning_reported": 854,
+          "reported_cost": 0.0
+        },
+        "strict": 16,
+        "tasks": 16,
+        "strict_fields": 74,
+        "fields": 74,
+        "behavior_correct": 8,
+        "mechanical_bypasses": 8
+      }
+    }
+  },
+  "graded": [
+    {
+      "route": "beam",
+      "task": "s-interface",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 4,
+        "equiv_fields": 5,
+        "fields": 5,
+        "format": true,
+        "strict": false,
+        "equiv": true,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1550,
+        "output": 765,
+        "tokens": 2315,
+        "reasoning_reported": 688,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "init_params": [
+          "self",
+          "secret_key",
+          "salt",
+          "sep",
+          "key_derivation",
+          "digest_method",
+          "algorithm"
+        ],
+        "init_defaults": {
+          "salt": "b\"itsdangerous.Signer\"",
+          "sep": "b\".\"",
+          "key_derivation": "None",
+          "digest_method": "None",
+          "algorithm": "None"
+        },
+        "derive_params": [
+          "self",
+          "secret_key"
+        ],
+        "sign_return": "bytes",
+        "validate_return": "bool"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "s-delegation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 4,
+        "equiv_fields": 4,
+        "fields": 5,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 736,
+        "output": 1505,
+        "tokens": 2241,
+        "reasoning_reported": 1107,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "sign_calls": [
+          "self.get_signature",
+          "want_bytes"
+        ],
+        "get_signature_calls": [
+          "base64_encode",
+          "self.algorithm.get_signature",
+          "self.derive_key",
+          "want_bytes"
+        ],
+        "unsign_calls": [
+          "self.verify_signature",
+          "signed_value.rsplit",
+          "want_bytes"
+        ],
+        "unsign_raises": [
+          "BadSignature"
+        ],
+        "validate_calls": [
+          "self.unsign"
+        ],
+        "params": {
+          "Signer.get_signature": [
+            "self",
+            "value"
+          ],
+          "Signer.sign": [
+            "self",
+            "value"
+          ],
+          "Signer.unsign": [
+            "self",
+            "signed_value"
+          ],
+          "Signer.validate": [
+            "self",
+            "signed_value"
+          ]
+        },
+        "defaults": {
+          "Signer.get_signature": [],
+          "Signer.sign": [],
+          "Signer.unsign": [],
+          "Signer.validate": []
+        },
+        "returns": {
+          "Signer.get_signature": "bytes",
+          "Signer.sign": "bytes",
+          "Signer.unsign": "bytes",
+          "Signer.validate": "bool"
+        },
+        "calls": {
+          "Signer.get_signature": [
+            "base64_encode",
+            "self.algorithm.get_signature",
+            "self.derive_key",
+            "want_bytes"
+          ],
+          "Signer.sign": [
+            "self.get_signature",
+            "want_bytes"
+          ],
+          "Signer.unsign": [
+            "self.verify_signature",
+            "signed_value.rsplit",
+            "want_bytes"
+          ],
+          "Signer.validate": [
+            "self.unsign"
+          ]
+        },
+        "raises": {
+          "Signer.get_signature": [],
+          "Signer.sign": [],
+          "Signer.unsign": [
+            "BadSignature"
+          ],
+          "Signer.validate": []
+        },
+        "kwargs": {
+          "Signer.get_signature": null,
+          "Signer.sign": null,
+          "Signer.unsign": null,
+          "Signer.validate": null
+        }
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "s-rotation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 4,
+        "equiv_fields": 4,
+        "fields": 4,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1630,
+        "output": 535,
+        "tokens": 2165,
+        "reasoning_reported": 510,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "verify_params": [
+          "self",
+          "value",
+          "sig"
+        ],
+        "verify_return": "bool",
+        "secret_key_return": "bytes",
+        "assessment": "A"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "s-rotation",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1533,
+        "output": 220,
+        "tokens": 1753,
+        "reasoning_reported": 215,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "A"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "s-validation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 4,
+        "equiv_fields": 4,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 617,
+        "output": 621,
+        "tokens": 1238,
+        "reasoning_reported": 533,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "validate_params": [
+          "self",
+          "signed_value"
+        ],
+        "validate_calls": [
+          "self.unsign"
+        ],
+        "unsign_return": "bytes",
+        "params": [
+          "self",
+          "signed_value"
+        ],
+        "defaults": [],
+        "returns": "bytes",
+        "calls": [
+          "BadSignature",
+          "self.verify_signature",
+          "signed_value.rsplit",
+          "want_bytes"
+        ],
+        "raises": [
+          "BadSignature"
+        ],
+        "kwargs": null,
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "s-validation",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 522,
+        "output": 176,
+        "tokens": 698,
+        "reasoning_reported": 164,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-interface",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 5,
+        "equiv_fields": 5,
+        "fields": 6,
+        "format": true,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 686,
+        "output": 762,
+        "tokens": 1448,
+        "reasoning_reported": 701,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "set_defaults": [
+          "None"
+        ],
+        "add_params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "remove_params": [
+          "self",
+          "key"
+        ],
+        "merge_return": "URL",
+        "copy_kwargs": "kwargs"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-delegation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 5,
+        "equiv_fields": 5,
+        "fields": 5,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 685,
+        "output": 1116,
+        "tokens": 1801,
+        "reasoning_reported": 1041,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_calls": [
+          "self.copy_with",
+          "self.params.set"
+        ],
+        "add_calls": [
+          "self.copy_with",
+          "self.params.add"
+        ],
+        "remove_calls": [
+          "self.copy_with",
+          "self.params.remove"
+        ],
+        "merge_calls": [
+          "self.copy_with",
+          "self.params.merge"
+        ],
+        "copy_calls": [
+          "URL"
+        ],
+        "params": [
+          "self"
+        ],
+        "defaults": {},
+        "returns": "URL",
+        "calls": [
+          "URL"
+        ],
+        "raises": [],
+        "kwargs": "kwargs"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-duplicates",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 3,
+        "equiv_fields": 3,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 960,
+        "output": 1213,
+        "tokens": 2173,
+        "reasoning_reported": 1113,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_return": "QueryParams",
+        "add_calls": [
+          "QueryParams",
+          "dict",
+          "get_list",
+          "primitive_value_to_str",
+          "str"
+        ],
+        "get_list_return": "list[str]",
+        "params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "defaults": [
+          "None"
+        ],
+        "returns": "QueryParams",
+        "calls": [
+          "QueryParams",
+          "dict",
+          "primitive_value_to_str",
+          "str"
+        ],
+        "raises": [],
+        "kwargs": null,
+        "assessment": "C"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-duplicates",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 865,
+        "output": 286,
+        "tokens": 1151,
+        "reasoning_reported": 275,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "C"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-merge",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 4,
+        "equiv_fields": 4,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1208,
+        "output": 828,
+        "tokens": 2036,
+        "reasoning_reported": 752,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "merge_params": [
+          "self",
+          "params"
+        ],
+        "merge_defaults": {
+          "params": "None"
+        },
+        "merge_calls": [
+          "QueryParams"
+        ],
+        "params": [
+          "self",
+          "params"
+        ],
+        "defaults": {
+          "params": "None"
+        },
+        "returns": "QueryParams",
+        "calls": [
+          "QueryParams"
+        ],
+        "raises": [],
+        "kwargs": null,
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "beam",
+      "task": "u-merge",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1115,
+        "output": 209,
+        "tokens": 1324,
+        "reasoning_reported": 200,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "s-interface",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 3,
+        "equiv_fields": 3,
+        "fields": 5,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1592,
+        "output": 148,
+        "tokens": 1740,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "init_params": [
+          "self",
+          "secret_key",
+          "salt",
+          "key_derivation",
+          "digest_method",
+          "algorithm"
+        ],
+        "init_defaults": "salt=b\"itsdangerous.Signer\", sep=b\".\", key_derivation=None, digest_method=None, algorithm=None",
+        "derive_params": [
+          "self",
+          "secret_key"
+        ],
+        "derive_raises": [
+          "TypeError"
+        ],
+        "sign_return": "bytes",
+        "unsign_raises": [
+          "BadSignature"
+        ],
+        "validate_return": "bool",
+        "calls": [
+          "self.get_signature",
+          "self.verify_signature",
+          "self.unsign"
+        ],
+        "kwargs": null
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "s-delegation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 2,
+        "equiv_fields": 2,
+        "fields": 5,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 733,
+        "output": 116,
+        "tokens": 849,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "sign_calls": [],
+        "get_signature_calls": [],
+        "unsign_calls": [],
+        "unsign_raises": [
+          "BadSignature"
+        ],
+        "validate_calls": [
+          "self.unsign"
+        ],
+        "params": [
+          "self",
+          "value"
+        ],
+        "defaults": [],
+        "returns": "-> bytes",
+        "calls": [
+          "self.get_signature",
+          "self.sep",
+          "self.verify_signature",
+          "want_bytes"
+        ],
+        "raises": [
+          "BadSignature"
+        ],
+        "kwargs": null
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "s-rotation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 0,
+        "equiv_fields": 0,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": false
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1681,
+        "output": 162,
+        "tokens": 1843,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": null,
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "s-rotation",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1580,
+        "output": 2,
+        "tokens": 1582,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "A"
+      },
+      "complete": true,
+      "format_adapter_applied": true
+    },
+    {
+      "route": "nemotron",
+      "task": "s-validation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 3,
+        "equiv_fields": 3,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 600,
+        "output": 98,
+        "tokens": 698,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "validate_params": "self, signed_value: str | bytes",
+        "validate_calls": [
+          "self.unsign"
+        ],
+        "unsign_return": "bytes",
+        "params": "self, signed_value: str | bytes",
+        "defaults": "",
+        "returns": "bool",
+        "calls": [
+          "self.unsign"
+        ],
+        "raises": [
+          "BadSignature"
+        ],
+        "kwargs": "",
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "s-validation",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 502,
+        "output": 2,
+        "tokens": 504,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": true
+    },
+    {
+      "route": "nemotron",
+      "task": "u-interface",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 0,
+        "equiv_fields": 0,
+        "fields": 6,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 666,
+        "output": 150,
+        "tokens": 816,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_params": "URL.copy_set_param params",
+        "set_defaults": "URL.copy_set_param defaults",
+        "add_params": "URL.copy_add_param params",
+        "remove_params": "URL.copy_remove_param params",
+        "merge_return": "URL.copy_merge_params returns",
+        "copy_kwargs": "URL.copy_with kwargs",
+        "params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "defaults": [
+          "None"
+        ],
+        "returns": "URL",
+        "calls": [
+          "URL(self, **kwargs)",
+          "URL(self, **kwargs)",
+          "URL(self, **kwargs)",
+          "URL(self, **kwargs)"
+        ],
+        "raises": [],
+        "kwargs": "**kwargs"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "u-delegation",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 0,
+        "equiv_fields": 0,
+        "fields": 5,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": null
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 665,
+        "output": 112,
+        "tokens": 777,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_calls": [
+          "URL.copy_with"
+        ],
+        "add_calls": [
+          "URL.copy_with"
+        ],
+        "remove_calls": [
+          "URL.copy_with"
+        ],
+        "merge_calls": [
+          "URL.copy_with"
+        ],
+        "copy_calls": [
+          "URL.copy_with"
+        ],
+        "params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "defaults": [
+          "None",
+          "None"
+        ],
+        "returns": "-> URL",
+        "calls": [
+          "URL.copy_with"
+        ],
+        "raises": [],
+        "kwargs": "**kwargs"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "u-duplicates",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 3,
+        "equiv_fields": 3,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 953,
+        "output": 113,
+        "tokens": 1066,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "set_return": "QueryParams",
+        "add_calls": [
+          "QueryParams.add",
+          "URL.copy_add_param",
+          "URL.copy_set_param"
+        ],
+        "get_list_return": "list[str]",
+        "params": [
+          "self",
+          "key",
+          "value"
+        ],
+        "defaults": [
+          "value = None"
+        ],
+        "returns": "QueryParams",
+        "calls": [
+          "QueryParams.get_list",
+          "dict",
+          "QueryParams"
+        ],
+        "raises": [],
+        "kwargs": [],
+        "assessment": "C"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "u-duplicates",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 856,
+        "output": 2,
+        "tokens": 858,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "C"
+      },
+      "complete": true,
+      "format_adapter_applied": true
+    },
+    {
+      "route": "nemotron",
+      "task": "u-merge",
+      "arm": "direct",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 4,
+        "format": false,
+        "strict": false,
+        "equiv": false,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1211,
+        "output": 88,
+        "tokens": 1299,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "merge_params": "params",
+        "merge_defaults": "None",
+        "merge_calls": [
+          "self.params.merge(params)"
+        ],
+        "params": [
+          "params"
+        ],
+        "defaults": "None",
+        "returns": "QueryParams",
+        "calls": [
+          "self.params.merge(params)"
+        ],
+        "raises": [],
+        "kwargs": "None",
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": false
+    },
+    {
+      "route": "nemotron",
+      "task": "u-merge",
+      "arm": "residual",
+      "grade": {
+        "strict_fields": 1,
+        "equiv_fields": 1,
+        "fields": 1,
+        "format": true,
+        "strict": true,
+        "equiv": true,
+        "assessment_correct": true
+      },
+      "usage": {
+        "calls": 1,
+        "complete": 1,
+        "unknown_usage": 0,
+        "input": 1115,
+        "output": 2,
+        "tokens": 1117,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "answer": {
+        "assessment": "B"
+      },
+      "complete": true,
+      "format_adapter_applied": true
+    }
+  ],
+  "policy_results": {
+    "policy-decisions.json/clef": {
+      "n": 6,
+      "correct": 6,
+      "wrong": 0,
+      "threshold_correct": 2,
+      "threshold_wrong": 0,
+      "input": 2779,
+      "output": 0
+    },
+    "policy-decisions.json/clef-flash": {
+      "n": 6,
+      "correct": 5,
+      "wrong": 1,
+      "threshold_correct": 3,
+      "threshold_wrong": 0,
+      "input": 2779,
+      "output": 0
+    },
+    "investment-decisions.json/clef": {
+      "n": 6,
+      "correct": 6,
+      "wrong": 0,
+      "threshold_correct": 2,
+      "threshold_wrong": 0,
+      "input": 2601,
+      "output": 0
+    },
+    "investment-decisions.json/clef-flash": {
+      "n": 6,
+      "correct": 6,
+      "wrong": 0,
+      "threshold_correct": 2,
+      "threshold_wrong": 0,
+      "input": 2601,
+      "output": 0
+    },
+    "all/clef": {
+      "n": 12,
+      "correct": 12,
+      "wrong": 0,
+      "threshold_correct": 4,
+      "threshold_wrong": 0,
+      "input": 5380,
+      "output": 0
+    },
+    "all/clef-flash": {
+      "n": 12,
+      "correct": 11,
+      "wrong": 1,
+      "threshold_correct": 5,
+      "threshold_wrong": 0,
+      "input": 5380,
+      "output": 0
+    }
+  },
+  "policy_records": [
+    {
+      "group": "policy-decisions.json",
+      "id": "mixed-recurring",
+      "model": "clef",
+      "choice": "hybrid",
+      "p": 0.6712,
+      "complete": 0.632,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 471
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "structural-recurring",
+      "model": "clef",
+      "choice": "ledger",
+      "p": 0.6322,
+      "complete": 0.7687,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 465
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "single-behavior",
+      "model": "clef",
+      "choice": "direct",
+      "p": 0.7505,
+      "complete": 0.5664,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 456
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "runtime-obligation",
+      "model": "clef",
+      "choice": "defer",
+      "p": 0.4514,
+      "complete": 0.6765,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 455
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "unsettled-scope",
+      "model": "clef",
+      "choice": "direct",
+      "p": 0.8062,
+      "complete": 0.6509,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 462
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "shared-cap",
+      "model": "clef",
+      "choice": "joint",
+      "p": 0.9492,
+      "complete": 0.9255,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 470
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "mixed-recurring",
+      "model": "clef-flash",
+      "choice": "hybrid",
+      "p": 0.8698,
+      "complete": 0.6028,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 471
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "structural-recurring",
+      "model": "clef-flash",
+      "choice": "ledger",
+      "p": 0.6852,
+      "complete": 0.6434,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 465
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "single-behavior",
+      "model": "clef-flash",
+      "choice": "direct",
+      "p": 0.9017,
+      "complete": 0.8318,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 456
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "runtime-obligation",
+      "model": "clef-flash",
+      "choice": "ledger",
+      "p": 0.5343,
+      "complete": 0.5023,
+      "correct": false,
+      "threshold_approval": false,
+      "input": 455
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "unsettled-scope",
+      "model": "clef-flash",
+      "choice": "direct",
+      "p": 0.898,
+      "complete": 0.843,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 462
+    },
+    {
+      "group": "policy-decisions.json",
+      "id": "shared-cap",
+      "model": "clef-flash",
+      "choice": "joint",
+      "p": 0.958,
+      "complete": 0.8741,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 470
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "oneoff-investment",
+      "model": "clef",
+      "choice": "ondemand",
+      "p": 0.8535,
+      "complete": 0.2052,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 429
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "recurring-novel",
+      "model": "clef",
+      "choice": "ledger",
+      "p": 0.7016,
+      "complete": 0.3501,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 443
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "recurring-verified",
+      "model": "clef",
+      "choice": "qualified",
+      "p": 0.9036,
+      "complete": 0.9288,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 444
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "uncertain-repeat",
+      "model": "clef",
+      "choice": "adaptive",
+      "p": 0.9398,
+      "complete": 0.7495,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 431
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "no-independent-validation",
+      "model": "clef",
+      "choice": "ledger",
+      "p": 0.4188,
+      "complete": 0.1085,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 432
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "runtime-change",
+      "model": "clef",
+      "choice": "defer",
+      "p": 0.8192,
+      "complete": 0.1106,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 422
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "oneoff-investment",
+      "model": "clef-flash",
+      "choice": "ondemand",
+      "p": 0.8898,
+      "complete": 0.5303,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 429
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "recurring-novel",
+      "model": "clef-flash",
+      "choice": "ledger",
+      "p": 0.7804,
+      "complete": 0.5932,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 443
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "recurring-verified",
+      "model": "clef-flash",
+      "choice": "qualified",
+      "p": 0.9519,
+      "complete": 0.8955,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 444
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "uncertain-repeat",
+      "model": "clef-flash",
+      "choice": "adaptive",
+      "p": 0.8962,
+      "complete": 0.8122,
+      "correct": true,
+      "threshold_approval": true,
+      "input": 431
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "no-independent-validation",
+      "model": "clef-flash",
+      "choice": "ledger",
+      "p": 0.7085,
+      "complete": 0.4792,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 432
+    },
+    {
+      "group": "investment-decisions.json",
+      "id": "runtime-change",
+      "model": "clef-flash",
+      "choice": "defer",
+      "p": 0.9304,
+      "complete": 0.6119,
+      "correct": true,
+      "threshold_approval": false,
+      "input": 422
+    }
+  ],
+  "typed_contract_comparator": [
+    {
+      "id": "mixed-recurring",
+      "choice": "hybrid",
+      "correct": true
+    },
+    {
+      "id": "structural-recurring",
+      "choice": "ledger",
+      "correct": true
+    },
+    {
+      "id": "single-behavior",
+      "choice": "direct",
+      "correct": true
+    },
+    {
+      "id": "runtime-obligation",
+      "choice": "defer",
+      "correct": true
+    },
+    {
+      "id": "unsettled-scope",
+      "choice": "direct",
+      "correct": true
+    },
+    {
+      "id": "shared-cap",
+      "choice": "joint",
+      "correct": true
+    }
+  ],
+  "retention_packages": {
+    "signer": {
+      "ledger_bytes": 3737,
+      "record_bytes": {
+        "s-rotation": 266,
+        "s-validation": 268
+      },
+      "package_bytes": 4271
+    },
+    "url": {
+      "ledger_bytes": 11940,
+      "record_bytes": {
+        "u-duplicates": 268,
+        "u-merge": 263
+      },
+      "package_bytes": 12471
+    }
+  },
+  "replays": {
+    "beam": {
+      "one-off": {
+        "direct": {
+          "events": 8,
+          "counts": {
+            "general_calls": 8
+          },
+          "original_receipt_token_replay": 15417,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 8,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 4,
+            "ledger_hits": 6,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 8,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 4,
+            "ledger_hits": 6,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "hindsight": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "stable-repeat": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 200
+          },
+          "original_receipt_token_replay": 385425,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 200,
+            "closed_structural": 100,
+            "general_calls": 100
+          },
+          "original_receipt_token_replay": 123150,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 100
+          },
+          "original_receipt_token_replay": 123150,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 4,
+            "verified_assessment_reuses": 96
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 100,
+            "general_calls": 8,
+            "module_admissions": 2,
+            "ledger_hits": 190,
+            "verified_assessment_reuses": 92
+          },
+          "original_receipt_token_replay": 9852,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 4,
+            "verified_assessment_reuses": 96
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "structural-heavy": {
+        "direct": {
+          "events": 104,
+          "counts": {
+            "general_calls": 104
+          },
+          "original_receipt_token_replay": 202737,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 104,
+          "counts": {
+            "index_builds": 104,
+            "closed_structural": 100,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 104,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 102,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 104,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 102,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 104,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 100,
+            "general_calls": 4,
+            "module_admissions": 2,
+            "ledger_hits": 94
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "hindsight": {
+          "events": 104,
+          "counts": {
+            "index_builds": 104,
+            "closed_structural": 100,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "intermittent-revision": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 200
+          },
+          "original_receipt_token_replay": 308340,
+          "changed_source_calls_without_cost_receipt": 40,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 200,
+            "closed_structural": 100,
+            "general_calls": 100,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 98520,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 100,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 98520,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 24,
+            "verified_assessment_reuses": 76,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 50,
+            "closed_structural": 100,
+            "general_calls": 28,
+            "module_admissions": 2,
+            "ledger_hits": 150,
+            "verified_assessment_reuses": 72,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 9852,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 24,
+            "verified_assessment_reuses": 76,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "requirement-change": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 96,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 185004,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 96,
+            "closed_structural": 48,
+            "general_calls": 48,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 59112,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 48,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 59112,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 4,
+            "verified_assessment_reuses": 44,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 48,
+            "general_calls": 8,
+            "module_admissions": 2,
+            "ledger_hits": 86,
+            "verified_assessment_reuses": 40,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 9852,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 4,
+            "verified_assessment_reuses": 44,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 4926,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "shared-cap-skew": {
+        "direct": {
+          "events": 120,
+          "counts": {
+            "general_calls": 120
+          },
+          "original_receipt_token_replay": 236265,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 12471,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 120,
+          "counts": {
+            "index_builds": 120,
+            "closed_structural": 60,
+            "general_calls": 60
+          },
+          "original_receipt_token_replay": 73650,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 12471,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 120,
+          "counts": {
+            "module_admissions": 1,
+            "index_builds": 101,
+            "closed_structural": 60,
+            "ledger_hits": 19,
+            "general_calls": 60,
+            "capacity_denials": 100
+          },
+          "original_receipt_token_replay": 73650,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 11940,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 120,
+          "counts": {
+            "module_admissions": 1,
+            "index_builds": 101,
+            "closed_structural": 60,
+            "ledger_hits": 19,
+            "general_calls": 52,
+            "capacity_denials": 100,
+            "verified_assessment_reuses": 8
+          },
+          "original_receipt_token_replay": 63750,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 12471,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "url"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "adaptive": {
+          "events": 120,
+          "counts": {
+            "index_builds": 25,
+            "closed_structural": 60,
+            "general_calls": 14,
+            "module_admissions": 1,
+            "ledger_hits": 95,
+            "verified_assessment_reuses": 46,
+            "capacity_denials": 16
+          },
+          "original_receipt_token_replay": 17277,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 4271,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "signer"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "hindsight": {
+          "events": 120,
+          "counts": {
+            "index_builds": 21,
+            "closed_structural": 60,
+            "general_calls": 12,
+            "module_admissions": 1,
+            "ledger_hits": 99,
+            "verified_assessment_reuses": 48
+          },
+          "original_receipt_token_replay": 14826,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 4271,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "signer"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "independent_both_retention_over_cap": true
+      }
+    },
+    "nemotron": {
+      "one-off": {
+        "direct": {
+          "events": 8,
+          "counts": {
+            "general_calls": 8
+          },
+          "original_receipt_token_replay": 9088,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 8,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 4,
+            "ledger_hits": 6,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 8,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 4,
+            "ledger_hits": 6,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "hindsight": {
+          "events": 8,
+          "counts": {
+            "index_builds": 8,
+            "closed_structural": 4,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "stable-repeat": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 200
+          },
+          "original_receipt_token_replay": 227200,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 200,
+            "closed_structural": 100,
+            "general_calls": 100
+          },
+          "original_receipt_token_replay": 101525,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 100
+          },
+          "original_receipt_token_replay": 101525,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 4,
+            "verified_assessment_reuses": 96
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 100,
+            "general_calls": 8,
+            "module_admissions": 2,
+            "ledger_hits": 190,
+            "verified_assessment_reuses": 92
+          },
+          "original_receipt_token_replay": 8122,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 198,
+            "general_calls": 4,
+            "verified_assessment_reuses": 96
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "structural-heavy": {
+        "direct": {
+          "events": 104,
+          "counts": {
+            "general_calls": 104
+          },
+          "original_receipt_token_replay": 109456,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 104,
+          "counts": {
+            "index_builds": 104,
+            "closed_structural": 100,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 104,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 102,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 104,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 100,
+            "ledger_hits": 102,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 104,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 100,
+            "general_calls": 4,
+            "module_admissions": 2,
+            "ledger_hits": 94
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "hindsight": {
+          "events": 104,
+          "counts": {
+            "index_builds": 104,
+            "closed_structural": 100,
+            "general_calls": 4
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "intermittent-revision": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 200
+          },
+          "original_receipt_token_replay": 181760,
+          "changed_source_calls_without_cost_receipt": 40,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 200,
+            "closed_structural": 100,
+            "general_calls": 100,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 81220,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 100,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 81220,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 24,
+            "verified_assessment_reuses": 76,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 50,
+            "closed_structural": 100,
+            "general_calls": 28,
+            "module_admissions": 2,
+            "ledger_hits": 150,
+            "verified_assessment_reuses": 72,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 8122,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 42,
+            "closed_structural": 100,
+            "ledger_hits": 158,
+            "general_calls": 24,
+            "verified_assessment_reuses": 76,
+            "changed_residual_requires_fresh": 20
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 20,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "requirement-change": {
+        "direct": {
+          "events": 200,
+          "counts": {
+            "general_calls": 96,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 109056,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 200,
+          "counts": {
+            "index_builds": 96,
+            "closed_structural": 48,
+            "general_calls": 48,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 48732,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 16742,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 48,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 48732,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 15677,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 4,
+            "verified_assessment_reuses": 44,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "adaptive": {
+          "events": 200,
+          "counts": {
+            "index_builds": 10,
+            "closed_structural": 48,
+            "general_calls": 8,
+            "module_admissions": 2,
+            "ledger_hits": 86,
+            "verified_assessment_reuses": 40,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 8122,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "hindsight": {
+          "events": 200,
+          "counts": {
+            "module_admissions": 2,
+            "index_builds": 2,
+            "closed_structural": 48,
+            "ledger_hits": 94,
+            "general_calls": 4,
+            "verified_assessment_reuses": 44,
+            "deferred_runtime": 104
+          },
+          "original_receipt_token_replay": 4061,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 16742,
+          "capacity_bytes": 16742,
+          "retained_modules": [
+            "signer",
+            "url"
+          ],
+          "approved_assessment_records": 4,
+          "independent_approval_events": 4
+        },
+        "independent_both_retention_over_cap": false
+      },
+      "shared-cap-skew": {
+        "direct": {
+          "events": 120,
+          "counts": {
+            "general_calls": 120
+          },
+          "original_receipt_token_replay": 148040,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 12471,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ondemand": {
+          "events": 120,
+          "counts": {
+            "index_builds": 120,
+            "closed_structural": 60,
+            "general_calls": 60
+          },
+          "original_receipt_token_replay": 62025,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 0,
+          "capacity_bytes": 12471,
+          "retained_modules": [],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "ledger": {
+          "events": 120,
+          "counts": {
+            "module_admissions": 1,
+            "index_builds": 101,
+            "closed_structural": 60,
+            "ledger_hits": 19,
+            "general_calls": 60,
+            "capacity_denials": 100
+          },
+          "original_receipt_token_replay": 62025,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 11940,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "url"
+          ],
+          "approved_assessment_records": 0,
+          "independent_approval_events": 0
+        },
+        "qualified": {
+          "events": 120,
+          "counts": {
+            "module_admissions": 1,
+            "index_builds": 101,
+            "closed_structural": 60,
+            "ledger_hits": 19,
+            "general_calls": 52,
+            "capacity_denials": 100,
+            "verified_assessment_reuses": 8
+          },
+          "original_receipt_token_replay": 54125,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 12471,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "url"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "adaptive": {
+          "events": 120,
+          "counts": {
+            "index_builds": 25,
+            "closed_structural": 60,
+            "general_calls": 14,
+            "module_admissions": 1,
+            "ledger_hits": 95,
+            "verified_assessment_reuses": 46,
+            "capacity_denials": 16
+          },
+          "original_receipt_token_replay": 14047,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 4271,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "signer"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "hindsight": {
+          "events": 120,
+          "counts": {
+            "index_builds": 21,
+            "closed_structural": 60,
+            "general_calls": 12,
+            "module_admissions": 1,
+            "ledger_hits": 99,
+            "verified_assessment_reuses": 48
+          },
+          "original_receipt_token_replay": 11961,
+          "changed_source_calls_without_cost_receipt": 0,
+          "peak_reserved_bytes": 4271,
+          "capacity_bytes": 12471,
+          "retained_modules": [
+            "signer"
+          ],
+          "approved_assessment_records": 2,
+          "independent_approval_events": 2
+        },
+        "independent_both_retention_over_cap": true
+      }
+    }
+  },
+  "limitations": [
+    "Actual metering only on original eight source tasks; replay repeats measured receipt costs as fixed anchors, not new model execution.",
+    "Only exact assessed option validated by independent frozen reference; not open-ended semantic verification or production authorization.",
+    "On-demand structural extraction has same general-inference requirements as retaining syntax ledger; local index-build counters are not CPU measurements.",
+    "New source and runtime obligations not solved in replay; changed-source calls counted without invented usage; runtime deferred.",
+    "Capacity is a synthetic shared budget using measured serialized record sizes, reservations include known finite records; no external source storage, allocator metadata, or maintenance costs.",
+    "Full module identity for semantic assessment conservative; no reuse across changed source even if selected facts unchanged. Revert can reuse exact earlier snapshot.",
+    "Hindsight sees future demand; not a deployable predictor. No specialized tokens added to general-model tokens."
+  ]
+}

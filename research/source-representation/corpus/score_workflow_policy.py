@@ -116,7 +116,7 @@ def simulate(name,s,policy,allowed=None):
             modes["verified_assessment_reuses"]+=1;continue
         modes["general_calls"]+=1
         rec=bygrade[name,key,"residual"];tok+=rec["usage"]["tokens"]
-        if policy in ("qualified","adaptive","hindsight") and h in reserved and rec["grade"]["strict"]:
+        if policy in ("qualified","adaptive","hindsight") and h in reserved and rec["grade"]["strict"] and (policy!="adaptive" or seen[key]>=2):
             # Frozen exact assessment reference is independent of model result.
             # Qualification effort beyond this test is unmeasured.
             records.add(key);reviewed+=1
