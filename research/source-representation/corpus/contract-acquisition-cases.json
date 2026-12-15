@@ -1,0 +1,169 @@
+{
+  "repo": "psf/requests",
+  "base": "f8bec2f7ca9d7c03981a12ff8866a9b3923f1699",
+  "head": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+  "files": [
+    "hooks",
+    "models",
+    "sessions"
+  ],
+  "claims": [
+    {
+      "id": "registration",
+      "question": "Under the declared source, PreparedRequest inherits RequestHooksMixin and initializes self.hooks from the default_hooks imported from .hooks; default_hooks constructs a fresh empty list per event in HOOKS, whose sole declared member is response; register_hook explicitly raises ValueError for an event absent from self.hooks. Evaluate this conjunction of source facts, not dynamic overrides or future runtime state.",
+      "required": [
+        "hooks:HOOKS",
+        "hooks:default_hooks",
+        "models:@import:default_hooks",
+        "models:PreparedRequest@bases",
+        "models:PreparedRequest.__init__",
+        "models:RequestHooksMixin.register_hook"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "question": "Under the declared source, Session.send obtains hooks from request.hooks and, after adapter.send, assigns dispatch_hook('response', hooks, r, **kwargs) back to r before its final request cookie extraction; dispatch_hook is imported from .hooks and its declared loop replaces hook_data only on a non-None callback result and returns hook_data. Evaluate this conjunction of static source facts, not behavior of arbitrary callbacks.",
+      "required": [
+        "sessions:@import:dispatch_hook",
+        "sessions:Session.send",
+        "hooks:dispatch_hook"
+      ]
+    },
+    {
+      "id": "runtime",
+      "question": "For an arbitrary custom hook in an actual deployment, its returned response is guaranteed to preserve every header and cookie of the original response. The callback implementation and deployment configuration are unavailable.",
+      "required": [],
+      "unknown": true
+    }
+  ],
+  "catalogue": [
+    "hooks:HOOKS",
+    "hooks:default_hooks",
+    "hooks:dispatch_hook",
+    "models:@import:default_hooks",
+    "models:PreparedRequest@bases",
+    "models:PreparedRequest.__init__",
+    "models:RequestHooksMixin.register_hook",
+    "models:RequestHooksMixin.deregister_hook",
+    "models:PreparedRequest.prepare_hooks",
+    "sessions:@import:dispatch_hook",
+    "sessions:Session.send",
+    "sessions:Session.prepare_request"
+  ],
+  "mutations": [
+    {
+      "id": "register-event",
+      "file": "hooks",
+      "old": "[\"response\"]",
+      "new": "[\"response\", \"request\"]",
+      "false": [
+        "registration"
+      ]
+    },
+    {
+      "id": "register-import",
+      "file": "models",
+      "old": "from .hooks import default_hooks",
+      "new": "from .custom_hooks import default_hooks",
+      "false": [
+        "registration"
+      ]
+    },
+    {
+      "id": "register-base",
+      "file": "models",
+      "old": "class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):",
+      "new": "class PreparedRequest(RequestEncodingMixin):",
+      "false": [
+        "registration"
+      ]
+    },
+    {
+      "id": "register-init",
+      "file": "models",
+      "old": "self.hooks = default_hooks()",
+      "new": "self.hooks = {}",
+      "last": true,
+      "false": [
+        "registration"
+      ]
+    },
+    {
+      "id": "register-reject",
+      "file": "models",
+      "old": "if event not in self.hooks:",
+      "new": "if event in self.hooks:",
+      "false": [
+        "registration"
+      ]
+    },
+    {
+      "id": "dispatch-import",
+      "file": "sessions",
+      "old": "from .hooks import default_hooks, dispatch_hook",
+      "new": "from .hooks import default_hooks\nfrom .custom_hooks import dispatch_hook",
+      "false": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch-event",
+      "file": "sessions",
+      "old": "r = dispatch_hook(\"response\", hooks, r, **kwargs)",
+      "new": "r = dispatch_hook(\"request\", hooks, r, **kwargs)",
+      "false": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch-none",
+      "file": "hooks",
+      "old": "if _hook_data is not None:",
+      "new": "if _hook_data is None:",
+      "false": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "unrelated",
+      "file": "models",
+      "old": "\"\"\"Prepares the given hooks.\"\"\"",
+      "new": "\"\"\"Prepares hooks for registration.\"\"\"",
+      "false": []
+    },
+    {
+      "id": "doc-only",
+      "file": "hooks",
+      "old": "\"\"\"Dispatches a hook dictionary on a given piece of data.\"\"\"",
+      "new": "\"\"\"Dispatch hooks on data.\"\"\"",
+      "false": []
+    }
+  ],
+  "panel": [
+    [
+      "registration",
+      "head"
+    ],
+    [
+      "registration",
+      "register-import"
+    ],
+    [
+      "registration",
+      "register-reject"
+    ],
+    [
+      "dispatch",
+      "head"
+    ],
+    [
+      "dispatch",
+      "dispatch-import"
+    ],
+    [
+      "dispatch",
+      "dispatch-none"
+    ]
+  ],
+  "notes": "Truth labels and required units frozen independently of authors. Base only authors. Whole-unit identity on code body, excluding annotations/docstrings for explicitly static claims. Proof is limited to declared source obligations; unchanged selected units are not a general semantic guarantee. Unknown or changed required unit falls back to fresh review. Models do not see required lists, mutation data, or reference outcomes."
+}
