@@ -1,6 +1,6 @@
 ---
 name: agent-launch
-version: 1.0.15
+version: 1.0.16
 description: Resolve and verify ASES agent execution routes across GitHub Actions, Codespaces, Modal, and authorized model providers before launching.
 status: current
 ---
@@ -12,6 +12,10 @@ Resolve **controller**, **execution host**, **launcher**, **target provider/mode
 ## Current route discovery
 
 Apply the [instruction supersession and discoverability rule](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#instruction-supersession-and-discoverability). Start at the current operation-specific route entry point, not historical commands, transcripts or diagnostic archives. Select the actual operation before applying its admission checks: deterministic remote CI and a model-invoking launch are separate operations even when they use the same provider. Never use a failed or obsolete preflight for a different operation as a substitute for checking the selected route. Historical instructions marked WRONG — DO NOT USE are not launch alternatives.
+
+## Dispatch failure ownership
+
+Apply the [workflow-orchestration recovery rule](../workflow-orchestration/SKILL.md#ases-workflow-orchestration) and [operation-specific dispatch recovery contract](https://github.com/rock-solid-sites/vps-bootstrap/blob/main/codex-cloud/README.md#failure-recovery-is-part-of-dispatch). Before launch, verify the installed entrypoint and current source rather than invoking an archived copy. Generic worker failure is not closeout: reconcile exact native admission, diagnose and fix the owning cause, regression-test and verify recovery, and continue independent work. A verified pre-submission error can be retried after correction; never duplicate unknown admission. If a distinct external gate remains, identify it precisely and use the independently qualified operation-specific route rather than propagating that gate to all work. No unapproved permission, funding or model changes.
 
 ## Mandatory live model and reasoning preflight (all providers)
 
