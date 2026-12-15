@@ -1,0 +1,168 @@
+[
+  {
+    "id": "mcp-jwt",
+    "repo": "openai/openai-mcpkit",
+    "rev": "d45a450d71c082e39608a44775682c2bf01b9ec4",
+    "question": "How is the authenticated Python MCP server configured to verify signed JWTs, and how does the verifier check issuer, audience, signing key, expiry and scopes before returning an access token?",
+    "checks": [
+      [
+        "python-authenticated-mcp-server-scaffold/server/app.py",
+        "JWKS_URI = f\"{AUTH_ISSUER.rstrip('/')}/.well-known/jwks.json\""
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/app.py",
+        "token_verifier=JWTVerifier("
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/app.py",
+        "required_scopes=REQUIRED_SCOPES"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "if token.count(\".\") != 2:"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "signing_key = self._jwk_client.get_signing_key_from_jwt(token)"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "\"algorithms\": [\"RS256\"]"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "\"verify_aud\": True"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "decode_kwargs[\"issuer\"] = self._issuer"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "claims = jwt.decode(token, **decode_kwargs)"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "scopes = self._extract_scopes(claims)"
+      ],
+      [
+        "python-authenticated-mcp-server-scaffold/server/token_verifiers.py",
+        "scope_value = claims.get(\"scope\") or claims.get(\"scp\")"
+      ]
+    ],
+    "rubric": [
+      "Server derives JWKS URI from configured issuer; JWTVerifier wired into FastMCP with issuer and required scopes.",
+      "Verifier rejects non-three-segment tokens, malformed headers and key lookup failures.",
+      "Decode restricts algorithm RS256; signature, expiry and audience validation enabled; exp and iat required; issuer checked if configured.",
+      "Scopes parsed from scope or scp and returned in AccessToken; do not claim JWTVerifier itself enforces required scopes."
+    ]
+  },
+  {
+    "id": "chatkit-custom-actions",
+    "repo": "openai/chatkit-python",
+    "rev": "abcac0a99aa22e936f24d14d80ddb630f2c1ee3e",
+    "question": "How does the ChatKit server execute streaming versus synchronous custom widget actions, including loading sender items, rejecting an invalid sender, and returning events versus a serialized response?",
+    "checks": [
+      [
+        "chatkit/server.py",
+        "case ThreadsCustomActionReq():"
+      ],
+      [
+        "chatkit/server.py",
+        "thread_metadata = await self.store.load_thread("
+      ],
+      [
+        "chatkit/server.py",
+        "if request.params.item_id:"
+      ],
+      [
+        "chatkit/server.py",
+        "item = await self.store.load_item("
+      ],
+      [
+        "chatkit/server.py",
+        "if item and not isinstance(item, WidgetItem):"
+      ],
+      [
+        "chatkit/server.py",
+        "allow_retry=False,"
+      ],
+      [
+        "chatkit/server.py",
+        "lambda: self.action("
+      ],
+      [
+        "chatkit/server.py",
+        "case ThreadsSyncCustomActionReq():"
+      ],
+      [
+        "chatkit/server.py",
+        "raise ValueError(\"threads.sync_custom_action requires a widget sender item\")"
+      ],
+      [
+        "chatkit/server.py",
+        "await self.sync_action("
+      ]
+    ],
+    "rubric": [
+      "Streaming case loads thread metadata and optional item by thread ID and item ID.",
+      "If a loaded sender is not WidgetItem, yields STREAM_ERROR with allow_retry false and returns.",
+      "Streaming invokes self.action through _process_events and yields events.",
+      "Sync dispatch calls _process_sync_custom_action, loads thread/optional item, raises ValueError for non-widget sender and serializes awaited self.sync_action response. Missing item_id allowed; do not assert all actions require a sender."
+    ]
+  },
+  {
+    "id": "realtime-codec",
+    "repo": "openai/openai-realtime-agents",
+    "rev": "94c9e9116b581052655cff7b756cc5e02771cda1",
+    "question": "How does the realtime session select an audio codec from the URL and apply it during WebRTC connection, including missing capabilities, unmatched codecs and which transceivers receive the preference?",
+    "checks": [
+      [
+        "src/app/hooks/useRealtimeSession.ts",
+        "new URLSearchParams(window.location.search).get('codec') ?? 'opus'"
+      ],
+      [
+        "src/app/hooks/useRealtimeSession.ts",
+        "(pc: RTCPeerConnection) => applyCodecPreferences(pc, codecParamRef.current)"
+      ],
+      [
+        "src/app/hooks/useRealtimeSession.ts",
+        "changePeerConnection: async (pc: RTCPeerConnection) => {"
+      ],
+      [
+        "src/app/hooks/useRealtimeSession.ts",
+        "applyCodec(pc);"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        "getCapabilities?.('audio')"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        "if (!caps) return;"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        "c.mimeType.toLowerCase() === `audio/${codec.toLowerCase()}`"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        "if (!pref) return;"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        ".filter((t) => t.sender && t.sender.track?.kind === 'audio')"
+      ],
+      [
+        "src/app/lib/codecUtils.ts",
+        ".forEach((t) => t.setCodecPreferences([pref]));"
+      ]
+    ],
+    "rubric": [
+      "Reads codec URL query with opus default (including no window) and lowercases, stores in ref.",
+      "Wrapper calls applyCodecPreferences with ref; changePeerConnection applies before offer creation, returns pc.",
+      "Checks audio capabilities, matches MIME case-insensitively, returns if unavailable/unmatched.",
+      "Applies only to audio sender-track transceivers, logs caught errors, not all transceivers."
+    ]
+  }
+]
