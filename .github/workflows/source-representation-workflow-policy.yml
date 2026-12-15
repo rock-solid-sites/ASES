@@ -1,0 +1,21 @@
+name: Workflow policy preparation
+on:
+  push:
+    branches: [research/source-representation-workflow-policy-20261215]
+    paths: ['research/source-representation/corpus/prepare_workflow_policy.py','research/source-representation/corpus/workflow-policy-cases.json','.github/workflows/source-representation-workflow-policy.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/prepare_workflow_policy.py policy-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workflow-policy-inputs
+          path: policy-results/
+          retention-days: 14
