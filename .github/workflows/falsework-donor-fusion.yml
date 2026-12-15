@@ -1,0 +1,78 @@
+name: Pinned conversation donor source representation
+on:
+  push:
+    branches: [research/falsework-donor-fusion-20261215]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fusion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: exporter
+            repo: pionxzh/chatgpt-exporter
+            revision: 84952cf52baef55e8d8d003650331edcfe1fcab2
+            run: '49487697747'
+          - name: voyager
+            repo: voyager-crew/voyager
+            revision: 01b5ea09f6b813ba81d50c4dcca9fdee24225422
+            run: '49487701272'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c41a8f8d18f8d626c753b5b4debec2b2368b023d
+          persist-credentials: false
+      - name: Verify existing native operation artifact and create source representation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ matrix.repo }}
+          REV: ${{ matrix.revision }}
+          RUN: ${{ matrix.run }}
+        run: |
+          export PYTHONPATH="$PWD/research/source-representation/corpus"
+          python3 - <<'PYTHON'
+          import hashlib,io,json,os,subprocess,zipfile
+          from pathlib import Path
+          from discover import source
+          from fusion import encode,verify
+          from fusion_v3 import fused,render
+          def api(p):return subprocess.check_output(['gh','api',p])
+          repo=os.environ['TARGET']; rev=os.environ['REV']; run=os.environ['RUN']
+          host='repos/rock-solid-sites/ASES'
+          result=json.loads(api(host+'/actions/runs/'+run))
+          assert result['conclusion']=='success'
+          artifacts=json.loads(api(host+'/actions/runs/'+run+'/artifacts'))['artifacts']
+          a=next(x for x in artifacts if x['name']=='codegraph-result-'+run)
+          raw=api(host+'/actions/artifacts/'+str(a['id'])+'/zip')
+          assert hashlib.sha256(raw).hexdigest()==a['digest'].split(':')[1]
+          z=zipfile.ZipFile(io.BytesIO(raw))
+          provenance=z.read('provenance.md').decode()
+          assert f'**Repository:** `{repo}`' in provenance and f'**Commit:** `{rev}`' in provenance
+          receipts=json.loads(z.read('receipts.json'))
+          assert len(receipts)==2 and all(x['exit_code']==0 and x['status']=='ok' for x in receipts)
+          r=next(x for x in receipts if x['op']=='explore')
+          graph=z.read(r['stdout']); assert len(graph)==r['stdout_bytes']
+          index=json.loads(z.read('index-status.json')); assert index['index']['state']=='complete'
+          question=r['request']['question']
+          out=Path('out');out.mkdir()
+          inventory,files,bytes_read=source(repo,rev,Path(os.environ['RUNNER_TEMP'])/'source.git')
+          store={'repository':repo,'revision':rev,'files':files}
+          for name,value in [('source-store.json',store),('inventory.json',inventory)]:
+              (out/name).write_text(json.dumps(value,ensure_ascii=False))
+          packet,audit=fused(files,question,repo,rev,graph.decode(),16384);verify(packet,files)
+          (out/'packet.json').write_bytes(encode(packet));(out/'prompt.txt').write_text(render(packet))
+          (out/'native-result.zip').write_bytes(raw)
+          result={'repository':repo,'revision':rev,'run':run,'native_artifact':a['id'],'native_digest':a['digest'],'source_bytes':bytes_read,'eligible_files':len(files),'index_files':index['fileCount'],'packet_bytes':len(encode(packet)),'scope':packet['scope'],'audit':audit,'paths':[x['path'] for x in packet['source']]}
+          result['digests']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()}
+          (out/'receipt.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        with:
+          name: representation-${{ matrix.name }}
+          path: out
+          retention-days: 14
