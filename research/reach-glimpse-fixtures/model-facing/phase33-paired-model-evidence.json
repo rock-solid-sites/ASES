@@ -1,0 +1,687 @@
+{
+  "phase": 33,
+  "date": "2026-12-15",
+  "contract": "Exploratory paired, one synthetic task, fresh single-message calls; default native reasoning on Kilo, no completion cap. No statistical replication. Facts contain precomputed reachability and explicit changed-edge clue derivable from raw, not final choice. Same raw/facts prompt across model families; fresh sessions, provider cached prefix may occur. All usage provider-reported; reasoning subset of completion. Exact fields scored independently; free-text explanation not quantitatively scored.",
+  "prompts": {
+    "raw": "Directed graph maintenance decision. Each row lists outgoing neighbors, including empty rows; all edges are directed. A plan independently removes its listed edges (a missing edge is a no-op); apply to each version separately. v1 is original graph; v2 adds lib35->external before plan removals. A feasible plan requires app NOT reach external, but app MUST reach vault, backup, render. Choose minimum cost feasible plan per version (alphabetical tie-break). Report JSON only: {\"v1\":{\"feasible\":[sorted plan IDs],\"choice\":\"ID\"},\"v2\":{...},\"reason\":\"briefly explain why the optimum changes and why the cheap alternatives fail\"}. No tools or external data are needed. Do not assume a removal affects other plans.\nOriginal complete adjacency map:\n{\"app\":[\"ui\",\"api\",\"jobs\",\"telemetry\"],\"ui\":[\"cache\",\"render\"],\"api\":[\"auth\",\"db\",\"search\"],\"jobs\":[\"queue\",\"worker\"],\"telemetry\":[\"collector\"],\"cache\":[\"store\"],\"render\":[\"font\",\"asset\",\"lib00\",\"lib06\",\"lib12\",\"lib18\",\"lib24\",\"lib30\"],\"auth\":[\"keys\",\"audit\"],\"db\":[\"store\",\"replica\"],\"search\":[\"index\",\"cache\"],\"queue\":[\"worker\"],\"worker\":[\"db\",\"export\"],\"collector\":[\"export\"],\"export\":[\"external\"],\"audit\":[\"external\"],\"replica\":[\"backup\"],\"index\":[\"store\"],\"keys\":[\"vault\"],\"font\":[],\"asset\":[],\"store\":[],\"external\":[],\"backup\":[],\"vault\":[],\"lib00\":[\"lib01\"],\"lib01\":[\"lib02\"],\"lib02\":[\"lib03\"],\"lib03\":[\"lib04\"],\"lib04\":[\"lib05\"],\"lib05\":[\"lib06\"],\"lib06\":[\"lib07\"],\"lib07\":[\"lib08\"],\"lib08\":[\"lib09\"],\"lib09\":[\"lib10\"],\"lib10\":[\"lib11\"],\"lib11\":[\"lib12\"],\"lib12\":[\"lib13\"],\"lib13\":[\"lib14\"],\"lib14\":[\"lib15\"],\"lib15\":[\"lib16\"],\"lib16\":[\"lib17\"],\"lib17\":[\"lib18\"],\"lib18\":[\"lib19\"],\"lib19\":[\"lib20\"],\"lib20\":[\"lib21\"],\"lib21\":[\"lib22\"],\"lib22\":[\"lib23\"],\"lib23\":[\"lib24\"],\"lib24\":[\"lib25\"],\"lib25\":[\"lib26\"],\"lib26\":[\"lib27\"],\"lib27\":[\"lib28\"],\"lib28\":[\"lib29\"],\"lib29\":[\"lib30\"],\"lib30\":[\"lib31\"],\"lib31\":[\"lib32\"],\"lib32\":[\"lib33\"],\"lib33\":[\"lib34\"],\"lib34\":[\"lib35\"],\"lib35\":[]}\nPlans [ID,cost,removed directed edges]:\n[[\"A\",3,[[\"collector\",\"export\"],[\"audit\",\"external\"],[\"worker\",\"export\"]]],[\"B\",2,[[\"telemetry\",\"collector\"],[\"auth\",\"audit\"],[\"jobs\",\"worker\"],[\"queue\",\"worker\"]]],[\"C\",5,[[\"export\",\"external\"],[\"audit\",\"external\"]]],[\"D\",1,[[\"collector\",\"export\"],[\"worker\",\"export\"]]],[\"E\",4,[[\"export\",\"external\"],[\"auth\",\"audit\"]]],[\"F\",1,[[\"app\",\"api\"],[\"export\",\"external\"],[\"audit\",\"external\"]]],[\"G\",6,[[\"export\",\"external\"],[\"audit\",\"external\"],[\"lib35\",\"external\"]]],[\"H\",2,[[\"app\",\"telemetry\"],[\"worker\",\"export\"],[\"audit\",\"external\"]]]]",
+    "facts": "Directed graph maintenance decision. Each row lists outgoing neighbors, including empty rows; all edges are directed. A plan independently removes its listed edges (a missing edge is a no-op); apply to each version separately. v1 is original graph; v2 adds lib35->external before plan removals. A feasible plan requires app NOT reach external, but app MUST reach vault, backup, render. Choose minimum cost feasible plan per version (alphabetical tie-break). Report JSON only: {\"v1\":{\"feasible\":[sorted plan IDs],\"choice\":\"ID\"},\"v2\":{...},\"reason\":\"briefly explain why the optimum changes and why the cheap alternatives fail\"}. No tools or external data are needed. Do not assume a removal affects other plans.\nA trusted exact graph checker has evaluated each independent plan on both versions, using the complete graph. The four bits in each vector are app reachability of [external,vault,backup,render], in that order. These are authoritative for the requested decision; a 1 means reachable. Rows [ID,cost,v1 bits,v2 bits]:\n[[\"A\",3,[0,1,1,1],[1,1,1,1]],[\"B\",2,[0,1,1,1],[1,1,1,1]],[\"C\",5,[0,1,1,1],[1,1,1,1]],[\"D\",1,[1,1,1,1],[1,1,1,1]],[\"E\",4,[0,1,1,1],[1,1,1,1]],[\"F\",1,[0,0,1,1],[1,0,1,1]],[\"G\",6,[0,1,1,1],[0,1,1,1]],[\"H\",2,[0,1,1,1],[1,1,1,1]]]\nThe additional v2 edge is lib35->external; only plan G removes that edge. The other plan removal sets are:\n[[\"A\",3,[[\"collector\",\"export\"],[\"audit\",\"external\"],[\"worker\",\"export\"]]],[\"B\",2,[[\"telemetry\",\"collector\"],[\"auth\",\"audit\"],[\"jobs\",\"worker\"],[\"queue\",\"worker\"]]],[\"C\",5,[[\"export\",\"external\"],[\"audit\",\"external\"]]],[\"D\",1,[[\"collector\",\"export\"],[\"worker\",\"export\"]]],[\"E\",4,[[\"export\",\"external\"],[\"auth\",\"audit\"]]],[\"F\",1,[[\"app\",\"api\"],[\"export\",\"external\"],[\"audit\",\"external\"]]],[\"G\",6,[[\"export\",\"external\"],[\"audit\",\"external\"],[\"lib35\",\"external\"]]],[\"H\",2,[[\"app\",\"telemetry\"],[\"worker\",\"export\"],[\"audit\",\"external\"]]]]"
+  },
+  "fixture": {
+    "vertices": 60,
+    "edges": 71,
+    "versions": 2,
+    "plans": 8,
+    "oracle": "Floyd-Warshall, independent of generation BFS",
+    "checked": [
+      [
+        "A",
+        3,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "B",
+        2,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "C",
+        5,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "D",
+        1,
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "E",
+        4,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "F",
+        1,
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        "G",
+        6,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "H",
+        2,
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "expected": {
+      "v1": {
+        "feasible": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "G",
+          "H"
+        ],
+        "choice": "B"
+      },
+      "v2": {
+        "feasible": [
+          "G"
+        ],
+        "choice": "G"
+      }
+    }
+  },
+  "results": [
+    {
+      "route": "opencode",
+      "model": "mimo-v2.6-flash-free",
+      "arm": "raw",
+      "id": "09422ae46aec4e7f",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320224841,
+        "sessionID": "ses_d875dd4f1ffemOUEQqmvxwsuVD",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 4121000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "opencode",
+      "model": "mimo-v2.6-flash-free",
+      "arm": "facts",
+      "id": "3a7bd8fd6afa410f",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320226304,
+        "sessionID": "ses_d875dcd64ffeKlRxe6wQl38xgS",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 4121000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "opencode",
+      "model": "deepseek-v4.1-flash-free",
+      "arm": "raw",
+      "id": "0ee9d771bf4f4eb6",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320228888,
+        "sessionID": "ses_d875dc35bffesJnU10ldNkWg1x",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 4084000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "opencode",
+      "model": "deepseek-v4.1-flash-free",
+      "arm": "facts",
+      "id": "d9b008d90c8b48eb",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320231046,
+        "sessionID": "ses_d875dba94ffeI71oze1HPnp7vr",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 4367000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "opencode",
+      "model": "hy4-flash-free",
+      "arm": "raw",
+      "id": "fd602ecd5ada42d4",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320235012,
+        "sessionID": "ses_d875dabc0ffeQnHHPjMKYG8TmR",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 3825000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "opencode",
+      "model": "hy4-flash-free",
+      "arm": "facts",
+      "id": "c65deaec9b334a5e",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "type": "error",
+        "timestamp": 1797320237296,
+        "sessionID": "ses_d875da2a8ffergkVetNCaPXrr6",
+        "error": {
+          "type": "provider.free-limit",
+          "message": "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+          "status": 429,
+          "response": {
+            "body": "{\"type\":\"error\",\"error\":{\"type\":\"FreeUsageLimitError\",\"message\":\"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit\"}}"
+          },
+          "retryAfterMs": 3655000
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "arm": "raw",
+      "id": "c2f6b8fd784d4b9d",
+      "state": "succeeded",
+      "exit_code": 0,
+      "response": {
+        "id": "01a278a4-041f-75bf-9f22-c0178968c499",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 913,
+          "completion_tokens": 15680,
+          "total_tokens": 16593,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 15479,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": null,
+            "content": "{\"v1\":{\"feasible\":[\"A\",\"B\",\"C\",\"E\",\"G\",\"H\"],\"choice\":\"B\"},\"v2\":{\"feasible\":[\"G\"],\"choice\":\"G\"},\"reason\":\"In v1 the minimum-cost feasible plans (B and H, cost 2) block original external paths via telemetry/collector/export, api/auth/audit, and jobs/queue/worker/export while preserving vault/backup/render reachability. v2 adds lib35→external, creating a new app→ui→render→lib chain→external route. Plans B and H fail in v2 because they leave ui→render and the lib chain intact, allowing app to reach external through the newly added path. Only Plan G (cost 6) removes lib35→external, blocking this route; all cheaper alternatives fail in v2 as their removed edges do not interrupt the render→lib→lib35→external chain.\"}"
+          }
+        ],
+        "error": null
+      },
+      "score": {
+        "exactDecision": true,
+        "reasonProvided": true
+      }
+    },
+    {
+      "route": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "arm": "facts",
+      "id": "521322255f894530",
+      "state": "succeeded",
+      "exit_code": 0,
+      "response": {
+        "id": "01a278a4-0caa-75e8-9305-24b1faf7222b",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": null,
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 3989,
+          "total_tokens": 4605,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3858,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": null,
+            "content": "{\"v1\":{\"feasible\":[\"A\",\"B\",\"C\",\"E\",\"G\",\"H\"],\"choice\":\"B\"},\"v2\":{\"feasible\":[\"G\"],\"choice\":\"G\"},\"reason\":\"In v1, plan B (cost 2) is the minimum cost feasible plan. In v2, the added lib35->external edge makes all plans except G reach external, so only G (cost 6) remains feasible. Cheaper plans like B and H fail in v2 because their removal sets do not include lib35->external, violating the 'app NOT reach external' constraint.\"}"
+          }
+        ],
+        "error": null
+      },
+      "score": {
+        "exactDecision": true,
+        "reasonProvided": true
+      }
+    },
+    {
+      "route": "kilo",
+      "model": "z-ai/glm-5.3:free",
+      "arm": "raw",
+      "id": "aa74d54627954e6b",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "id": null,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "message": "Provider returned error",
+          "code": 429,
+          "metadata": {
+            "raw": "z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+            "provider_name": "Decart",
+            "is_byok": false,
+            "provider_error_code": "overloaded",
+            "limit_source": "upstream_provider_shared_pool",
+            "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.",
+            "retry_after_seconds": 5,
+            "retry_after_seconds_raw": 5,
+            "headers": {
+              "Retry-After": "5"
+            }
+          }
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "kilo",
+      "model": "z-ai/glm-5.3:free",
+      "arm": "facts",
+      "id": "5a5467d6ed1c4c88",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "id": null,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "message": "Provider returned error",
+          "code": 429,
+          "metadata": {
+            "raw": "z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+            "provider_name": "Decart",
+            "is_byok": false,
+            "provider_error_code": "overloaded",
+            "limit_source": "upstream_provider_shared_pool",
+            "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.",
+            "retry_after_seconds": 5,
+            "retry_after_seconds_raw": 5,
+            "headers": {
+              "Retry-After": "5"
+            }
+          }
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "arm": "raw",
+      "id": "817f345f8c2b42fd",
+      "state": "succeeded",
+      "exit_code": 0,
+      "response": {
+        "id": "01a278a4-23f2-71c8-a0fa-71197dfefd15",
+        "model": "meta/muse-ember-1.1:free",
+        "provider": "Meta",
+        "usage": {
+          "prompt_tokens": 667,
+          "completion_tokens": 3899,
+          "total_tokens": 4566,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3618,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "completed",
+            "content": "{\"v1\":{\"feasible\":[\"A\",\"B\",\"C\",\"E\",\"G\",\"H\"],\"choice\":\"B\"},\"v2\":{\"feasible\":[\"G\"],\"choice\":\"G\"},\"reason\":\"In v1 lib35 is a dead end; B (cost 2, alphabetical over tied H) blocks telemetry->collector, auth->audit and jobs/queue->worker while keeping app->api->auth->keys->vault and app->api->db->replica->backup. Cost-1 D leaves auth->audit->external open, and F removes app->api losing vault. v2 adds lib35->external reachable via required app->ui->render->lib chain to lib35, so all plans except G leave external reachable; only G removes lib35->external plus export/audit->external while preserving vault, backup and render.\"}"
+          }
+        ],
+        "error": null
+      },
+      "score": {
+        "exactDecision": true,
+        "reasonProvided": true
+      }
+    },
+    {
+      "route": "kilo",
+      "model": "meta/muse-ember-1.1:free",
+      "arm": "facts",
+      "id": "144695c64b9744cb",
+      "state": "succeeded",
+      "exit_code": 0,
+      "response": {
+        "id": "01a278a4-2bb4-7688-9d94-c9e32d14b84d",
+        "model": "meta/muse-ember-1.1:free",
+        "provider": "Meta",
+        "usage": {
+          "prompt_tokens": 571,
+          "completion_tokens": 1431,
+          "total_tokens": 2002,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1283,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "completed",
+            "content": "{\"v1\":{\"feasible\":[\"A\",\"B\",\"C\",\"E\",\"G\",\"H\"],\"choice\":\"B\"},\"v2\":{\"feasible\":[\"G\"],\"choice\":\"G\"},\"reason\":\"v2 adds lib35->external, removed only by G, so A,B,C,E,H now reach external and fail; D reaches external and F blocks vault in both versions. In v1 B and H tie as cheapest feasible at cost 2, so tie-break selects B; in v2 G is the sole feasible plan.\"}"
+          }
+        ],
+        "error": null
+      },
+      "score": {
+        "exactDecision": true,
+        "reasonProvided": true
+      }
+    },
+    {
+      "route": "kilo",
+      "model": "recursive/flint-v1.1:free",
+      "arm": "raw",
+      "id": "e43f01a731034dde",
+      "state": "running",
+      "exit_code": null,
+      "response": null,
+      "score": null
+    },
+    {
+      "route": "kilo",
+      "model": "recursive/flint-v1.1:free",
+      "arm": "facts",
+      "id": "c4afe4a9f4474eb3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "response": {
+        "id": "01a278a4-3a56-738b-b443-e93c9ca3a4a5",
+        "model": "recursive/flint-v1.1:free",
+        "provider": "Recursive",
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 4122,
+          "total_tokens": 4679,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 128,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3817,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "native_finish_reason": "stop",
+            "content": "{\"v1\":{\"feasible\":[\"A\",\"B\",\"C\",\"E\",\"G\",\"H\"],\"choice\":\"B\"},\"v2\":{\"feasible\":[\"G\"],\"choice\":\"G\"},\"reason\":\"The v2 graph adds lib35->external, which only plan G removes, so G is the only v2-feasible plan. In v1, D and F fail (D leaves external reachable; F leaves vault unreachable), and B/H tie at cost 2; B wins the alphabetical tie-break.\"}"
+          }
+        ],
+        "error": null
+      },
+      "score": {
+        "exactDecision": true,
+        "reasonProvided": true
+      }
+    },
+    {
+      "route": "kilo-retry",
+      "model": "z-ai/glm-5.3:free",
+      "arm": "raw",
+      "id": "6b4ade7940ed4a1b",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "id": null,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "message": "Provider returned error",
+          "code": 429,
+          "metadata": {
+            "raw": "z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+            "provider_name": "Decart",
+            "is_byok": false,
+            "provider_error_code": "overloaded",
+            "limit_source": "upstream_provider_shared_pool",
+            "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.",
+            "retry_after_seconds": 5,
+            "retry_after_seconds_raw": 5,
+            "headers": {
+              "Retry-After": "5"
+            }
+          }
+        }
+      },
+      "score": null
+    },
+    {
+      "route": "kilo-retry",
+      "model": "z-ai/glm-5.3:free",
+      "arm": "facts",
+      "id": "2399721c72e04597",
+      "state": "failed",
+      "exit_code": 1,
+      "response": {
+        "id": null,
+        "model": null,
+        "provider": null,
+        "usage": null,
+        "choices": [],
+        "error": {
+          "message": "Provider returned error",
+          "code": 429,
+          "metadata": {
+            "raw": "z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+            "provider_name": "Decart",
+            "is_byok": false,
+            "provider_error_code": "overloaded",
+            "limit_source": "upstream_provider_shared_pool",
+            "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.",
+            "retry_after_seconds": 5,
+            "retry_after_seconds_raw": 5,
+            "headers": {
+              "Retry-After": "5"
+            }
+          }
+        }
+      },
+      "score": null
+    }
+  ],
+  "blockedDispatch": "Vercel Beam zero-price catalog verified, tool rejected inference dispatch before execution; no admitted Vercel inference established.",
+  "notes": "Do not infer a pending call is a provider failure. Records at time of collection; raw Flint may finish later. No paid fallback."
+}
