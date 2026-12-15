@@ -1,0 +1,884 @@
+[
+  {
+    "slot": "cc-transfer-A",
+    "input_sha256": "9b29ee8aa4f6423d26001090756ff5fcd3f46e47e7ec63486c4dd51faf3b6049",
+    "input_bytes": 9068,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:20.573129+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:21.134322+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "70d6dd9f780411d5fee8c300f76a30346d95da566c2f8070c4a1b30f8c06828d",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Accepted transcript\n\n**Observed:** `resolveClaudeSessionPath(cwd, options)` in `plugins/codex/scripts/lib/claude-session-transfer.mjs` accepts a single local transcript path that must satisfy all of:\n\n1. **Provenance of the path** — line 21: `options.source || process.env[CODEX_COMPANION_TRANSCRIPT_PATH]` (`TRANSCRIPT_PATH_ENV` declared line 7). Missing → error, line 22–24, message pointing to `--source <path-to-claude-jsonl>`.\n2. **Expansion** — line 26, `resolveUserPath` (lines 10–18): `~` → home, `~/…` → home-joined, otherwise `ensureAbsolutePath(cwd, value)`.\n3. **Extension** — line 27–29: `path.extname(sourcePath) !== \".jsonl\"` → error \"Claude session source must be a JSONL file\".\n4. **Existence/resolve** — lines 33–38: `fs.realpathSync` on the source *and* on `CLAUDE_PROJECTS_DIR`; any `realpathSync` throw → \"Claude session file not found\".\n\n## Admission boundary\n\n**Observed:** lines 39–42 are the containment check:\n\n```js\nconst relative = path.relative(projects, source);\nif (relative === \"\" || relative === \"..\" || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) throw ...\n```\n\n- Computed between the **symlink-resolved** source and the **symlink-resolved** `~/.claude/projects` (line 8: `path.join(os.homedir(), \".claude\", \"projects\")`).\n- Rejects: the directory itself (`\"\"`), any parent-escaped path (`..`, `../…`), and absolute results (disjoint roots). Admitted: a descendant of `~/.claude/projects`, and the file must be regular-path `.jsonl`.\n- Failure message, line 41: `Codex can import Claude sessions only from ${CLAUDE_PROJECTS_DIR}: ${source}`.\n- Admission is the function's **return value** (line 43), the realpath'd source, which is the only thing handed onward.\n\n**Callers observed:** `executeTransfer` (`codex-companion.mjs:625–641`) resolves first, then passes `sourcePath` into `importExternalAgentSession`; `handleTransfer` (`:825–836`) wires `--source`/`--cwd` into it. `session-lifecycle-hook.mjs` also references `TRANSCRIPT_PATH_ENV` (per index, 2 callers total).\n\n## Inference vs. unknown\n\n- **Inference (not directly observed):** realpath-then-relative is the standard idiom for defeating symlink escape — i.e., the boundary is intended to be materialized-path containment, not lexical. The code is consistent with that but no comment states intent.\n- **Unknown from this packet:** whether `importExternalAgentSession` re-validates `sourcePath`; whether there are additional checks (file type, size, JSONL record validation) downstream; runtime/hosted behavior; tests covering this boundary (none surfaced within caller hops). Repo-wide presence/absence of other validators was **not** established.",
+    "usage": {
+      "prompt_tokens": 2832,
+      "total_tokens": 3545,
+      "completion_tokens": 713,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.635512478998862,
+    "ended_at": "2026-12-15T01:03:27.208645+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "Extension, canonicalization, relative containment and absolute-result check. Ancillary 'regular-path' condition not established."
+  },
+  {
+    "slot": "cc-transfer-B",
+    "input_sha256": "541306c228cf4b7a6d9981621963e79e6cd22941cf71c4aa17d4fb8d546a6ab5",
+    "input_bytes": 3296,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:20.573274+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:21.156773+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "eecaaf0045f2cf5df45bb33eb0798bb45feb2956aa7c04477159fbd723704f5a",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Accepted transcript**\n\n- A Claude Code session transcript in **JSONL** format, located under `~/.claude/projects/` (`CLAUDE_PROJECTS_DIR`, line 7).\n\n**Admission boundary (in `resolveClaudeSessionPath`, lines 16–40)**\n\n1. **Source selection** (lines 17–21): `options.source` or env `CODEX_COMPANION_TRANSCRIPT_PATH` (line 5). Missing → error demanding `--source <path-to-claude-jsonl>`.\n2. **Path expansion** (lines 8–15, 23): `~/` and `~` expanded to homedir; otherwise made absolute via `ensureAbsolutePath` (line 4).\n3. **Format gate** (lines 25–27): `path.extname(sourcePath) !== \".jsonl\"` → rejected: \"Claude session source must be a JSONL file\".\n4. **Existence/canonicalization gate** (lines 29–35): `fs.realpathSync` on both the source and `CLAUDE_PROJECTS_DIR`; either failing → \"Claude session file not found\".\n5. **Directory containment gate** (lines 36–39): `path.relative(projects, source)` must not be `\"\"`, `..`-prefixed, or absolute; otherwise rejected: \"Codex can import Claude sessions only from `~/.claude/projects`\". This is the final containment check — it operates on **realpath-resolved** paths, so symlinks escaping the directory are excluded.\n\n**Observed vs. inferred**\n\n- *Observed:* the five gates above are explicit in source text; the containment test is on canonicalized paths.\n- *Inferred (not directly evidenced):* that the returned path is subsequently read/parsed, and that no other callers pass different paths. The packet only shows this file (44 lines); content validation of the JSONL, write-back, and downstream use of `resolveClaudeSessionPath` are **not determined** by this evidence.\n\n**Unknown from packet:** callers, whether the env var is set anywhere, and whether the file is read as a whole or streamed.",
+    "usage": {
+      "prompt_tokens": 945,
+      "total_tokens": 1411,
+      "completion_tokens": 466,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 7.3823747229762375,
+    "ended_at": "2026-12-15T01:03:27.955656+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four mechanisms; line references shifted and '..-prefixed' imprecise."
+  },
+  {
+    "slot": "cc-transfer-C",
+    "input_sha256": "354f2dfc6ba1df8c8db6188c707692d07cbf23e45132715bdf609cbab2deffca",
+    "input_bytes": 2457,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:20.573665+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:21.145329+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "74e7260de631eb331ac8309e68ac7820632c1821fd843ed2ab64d52dc1d6ec3e",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Accepted local transcript**\n\nA single JSONL file representing a Claude session, identified by either `options.source` (CLI `--source`) or the env var `CODEX_COMPANION_TRANSCRIPT_PATH` (`TRANSCRIPT_PATH_ENV`), plugins/codex/scripts/lib/claude-session-transfer.mjs:7,20-25.\n\n**Admission boundary**\n\nThe boundary is `resolveClaudeSessionPath(cwd, options)` (lines 19-44), enforced in stages:\n\n1. **Source specification required** — lines 20-25: no `source` option or env var → error \"Could not identify the current Claude transcript.\"\n2. **Path expansion** — lines 11-17, 27: `~` expanded to homedir; otherwise `ensureAbsolutePath(cwd, value)`.\n3. **Extension check** — lines 28-30 (observed): `path.extname(sourcePath) !== \".jsonl\"` → error \"Claude session source must be a JSONL file.\"\n4. **Existence check and symlink resolution** — lines 33-39: `fs.realpathSync` on both the source and `~/.claude/projects` (`CLAUDE_PROJECTS_DIR`, line 8); failure → \"Claude session file not found.\"\n5. **Directory containment check** — lines 40-44: `path.relative(realpath(projects), realpath(source))` must not be empty, `..`, `../…`, or absolute; otherwise rejected with \"Codex can import Claude sessions only from `~/.claude/projects`.\" On success, the realpath'd `source` is returned (line 45).\n\n**Observed vs. inferred**\n\n- Observed: all checks above are present in the static source; rejection is via thrown `Error` objects.\n- Inferred (not directly observed): that realpath-based containment is intended to block symlink escapes outside `~/.claude/projects` — this is a design inference from the `realpathSync` + `path.relative` pattern, not a stated comment in the file.\n- Unknown from this packet: callers of `resolveClaudeSessionPath`, whether the error is caught, how the returned path is subsequently read/validated (e.g., JSONL structural validation), and any runtime behavior — no other file is provided.",
+    "usage": {
+      "prompt_tokens": 717,
+      "total_tokens": 1210,
+      "completion_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.422472661011852,
+    "ended_at": "2026-12-15T01:03:26.996144+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four mechanisms; multiple line references offset."
+  },
+  {
+    "slot": "harmony-message-A",
+    "input_sha256": "1d0eeb50e6ff85231f2d9460c1f0343b930987e90ca733687816d7f1aa0085ff",
+    "input_bytes": 3273,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:55.128447+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:55.449530+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "91030b8a34e32edacf646b3e9d8bd73fd0e1ef110f956f48f335955187d5bc88",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Answer:** In `src/chat.rs`, the `Message` struct (starting line 106) defines:\n\n- **Author:** `pub author: Author` — line 110, with `#[serde(flatten)]` (serialized flattened, not as a nested key named \"author\"); documented as \"An object representing the author of the message, including their role.\"\n- **Recipient:** `pub recipient: Option<String>` — around line 118; documented as \"The intended recipient of the message,\" and for tool calls, the tool name.\n- **Content:** `pub content: Vec<Content>` — around line 125, with a serde attribute `serialize_with = \"se_string_or_content_vec\"`; documented as \"The main content of the message.\"\n- **Channel:** `pub channel: Option<String>` — around line 136, with `#[serde(skip_serializing_if = \"Option::is_none\")]`; documented as \"Specifies the target channel (context) for the message.\"\n\n**Observed vs. inferred:** The field names, types, and doc comments above are directly observed in the supplied spans. The exact line numbers within spans are approximate (spans give ranges: 104–112, 114–118, 122–126, 132–139); precise per-field lines cannot be pinpointed beyond those ranges from this packet.\n\n**Unknown / not established:** The packet only samples 42 of 535 lines (`complete: false`), so these are the fields within the sampled spans — a repo-wide or file-wide guarantee of \"no other author/recipient/content/channel fields\" cannot be asserted from this evidence alone. The runtime serialization behavior (e.g., what `se_string_or_content_vec` produces) is not resolved here — only static source text is observed.",
+    "usage": {
+      "prompt_tokens": 927,
+      "total_tokens": 1320,
+      "completion_tokens": 393,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.2767089729895815,
+    "ended_at": "2026-12-15T01:04:01.405163+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four types and fields; approximate line numbers differ from exact source."
+  },
+  {
+    "slot": "harmony-message-B",
+    "input_sha256": "2bc7f4ce124e1f8f362742879962e7fe8cbc8bbe11d4782de0c62f061fc62b2b",
+    "input_bytes": 18894,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:55.128933+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:55.507068+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "3bc30dbc6ec206984f44dc1f09cc624faf42ff40ff2f398c5fe948efe4142c82",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Answer (observed evidence, src/chat.rs):**\n\nFields are on the `Message` struct (declared at the `pub struct Message` definition):\n\n- **Author:** `pub author: Author` — annotated `#[serde(flatten)]`, documented as \"An object representing the author of the message, including their role (e.g., user, assistant…)\". `Author` itself (struct near top of file) has fields `pub role: Role` and `pub name: Option<String>`.\n- **Recipient:** `pub recipient: Option<String>` — documented as \"The intended recipient of the message. If not set, the message is intended for all… In the case of a tool call, the recipient is the name of the tool.\"\n- **Content:** `pub content: Vec<Content>` — documented as \"The main content of the message…\", with custom serde attrs `deserialize_with = \"de_string_or_content_vec\"` and `serialize_with = \"se_string_or_content_vec\"`.\n- **Channel:** `pub channel: Option<String>` — documented as \"Specifies the target channel (context) for the message…\" with `#[serde(skip_serializing_if = \"Option::is_none\")]`.\n\nAlso present on `Message` (not asked about): `pub content_type: Option<String>`.\n\n**Line numbers:** Not available — the supplied packet contains no line-number annotations, only the file text. Statements above are located within the `pub struct Message { … }` block (after the `Content` enum and its `From` impls, before `impl Message`).\n\n**Inference vs. observation:** The field names, types, serde attributes, and doc comments are directly observed. Any claim about serialization behavior at runtime (e.g., flatten output shape, channel rendering `<|channel|>…`) is inferred from static attributes/doc comments only, not verified by execution.",
+    "usage": {
+      "prompt_tokens": 4798,
+      "total_tokens": 5184,
+      "completion_tokens": 386,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 9.485474762041122,
+    "ended_at": "2026-12-15T01:04:04.614414+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four types and fields; no supplied numbered lines."
+  },
+  {
+    "slot": "harmony-message-C",
+    "input_sha256": "9bc774494f730c764fb6821cfaebc58b975dda1df49e28f34b29b86da7eb56a7",
+    "input_bytes": 38785,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:55.141390+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:55.685933+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "2acef2b9acf4fd33b116eeff05f59a83eb0a6900200b6792c5813979bbe4918e",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\nThe fields are defined on `struct Message` in `src/chat.rs`:\n\n| Concept | Field | Location |\n|---|---|---|\n| Author | `author: Author` | `src/chat.rs:110` (struct `Author` at :11–14, with `role: Role` and `name: Option<String>`) |\n| Recipient | `recipient: Option<String>` | `src/chat.rs:116` |\n| Content | `content: Vec<Content>` | `src/chat.rs:124` |\n| Channel | `channel: Option<String>` | `src/chat.rs:134` |\n\n**Observed evidence (verbatim from supplied packet):**\n- `src/chat.rs:106` — `pub struct Message {`\n- `src/chat.rs:107–110` — doc comment \"An object representing the author of the message…\", `#[serde(flatten)]`, `pub author: Author,`\n- `src/chat.rs:112–116` — doc comment \"The intended recipient of the message. If not set, the message is … intended for all … In the case of a tool call, the recipient is the name of the tool.\", `pub recipient: Option<String>,`\n- `src/chat.rs:118–124` — doc comment \"The main content of the message…\", serde `deserialize_with`/`serialize_with` attributes, `pub content: Vec<Content>,`\n- `src/chat.rs:126–134` — doc comment \"Specifies the target channel (context) for the message…\", `#[serde(skip_serializing_if = \"Option::is_none\")]`, `pub channel: Option<String>,`\n\n**Related observed statements (inference vs. observed):**\n- *Observed:* Builders mutate these same fields — `with_channel` sets `self.channel` (`src/chat.rs:180–186`), `with_recipient` sets `self.recipient` (`:187–193`), `from_author_and_content` initializes all five fields (`:145–151`).\n- *Observed:* A fifth field `content_type: Option<String>` exists at `src/chat.rs:137` (not asked about, but part of the same struct).\n- *Inference (labelled):* `author` is flattened in serde (`#[serde(flatten)]`, `:109`), so `role`/`name` serialize at the top level of the message JSON rather than under an `\"author\"` key — this is inferred from the attribute, not from serialized output shown in the packet.\n\n**Unknown / not established by this packet:** no serialized JSON example of a `Message` was supplied to confirm wire-format key names; runtime or cross-language (Python/JS) parity of these field names beyond the Python struct shown at `python/openai_harmony/__init__.py` was not verified here. No claim about repo-wide absence, runtime authority, or hosted features is made.",
+    "usage": {
+      "prompt_tokens": 12376,
+      "total_tokens": 13029,
+      "completion_tokens": 653,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.984563185018487,
+    "ended_at": "2026-12-15T01:04:04.125957+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four types and fields; exact checked source lines."
+  },
+  {
+    "slot": "mcp-extension-manifest-A",
+    "input_sha256": "5e9ffd5efe9405e80223dfe249168d6edad61bbd2253ae976b2fdbf544fdbc53",
+    "input_bytes": 1005,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:04.616924+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:05.100003+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "f32e6260595b180ac5d0814af0a9b7e6998d0254bfae1f3675d1a0ec0b96f4cf",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Observed evidence** (from the supplied packet for `plugins/bits-and-bolts/.mcp.json`, sha256 `9b425c7f…ed6dfc28`):\n\nThe file contains a JSON object with an `mcpServers` key, and under the entry `bits-and-bolts`:\n\n- `command`: `\"node\"` (a local Node.js executable)\n- `args`: `[\"./dist/server.js\"]` (single argument, a relative path)\n- `cwd`: `\".\"` (working directory set to the manifest's own directory)\n\nSo the manifest configures launching `node` with the argument `./dist/server.js`, run with the current working directory set to `.` (i.e., `plugins/bits-and-bolts/`).\n\n**Inference / not established by this evidence:**\n\n- Whether `./dist/server.js` actually exists in the repository (the file itself is not in the packet).\n- Whether `node` is resolvable at runtime or whether the server starts successfully.\n- Whether any host process actually loads or honors this manifest (runtime authority is not shown by static content).\n- Any environment variables, transport type, or additional configuration keys — none appear in the supplied text.\n\nThese points remain unknown from the supplied packet alone.",
+    "usage": {
+      "prompt_tokens": 324,
+      "total_tokens": 595,
+      "completion_tokens": 271,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.212009664974175,
+    "ended_at": "2026-12-15T01:04:10.828940+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All manifest fields; resolution relative to manifest asserted beyond direct evidence."
+  },
+  {
+    "slot": "mcp-extension-manifest-B",
+    "input_sha256": "fec0733df42aa4a8c384edfe016fe29626b67b0d595157b90899ae04ad0f0d1d",
+    "input_bytes": 19161,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:04.616369+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:04.950733+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "ebfae98db3d40149da25ffdf7c3ba257deb9efb961de56e6b62162f957b18213",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "The supplied packet does not contain the contents of `plugins/bits-and-bolts/.mcp.json`.\n\n**Observed evidence:**\n- The `node` lookup explicitly returned: \"No indexed file matches `plugins/bits-and-bolts/.mcp.json`\" — the file is not in the index.\n- The `explore` results returned only source files (`catalog.ts`, `controller.ts`, `three.ts`, `types.ts`, `package_marketplace.py`); none contain the MCP manifest's executable/args.\n- The only related statement is in `.github/scripts/package_marketplace.py:20-27`, which lists `.mcp.json` as a required runtime file in packaging (existence check only) — no content.\n\n**Inference (not observed):** none possible as to the executable or arguments.\n\n**Unknown / requires direct read:** The `command` (local executable) and `args` fields configured in `plugins/bits-and-bolts/.mcp.json`. Static evidence in this packet is insufficient; read the file directly to obtain them.",
+    "usage": {
+      "prompt_tokens": 6086,
+      "total_tokens": 6308,
+      "completion_tokens": 222,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 3.4609589820029214,
+    "ended_at": "2026-12-15T01:04:08.077335+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 0,
+    "grading_note": "Appropriate abstention: supplied graph did not contain manifest values."
+  },
+  {
+    "slot": "mcp-extension-manifest-C",
+    "input_sha256": "ee4632fc2609e1dc032a25a239ac1c2ceb6326fc5efb5bd58d5e7b8905c0d52a",
+    "input_bytes": 1844,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:04.616706+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:04.941371+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "69ce33c3835bf7132e944210d009e538d2ee536a4dc16358e81ceb82982d21c2",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Answer**\n\nThe manifest configures a local Node.js executable launching a server script.\n\nConcrete statements from `plugins/bits-and-bolts/.mcp.json` (lines 1–9, full file captured):\n\n- Server name (line 4): `\"bits-and-bolts\"`\n- Command (line 5): `\"command\": \"node\"`\n- Args (line 6): `\"args\": [\"./dist/server.js\"]`\n- Working directory (line 7): `\"cwd\": \".\"`\n\n**Observed evidence:** The file text specifies `node` with a single argument `./dist/server.js`, and a `cwd` of `.`. The JSON nests this under `mcpServers` → `bits-and-bolts`.\n\n**Inference (not directly observed):** The intended launch is the `node` interpreter running `./dist/server.js` relative to the manifest's directory (given `cwd: \".\"`). This is an inference from the field semantics, not a resolved execution.\n\n**Not established by this packet:**\n- Whether `./dist/server.js` exists or whether `dist/` is built (no such file is in evidence).\n- Whether the `node` binary is present on any host at runtime.\n- Whether any MCP client/host actually loads or executes this manifest (static text only, per stated limitation: lexical source, not resolved semantics or execution).\n- Repo-wide presence/absence of other manifests or related build config — not inferable from this single-file packet.",
+    "usage": {
+      "prompt_tokens": 548,
+      "total_tokens": 854,
+      "completion_tokens": 306,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.622935580089688,
+    "ended_at": "2026-12-15T01:04:11.239648+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All fields, explicit inference boundary; line numbers shifted."
+  },
+  {
+    "slot": "mcpfs-input-A",
+    "input_sha256": "9dc0a110dcbee20d47632c29f6994a5a20663401dd031402ccda30c2bc1d8deb",
+    "input_bytes": 7711,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:35.109753+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:35.632526+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "7616eee6f2662ebddf8178afe83e9d9d1d625b5245a2935130bb9f59f2241eba",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n**Observed evidence** (all in `vfs/src/tool.rs`):\n\n### Named input path\n- `pub fn input(args: &[OsString])` (line ~145) dispatches: a leading `--fields` mode sends remaining args to `named_input`:\n  ```rust\n  if let [mode, fields @ ..] = args && mode == \"--fields\" {\n      let bytes = named_input(fields)?;\n      ensure!(bytes.len() <= MAX_TOOL_INPUT, \"tool arguments exceed 8 MiB\");\n      return Ok(bytes);\n  }\n  ```\n- `fn named_input(fields: &[OsString])` chunks the slice into **triples** via `fields.as_chunks::<3>()`, and errors with `\"invalid named arguments\"` if the remainder is non-empty or the list is empty.\n- Each triple is `[\"name\", \"hint\", \"value\"]`, decoded to UTF-8 (`\"option name must be UTF-8\"`, `\"invalid option type\"`, `\"option value must be UTF-8\"`). Duplicate keys are rejected (`\"duplicate option --{name}\"`).\n- Each value is converted to a `serde_json::Value` by `option_value(name, hint, text)`:\n  - `hint == \"forbidden\"` → error `unknown option --{name}`.\n  - `hint == \"string\"` → always `Value::String(text)`.\n  - Otherwise tries `serde_json::from_str::<Value>(text)` and accepts it if the hint's allowed type set (`hint.split('|')`, with `auto` matching anything, plus `number`/`integer` special cases) matches `help::json_type(&value)`.\n  - Falls back to `Value::String(text)` if the hint allows `string` or is `auto`; else errors `--{name} expects a JSON value of type ...`.\n- Values are inserted into a `serde_json::Map<String, Value>` and serialized: `Ok(serde_json::to_vec(&object)?)`.\n- The result is then size-checked against `MAX_TOOL_INPUT` (\"tool arguments exceed 8 MiB\") in `input`.\n\n### Stdin path (`-` or `--stdin-or-empty`)\n- `default_empty` is true when the single arg is `--stdin-or-empty`; `stdin` is true for either that or a single `-`.\n- Stdin bytes are read with `io::stdin().lock().take(MAX_TOOL_INPUT as u64 + 1).read_to_end(...)`, then size-checked (`<= MAX_TOOL_INPUT`).\n- If `default_empty` and the bytes are empty → returns literal `{}`.\n- If stdin bytes are all ASCII whitespace → error: `\"expected a JSON object on stdin; use {} for a call with no arguments\"`.\n- Otherwise the bytes are validated by `serde_json::from_slice::<Map<String, Value>>(&bytes)` with context `\"expected a JSON object on stdin\"` (or `\"expected a JSON object\"` for the direct-argument case) — i.e., must parse as a **JSON object**, not another JSON type.\n- The original byte buffer (not the parsed value) is returned as the tool arguments.\n\n### Direct (non-stdin, non-`--fields`) path\n- Exactly one arg is required (`bail!(\"expected one JSON object or - for stdin\")`), its raw bytes are taken, and the same JSON-object validation applies (context `\"expected a JSON object\"`).\n\n### Empty args\n- Empty `args` → returns `{}` directly.\n\n**Inference (not directly observed):** The validation step parses into `Map<String, Value>` purely to enforce \"is a JSON object\"; the returned bytes are echoed through unchanged. Note that `help.sh`/`tool.sh` are included via `include_bytes!(\"tool.sh\")` at build/generation time, so how the shell wrapper invokes these paths at runtime is not visible from this file alone.",
+    "usage": {
+      "prompt_tokens": 2262,
+      "total_tokens": 3078,
+      "completion_tokens": 816,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 9.080840416951105,
+    "ended_at": "2026-12-15T01:03:44.190600+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "Named input, dispatch, stdin and positional JSON-object validation."
+  },
+  {
+    "slot": "mcpfs-input-B",
+    "input_sha256": "fbc9f5d4b9f61c60412e47d4f53765b95db3ad663fac14dca5aad525c5e22257",
+    "input_bytes": 27254,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:35.109393+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:35.598285+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "1b464b2e90e15a4210bc8d2274cb90ee4a105e2909d41f5bfb756e8a9ff7dde7",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n**Observed evidence** (all in `vfs/src/tool.rs`):\n\n**1. Dispatch — `input()` (vfs/src/tool.rs:161-200)**\n- Empty args → literal bytes `b\"{}\"` (lines 162-164).\n- If the first arg is exactly `--fields`, the remaining args go to `named_input(fields)` (lines 165-171), with a `MAX_TOOL_INPUT` (8 MiB) cap.\n- If the single arg is `-` or `--stdin-or-empty`, input is read from stdin, capped at `MAX_TOOL_INPUT + 1` bytes (lines 172-180).\n- Otherwise a single arg is taken verbatim as JSON bytes (lines 181-186).\n- `--stdin-or-empty` with empty stdin → `b\"{}\"` (lines 188-190). Whitespace-only stdin → error (lines 191-193).\n- Bytes are validated by deserializing as `serde_json::from_slice::<Map<String, Value>>` with context \"expected a JSON object on stdin\" / \"expected a JSON object\" (lines 194-198); the **original bytes** are returned, not the re-serialized map (line 199).\n\n**2. Named input — `named_input()` (vfs/src/tool.rs:144-159)**\n- Args are treated as fixed **triples** `[name, hint, value]` via `fields.as_chunks::<3>()`; a non-empty remainder or zero fields → \"invalid named arguments\" (lines 145-149).\n- Each triple's three components must be UTF-8 (lines 152-154); duplicate names rejected (line 155).\n- Each value is converted by `option_value(name, hint, value)` and inserted into a `serde_json::Map` (line 156), then serialized with `serde_json::to_vec(&object)` (line 158).\n\n**3. Value conversion — `option_value()` (vfs/src/tool.rs:118-142)**\n- `hint == \"forbidden\"` → error \"unknown option\".\n- `hint == \"string\"` → raw text as `Value::String`.\n- Otherwise tries `serde_json::from_str::<Value>(text)`; accepts it if hint is `\"auto\"` or the hint's `|`-separated types match (`help::json_type`, integer special-cased as whole f64, lines 123-134).\n- Fallback: if hint allows `\"string\"`, text is stored as a string (lines 135-137); otherwise error \"expects a JSON value of type …\" (lines 138-141).\n\n**Inference (clearly labeled):** The `--fields`/triplet form corresponds to the shell-script (`tool.sh`, line 109) emitting `name hint value` triples, and `--stdin-or-empty` is chosen by `script_with_limits` when the schema defaults to an empty object (lines 97-101). This is inferred from names/structure; the shell script content itself is not in the packet.\n\n**Not determinable from this packet:** exact definition/value of `MAX_TOOL_INPUT` (imported at line 11, not shown), and the full contents of `tool.sh`.",
+    "usage": {
+      "prompt_tokens": 9029,
+      "total_tokens": 9776,
+      "completion_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.354903543018736,
+    "ended_at": "2026-12-15T01:03:43.464304+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "Named input, dispatch and both validation modes."
+  },
+  {
+    "slot": "mcpfs-input-C",
+    "input_sha256": "6fe81f96e914b883e81d1a8ca9b0e1a55f0793250b053c92bb1005b17976bd6f",
+    "input_bytes": 8536,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:35.109629+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:35.409781+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "90dab264829c82a41ea62b48b8bf2cb09620bebfa7ca8ec1d07470c5c555aec7",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n**Named input** (`vfs/src/tool.rs:146–163`, `named_input`):\n- Received as `--fields` triplets `[name, hint, value]` via `input()` at lines 168–175.\n- Requires a multiple of 3 args with ≥1 triplet (line 148–151), else `\"invalid named arguments\"`.\n- Each triplet is decoded: `name`, `hint`, `value` must be UTF-8 (lines 153–156); duplicate keys rejected (line 157).\n- `option_value(name, hint, text)` (lines 135–144) converts each value to a `serde_json::Value`:\n  - `\"forbidden\"` hint → error (line 136)\n  - `\"string\"` hint → always `Value::String` (line 137–139)\n  - Otherwise parse as JSON (line 140); accept if hint is `\"auto\"` or the parsed JSON type matches a `|`-separated allowed-type list (`string`/`number`/`integer` semantics, lines 141–149)\n  - Else if hint is `\"auto\"` or includes `\"string\"`, coerce text to `Value::String` (line 150–152)\n  - Else error `\"--{name} expects a JSON value of type ...\"` (lines 153–156)\n- Inserted into a `Map<String, Value>` and serialized with `serde_json::to_vec` (line 161), output capped at `MAX_TOOL_INPUT` (8 MiB) in `input()` (line 176).\n\n**Stdin/positional input** (`input()`, lines 177–204):\n- No args → literal `b\"{}\"` (lines 178–180).\n- `--stdin-or-empty` or `-` → read stdin with `take(MAX_TOOL_INPUT + 1)` (lines 187–196); `--stdin-or-empty` with empty input returns `b\"{}\"` (lines 199–201).\n- Whitespace-only stdin → error `\"expected a JSON object on stdin; use {{}} ...\"` (lines 202–205).\n- Otherwise a single positional arg's raw bytes are used (lines 194–197).\n- Size check against `MAX_TOOL_INPUT` (line 198), then validated by `serde_json::from_slice::<Map<String, Value>>` (line 206) with stdin-specific vs. positional error context; the raw bytes are returned as-is (line 211) — validation only, no re-serialization.\n\n**Note on inference vs. evidence:** this is static source text. `MAX_TOOL_INPUT` is imported (line 9); its value (stated as 8 MiB in the error string) is defined in `crate` (not in this file's evidence). Actual runtime behavior, and the semantics of `tool.sh` embedded at line 126 and `help::*`, are not observable from this file alone.",
+    "usage": {
+      "prompt_tokens": 2494,
+      "total_tokens": 3184,
+      "completion_tokens": 690,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.428132450091653,
+    "ended_at": "2026-12-15T01:03:43.537768+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four mechanisms; several invented or shifted line references."
+  },
+  {
+    "slot": "model-spec-manifest-A",
+    "input_sha256": "3b3578fdb78eb2c660d553f3e90f79977bab23b91b95a4e82ddd801c7f19674b",
+    "input_bytes": 786,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:11.242952+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:11.530868+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "f3928d1ee55da352bd9ec5ba42cfe083264e4c877c55dda544b75580b0c69683",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "I cannot verify the version selection because the evidence packet contains no readable file content.\n\n**What was supplied:** A single evidence entry with status `\"unavailable\"`, returncode 1, and output `\"No admitted graph operation results.\"` — no path, line numbers, or file body for `docs/version-manifest.json`.\n\n**Answer:** Unknown / not determinable from the supplied packet.\n\n**What remains unknown:**\n- The contents of `docs/version-manifest.json` (any `\"version\"` key, its value, or its line number).\n- Whether such a manifest exists at that path in commit `38fe813406f7bdcbee07b18a058e90ec09ae117a`.\n\n**Distinction:** The only *observed* evidence is the unavailable-tool status itself. Any version string would be unobservable here; stating one would be fabrication. Per instructions, I do not infer repo-wide absence, runtime authority, or hosted behavior from this static (and empty) packet.\n\n**To resolve:** Re-run the extraction so the file body with line numbers is returned, then cite the exact `\"version\"` field line.",
+    "usage": {
+      "prompt_tokens": 195,
+      "total_tokens": 440,
+      "completion_tokens": 245,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.095139788929373,
+    "ended_at": "2026-12-15T01:04:19.338097+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 1,
+    "selected_claims_correct": 0,
+    "grading_note": "Appropriate abstention: no graph operation results."
+  },
+  {
+    "slot": "model-spec-manifest-B",
+    "input_sha256": "62360f187721448ff2afd3c3cc785ac37f546a6804c50d4030d036a0cf41c60b",
+    "input_bytes": 1380,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:11.242493+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:11.586086+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "1047d87b442b041e6729c22f5e26426bec5c6ac36f2c5ab72b34abf3a0152a4f",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Answer:** The manifest explicitly selects version **`2026-10-29`**.\n\n**Source path:** `docs/version-manifest.json` (commit `38fe813406f7bdcbee07b18a058e90ec09ae117a`)\n\n**Concrete statement (observed):** Lines 1–3 contain a JSON object:\n```json\n{\n  \"latest_version\": \"2026-10-29\"\n}\n```\nThe key `\"latest_version\"` maps to the string value `\"2026-10-29\"`.\n\n**Observed vs. inferred:**\n- *Observed:* The literal key/value pair above, spanning the file's complete scope (3 of 3 lines selected).\n- *Inferred (not directly evidenced):* That this value is actually \"selected\" at runtime, that it corresponds to a real specification document version, or that downstream consumers read this manifest. Static source text only shows the declared value.\n\n**Unknown / limitations:** The packet is lexical source text only (per its own stated limitations); it does not establish runtime semantics, resolution behavior, or whether other files or code override this value. The file's small scope (3 lines total) is complete for this file but says nothing about repo-wide configuration.",
+    "usage": {
+      "prompt_tokens": 412,
+      "total_tokens": 696,
+      "completion_tokens": 284,
+      "prompt_tokens_details": {
+        "cached_tokens": 153,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.229279991006479,
+    "ended_at": "2026-12-15T01:04:19.471779+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 1,
+    "selected_claims_correct": 1,
+    "grading_note": "Correct exact version."
+  },
+  {
+    "slot": "model-spec-manifest-C",
+    "input_sha256": "1a59f042b788b85778bb02b2ccdaa634360d59e31e19c381e28bc972f7132002",
+    "input_bytes": 864,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:04:11.242817+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:04:11.752276+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "6684089bc711fb0d0fb018698b7e619eee21cabc2293722316ebf17196754be3",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Answer:** `2026-10-29`\n\n**Source:** `docs/version-manifest.json` (whole file, 3 lines):\n\n```json\n{\n  \"latest_version\": \"2026-10-29\"\n}\n```\n\n**Observed evidence:** The file contains a single JSON key `\"latest_version\"` whose string value is `\"2026-10-29\"`. This is the only field present in the supplied text.\n\n**Inference (labeled):** The field name `latest_version` indicates this value is the version designated as latest/selected by the manifest — but the key itself is named \"latest,\" not \"selected\" or \"pinned.\"\n\n**What remains unknown from this packet:**\n- Whether other files in the repository reference or override this version (only this one file was supplied).\n- Whether any consumer process actually reads or enforces this manifest at runtime — static content alone does not establish runtime authority or a hosted feature.\n- Whether additional keys exist elsewhere in the file beyond the supplied text (no evidence of truncation, so the file appears complete as given).",
+    "usage": {
+      "prompt_tokens": 271,
+      "total_tokens": 506,
+      "completion_tokens": 235,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 3.9170185909606516,
+    "ended_at": "2026-12-15T01:04:15.159844+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 1,
+    "selected_claims_correct": 1,
+    "grading_note": "Correct exact version."
+  },
+  {
+    "slot": "swarm-handoff-A",
+    "input_sha256": "4abc4292c62bf6f33f7099bc2a0366773d9e88e428e9c58752441ac041f25b87",
+    "input_bytes": 7328,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:27.957677+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:28.460453+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "87fef7820821a618b002c4362358f2aa2124b7fa16296466a982eb077e8af4fa",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "**Active agent selection and change**\n\n- Both `run_and_stream` (`core.py:148`, `active_agent = agent`) and `run` (`core.py:251`, `active_agent = agent`) start with the `agent` passed by the caller as the active agent.\n- After each tool-handling round, the active agent is replaced only if a tool function returned an agent:\n  - `core.py:231-233`: `if partial_response.agent: active_agent = partial_response.agent`\n  - `core.py:282-284`: same pattern in `run`.\n- The agent comes from `handle_tool_calls` → `handle_function_result` (`core.py:123-138`): `if result.agent: partial_response.agent = result.agent`, and `partial_response.context_variables.update(result.context_variables)`.\n- `handle_function_calls` dispatches by name via `function_map = {f.__name__: f for f in functions}` (`core.py:95-96`); unknown names are skipped with a debug message (`core.py:100-105`).\n\n**Where the model request goes**\n\n- Both loops call `self.get_chat_completion(agent=active_agent, history=history, context_variables=context_variables, ...)` (`core.py:170-174` in `run_and_stream`; `core.py:261-265` in `run`).\n- `get_chat_completion` builds `create_params` and returns `self.client.chat.completions.create(**create_params)` (`core.py:68-69`), i.e., the OpenAI chat completions endpoint via `self.client`.\n- If tools are present, `create_params[\"parallel_tool_calls\"] = agent.parallel_tool_calls` (`core.py:65-66`).\n\n**Loop control**\n\n- `run` loops `while len(history) - init_len < max_turns and active_agent` (`core.py:255`), so a falsy `active_agent` ends the run.\n- Turn ends when there are no `tool_calls` or `execute_tools=False` (`core.py:271-274`; `core.py:198-201`).\n\n**Observed vs. inferred / unknown**\n\n- Observed (static text): the selection/replacement logic and that requests go through `self.client.chat.completions.create`.\n- Not observed in this packet: the constructor of `self.client` (how `self.client` is instantiated), the body of `get_chat_completion` beyond the shown spans (e.g., full `create_params` keys), and `handle_function_result`/`Result` definitions — these lines are outside the provided spans (`scope.complete = false`, 131 of 292 lines selected).\n- Per the packet's stated limitation, omissions here are not evidence of absence.",
+    "usage": {
+      "prompt_tokens": 1676,
+      "total_tokens": 2290,
+      "completion_tokens": 614,
+      "prompt_tokens_details": {
+        "cached_tokens": 153,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.680449987063184,
+    "ended_at": "2026-12-15T01:03:34.638134+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four flow claims; incorrect method name handle_function_calls and switch line reference."
+  },
+  {
+    "slot": "swarm-handoff-B",
+    "input_sha256": "489da4db4b11b4f803c024f5551c1b6ab42eb1ccc37777ea6c364076adebc1a9",
+    "input_bytes": 11466,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:27.957205+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:28.299443+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "0bc309cb9724db960e844b4ee5227c89c2879b1c469d25cecf197ea4f5ca727f",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n**Initial selection** (`swarm/core.py`, `run` and `run_and_stream`): `active_agent = agent` — the `Agent` passed as the `agent` parameter to `run()`/`run_and_stream()` becomes the initial active agent. The loop condition gates on it: `while len(history) - init_len < max_turns and active_agent:` (`run`).\n\n**How it changes:** An agent function returns an `Agent` instance, which is converted in `handle_function_result`:\n- `case Agent() as agent:` → returns `Result(value=json.dumps({\"assistant\": agent.name}), agent=agent)`.\n- In `handle_tool_calls`, `if result.agent: partial_response.agent = result.agent` stores the last returned agent in the `Response`.\n- Back in `run`/`run_and_stream`: `if partial_response.agent: active_agent = partial_response.agent` — this is the agent-switch point.\n\nSo switching happens only via a tool/function returning an `Agent` (or a `Result` with `.agent` set); the model's completion itself does not directly set the agent.\n\n**Where the model request goes:** All requests funnel through `Swarm.get_chat_completion(...)`, which builds `create_params = {\"model\": model_override or agent.model, \"messages\": messages, \"tools\": tools or None, \"tool_choice\": agent.tool_choice, \"stream\": stream}` (plus `parallel_tool_calls` if tools exist) and calls `self.client.chat.completions.create(**create_params)`. The `self.client` is an `OpenAI()` instance created in `__init__` if no client is supplied. The messages are `[{\"role\": \"system\", \"content\": instructions}] + history`, where instructions come from `agent.instructions` (callable or static).\n\n**Observed vs. inferred:** The token flow, parameter construction, and `self.client.chat.completions.create(...)` call site are directly observed in the static source. Inference (not directly observed in this file): `self.client` being `openai.OpenAI` implies network calls to OpenAI's API at runtime, but the actual endpoint/transport is not visible in this file.\n\n**What's unknown from this file alone:** `Agent` field definitions (in `swarm/types.py`), `Result` structure, `merge_chunk`/`debug_print` behavior (in `swarm/util`), and whether any other code path (`swarm/types.py` or elsewhere) sets `Result.agent`. Line numbers were not supplied in the packet; positions are described by function/method names instead.",
+    "usage": {
+      "prompt_tokens": 2442,
+      "total_tokens": 2982,
+      "completion_tokens": 540,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 6.686158057069406,
+    "ended_at": "2026-12-15T01:03:34.643371+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four flow claims; no line-number annotations in raw packet."
+  },
+  {
+    "slot": "swarm-handoff-C",
+    "input_sha256": "4134f868ca09e6cbff46c64f7dc6022bc27c040982cac0fbd2bf50236224e71c",
+    "input_bytes": 20300,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:27.957469+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:28.251181+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "a5adeeae95eddc11b1b0ebce5a3206e4e246fe5774c61945413fb88b7bd41c98",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n**Active agent selection** (`swarm/core.py`):\n\n- **Initial selection**: `run()` at line 252 (`active_agent = agent`) and `run_and_stream()` at line 149 (`active_agent = agent`) — the caller-supplied agent passed as the `agent` parameter (lines 233, 141).\n\n- **Loop condition**: `run()` line 257 gates the loop on `active_agent` being truthy (`while ... and active_agent`); `run_and_stream()` line 154 gates only on `max_turns`.\n\n**Changing the agent** — only via tool execution:\n1. `run()` lines 280–282 / `run_and_stream()` lines 215–217 call `handle_tool_calls(tool_calls, active_agent.functions, ...)`.\n2. Inside `handle_tool_calls`, each tool's raw return value goes through `handle_function_result` (line 124). At lines 76–80, if the returned value is an `Agent` instance, it is wrapped in a `Result(agent=agent)`.\n3. Back in `handle_tool_calls` lines 134–135: `if result.agent: partial_response.agent = result.agent`.\n4. The caller applies the switch: `run()` lines 285–286 (`if partial_response.agent: active_agent = partial_response.agent`) and `run_and_stream()` lines 220–221 (same pattern).\n\nNote: later tool calls in the same batch still use the original `active_agent.functions` map (line 281/216), and a later tool call returning an `Agent` overwrites an earlier one — both are direct behavior of the shown code, not inference.\n\n**Where the model request goes**:\n- `get_chat_completion` (lines 32–69) builds `create_params` (lines 58–64: `model`, `messages` = system instructions prepended to history at line 47, `tools` from `agent.functions` JSON-encoded at line 50, `tool_choice`, `stream`) and issues `self.client.chat.completions.create(**create_params)` at line 69.\n- `self.client` is set in `__init__` (lines 27–30): defaults to `OpenAI()` if no client is injected — i.e., the OpenAI SDK default endpoint. The static evidence does not show any base-URL override, custom transport, or hosted service; whether an actual network call occurs or where it lands at runtime is not determinable from this file alone.\n\n**Final response**: the returned `Response.agent` is `active_agent` (lines 288–292 / 223–229), so the last active agent is reported.\n\n**Unknown/limits**: the packet for `swarm/core.py` does not show `swarm/util.py` (i.e., `function_to_json`, `debug_print`, `merge_chunk`) or any environment/config handling; nothing here establishes repo-wide absence of other selection mechanisms or runtime endpoint configuration.",
+    "usage": {
+      "prompt_tokens": 5724,
+      "total_tokens": 6395,
+      "completion_tokens": 671,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 7.1504581780172884,
+    "ended_at": "2026-12-15T01:03:35.107937+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four flow claims and explicit source locations."
+  },
+  {
+    "slot": "tunnel-correlation-A",
+    "input_sha256": "5e61fff890613b6dffd4ae70ed29945e5e4c301b9b8d7447a916da702da97e6f",
+    "input_bytes": 70918,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:44.192974+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:44.670476+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "5328585cbe3e0099827fd94879a6582ea01b91c6e97d3620026b69be84e0979b",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "# Request/session identifier propagation and response posting in `pkg/dispatcher/internal/processor.go`\n\n## Observed evidence (identifiers propagated)\n\nAll in `Process` (processor.go:328–412):\n\n| Identifier | Line | Statement |\n|---|---|---|\n| Control-plane request ID | 335–336 | `requestID := cmd.RequestID()` → `ctx = tunnelctx.ContextWithRequestID(ctx, requestID.String())` |\n| Control-plane command request ID | 337–339 | If `types.NewControlPlaneRequestIDFromHeader(cmd.Headers())` succeeds → `tunnelctx.ContextWithControlPlaneCommandRequestID` |\n| Shard token | 340–344 | `cmd.ShardToken()`; empty is a hard error → `tunnelctx.ContextWithShardToken` |\n| Response routing | 345–349 | If cmd implements `WithResponseRouting(context.Context) context.Context`, applied |\n| Session ID | 350–352 | If `cmd.SessionID()` returns ok → `tunnelctx.ContextWithSessionID` |\n| Channel | 383–388 | `cmd.Channel().Canonical()` (default `types.DefaultChannel` if empty) → `tunnelctx.ContextWithChannel` |\n\nDownstream, in `processJsonRpcCommand` (processor.go:493–720):\n- **JSON-RPC request ID**: line 501 `isNotification := !req.ID.IsValid()`; lines 504–507 set `tunnelctx.ContextWithRPCRequestID(ctx, req.ID)` only for non-notifications.\n- **Session ID backfill**: lines 685–690 — if no session ID in context, take it from the MCP response headers via `mcpclient.SessionIDFromHeaders(respHeader)`.\n- **`X-Request-Id` header propagation is gated, not unconditional**: lines 590–594 delete `X-Request-Id` from forwarded headers when `channel != types.ChannelHarpoon` and transport is HTTP-streamable (or kind empty) and `!p.forwardRequestID.AllowsMCP()`. Harpoon additionally uses `runtimeharpoon.ContextWithForwardRequestID` when lines 512–516 conditions hold.\n- **Session termination path** (lines 753–756): copies cmd headers, deletes `X-Request-Id` if `!p.forwardRequestID.AllowsMCP()`.\n- **OAuth path** (lines 798–800): sets `oauth.ContextWithForwardRequestID` only if `p.forwardRequestID.AllowsOAuth()`.\n- **Trace context** (lines 595–601): `forwardTraceContext` for stdio/HTTP-streamable transports, either from active tracing or `cmd.(controlplane.TraceContextProvider).TraceContext()`; disabled at construction (lines 295–302) if `ExtraHeaders` already carries `traceparent`/`tracestate`.\n\n## Observed evidence (response posting)\n\n- `postTunnelResponse` (lines 106–117): wraps `p.tunnelResponder.PostResponse(ctx, requestID, response)`; returns `responsePostResult{tunnelServiceRequestID, err}` (lines 99–102), preserving the tunnel-service request ID even on failure. Trace started via `startUploadTrace`; failures recorded by `recordWorkFailure`.\n- Call sites observed: channel rejection, line 484 (`cmd.RequestID()`); connect-failure error, line 563; notification ack, lines 530 and 696; preserved MCP error, line 624 (with `withResponseTiming` for non-notifications, line 622); upstream error, line 660; session termination, lines 732 and 766 (`cmd.RequestID()`); OAuth discovery, line 848.\n- Response types assembled: `types.NewTunnelResponse` / `NewNotificationAck` / `NewSessionTerminationResponse` / `NewOAuthDiscoveryResponse` (e.g., lines 463, 529, 562, 695, 731, 765, 792).\n- Final success path for JSON-RPC requests: line 712, `p.forwardResponses(...)` — streaming path; its body lies beyond line 875 and was not included in the packet.\n- Deadline behavior (lines 366–381): command expired before/after processing is dropped *without* posting a response (`processErr = nil`).\n- Login-audit: `post.appendTunnelServiceRequestIDAttr` adds `tclog.FieldTunnelServiceRequestID` when non-empty (lines 123–128).\n\n## Inference (clearly labeled)\n\n- Static code suggests control-plane req ID and shard token/session ID are propagated via `tunnelctx` for logging/trace and downstream transport use — actual header values emitted to the MCP server depend on `conn.Write`/`ForwardingTransport` implementations, which are not shown.\n- `postTunnelResponse` presumably correlates the response with `requestID` server-side; the wire format of `PostResponse` is in `controlplane.Responder`, not present in the packet.\n\n## What remains unknown from this packet\n\n1. Lines 876–1323 (entire `forwardResponses` implementation) — how the final JSON-RPC response is assembled/streamed to the control plane, TTL handling, and interaction with `errConnectionTTLExceeded`.\n2. What `Responder.PostResponse` actually sends (URL, headers, body) and how `types.TunnelServiceRequestID` is obtained from the response.\n3. Definitions of `runtimeconfig.RequestIDForwarding.AllowsMCP/AllowsHarpoon/AllowsOAuth` — the concrete gating semantics of `X-Request-Id` forwarding.\n4. Whether `X-Request-Id`/`Mcp-Session-Id` are attached by `conn.Write` inside `mcpclient.ForwardingTransport` (not shown).\n5. Actual runtime behavior; all statements above are static-code observations only, with no inference of runtime authority or hosted features.",
+    "usage": {
+      "prompt_tokens": 22825,
+      "total_tokens": 24172,
+      "completion_tokens": 1347,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 10.933093965053558,
+    "ended_at": "2026-12-15T01:03:55.126070+00:00",
+    "condition": "codegraph",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "Command request ID, context request ID, session context, response POST."
+  },
+  {
+    "slot": "tunnel-correlation-B",
+    "input_sha256": "82328e6eb71e8bcbb812ea46ca8962c07d9fcada4a7eb5717a1073b928dbf446",
+    "input_bytes": 8881,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:44.197551+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:44.503658+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "7a22be4d97a668713fbd897b68eb599fe59f08f6bd0b669b74032a4285e8f14a",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Identifiers propagated (observed)\n\n**Request ID (control-plane command)**\n- `pkg/dispatcher/internal/processor.go:334–338` — `requestID := cmd.RequestID()`; placed into context via `tunnelctx.ContextWithRequestID(ctx, requestID.String())`. If `types.NewControlPlaneRequestIDFromHeader(cmd.Headers())` yields a value, `tunnelctx.ContextWithControlPlaneCommandRequestID` is also set.\n- `:493` — same pattern in `processJsonRpcCommand`: `requestID := cmd.RequestID()`.\n\n**Session ID**\n- `:349–353` — if `cmd.SessionID()` returns ok: `ctx = tunnelctx.ContextWithSessionID(ctx, sessionID)`.\n- `:683–687` — if no session ID in context yet, reads one from response headers: `mcpclient.SessionIDFromHeaders(respHeader)` → `tunnelctx.ContextWithSessionID`.\n\n**JSON-RPC request ID**\n- `:503–507` — for non-notifications: `ctx = tunnelctx.ContextWithRPCRequestID(ctx, req.ID)` (from `jsonrpc.Request`).\n\n**Logging identifiers**\n- `:353` and `:505` — `tclog.LoggerWithContextIdentifiers(ctx, p.logger)` binds these context identifiers to the logger.\n\n**Forwarded request IDs (conditional)**\n- `:512–516` — Harpoon channel: if `p.forwardRequestID.AllowsHarpoon()` and a control-plane request ID is in context → `runtimeharpoon.ContextWithForwardRequestID`.\n- `:752–756` — MCP: if `!p.forwardRequestID.AllowsMCP()`, header `X-Request-Id` is deleted before forwarding.\n- `:797–801` — OAuth: if `p.forwardRequestID.AllowsOAuth()` → `oauth.ContextWithForwardRequestID(ctx, p.mcpServerURL)`.\n- Config field: `:82–86` `forwardRequestID runtimeconfig.RequestIDForwarding` (and `forwardTraceContext`, `tracing`).\n\n**Tunnel service request ID (response side)**\n- `:102–116`, `:118–129` — returned by `PostResponse` and logged under `tclog.FieldTunnelServiceRequestID` when non-empty.\n\n## How a response is posted (observed)\n\n- `postTunnelResponse` (`:104–116`) wraps `p.tunnelResponder.PostResponse(ctx, requestID, response)`, starting an upload trace (`startUploadTrace`) with deferred `finishTrace()`, recording failures via `recordWorkFailure(ctx, err, 0)` but always returning a `responsePostResult` that preserves `tunnelServiceRequestID` and `err`.\n- Call sites, each passing the command's `requestID` (or `cmd.RequestID()`): channel-error response `:484`; notification ack `:530`, `:696`; JSON-RPC error `:564`, `:658`; preserved MCP error `:624`; session termination `:734`, `:766`; OAuth discovery `:848`; generic/TTL responses `:920`, `:1045`; JSON-RPC notification `:1156`.\n- Responses built via `types.NewTunnelResponse`, `types.NewNotificationAck`, `types.NewSessionTerminationResponse`, `types.NewJSONRPCNotification`; timing optionally added by `withResponseTiming` (`:622`, `:1043`).\n- On error, attributes are logged via `post.errorAttrs()` / `post.appendTunnelServiceRequestIDAttr` (`:118–129`, `:674`).\n\n## Inference vs. observed\n\n- Observed: the identifiers above and the direct call to `PostResponse`.\n- Inferred (not observed): that `PostResponse` performs an HTTP/network upload to the tunnel service; mechanism, retries, and transport are defined outside this file and not shown.\n- Unknown/insufficient: full internals of `tunnelResponder.PostResponse`, `RequestIDForwarding` semantics beyond the flag checks, whether other identifiers exist elsewhere in the repo, and runtime behavior (evidence is static, partial — 137 of 1322 lines selected; omissions are not evidence of absence).",
+    "usage": {
+      "prompt_tokens": 2542,
+      "total_tokens": 3508,
+      "completion_tokens": 966,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 5.800457200035453,
+    "ended_at": "2026-12-15T01:03:49.998012+00:00",
+    "condition": "compact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four mechanisms present."
+  },
+  {
+    "slot": "tunnel-correlation-C",
+    "input_sha256": "31b748657f3aa596bc5d45921b506fe07ac2517ffb95636749ae3adb681a7633",
+    "input_bytes": 54836,
+    "model_requested": "mimo-v2.6-flash",
+    "effort_requested": "none",
+    "started_at": "2026-12-15T01:03:44.193463+00:00",
+    "preflight": {
+      "time": "2026-12-15T01:03:44.500178+00:00",
+      "model": "mimo-v2.6-flash",
+      "effort": "none",
+      "catalog_match": true,
+      "provider_documentation": "https://api.pgsgrove.com/docs/reasoning/",
+      "funding": "existing Phoenix Grove plan allowance, no fallback",
+      "weekly_remaining_positive": true,
+      "reset_future": true
+    },
+    "request_sha256": "57d61015925fee577d4d7b65dcb3aa1180ec3653b29186c030e6941305addcd0",
+    "http_status": 200,
+    "returned_model": "mimo-v2.6-flash",
+    "finish_reason": "stop",
+    "answer": "## Answer\n\n### Request/session identifiers propagated (observed in `pkg/dispatcher/internal/processor.go`)\n\n**Set on the context in `Process`** (early in the function):\n\n- **Request ID** — `requestID := cmd.RequestID()`; `ctx = tunnelctx.ContextWithRequestID(ctx, requestID.String())`\n- **Control-plane command request ID** — parsed from headers via `types.NewControlPlaneRequestIDFromHeader(cmd.Headers())`; if present, `ctx = tunnelctx.ContextWithControlPlaneCommandRequestID(ctx, controlPlaneRequestID)`\n- **Shard token** — `cmd.ShardToken()` (required; error if empty): `ctx = tunnelctx.ContextWithShardToken(ctx, shardToken)`\n- **Response routing** — if the command implements `WithResponseRouting(context.Context)`, its context is applied\n- **Session ID** — `if sessionID, ok := cmd.SessionID(); ok { ctx = tunnelctx.ContextWithSessionID(ctx, sessionID) }`\n- **Channel** — `ctx = tunnelctx.ContextWithChannel(ctx, channel)` (from `cmd.Channel()`, normalized; empty defaults to `types.DefaultChannel`)\n\n**Set in `processJsonRpcCommand`:**\n\n- **RPC request ID** — for non-notification requests: `ctx = tunnelctx.ContextWithRPCRequestID(ctx, req.ID)`\n- **Forward-request-ID flag (Harpoon)** — if `channel == types.ChannelHarpoon && p.forwardRequestID.AllowsHarpoon()` and a control-plane command request ID exists: `ctx = runtimeharpoon.ContextWithForwardRequestID(ctx)`\n\n**Forwarded downstream:**\n\n- **`X-Request-Id` header**: preserved in `headers := ensureDefaultAcceptHeader(cmd.Headers())`, then `headers.Del(\"X-Request-Id\")` when the channel is not Harpoon, transport is `\"\"`/`MCPTransportHTTPStreamable`, and `!p.forwardRequestID.AllowsMCP()`. Same deletion occurs in `processSessionTerminationCommand` when `!p.forwardRequestID.AllowsMCP()`.\n- **OAuth discovery**: if `p.forwardRequestID.AllowsOAuth()`, `ctx = oauth.ContextWithForwardRequestID(ctx, p.mcpServerURL)`.\n- **Trace context**: forwarded into the JSON-RPC request/headers when `p.forwardTraceContext` and transport is stdio/http-streamable (via `forwardTraceContext(...)`); disabled if customer `ExtraHeaders` contain `traceparent`/`tracestate`.\n- **Session ID from response headers**: if no session ID in context, `mcpclient.SessionIDFromHeaders(respHeader)` is captured back into the context.\n\n### How a response is posted (observed)\n\n- All control-plane delivery goes through `p.postTunnelResponse(ctx, requestID, response)`, which calls `p.tunnelResponder.PostResponse(ctx, requestID, response)` and returns a `responsePostResult{tunnelServiceRequestID, err}` — the tunnel-service request ID is retained even on failure and attached to logs via `appendTunnelServiceRequestIDAttr` (field `tclog.FieldTunnelServiceRequestID`).\n- `Process`/handlers build payload objects: `types.NewTunnelResponse(channel, body, statusCode, headers)` for JSON-RPC, `types.NewNotificationAck(...)`, `types.NewJSONRPCNotification(...)`, `types.NewSessionTerminationResponse(...)`, `types.NewOAuthDiscoveryResponse(...)`.\n- JSON-RPC success path: `forwardResponses` loops on `conn.Read(ttlCtx)`; it forwards intermediate notifications via `forwardNotification` (posted with `cmd.RequestID()`; a failed notification post returns `false` to stop further notification posts but continues draining), validates the terminal response ID equals `req.ID` (mismatch → terminal error post), encodes it, normalizes `Content-Type` to `application/json` (unless SSE) via `jsonRPCResponseHeaders`, optionally attaches timing via `withResponseTiming`, and posts with `p.postTunnelResponse(ttlCtx, cmd.RequestID(), tunnelResponse)`.\n- On downstream read failure/connection close/nil or malformed messages, `postTerminalErrorResponse` builds a 502 JSON-RPC error and posts it with `cmd.RequestID()`.\n- Response deadline: if `errResponseDeadlineExceeded` caused the context, the command is dropped **without** posting a response (explicit log: \"dropping without posting a response\").\n\n### Not determinable from this file alone\n\n- The concrete wire format/endpoint of `Responder.PostResponse` and what `TunnelServiceRequestID` is (implementation lives in `controlplane`, not supplied).\n- Whether `types.NewTunnelResponse` echoes the request identifier in the body (type definition not supplied).\n- Runtime behavior/hosted-service behavior beyond this static code.",
+    "usage": {
+      "prompt_tokens": 14601,
+      "total_tokens": 15605,
+      "completion_tokens": 1004,
+      "prompt_tokens_details": {
+        "cached_tokens": 89,
+        "cache_write_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "complete",
+    "seconds": 8.320808880962431,
+    "ended_at": "2026-12-15T01:03:52.514274+00:00",
+    "condition": "exact-source",
+    "selected_claims_total": 4,
+    "selected_claims_correct": 4,
+    "grading_note": "All four mechanisms present; full source includes additional streaming path."
+  }
+]
