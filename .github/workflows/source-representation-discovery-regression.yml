@@ -1,0 +1,21 @@
+name: Discovery gap regression
+on:
+  push:
+    branches: [research/source-representation-discovery-expansion-20261215]
+    paths: ['research/source-representation/corpus/qualify_discovery.py','.github/workflows/source-representation-discovery-regression.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/qualify_discovery.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-regression
+          path: discovery-regression.json
+          retention-days: 14
