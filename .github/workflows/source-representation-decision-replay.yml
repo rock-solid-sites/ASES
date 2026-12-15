@@ -1,0 +1,29 @@
+name: Replay decision gate
+on:
+  push:
+    branches: [research/source-representation-decision-gate-20261215]
+    paths: ['research/source-representation/corpus/evidence/decision-gate-20261215/decisions.zip']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore pinned source artifacts
+        run: |
+          cd research/source-representation/corpus
+          mkdir -p /tmp/gate-input /tmp/gate-decisions
+          cp evidence/holdout-adaptive-20261215/fusion-holdout-*.zip /tmp/gate-input/
+          cp evidence/fusion-20261215/fusion-v3-*.zip /tmp/gate-input/
+          cat evidence/holdout-adaptive-20261215/artifacts.tsv evidence/fusion-20261215/v3-artifacts.tsv > /tmp/gate-input/artifacts.tsv
+          python3 -m zipfile -e evidence/decision-gate-20261215/decisions.zip /tmp/gate-decisions
+          python3 replay_decision_gate.py /tmp/gate-input /tmp/gate-decisions/decisions /tmp/gate-output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gate-policy-replay
+          path: /tmp/gate-output/
+          retention-days: 14
