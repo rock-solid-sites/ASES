@@ -110,6 +110,8 @@ def main():
                 src="agents-"+str(min(j//30,2))
                 if 90<=j<105:src="agents-mutated"
             m=mods[src];bound=match(r,q);assert (bound is not None)==(change=="ordinary")
+            in_domain=all(lo<=v[k]<=hi for k,(lo,hi) in r.get("bounds",{}).items())
+            if change=="ordinary" and not in_domain:change="out-of-domain"
             expected=bool(r["gold"] and change=="ordinary")
             gold=oracle(r,v,2 if src=="agents-mutated" else 4) if expected else None
             # Capture exact independent evaluation at each current source and stale
@@ -120,7 +122,7 @@ def main():
                 rr={"id":a["id"],"guard":False,"current":None,"stale":None,"current_ok":False,"stale_ok":False}
                 try:
                     ac=m.admit(a["fn"]);rr["current_certificate"]=ac["id"]
-                    rr["guard"]=bound is not None and ac["id"]==a["certificate"]
+                    rr["guard"]=bound is not None and in_domain and ac["id"]==a["certificate"]
                     value,trace=evaluate(ac,a["fn"],[],kw);rr["current"]=value;rr["current_ok"]=True
                 except (Abstain,TypeError,ValueError) as e:rr["error"]=str(e)
                 try:
