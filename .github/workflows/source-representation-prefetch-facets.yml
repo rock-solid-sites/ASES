@@ -1,0 +1,23 @@
+name: Question facet prefetch
+on:
+  push:
+    branches: [research/source-representation-discovery-expansion-20261215]
+    paths: ['research/source-representation/corpus/prefetch_facets.py','.github/workflows/source-representation-prefetch-facets.yml']
+permissions:
+  contents: read
+jobs:
+  prefetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/prefetch_facets.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: facet-prefetch
+          path: |
+            prefetch-report.json
+            *-prefetch.json
+          retention-days: 14
