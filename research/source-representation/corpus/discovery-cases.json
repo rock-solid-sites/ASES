@@ -1,0 +1,105 @@
+[
+  {
+    "id": "swarm-tool-flow",
+    "repo": "openai/swarm",
+    "rev": "6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22",
+    "bundle": "corpus-swarm-handoff",
+    "question": "How does Swarm turn Python agent functions into model tool schemas, hide context variables from those schemas, and represent a returned agent as a handoff result?",
+    "checks": [
+      [
+        "swarm/core.py",
+        "tools = [function_to_json(f) for f in agent.functions]"
+      ],
+      [
+        "swarm/core.py",
+        "params[\"properties\"].pop(__CTX_VARS_NAME__, None)"
+      ],
+      [
+        "swarm/core.py",
+        "case Agent() as agent:"
+      ],
+      [
+        "swarm/util.py",
+        "signature = inspect.signature(func)"
+      ],
+      [
+        "swarm/util.py",
+        "if param.default == inspect._empty"
+      ],
+      [
+        "swarm/types.py",
+        "class Result(BaseModel):"
+      ],
+      [
+        "swarm/types.py",
+        "agent: Optional[Agent] = None"
+      ]
+    ]
+  },
+  {
+    "id": "cc-import-flow",
+    "repo": "openai/codex-plugin-cc",
+    "rev": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+    "bundle": "corpus-cc-transfer",
+    "question": "How does Codex Companion select and validate a Claude session transcript, pass it to the external session import, and construct the resume command?",
+    "checks": [
+      [
+        "plugins/codex/scripts/lib/claude-session-transfer.mjs",
+        "path.extname(sourcePath)"
+      ],
+      [
+        "plugins/codex/scripts/lib/claude-session-transfer.mjs",
+        "path.relative(projects, source)"
+      ],
+      [
+        "plugins/codex/scripts/lib/claude-session-transfer.mjs",
+        "fs.realpathSync(sourcePath)"
+      ],
+      [
+        "plugins/codex/scripts/codex-companion.mjs",
+        "const sourcePath = resolveClaudeSessionPath(cwd, {"
+      ],
+      [
+        "plugins/codex/scripts/codex-companion.mjs",
+        "const result = await importExternalAgentSession(cwd, { sourcePath });"
+      ],
+      [
+        "plugins/codex/scripts/codex-companion.mjs",
+        "resumeCommand: `codex resume ${result.threadId}`"
+      ]
+    ]
+  },
+  {
+    "id": "symphony-workspace-flow",
+    "repo": "openai/symphony",
+    "rev": "be10a1b79df723d6d7612b5651c8522704dafb2e",
+    "bundle": "holdout-elixir-runner",
+    "question": "How does Symphony create and validate an issue workspace, run before and after hooks, and start and stop its Codex session?",
+    "checks": [
+      [
+        "elixir/lib/symphony_elixir/agent_runner.ex",
+        "Workspace.create_for_issue(issue, worker_host)"
+      ],
+      [
+        "elixir/lib/symphony_elixir/agent_runner.ex",
+        "Workspace.run_after_run_hook(workspace, issue, worker_host)"
+      ],
+      [
+        "elixir/lib/symphony_elixir/agent_runner.ex",
+        "AppServer.stop_session(session)"
+      ],
+      [
+        "elixir/lib/symphony_elixir/workspace.ex",
+        ":ok <- validate_workspace_path(workspace, worker_host)"
+      ],
+      [
+        "elixir/lib/symphony_elixir/codex/app_server.ex",
+        "validate_workspace_cwd(workspace, worker_host)"
+      ],
+      [
+        "elixir/lib/symphony_elixir/codex/app_server.ex",
+        "def stop_session(%{port: port}) when is_port(port) do"
+      ]
+    ]
+  }
+]
