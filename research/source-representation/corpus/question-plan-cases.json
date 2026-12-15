@@ -1,0 +1,134 @@
+[
+  {
+    "id": "tokenizer-registration",
+    "repo": "openai/tiktoken",
+    "rev": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "question": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+    "checks": [
+      [
+        "tiktoken/model.py",
+        "if model_name in MODEL_TO_ENCODING:"
+      ],
+      [
+        "tiktoken/model.py",
+        "if model_name.startswith(model_prefix):"
+      ],
+      [
+        "tiktoken/model.py",
+        "return get_encoding(encoding_name_for_model(model_name))"
+      ],
+      [
+        "tiktoken/registry.py",
+        "pkgutil.iter_modules(tiktoken_ext.__path__"
+      ],
+      [
+        "tiktoken/registry.py",
+        "mod = importlib.import_module(mod_name)"
+      ],
+      [
+        "tiktoken/registry.py",
+        "if enc_name in ENCODING_CONSTRUCTORS:"
+      ],
+      [
+        "tiktoken/registry.py",
+        "enc = Encoding(**constructor())"
+      ],
+      [
+        "tiktoken/registry.py",
+        "ENCODINGS[encoding_name] = enc"
+      ]
+    ]
+  },
+  {
+    "id": "retrieval-upload",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "rev": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "question": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+    "checks": [
+      [
+        "server/main.py",
+        "DocumentMetadata.parse_raw(metadata)"
+      ],
+      [
+        "server/main.py",
+        "metadata_obj = DocumentMetadata(source=Source.file)"
+      ],
+      [
+        "server/main.py",
+        "document = await get_document_from_file(file, metadata_obj)"
+      ],
+      [
+        "server/main.py",
+        "ids = await datastore.upsert([document])"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = await extract_text_from_form_file(file)"
+      ],
+      [
+        "services/file.py",
+        "doc = Document(text=extracted_text, metadata=metadata)"
+      ],
+      [
+        "services/file.py",
+        "file_stream = await file.read()"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = extract_text_from_filepath(temp_file_path, mimetype)"
+      ],
+      [
+        "services/file.py",
+        "os.remove(temp_file_path)\n        raise e"
+      ]
+    ]
+  },
+  {
+    "id": "guardrail-execution",
+    "repo": "openai/openai-guardrails-js",
+    "rev": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "question": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+    "checks": [
+      [
+        "src/runtime.ts",
+        "defaultSpecRegistry.get(guardrailConfig.name)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.configSchema.parse(guardrailConfig.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.instantiate(validatedConfig)"
+      ],
+      [
+        "src/runtime.ts",
+        "this.ensureAsync(this.definition.checkFn, ctx, data, this.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "const promises = guardrails.map(async (guardrail) =>"
+      ],
+      [
+        "src/runtime.ts",
+        "await Promise.all(promises)"
+      ],
+      [
+        "src/runtime.ts",
+        "tripwireTriggered: false"
+      ],
+      [
+        "src/runtime.ts",
+        "executionFailed: true"
+      ],
+      [
+        "src/runtime.ts",
+        "throw executionFailures[0].originalException"
+      ],
+      [
+        "src/runtime.ts",
+        "results.filter((r) => r.tripwireTriggered)"
+      ]
+    ]
+  }
+]

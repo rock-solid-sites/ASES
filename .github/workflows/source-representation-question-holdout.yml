@@ -1,0 +1,42 @@
+name: Question planning holdout
+on:
+  push:
+    branches: [research/source-representation-question-planning-20261215]
+    paths: ['research/source-representation/corpus/question_plan.py','research/source-representation/corpus/question-plan-cases.json','.github/workflows/source-representation-question-holdout.yml']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/test_question_plan.py
+  baseline:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [tokenizer-registration,retrieval-upload,guardrail-execution]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup qualified worker
+        run: |
+          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          git worktree add --detach "$RUNNER_TEMP/corpus-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
+          bin="$(bash "$RUNNER_TEMP/corpus-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/corpus-engine" approved-digest-only)"
+          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
+      - run: |
+          cd research/source-representation/corpus
+          cp question-plan-cases.json fusion-holdout-cases.json
+          python3 fusion_holdout.py --case "${{ matrix.case }}" --worker "$RUNNER_TEMP/corpus-worker" --out "$RUNNER_TEMP/holdout-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: question-holdout-${{ matrix.case }}
+          path: ${{ runner.temp }}/holdout-results/
+          retention-days: 14
