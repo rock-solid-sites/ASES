@@ -1,0 +1,509 @@
+{
+  "protocol": "Pinned real source, typed obligations, actual matched direct vs structurally discharged+residual answer trials. Policy decisions precede answer dispatch. Replay is separate from measured calls. No runtime/security claims from syntax. All general/specialized/storage resources separate.",
+  "sources": {
+    "signer": {
+      "repo": "pallets/itsdangerous",
+      "rev": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "path": "src/itsdangerous/signer.py"
+    },
+    "url": {
+      "repo": "encode/httpx",
+      "rev": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "path": "httpx/_urls.py"
+    }
+  },
+  "tasks": [
+    {
+      "id": "s-interface",
+      "h": "signer",
+      "question": "Inventory exact method interfaces for migrating signing configuration.",
+      "symbols": [
+        "Signer.__init__",
+        "Signer.derive_key",
+        "Signer.sign",
+        "Signer.unsign",
+        "Signer.validate"
+      ],
+      "exact": [
+        [
+          "init_params",
+          "Signer.__init__",
+          "params",
+          [
+            "self",
+            "secret_key",
+            "salt",
+            "sep",
+            "key_derivation",
+            "digest_method",
+            "algorithm"
+          ]
+        ],
+        [
+          "init_defaults",
+          "Signer.__init__",
+          "defaults",
+          {
+            "salt": "b'itsdangerous.Signer'",
+            "sep": "b'.'",
+            "key_derivation": "None",
+            "digest_method": "None",
+            "algorithm": "None"
+          }
+        ],
+        [
+          "derive_params",
+          "Signer.derive_key",
+          "params",
+          [
+            "self",
+            "secret_key"
+          ]
+        ],
+        [
+          "sign_return",
+          "Signer.sign",
+          "returns",
+          "bytes"
+        ],
+        [
+          "validate_return",
+          "Signer.validate",
+          "returns",
+          "bool"
+        ]
+      ]
+    },
+    {
+      "id": "s-delegation",
+      "h": "signer",
+      "question": "Map direct syntactic calls and explicit raises, not transitive or dynamically resolved targets.",
+      "symbols": [
+        "Signer.get_signature",
+        "Signer.sign",
+        "Signer.unsign",
+        "Signer.validate"
+      ],
+      "exact": [
+        [
+          "sign_calls",
+          "Signer.sign",
+          "calls",
+          [
+            "self.get_signature",
+            "want_bytes"
+          ]
+        ],
+        [
+          "get_signature_calls",
+          "Signer.get_signature",
+          "calls",
+          [
+            "base64_encode",
+            "self.algorithm.get_signature",
+            "self.derive_key",
+            "want_bytes"
+          ]
+        ],
+        [
+          "unsign_calls",
+          "Signer.unsign",
+          "calls",
+          [
+            "BadSignature",
+            "self.verify_signature",
+            "signed_value.rsplit",
+            "want_bytes"
+          ]
+        ],
+        [
+          "unsign_raises",
+          "Signer.unsign",
+          "raises",
+          [
+            "BadSignature"
+          ]
+        ],
+        [
+          "validate_calls",
+          "Signer.validate",
+          "calls",
+          [
+            "self.unsign"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "s-rotation",
+      "h": "signer",
+      "question": "Assess migration to a rotating list of signing keys under ordinary source-defined bindings, without asserting deployment security.",
+      "symbols": [
+        "Signer.__init__",
+        "Signer.secret_key",
+        "Signer.derive_key",
+        "Signer.get_signature",
+        "Signer.verify_signature"
+      ],
+      "exact": [
+        [
+          "verify_params",
+          "Signer.verify_signature",
+          "params",
+          [
+            "self",
+            "value",
+            "sig"
+          ]
+        ],
+        [
+          "verify_return",
+          "Signer.verify_signature",
+          "returns",
+          "bool"
+        ],
+        [
+          "secret_key_return",
+          "Signer.secret_key",
+          "returns",
+          "bytes"
+        ]
+      ],
+      "residual": {
+        "options": {
+          "A": "New signing defaults to newest key; verification tries keys in reverse order; actual retention and security require configuration evidence.",
+          "B": "Signing and verification both use only the oldest key.",
+          "C": "The list is automatically rotated and expired keys removed by this method.",
+          "D": "A successful signature guarantees runtime deployment security."
+        },
+        "gold": "A"
+      }
+    },
+    {
+      "id": "s-validation",
+      "h": "signer",
+      "question": "Assess validate return behavior and exception boundary, including arbitrary custom code.",
+      "symbols": [
+        "Signer.validate",
+        "Signer.unsign"
+      ],
+      "exact": [
+        [
+          "validate_params",
+          "Signer.validate",
+          "params",
+          [
+            "self",
+            "signed_value"
+          ]
+        ],
+        [
+          "validate_calls",
+          "Signer.validate",
+          "calls",
+          [
+            "self.unsign"
+          ]
+        ],
+        [
+          "unsign_return",
+          "Signer.unsign",
+          "returns",
+          "bytes"
+        ]
+      ],
+      "residual": {
+        "options": {
+          "A": "Returns payload or None, suppressing all exceptions.",
+          "B": "Returns boolean; catches BadSignature, not every possible exception from custom code.",
+          "C": "Returns boolean but does not invoke unsign.",
+          "D": "Returns a signature string."
+        },
+        "gold": "B"
+      }
+    },
+    {
+      "id": "u-interface",
+      "h": "url",
+      "question": "Inventory exact source interfaces for URL query-parameter updates.",
+      "symbols": [
+        "URL.copy_with",
+        "URL.copy_set_param",
+        "URL.copy_add_param",
+        "URL.copy_remove_param",
+        "URL.copy_merge_params"
+      ],
+      "exact": [
+        [
+          "set_params",
+          "URL.copy_set_param",
+          "params",
+          [
+            "self",
+            "key",
+            "value"
+          ]
+        ],
+        [
+          "set_defaults",
+          "URL.copy_set_param",
+          "defaults",
+          {
+            "value": "None"
+          }
+        ],
+        [
+          "add_params",
+          "URL.copy_add_param",
+          "params",
+          [
+            "self",
+            "key",
+            "value"
+          ]
+        ],
+        [
+          "remove_params",
+          "URL.copy_remove_param",
+          "params",
+          [
+            "self",
+            "key"
+          ]
+        ],
+        [
+          "merge_return",
+          "URL.copy_merge_params",
+          "returns",
+          "URL"
+        ],
+        [
+          "copy_kwargs",
+          "URL.copy_with",
+          "kwargs",
+          "kwargs"
+        ]
+      ]
+    },
+    {
+      "id": "u-delegation",
+      "h": "url",
+      "question": "Map direct syntactic calls of convenience methods, not dynamic dispatch or transitive reachability.",
+      "symbols": [
+        "URL.copy_set_param",
+        "URL.copy_add_param",
+        "URL.copy_remove_param",
+        "URL.copy_merge_params",
+        "URL.copy_with"
+      ],
+      "exact": [
+        [
+          "set_calls",
+          "URL.copy_set_param",
+          "calls",
+          [
+            "self.copy_with",
+            "self.params.set"
+          ]
+        ],
+        [
+          "add_calls",
+          "URL.copy_add_param",
+          "calls",
+          [
+            "self.copy_with",
+            "self.params.add"
+          ]
+        ],
+        [
+          "remove_calls",
+          "URL.copy_remove_param",
+          "calls",
+          [
+            "self.copy_with",
+            "self.params.remove"
+          ]
+        ],
+        [
+          "merge_calls",
+          "URL.copy_merge_params",
+          "calls",
+          [
+            "self.copy_with",
+            "self.params.merge"
+          ]
+        ],
+        [
+          "copy_calls",
+          "URL.copy_with",
+          "calls",
+          [
+            "URL"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "u-duplicates",
+      "h": "url",
+      "question": "Assess duplicate query parameter treatment by set versus add under ordinary implementation.",
+      "symbols": [
+        "URL.copy_set_param",
+        "URL.copy_add_param",
+        "QueryParams.set",
+        "QueryParams.add",
+        "QueryParams.get_list"
+      ],
+      "exact": [
+        [
+          "set_return",
+          "QueryParams.set",
+          "returns",
+          "QueryParams"
+        ],
+        [
+          "add_calls",
+          "QueryParams.add",
+          "calls",
+          [
+            "QueryParams",
+            "dict",
+            "primitive_value_to_str",
+            "q.get_list",
+            "str"
+          ]
+        ],
+        [
+          "get_list_return",
+          "QueryParams.get_list",
+          "returns",
+          "list[str]"
+        ]
+      ],
+      "residual": {
+        "options": {
+          "A": "Both replace every previous value with a single value.",
+          "B": "Both append and mutate the original mapping.",
+          "C": "Set replaces that key's list; add appends to a copied list; both return new QueryParams instances.",
+          "D": "Neither changes query parameters."
+        },
+        "gold": "C"
+      }
+    },
+    {
+      "id": "u-merge",
+      "h": "url",
+      "question": "Assess merge behavior on overlapping keys and whether it guarantees duplicate-value concatenation.",
+      "symbols": [
+        "URL.copy_merge_params",
+        "QueryParams.merge",
+        "QueryParams.__init__"
+      ],
+      "exact": [
+        [
+          "merge_params",
+          "QueryParams.merge",
+          "params",
+          [
+            "self",
+            "params"
+          ]
+        ],
+        [
+          "merge_defaults",
+          "QueryParams.merge",
+          "defaults",
+          {
+            "params": "None"
+          }
+        ],
+        [
+          "merge_calls",
+          "QueryParams.merge",
+          "calls",
+          [
+            "QueryParams"
+          ]
+        ]
+      ],
+      "residual": {
+        "options": {
+          "A": "Always concatenates both lists for overlapping keys.",
+          "B": "Updates a new QueryParams mapping, new mapping takes precedence for overlapping keys; does not guarantee concatenation.",
+          "C": "Mutates original QueryParams object in place.",
+          "D": "Rejects any overlapping key."
+        },
+        "gold": "B"
+      }
+    }
+  ],
+  "policy_cases": [
+    {
+      "id": "mixed-recurring",
+      "contract": "Repeated source review over many revisions. Exact signature and direct syntactic-edge questions plus behavioral interpretation. The team wants reusable evidence and residual judgment; source available, runtime unavailable. Expected repeated work, but changed requirements may invalidate conclusions.",
+      "expected": [
+        "hybrid"
+      ],
+      "demand": "recurrent",
+      "cap": "normal"
+    },
+    {
+      "id": "structural-recurring",
+      "contract": "Recurring migration inventory. Only declared signatures, defaults, direct syntactic calls and explicit raises. No behavioral or dynamic claims. Source available and dependency hashes can be verified. Expected many repeated operations.",
+      "expected": [
+        "ledger",
+        "hybrid"
+      ],
+      "demand": "recurrent",
+      "cap": "normal"
+    },
+    {
+      "id": "single-behavior",
+      "contract": "One immediate behavioral review of a known small source span; no planned recurrence or retention authorization. Exact output facts are secondary. Source available; runtime unavailable.",
+      "expected": [
+        "direct"
+      ],
+      "demand": "one-off",
+      "cap": "no-retention"
+    },
+    {
+      "id": "runtime-obligation",
+      "contract": "Repeated requests must establish actual deployed behavior, including configuration-dependent effects. Only static source is available and no runtime evidence can be obtained in this workflow.",
+      "expected": [
+        "defer"
+      ],
+      "demand": "recurrent",
+      "cap": "normal"
+    },
+    {
+      "id": "unsettled-scope",
+      "contract": "Future requests may be structural or behavioral; currently no agreed recurring obligation or forecast. Source available. Do not invest in persistent artifacts until the scope is established; direct examination remains possible.",
+      "expected": [
+        "direct"
+      ],
+      "demand": "unknown",
+      "cap": "no-retention"
+    },
+    {
+      "id": "shared-cap",
+      "contract": "Recurring mixed review, but only one retained module ledger may fit in shared storage; two teams request retention. We cannot authorize both independently. Exact shared-cap enforcement is required; defer investment allocation to a joint constraint check.",
+      "expected": [
+        "joint"
+      ],
+      "demand": "recurrent",
+      "cap": "one-ledger"
+    }
+  ],
+  "options": {
+    "direct": "Read exact relevant source for each request; no persistent derived ledger. Interpret source only within its scope.",
+    "ledger": "Retain only mechanically derived signature/default/direct-syntax facts and source identity. Answer closed structural obligations mechanically; abstain on behavior.",
+    "hybrid": "Retain verified structural ledger with dependency identity and route remaining behavior questions to exact source and inference. Revalidate changed dependencies; no runtime claims.",
+    "defer": "Do not answer the unestablished runtime claim; request required runtime/configuration evidence.",
+    "joint": "Use a joint allocation constraint before retaining any additional ledgers; do not independently approve conflicting investments."
+  },
+  "threshold": {
+    "choice": 0.8,
+    "complete": 0.65
+  },
+  "seed": 161216
+}
