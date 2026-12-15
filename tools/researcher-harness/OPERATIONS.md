@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Operation Card
-version: 0.8.7
+version: 0.8.8
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -26,6 +26,20 @@ This is a compact interface convention for the current local and manually superv
 - Local computation: use Lean tactics/checks, SMT, enumeration and existing deterministic fixtures. Use `harness.sh` for standalone tool receipts or the existing native project command for more complex imports.
 - Independent proof/formalization or fixture preparation: send a bounded request to the already authorized controller. Do not select or launch a different model, access credentials or build a dispatch service. Preparation is not empirical execution.
 - Unresolved scientific issue: retain it for frontier reasoning. Do not spend expensive inference on routine worker repair, tool installation, polling or transport failure.
+
+## Demand-driven evidence retrieval
+
+**Bound initial exposure, not the researcher's ability to obtain relevant knowledge.** Luna/coordinator selects governing requirements, the strongest applicable prior results with their assumptions and limits, relevant falsifiers and a few useful source/topic pointers. Give exact theorem statements and definitions when a deduction depends on them; a compact packet is not a reason to omit necessary premises. Avoid raw historical archives, experimental counts without their contracts, unnecessary tool catalogs and unrelated results. A prior report is not automatically a verified finding or governing requirement.
+
+The researcher may ask for older work by conceptual question, missing proposition, definition, counterexample or claimed relationship, without knowing a path or revision. A short ordinary message such as “Evidence request: what is the strongest prior composition result, and what loss and observation assumptions does it require?” is sufficient. Add the decision it would change if not obvious. Do not require a new schema, issue, periodic report, or proof of necessity just to ask. Exact source retrieval may use an already qualified, narrowly scoped direct read when useful; do not expose broad discovery and archive tooling merely for this purpose.
+
+The coordinator handles discovery through existing authorized Knowledge Index, Projektor topic/relationship navigation, Git/repository history, Work Notes and retained research archives/session records. Search pointers are not evidence. Resolve relevant candidates to original sources, inspect qualifications, counterexamples, supersession and applicability, preserve confidentiality, and use the existing console excerpt bounds and review rules. Prefer the exact claim, quantified premises, definitions, relevant separating history and failure/observation limits over summaries or experimental counts. No artificial requirement to find an exact result when it was not retained.
+
+Return a bounded evidence response: answered / partial / not located / conflicting; compact answer and exact relevant original excerpts with repository, revision, path, line range and blob/digest or equivalent verified provenance; applicability and assurance limits; exact missing evidence, if any. Retain the request, sources and response externally with the owning assignment. Deliver only the relevant increment, not the accumulated archive. If a source is too large for an ordinary excerpt, preserve semantic completeness with separately scoped increments or an explicitly justified larger source view; do not truncate away assumptions to satisfy a byte budget.
+
+Use the existing controller/worker handoff channel: a textual request in an emitted message or at a natural turn boundary is valid, and the controller can supply the verified response on the same-session continuation. Where a qualified live messaging/tool route exists, use it without unnecessarily interrupting the derivation; otherwise collect and deliver at the next available safe boundary. Continue independent valid reasoning while a request is outstanding; do not repeatedly poll, require a checkpoint, or assume every turn is the end of the campaign. If the evidence is indispensable, communicate the blocker rather than invent a premise. This is not an authorization to steer or interrupt an active native turn through an unqualified interface.
+
+The December 15 Astra feedback specifically asked for the strongest existing sufficiency proposition, actual commitment/interruption-cut definitions, and failure/continuation obligations. The older archive itself remained missing; bounded related source excerpts were actually retrieved and preserved separately with their limits. This supports coordinator-side preparation and delivery at a qualified continuation boundary, not an automated live request/response channel or verified recovery of the missing archive.
 
 ## Bounded public replay
 

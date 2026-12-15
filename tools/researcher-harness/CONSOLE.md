@@ -1,6 +1,6 @@
 ---
 title: Researcher Harness — Local Context and Preparation Console
-version: 0.5.4
+version: 0.5.5
 program: ASES
 layer: Implementation
 document_type: Guide
@@ -25,6 +25,10 @@ last_updated: 2026-12-15
 This implementation guide describes one experimental Research Console realization. The [general Console concept](../../docs/methodology/AI%20Orchestration%20Guide.md#console) and [role-specific specialization](../../docs/methodology/AI%20Orchestration%20Guide.md#role-specific-consoles) are defined in the ASES methodology. Console capabilities do not constitute model or Agent identity, authority, or evidence of automatic enforcement.
 
 The first bounded console slice makes source-pinned context assembly repeatable. It accepts a coordinator-selected task view and produces bounded exact evidence excerpts, skill identity receipts and a preparation report. It is not a search engine, policy selector, model launcher or security boundary. The existing Git repository and Knowledge Index retain their roles. Discovery can now consume the existing Knowledge Index search contract. Semantic selection remains the coordinator's responsibility; the console never silently chooses an alternative revision. Apply the current [research relevance procedure](OPERATIONS.md#research-relevance-and-abstraction-boundaries) during preparation and resume: identify the parent objective, in-scope question and trusted boundaries. This is coordinator/researcher judgment, not a new mandatory JSON field or a claim that the mechanical preflight checks semantic scope.
+
+## Initial and supplemental evidence
+
+The prepared packet is the initial working set, not a fixed knowledge-access boundary. Choose governing contracts and directly relevant primary findings, including their quantified premises and limits, before minimizing text. Include a compact set of useful historical pointers or a statement of material missing evidence rather than speculative summaries. The Researcher may request an older result using the substantive question alone. Follow the [demand-driven evidence retrieval procedure](OPERATIONS.md#demand-driven-evidence-retrieval): the coordinator resolves sources, checks applicability and supplies an exact bounded increment through the existing handoff route. Keep the source receipt and retrieval history externally. The existing excerpt, packet and review limits apply per selected increment, not as a cap on all future research access. A necessary larger context can be explicitly justified; omission of assumptions is not minimization. No new database, automatic retrieval service or live interruption capability is claimed. The textual support/return route at native continuation boundaries has been exercised; delivery into an uninterrupted active turn is separately qualified.
 
 ## Observation and preservation
 
