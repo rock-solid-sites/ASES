@@ -1,0 +1,26 @@
+name: Question-first projection comparison
+on:
+  push:
+    branches: [research/source-representation-question-planning-20261215]
+    paths: ['research/source-representation/corpus/evidence/question-planning-20261215/plans.zip']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [tokenizer-registration,retrieval-upload,guardrail-execution,tokenizer-special,retrieval-flow,guardrail-registry]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/compare_question_plans.py --case "${{ matrix.case }}" --out compare-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: question-plan-${{ matrix.case }}
+          path: compare-results/
+          retention-days: 14
