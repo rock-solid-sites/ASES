@@ -1,0 +1,21 @@
+name: Selective revalidation typed witness
+on:
+  push:
+    branches: [research/source-representation-selective-revalidation-20261215]
+    paths: ['research/source-representation/corpus/typed_witness.py','.github/workflows/selective-revalidation-witness.yml']
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 research/source-representation/corpus/typed_witness.py research/source-representation/corpus/evidence/selective-revalidation-20261215
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: typed-witness-results
+          path: research/source-representation/corpus/evidence/selective-revalidation-20261215/witness-results.json
+          retention-days: 14
