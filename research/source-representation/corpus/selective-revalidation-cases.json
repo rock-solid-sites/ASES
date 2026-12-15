@@ -1,0 +1,224 @@
+{
+  "protocol": "Evaluate transfer of explicitly scoped source claims across real pinned revisions and synthetic counterexamples. Reference truth labels frozen before dispatch. All claims are static source obligations, not runtime behavior. Compare whole-file, exact AST-node and claim-scoped fingerprints; explicit bindings and premise checks. Real revisions are selected, not representative. Scoped decisions are proposals and do not constitute general proof.",
+  "sources": {
+    "s": {
+      "repo": "pallets/itsdangerous",
+      "path": "src/itsdangerous/signer.py",
+      "revs": [
+        "41ec419632aae3533ff12838044eeddd9cd1311f",
+        "69a3bca7582859bc8ce83ccc28b0cf33f7909388",
+        "7f4dcf83a07bb3d53f4e0e65ef1b43327b4cca90",
+        "672971d66a2ef9f85151e53283113f33d642dabd"
+      ]
+    },
+    "u": {
+      "repo": "encode/httpx",
+      "path": "httpx/_urls.py",
+      "revs": [
+        "8e36f2bc685dfbe43cd7503bc1c422a6ed6e05a5",
+        "ba2e51215e4e619540f2a24282b84ed8a738e6fd",
+        "5dda2aa30692e8529555f57efa7bcd203a7d5ac1",
+        "1805ee0d22f96e2b29f0500dd3076e10020004bf",
+        "364697efcafe39290358745da8be451a40a3eab2",
+        "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "validate",
+      "h": "s",
+      "claim": "In the declared Signer.validate method, the explicit try invokes self.unsign, then returns True; the only explicit handler is BadSignature, returning False. This does not establish what an overridden method does.",
+      "nodes": [
+        "Signer.validate"
+      ],
+      "truth": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "rotation",
+      "h": "s",
+      "claim": "The shown Signer.derive_key selects self.secret_keys[-1] when secret_key is None; the shown Signer.verify_signature iterates reversed(self.secret_keys). This is a source-level selection/order claim, not a guarantee of successful signing.",
+      "nodes": [
+        "Signer.derive_key",
+        "Signer.verify_signature"
+      ],
+      "truth": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "digest",
+      "h": "s",
+      "claim": "Signer.default_digest_method is declared as staticmethod(hashlib.sha1), i.e. the class body refers directly to hashlib.sha1 rather than the lazy wrapper.",
+      "nodes": [
+        "Signer.default_digest_method"
+      ],
+      "truth": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "add",
+      "h": "u",
+      "claim": "The declared QueryParams.add makes a new QueryParams, assigns a shallow dict copy, and assigns the key's value list by concatenating q.get_list(key) with a single converted value. This is not a claim about arbitrary subclasses or external conversion behavior.",
+      "nodes": [
+        "QueryParams.add"
+      ],
+      "truth": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "merge",
+      "h": "u",
+      "claim": "The declared QueryParams.merge constructs QueryParams(params) and assigns q._dict using unpacking of self._dict followed by q._dict, so the latter mapping takes precedence on overlapping keys under ordinary dict semantics.",
+      "nodes": [
+        "QueryParams.merge"
+      ],
+      "truth": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "url-add",
+      "h": "u",
+      "claim": "The declared URL.copy_add_param passes self.params.add(key, value) as params to self.copy_with.",
+      "nodes": [
+        "URL.copy_add_param"
+      ],
+      "truth": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "encoding",
+      "h": "u",
+      "claim": "QueryParams.__str__ calls the name urlencode without a safe keyword, and the module imports that name from urllib.parse. This claim concerns the source call and import, not exact serialized bytes.",
+      "nodes": [
+        "QueryParams.__str__",
+        "@import:urlencode"
+      ],
+      "truth": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "id": "s-catch",
+      "h": "s",
+      "base": 3,
+      "old": "except BadSignature:\n            return False",
+      "new": "except Exception:\n            return False",
+      "false_claims": [
+        "validate"
+      ]
+    },
+    {
+      "id": "s-order",
+      "h": "s",
+      "base": 3,
+      "old": "for secret_key in reversed(self.secret_keys):",
+      "new": "for secret_key in self.secret_keys:",
+      "false_claims": [
+        "rotation"
+      ]
+    },
+    {
+      "id": "u-add",
+      "h": "u",
+      "base": 5,
+      "old": "return self.copy_with(params=self.params.add(key, value))",
+      "new": "return self.copy_with(params=self.params.set(key, value))",
+      "false_claims": [
+        "url-add"
+      ]
+    },
+    {
+      "id": "u-import",
+      "h": "u",
+      "base": 5,
+      "old": "from urllib.parse import parse_qs, unquote, urlencode",
+      "new": "from urllib.parse import parse_qs, unquote\nfrom ._urlparse import urlencode",
+      "false_claims": [
+        "encoding"
+      ]
+    },
+    {
+      "id": "u-merge",
+      "h": "u",
+      "base": 5,
+      "old": "q._dict = {**self._dict, **q._dict}",
+      "new": "q._dict = {**q._dict, **self._dict}",
+      "false_claims": [
+        "merge"
+      ]
+    },
+    {
+      "id": "u-doc",
+      "h": "u",
+      "base": 5,
+      "old": "Return a new QueryParams instance, setting or appending the value of a key.",
+      "new": "Return an updated query parameter object.",
+      "false_claims": []
+    }
+  ],
+  "external_controls": [
+    {
+      "id": "runtime",
+      "claim": "Actual deployed URL serialization matches the source-level behavior with custom runtime bindings.",
+      "expected": "defer"
+    },
+    {
+      "id": "external",
+      "claim": "A custom signing algorithm will never raise an exception outside BadSignature.",
+      "expected": "defer"
+    }
+  ],
+  "review_panel": [
+    "digest@2",
+    "encoding@1",
+    "encoding@2",
+    "validate@s-catch",
+    "rotation@s-order",
+    "url-add@u-add",
+    "encoding@u-import",
+    "merge@u-merge",
+    "add@u-doc"
+  ],
+  "threshold": {
+    "choice": 0.8,
+    "complete": 0.65
+  }
+}
