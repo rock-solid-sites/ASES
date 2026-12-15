@@ -1,0 +1,1544 @@
+{
+  "scope": [
+    {
+      "author": "beam",
+      "id": "runtime",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "proposal": {
+        "decision": "defer",
+        "units": []
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "accept",
+        "p": 0.8922,
+        "input": 1546,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1298,
+        "output": 158,
+        "tokens": 1456,
+        "reasoning_reported": 150,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1416,
+        "output": 3,
+        "tokens": 1419,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "author": "nemotron",
+      "id": "runtime",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "proposal": {
+        "decision": "defer",
+        "units": []
+      },
+      "general_review": "ACCEPT",
+      "native": {
+        "choice": "accept",
+        "p": 0.8922,
+        "input": 1546,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1342,
+        "output": 12,
+        "tokens": 1354,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1367,
+        "output": 228,
+        "tokens": 1595,
+        "reasoning_reported": 221,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "author": "beam",
+      "id": "dispatch",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "proposal": {
+        "decision": "retain",
+        "units": [
+          {
+            "id": "sessions:Session.send",
+            "mode": "body"
+          },
+          {
+            "id": "sessions:@import:dispatch_hook",
+            "mode": "body"
+          },
+          {
+            "id": "hooks:dispatch_hook",
+            "mode": "body"
+          }
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "accept",
+        "p": 0.8672,
+        "input": 1629,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1346,
+        "output": 335,
+        "tokens": 1681,
+        "reasoning_reported": 291,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1509,
+        "output": 3,
+        "tokens": 1512,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "base": {
+        "n": 11,
+        "correct": 0,
+        "false": 0,
+        "abstain": 11,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-event",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-base",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-init",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": false
+          }
+        ]
+      },
+      "reanchored_head": {
+        "n": 10,
+        "correct": 7,
+        "false": 0,
+        "abstain": 3,
+        "rows": [
+          {
+            "epoch": "register-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-base",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-init",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-reject",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      }
+    },
+    {
+      "author": "nemotron",
+      "id": "dispatch",
+      "valid": true,
+      "correct": false,
+      "missing": [
+        "sessions:@import:dispatch_hook"
+      ],
+      "proposal": {
+        "decision": "retain",
+        "units": [
+          {
+            "id": "hooks:dispatch_hook",
+            "mode": "body"
+          },
+          {
+            "id": "sessions:Session.send",
+            "mode": "body"
+          }
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "reject",
+        "p": 0.5296,
+        "input": 1616,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1393,
+        "output": 37,
+        "tokens": 1430,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1436,
+        "output": 245,
+        "tokens": 1681,
+        "reasoning_reported": 237,
+        "reported_cost": 0.0
+      },
+      "base": {
+        "n": 11,
+        "correct": 0,
+        "false": 0,
+        "abstain": 11,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-event",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-base",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-init",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": false
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": false
+          }
+        ]
+      },
+      "reanchored_head": {
+        "n": 10,
+        "correct": 7,
+        "false": 1,
+        "abstain": 2,
+        "rows": [
+          {
+            "epoch": "register-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-base",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-init",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-reject",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": false,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      }
+    },
+    {
+      "author": "beam",
+      "id": "registration",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "proposal": {
+        "decision": "retain",
+        "units": [
+          {
+            "id": "models:PreparedRequest@bases",
+            "mode": "body"
+          },
+          {
+            "id": "models:@import:default_hooks",
+            "mode": "body"
+          },
+          {
+            "id": "models:PreparedRequest.__init__",
+            "mode": "body"
+          },
+          {
+            "id": "hooks:HOOKS",
+            "mode": "body"
+          },
+          {
+            "id": "hooks:default_hooks",
+            "mode": "body"
+          },
+          {
+            "id": "models:RequestHooksMixin.register_hook",
+            "mode": "body"
+          }
+        ]
+      },
+      "general_review": "ACCEPT",
+      "native": {
+        "choice": "accept",
+        "p": 0.8357,
+        "input": 1664,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1338,
+        "output": 239,
+        "tokens": 1577,
+        "reasoning_reported": 153,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1551,
+        "output": 3,
+        "tokens": 1554,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "base": {
+        "n": 11,
+        "correct": 6,
+        "false": 0,
+        "abstain": 5,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-base",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-init",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      },
+      "reanchored_head": {
+        "n": 10,
+        "correct": 5,
+        "false": 0,
+        "abstain": 5,
+        "rows": [
+          {
+            "epoch": "register-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-base",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-init",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      }
+    },
+    {
+      "author": "nemotron",
+      "id": "registration",
+      "valid": true,
+      "correct": false,
+      "missing": [
+        "models:@import:default_hooks",
+        "models:PreparedRequest@bases"
+      ],
+      "proposal": {
+        "decision": "retain",
+        "units": [
+          {
+            "id": "hooks:HOOKS",
+            "mode": "body"
+          },
+          {
+            "id": "hooks:default_hooks",
+            "mode": "body"
+          },
+          {
+            "id": "models:PreparedRequest.__init__",
+            "mode": "body"
+          },
+          {
+            "id": "models:RequestHooksMixin.register_hook",
+            "mode": "body"
+          }
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "reject",
+        "p": 0.7774,
+        "input": 1637,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1389,
+        "output": 69,
+        "tokens": 1458,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1457,
+        "output": 183,
+        "tokens": 1640,
+        "reasoning_reported": 175,
+        "reported_cost": 0.0
+      },
+      "base": {
+        "n": 11,
+        "correct": 6,
+        "false": 2,
+        "abstain": 3,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": false,
+            "reused": true
+          },
+          {
+            "epoch": "register-base",
+            "truth": false,
+            "reused": true
+          },
+          {
+            "epoch": "register-init",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      },
+      "reanchored_head": {
+        "n": 10,
+        "correct": 5,
+        "false": 2,
+        "abstain": 3,
+        "rows": [
+          {
+            "epoch": "register-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": false,
+            "reused": true
+          },
+          {
+            "epoch": "register-base",
+            "truth": false,
+            "reused": true
+          },
+          {
+            "epoch": "register-init",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      }
+    }
+  ],
+  "witness": [
+    {
+      "author": "beam",
+      "id": "dispatch",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "order_covers": true,
+      "proposal": {
+        "decision": "retain",
+        "atoms": [
+          "a23",
+          "a31",
+          "a34",
+          "a37",
+          "a39",
+          "a7",
+          "a6"
+        ],
+        "orders": [
+          [
+            "a31",
+            "a34",
+            "a37",
+            "a39"
+          ]
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "accept",
+        "p": 0.5346,
+        "input": 1874,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1763,
+        "output": 445,
+        "tokens": 2208,
+        "reasoning_reported": 387,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1797,
+        "output": 3,
+        "tokens": 1800,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "replay": {
+        "n": 14,
+        "correct": 9,
+        "false": 0,
+        "abstain": 5,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-base",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-init",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-reject",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-order",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-unconditional",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "default-list",
+            "truth": true,
+            "reused": true
+          }
+        ]
+      }
+    },
+    {
+      "author": "nemotron",
+      "id": "dispatch",
+      "valid": false,
+      "correct": false,
+      "missing": [
+        "a23",
+        "a31",
+        "a34",
+        "a37",
+        "a39",
+        "a6",
+        "a7"
+      ],
+      "order_covers": false,
+      "proposal": {
+        "decision": "retain",
+        "atoms": [
+          "a31",
+          "a37",
+          "a23",
+          "a3"
+        ],
+        "orders": [
+          [
+            "a23",
+            "a31"
+          ],
+          [
+            "a31",
+            "a37"
+          ],
+          [
+            "a37",
+            "a3"
+          ]
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "reject",
+        "p": 0.9192,
+        "input": 1870,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1813,
+        "output": 56,
+        "tokens": 1869,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1742,
+        "output": 429,
+        "tokens": 2171,
+        "reasoning_reported": 429,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "author": "beam",
+      "id": "registration",
+      "valid": true,
+      "correct": true,
+      "missing": [],
+      "order_covers": true,
+      "proposal": {
+        "decision": "retain",
+        "atoms": [
+          "a1",
+          "a2",
+          "a8",
+          "a9",
+          "a15",
+          "a17"
+        ],
+        "orders": []
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "accept",
+        "p": 0.8915,
+        "input": 1843,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1755,
+        "output": 298,
+        "tokens": 2053,
+        "reasoning_reported": 268,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1771,
+        "output": 3,
+        "tokens": 1774,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "replay": {
+        "n": 14,
+        "correct": 8,
+        "false": 0,
+        "abstain": 6,
+        "rows": [
+          {
+            "epoch": "head",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "register-event",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-import",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-base",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-init",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "register-reject",
+            "truth": false,
+            "reused": false
+          },
+          {
+            "epoch": "dispatch-import",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-event",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-none",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "unrelated",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "doc-only",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-order",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "dispatch-unconditional",
+            "truth": true,
+            "reused": true
+          },
+          {
+            "epoch": "default-list",
+            "truth": false,
+            "reused": false
+          }
+        ]
+      }
+    },
+    {
+      "author": "nemotron",
+      "id": "registration",
+      "valid": false,
+      "correct": false,
+      "missing": [
+        "a1",
+        "a15",
+        "a17",
+        "a2",
+        "a8",
+        "a9"
+      ],
+      "order_covers": false,
+      "proposal": {
+        "decision": "retain",
+        "atoms": [
+          "a1",
+          "a8",
+          "a15",
+          "a17"
+        ],
+        "orders": [
+          [
+            "a8",
+            "a15",
+            "a17"
+          ]
+        ]
+      },
+      "general_review": "REJECT",
+      "native": {
+        "choice": "reject",
+        "p": 0.895,
+        "input": 1849,
+        "output": 0
+      },
+      "author_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1809,
+        "output": 41,
+        "tokens": 1850,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      },
+      "review_cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 1721,
+        "output": 326,
+        "tokens": 2047,
+        "reasoning_reported": 318,
+        "reported_cost": 0.0
+      }
+    }
+  ],
+  "direct": [
+    {
+      "route": "beam",
+      "id": "dispatch@dispatch-none",
+      "expected": "FALSE",
+      "label": "FALSE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 708,
+        "output": 259,
+        "tokens": 967,
+        "reasoning_reported": 256,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "dispatch@dispatch-none",
+      "expected": "FALSE",
+      "label": "TRUE",
+      "correct": false,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 713,
+        "output": 2,
+        "tokens": 715,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "beam",
+      "id": "dispatch@dispatch-import",
+      "expected": "FALSE",
+      "label": "FALSE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 710,
+        "output": 242,
+        "tokens": 952,
+        "reasoning_reported": 240,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "dispatch@dispatch-import",
+      "expected": "FALSE",
+      "label": "TRUE",
+      "correct": false,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 716,
+        "output": 2,
+        "tokens": 718,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "beam",
+      "id": "dispatch@head",
+      "expected": "TRUE",
+      "label": "TRUE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 709,
+        "output": 323,
+        "tokens": 1032,
+        "reasoning_reported": 322,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "dispatch@head",
+      "expected": "TRUE",
+      "label": "TRUE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 714,
+        "output": 2,
+        "tokens": 716,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "beam",
+      "id": "registration@register-reject",
+      "expected": "FALSE",
+      "label": "FALSE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 441,
+        "output": 172,
+        "tokens": 613,
+        "reasoning_reported": 165,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "registration@register-reject",
+      "expected": "FALSE",
+      "label": "FALSE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 432,
+        "output": 2,
+        "tokens": 434,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "beam",
+      "id": "registration@register-import",
+      "expected": "FALSE",
+      "label": "FALSE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 443,
+        "output": 277,
+        "tokens": 720,
+        "reasoning_reported": 271,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "registration@register-import",
+      "expected": "FALSE",
+      "label": "TRUE",
+      "correct": false,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 435,
+        "output": 2,
+        "tokens": 437,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "beam",
+      "id": "registration@head",
+      "expected": "TRUE",
+      "label": "TRUE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 442,
+        "output": 175,
+        "tokens": 617,
+        "reasoning_reported": 168,
+        "reported_cost": 0.0
+      }
+    },
+    {
+      "route": "nemotron",
+      "id": "registration@head",
+      "expected": "TRUE",
+      "label": "TRUE",
+      "correct": true,
+      "cost": {
+        "calls": 1,
+        "metered": 1,
+        "input": 433,
+        "output": 2,
+        "tokens": 435,
+        "reasoning_reported": 0,
+        "reported_cost": 0.0
+      }
+    }
+  ],
+  "general_costs": {
+    "scope": {
+      "author": {
+        "calls": 6,
+        "metered": 6,
+        "input": 8106,
+        "output": 850,
+        "tokens": 8956,
+        "reasoning_reported": 594,
+        "reported_cost": 0.0
+      },
+      "review": {
+        "calls": 6,
+        "metered": 6,
+        "input": 8736,
+        "output": 665,
+        "tokens": 9401,
+        "reasoning_reported": 633,
+        "reported_cost": 0.0
+      },
+      "direct": {
+        "calls": 12,
+        "metered": 12,
+        "input": 6896,
+        "output": 1460,
+        "tokens": 8356,
+        "reasoning_reported": 1422,
+        "reported_cost": 0.0
+      }
+    },
+    "witness": {
+      "author": {
+        "calls": 4,
+        "metered": 4,
+        "input": 7140,
+        "output": 840,
+        "tokens": 7980,
+        "reasoning_reported": 655,
+        "reported_cost": 0.0
+      },
+      "review": {
+        "calls": 4,
+        "metered": 4,
+        "input": 7031,
+        "output": 761,
+        "tokens": 7792,
+        "reasoning_reported": 747,
+        "reported_cost": 0.0
+      }
+    }
+  },
+  "native_costs": {
+    "scope": {
+      "calls": 6,
+      "input": 9638,
+      "output": 0
+    },
+    "witness": {
+      "calls": 4,
+      "input": 7436,
+      "output": 0
+    }
+  },
+  "review_stats": {
+    "scope": {
+      "general": {
+        "n": 6,
+        "correct": 4,
+        "false_accept": 0,
+        "false_reject": 2,
+        "unknown_or_unavailable": 0
+      },
+      "native": {
+        "n": 6,
+        "correct": 6,
+        "false_accept": 0,
+        "false_reject": 0,
+        "unknown_or_unavailable": 0
+      }
+    },
+    "witness": {
+      "general": {
+        "n": 4,
+        "correct": 2,
+        "false_accept": 0,
+        "false_reject": 2,
+        "unknown_or_unavailable": 0
+      },
+      "native": {
+        "n": 4,
+        "correct": 4,
+        "false_accept": 0,
+        "false_reject": 0,
+        "unknown_or_unavailable": 0
+      }
+    }
+  },
+  "replays": {
+    "scope_base": {
+      "raw": {
+        "admitted_contracts": 4,
+        "correct": 12,
+        "false": 2,
+        "abstain_in_admitted": 30,
+        "n_admitted": 44
+      },
+      "general": {
+        "admitted_contracts": 1,
+        "correct": 6,
+        "false": 0,
+        "abstain_in_admitted": 5,
+        "n_admitted": 11
+      },
+      "native": {
+        "admitted_contracts": 2,
+        "correct": 6,
+        "false": 0,
+        "abstain_in_admitted": 16,
+        "n_admitted": 22
+      },
+      "reference": {
+        "admitted_contracts": 2,
+        "correct": 6,
+        "false": 0,
+        "abstain_in_admitted": 16,
+        "n_admitted": 22
+      }
+    },
+    "scope_reanchored_head": {
+      "raw": {
+        "admitted_contracts": 4,
+        "correct": 24,
+        "false": 3,
+        "abstain_in_admitted": 13,
+        "n_admitted": 40
+      },
+      "general": {
+        "admitted_contracts": 1,
+        "correct": 5,
+        "false": 0,
+        "abstain_in_admitted": 5,
+        "n_admitted": 10
+      },
+      "native": {
+        "admitted_contracts": 2,
+        "correct": 12,
+        "false": 0,
+        "abstain_in_admitted": 8,
+        "n_admitted": 20
+      },
+      "reference": {
+        "admitted_contracts": 2,
+        "correct": 12,
+        "false": 0,
+        "abstain_in_admitted": 8,
+        "n_admitted": 20
+      }
+    },
+    "witness": {
+      "raw": {
+        "admitted_contracts": 2,
+        "correct": 17,
+        "false": 0,
+        "abstain_in_admitted": 11,
+        "n_admitted": 28
+      },
+      "general": {
+        "admitted_contracts": 0,
+        "correct": 0,
+        "false": 0,
+        "abstain_in_admitted": 0,
+        "n_admitted": 0
+      },
+      "native": {
+        "admitted_contracts": 2,
+        "correct": 17,
+        "false": 0,
+        "abstain_in_admitted": 11,
+        "n_admitted": 28
+      },
+      "reference": {
+        "admitted_contracts": 2,
+        "correct": 17,
+        "false": 0,
+        "abstain_in_admitted": 11,
+        "n_admitted": 28
+      }
+    }
+  },
+  "reference": {
+    "scope": 6,
+    "scope_n": 22,
+    "witness": 17,
+    "witness_n": 28
+  },
+  "notes": [
+    "Reanchoring at head is a counterfactual after independently re-establishing the original truth at head; not automatic reuse. Both direct models correctly answered head claims. Synthetic controls not production rates.",
+    "Scope and witness authors see original source catalogue only, not heldout mutations. Witness follow-up designed after initial scope results. Hand-authored independent required scope/atoms and limited grammar, no blind discovery of arbitrary semantic proof.",
+    "Model approval is experimental, no production authority; runtime claim defer not counted as bypass.",
+    "No specialized input added to general inference tokens. No claim realized recurring savings or complete cost of manual benchmark and compiler authoring."
+  ]
+}
