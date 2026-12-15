@@ -55,7 +55,7 @@ def index(files,question,explore):
         if score>0:scores[p]=score
     ranked=sorted(scores,key=lambda p:(-scores[p],p))
     return ranked,features,defs,anchors,audit,q,idf
-def project(files,question,repo,rev,idx,paths,budget,mode):
+def project(files,question,repo,rev,idx,paths,budget,mode,allocation='fair'):
     ranked,features,defs,anchors,audit,q,idf=idx
     packet={"repository":repo,"revision":rev,"question":question,"scope":{"eligible_files":len(files),"complete_repository":False,"graph_verified_lines":audit["verified_numbered_lines"],"graph_mismatches":audit["rejected_line_mismatch"]},"source":[],"omitted_candidates":[],"evidence_rule":"Only supplied contiguous source spans are evidence. Missing lines are unknown. Python definitions are syntactic; other languages use lexical windows."}
     selected={};records={};options={};receipts=[]
@@ -97,8 +97,20 @@ def project(files,question,repo,rev,idx,paths,budget,mode):
     # Exact same candidate order and byte allocator in both modes.
     # First give each candidate one relevant region, then allocate remaining
     # space to new evidence. A too-large definition can fall back to windows.
+    if allocation=="focus" and paths:
+        p=paths[0]
+        cap=int(budget*.60)
+        n=len(files[p]["lines"])
+        if n and add(p,set(range(n)),cap):
+            receipts.append({"path":p,"start":1,"end":n,"kind":"focused-whole-file"})
+        else:
+            for score,a,b,kind in options[p]:
+                inds=set(range(a,b))
+                if len(inds-selected.get(p,set()))>=max(3,len(inds)//4) and add(p,inds,cap):
+                    receipts.append({"path":p,"start":a+1,"end":b,"kind":kind})
     for j,p in enumerate(paths):
         cap=min(budget-384,len(encode(packet))+max(700,(budget-384-len(encode(packet)))//max(1,len(paths)-j)))
+        if allocation=='focus' and j==0 and p in selected:continue
         for score,a,b,kind in options[p]:
             if add(p,set(range(a,b)),cap):
                 receipts.append({"path":p,"start":a+1,"end":b,"kind":kind});break

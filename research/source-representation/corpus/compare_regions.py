@@ -39,6 +39,12 @@ def main():
                 name=label+"-"+mode
                 (o/(name+"-"+str(b)+".json")).write_bytes(encode(p))
                 rows.append({"arm":name,"budget":b,"hits":hits(p,checks),"bytes":len(encode(p)),"loss":diagnose(p,checks,paths,files),"paths":[r["path"] for r in p["source"]],"receipts":rec,"seconds":elapsed})
+        for mode,allocation in [("window","fair"),("definition","fair"),("definition","focus")]:
+            paths=improved[:16]
+            t=time.perf_counter();p,rec=project(files,question,repo,rev,idx,paths,b,mode,allocation);elapsed=time.perf_counter()-t
+            name="wide-"+mode+"-"+allocation
+            (o/(name+"-"+str(b)+".json")).write_bytes(encode(p))
+            rows.append({"arm":name,"budget":b,"hits":hits(p,checks),"bytes":len(encode(p)),"loss":diagnose(p,checks,paths,files),"paths":[r["path"] for r in p["source"]],"receipts":rec,"seconds":elapsed})
     # Full-file upper bound only, gold paths NEVER passed to projector.
     dump(o/"result.json",{"case":args.case,"checks":checks,"repo":repo,"revision":rev,"target_ranks":ranks,"target_files":len(targets),"candidate_recall":recall,"index_seconds":index_time,"rows":rows})
     print(json.dumps({"case":args.case,"ranks":ranks,"rows":[{"arm":r["arm"],"budget":r["budget"],"hits":len(r["hits"]),"loss":dict(collections.Counter(x["state"] for x in r["loss"]))} for r in rows]}))
