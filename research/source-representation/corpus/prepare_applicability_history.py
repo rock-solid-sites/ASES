@@ -46,6 +46,14 @@ def control():
         try:evaluate(admit(text),"f",[0] if "//" in text else ["a"],{})
         except Abstain as ex:rows.append({"name":"value-error","rejected":True,"reason":str(ex)})
         else:raise AssertionError(text)
+    # A global referenced by a helper must not accidentally satisfy an uninitialized local.
+    src="A=3\ndef helper(): return A\ndef f(x):\n if x: A=7\n return helper()+A"
+    try:evaluate(admit(src),"f",[False],{})
+    except Abstain as ex:rows.append({"name":"uninitialized_local","rejected":True,"reason":str(ex)})
+    else:raise AssertionError("uninitialized local resolved as global")
+    try:admit("A=[1]\ndef f(x): return A[0]")
+    except Abstain as ex:rows.append({"name":"mutable_global","rejected":True,"reason":str(ex)})
+    else:raise AssertionError("mutable global admitted")
     return {"negative_controls":rows,"unrelated_definition_identity":True,"changed_constant_invalidates":True,"changed_function_invalidates":True}
 def spans(text,symbols):
     # Named source scope is supplied by the task; discover referenced declarations

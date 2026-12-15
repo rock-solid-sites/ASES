@@ -1,7 +1,7 @@
 """Restricted static interpretation of literal calls. No target import or execution.
 Certificates assume ordinary source-defined bindings, not arbitrary runtime state."""
 import ast,copy,hashlib,inspect,json,operator
-VERSION="literal-subset-v1"
+VERSION="literal-subset-v2"
 class Abstain(Exception):pass
 def ck(v,msg):
     if not v:raise Abstain(msg)
@@ -51,7 +51,7 @@ class Module:
     def get(self,k):
         ck(self.bind.get(k)==1 and k not in self.dynamic and len(self.nodes.get(k,[]))==1,"unresolved/rebound:"+k);return self.nodes[k][0]
     def admit(self,name):
-        defs={};ss={};const={};active=set();builtins=set();methods=set()
+        defs={};ss={};const={};locals_by_fn={};active=set();builtins=set();methods=set()
         def fn(k):
             ck(k not in active,"recursive")
             if k in defs:return
@@ -59,12 +59,13 @@ class Module:
             f=self.get(k);ck(isinstance(f,ast.FunctionDef),"not-function");s=sig(f);local=set(s.parameters)
             for n in body(f):
                 local.update(x.id for x in ast.walk(n) if isinstance(x,ast.Name) and isinstance(x.ctx,ast.Store))
+            locals_by_fn[k]=local
             active.add(k)
             def e(n):
                 if isinstance(n,ast.Constant):val(n.value)
                 elif isinstance(n,ast.Name):
                     if n.id not in local:
-                        a=self.get(n.id);ck(isinstance(a,(ast.Assign,ast.AnnAssign)),"not-literal-global");const[n.id]=lit(a.value)
+                        a=self.get(n.id);ck(isinstance(a,(ast.Assign,ast.AnnAssign)),"not-literal-global");v=lit(a.value);ck(type(v) in (int,str,bool) or v is None,"non-scalar-global");const[n.id]=v
                 elif isinstance(n,(ast.Tuple,ast.List)):
                     for a in n.elts:e(a)
                 elif isinstance(n,ast.UnaryOp):ck(type(n.op) in (ast.Not,ast.USub,ast.UAdd),"unary");e(n.operand)
@@ -105,7 +106,7 @@ class Module:
             st(body(f));active.remove(k);defs[k]=f;ss[k]=s
         fn(name)
         desc={"version":VERSION,"entry":name,"functions":{k:ast.dump(v,include_attributes=False) for k,v in sorted(defs.items())},"constants":const,"builtins":sorted(builtins),"methods":sorted(methods)}
-        return {"id":digest(desc),"description":desc,"defs":defs,"signatures":ss,"constants":const}
+        return {"id":digest(desc),"description":desc,"defs":defs,"signatures":ss,"constants":const,"locals":locals_by_fn}
 def evaluate(c,name,args,kwargs):
     steps=0;trace=[]
     def tick():
@@ -119,7 +120,7 @@ def evaluate(c,name,args,kwargs):
             tick()
             if isinstance(n,ast.Constant):r=n.value
             elif isinstance(n,ast.Name):
-                ck(n.id in env or n.id in c["constants"],"unbound");r=env[n.id] if n.id in env else c["constants"][n.id]
+                ck(n.id in env or (n.id not in c["locals"][k] and n.id in c["constants"]),"unbound-local-or-global");r=env[n.id] if n.id in env else c["constants"][n.id]
             elif isinstance(n,(ast.List,ast.Tuple)):r=(list if isinstance(n,ast.List) else tuple)(e(a) for a in n.elts)
             elif isinstance(n,ast.UnaryOp):
                 a=e(n.operand)
