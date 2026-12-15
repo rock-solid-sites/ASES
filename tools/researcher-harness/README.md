@@ -78,6 +78,10 @@ The current wrapper is deliberately limited to a copied standalone input; projec
 
 [Build and use the local console](CONSOLE.md) to assemble exact Git-revision excerpts and check coordinator-selected skills and preparation fields. The [clockless context example](fixtures/clockless-context.json) uses pinned research and a frozen skill baseline; real-source partial checkout replay and the complete selected topic-to-preflight path passed, original full ASES-clone replay remains open. The console now connects the existing experimental Knowledge Index query interface to pinned Git excerpts, rejects mismatched indexed content, and produces candidate ranges for coordinator review. This is lexical discovery and read-only preparation, not semantic evidence acceptance, readiness authority or execution. [Topic and relationship navigation](TOPICS.md) now adds existing Projektor topic, backlink and issue-link records, related-work notices, and one-hop public Knowledge Index relationship discovery. No new graph or authority store. Live connector snapshots, fresh actual upstream index construction and the full selected graph-to-preflight path are qualified within the documented local replay scope. Prefer real research data and actual versions/routes for nondestructive tests; retain isolated synthetic cases for deliberate controls only.
 
+## Task-scoped optional capabilities
+
+[Capability preparation](CAPABILITIES.md) narrows the existing launch profile to exact task-required Apps tools and plugins, or controller-only operations. Configuration and actual model-facing exposure are separate verification gates; this experimental adapter grants no execution authority.
+
 ## Evidence review
 
 [Evidence applicability and supersession review](REVIEW.md) connects actual preflight, documentation metadata, selected graph and topic records, comparison-revision checks and explicit coordinator judgments into a reviewed context. Real-data replay passed; review is not scientific acceptance, independent assurance or execution permission.
