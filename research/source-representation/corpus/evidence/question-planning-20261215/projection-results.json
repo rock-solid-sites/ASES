@@ -1,0 +1,3785 @@
+[
+  {
+    "case": "guardrail-execution",
+    "repo": "openai/openai-guardrails-js",
+    "revision": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "question": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+    "checks": [
+      [
+        "src/runtime.ts",
+        "defaultSpecRegistry.get(guardrailConfig.name)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.configSchema.parse(guardrailConfig.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "spec.instantiate(validatedConfig)"
+      ],
+      [
+        "src/runtime.ts",
+        "this.ensureAsync(this.definition.checkFn, ctx, data, this.config)"
+      ],
+      [
+        "src/runtime.ts",
+        "const promises = guardrails.map(async (guardrail) =>"
+      ],
+      [
+        "src/runtime.ts",
+        "await Promise.all(promises)"
+      ],
+      [
+        "src/runtime.ts",
+        "tripwireTriggered: false"
+      ],
+      [
+        "src/runtime.ts",
+        "executionFailed: true"
+      ],
+      [
+        "src/runtime.ts",
+        "throw executionFailures[0].originalException"
+      ],
+      [
+        "src/runtime.ts",
+        "results.filter((r) => r.tripwireTriggered)"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "configured guardrail resolution validation logic",
+          "guardrail check concurrency execution model",
+          "execution failure versus tripwire trigger distinction"
+        ],
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 37,
+          "total_tokens": 181,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": true,
+        "queries": [
+          "guardrail configuration validation logic before execution in code",
+          "concurrent execution of guardrail checks in distributed systems",
+          "differences between execution failures and guardrail tripwires in runtime",
+          "how guardrail validation boundaries (inbound vs outbound) are enforced in API/gateway code",
+          "tripwire detection mechanisms for guardrail violations in error handling pipelines"
+        ],
+        "usage": {
+          "prompt_tokens": 131,
+          "completion_tokens": 87,
+          "total_tokens": 218,
+          "cost": 0.0000218,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000218,
+          "gateway_cost": 0.0000218
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7995,
+        "prompt_bytes": 7969,
+        "seconds": 4.800000006355276E-7,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/checks/moderation.ts",
+          "src/streaming.ts",
+          "src/checks/llm-base.ts",
+          "src/base-client.ts",
+          "src/exceptions.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 6175,
+        "prompt_bytes": 6461,
+        "seconds": 0.13963758499999912,
+        "paths": [
+          "src/utils/guardrail-failure.ts",
+          "src/runtime.ts",
+          "src/streaming.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7885,
+        "prompt_bytes": 8087,
+        "seconds": 0.1779410299999995,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/schema.ts",
+          "src/evals/guardrail-evals.ts",
+          "src/resources/chat/chat.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/types.ts",
+          "src/checks/llm-base.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how are their checks run concurrently",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "and how do execution failures differ from triggered tripwires",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 7
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7688,
+        "prompt_bytes": 7855,
+        "seconds": 0.1770196009999978,
+        "paths": [
+          "src/spec.ts",
+          "src/runtime.ts",
+          "src/evals/guardrail-evals.ts",
+          ".github/workflows/docs.yml",
+          ".github/workflows/publish.yml",
+          "src/checks/llm-base.ts",
+          "src/utils/guardrail-failure.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "configured guardrail resolution validation logic",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "guardrail check concurrency execution model",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "execution failure versus tripwire trigger distinction",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7862,
+        "prompt_bytes": 7978,
+        "seconds": 0.27188514399999875,
+        "paths": [
+          "src/runtime.ts",
+          ".agents/skills/code-change-verification/agents/openai.yaml",
+          "src/evals/guardrail-evals.ts",
+          "src/index.ts",
+          "src/checks/hallucination-detection.ts",
+          "docs/tripwires.md",
+          "src/utils/guardrail-failure.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail configuration validation logic before execution in code",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "concurrent execution of guardrail checks in distributed systems",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "differences between execution failures and guardrail tripwires in runtime",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how guardrail validation boundaries (inbound vs outbound) are enforced in API/gateway code",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "tripwire detection mechanisms for guardrail violations in error handling pipelines",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          5,
+          8
+        ],
+        "bytes": 16198,
+        "prompt_bytes": 16477,
+        "seconds": 0.000001782999998312107,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/checks/moderation.ts",
+          "src/streaming.ts",
+          "src/checks/llm-base.ts",
+          "src/base-client.ts",
+          "src/index.ts",
+          "src/exceptions.ts",
+          "src/evals/core/types.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 6175,
+        "prompt_bytes": 6461,
+        "seconds": 0.15041602400000187,
+        "paths": [
+          "src/utils/guardrail-failure.ts",
+          "src/runtime.ts",
+          "src/streaming.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          0,
+          1
+        ],
+        "bytes": 15994,
+        "prompt_bytes": 16495,
+        "seconds": 0.1543148219999999,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/schema.ts",
+          "src/spec.ts",
+          "src/evals/guardrail-evals.ts",
+          "src/resources/chat/chat.ts",
+          "src/resources/responses/responses.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/types.ts",
+          "src/checks/llm-base.ts",
+          "src/checks/moderation.ts",
+          "src/cli.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are their checks run concurrently",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how do execution failures differ from triggered tripwires",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 17
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15404,
+        "prompt_bytes": 15832,
+        "seconds": 0.1716557690000009,
+        "paths": [
+          "src/spec.ts",
+          "src/runtime.ts",
+          "src/registry.ts",
+          "src/evals/guardrail-evals.ts",
+          ".github/workflows/docs.yml",
+          ".github/workflows/publish.yml",
+          "src/checks/llm-base.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/utils/output.ts",
+          "src/checks/prompt_injection_detection.ts",
+          "src/types.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "configured guardrail resolution validation logic",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail check concurrency execution model",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "execution failure versus tripwire trigger distinction",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 16384,
+        "hits": [
+          3,
+          9
+        ],
+        "bytes": 16027,
+        "prompt_bytes": 16283,
+        "seconds": 0.305144686000002,
+        "paths": [
+          "src/runtime.ts",
+          "src/registry.ts",
+          ".agents/skills/code-change-verification/agents/openai.yaml",
+          "src/evals/guardrail-evals.ts",
+          "src/checks/prompt_injection_detection.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/checks/urls.ts",
+          ".agents/skills/implementation-strategy/agents/openai.yaml",
+          "docs/tripwires.md",
+          "src/client.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail configuration validation logic before execution in code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "concurrent execution of guardrail checks in distributed systems",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "differences between execution failures and guardrail tripwires in runtime",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how guardrail validation boundaries (inbound vs outbound) are enforced in API/gateway code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "tripwire detection mechanisms for guardrail violations in error handling pipelines",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 15
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 32585,
+        "prompt_bytes": 33600,
+        "seconds": 0.000002723999998011095,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/checks/moderation.ts",
+          "src/streaming.ts",
+          "src/checks/llm-base.ts",
+          "src/base-client.ts",
+          "src/index.ts",
+          "src/exceptions.ts",
+          "src/evals/core/types.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bytes": 6175,
+        "prompt_bytes": 6461,
+        "seconds": 0.13575580199999848,
+        "paths": [
+          "src/utils/guardrail-failure.ts",
+          "src/runtime.ts",
+          "src/streaming.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution, how are their checks run concurrently, and how do execution failures differ from triggered tripwires?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          0,
+          1
+        ],
+        "bytes": 16936,
+        "prompt_bytes": 17466,
+        "seconds": 0.1554093409999986,
+        "paths": [
+          "src/runtime.ts",
+          "src/utils/schema.ts",
+          "src/spec.ts",
+          "src/evals/guardrail-evals.ts",
+          "src/resources/chat/chat.ts",
+          "src/resources/responses/responses.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/types.ts",
+          "src/checks/llm-base.ts",
+          "src/checks/moderation.ts",
+          "src/cli.ts",
+          "src/checks/prompt_injection_detection.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are configured guardrails resolved and validated before execution",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are their checks run concurrently",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how do execution failures differ from triggered tripwires",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 15404,
+        "prompt_bytes": 15832,
+        "seconds": 0.15836054000000033,
+        "paths": [
+          "src/spec.ts",
+          "src/runtime.ts",
+          "src/registry.ts",
+          "src/evals/guardrail-evals.ts",
+          ".github/workflows/docs.yml",
+          ".github/workflows/publish.yml",
+          "src/checks/llm-base.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/utils/output.ts",
+          "src/checks/prompt_injection_detection.ts",
+          "src/types.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "configured guardrail resolution validation logic",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail check concurrency execution model",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "execution failure versus tripwire trigger distinction",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 32768,
+        "hits": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "bytes": 31317,
+        "prompt_bytes": 32148,
+        "seconds": 0.2444046230000012,
+        "paths": [
+          "src/runtime.ts",
+          "src/registry.ts",
+          "src/spec.ts",
+          "src/evals/guardrail-evals.ts",
+          "CHANGELOG.md",
+          "src/checks/prompt_injection_detection.ts",
+          "src/utils/guardrail-failure.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/checks/urls.ts",
+          "src/resources/chat/chat.ts",
+          "docs/tripwires.md",
+          "src/client.ts",
+          "src/checks/llm-base.ts",
+          "src/resources/responses/responses.ts",
+          "src/checks/user-defined-llm.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail configuration validation logic before execution in code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "concurrent execution of guardrail checks in distributed systems",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "differences between execution failures and guardrail tripwires in runtime",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how guardrail validation boundaries (inbound vs outbound) are enforced in API/gateway code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "tripwire detection mechanisms for guardrail violations in error handling pipelines",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      }
+    ]
+  },
+  {
+    "case": "guardrail-registry",
+    "repo": "openai/openai-guardrails-js",
+    "revision": "db61838fe1254317981c43b2f0e8a7920eb8d9ce",
+    "question": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+    "checks": [
+      [
+        "src/registry.ts",
+        "const config = configSchema ||"
+      ],
+      [
+        "src/registry.ts",
+        "const context = ctxRequirements ||"
+      ],
+      [
+        "src/registry.ts",
+        "const spec = new GuardrailSpec("
+      ],
+      [
+        "src/registry.ts",
+        "this.specs.set(name, spec as unknown as GuardrailSpec)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.get(name)"
+      ],
+      [
+        "src/registry.ts",
+        "return this.specs.delete(name)"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "guardrail registry default configuration specification construction",
+          "guardrail context requirements lookup registration mechanism",
+          "guardrail system remove specification default configuration",
+          "guardrail registry lookup remove specification default configuration context requirements",
+          "guardrail specification construct default context requirements registration"
+        ],
+        "usage": {
+          "prompt_tokens": 141,
+          "completion_tokens": 61,
+          "total_tokens": 202,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": false,
+        "queries": null,
+        "usage": {
+          "prompt_tokens": 128,
+          "completion_tokens": 101,
+          "total_tokens": 229,
+          "cost": 0.0000229,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000229,
+          "gateway_cost": 0.0000229
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [
+          3,
+          4
+        ],
+        "bytes": 7964,
+        "prompt_bytes": 7933,
+        "seconds": 5.109999960950518E-7,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/index.ts",
+          "src/checks/keywords.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4644,
+        "prompt_bytes": 4853,
+        "seconds": 0.21198351099999968,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/llm-base.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 7939,
+        "prompt_bytes": 8235,
+        "seconds": 0.24651102199999286,
+        "paths": [
+          "src/registry.ts",
+          "src/checks/llm-base.ts",
+          "src/checks/competitors.ts",
+          "src/runtime.ts",
+          "src/agents.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "register it",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "look it up",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "and remove it",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [
+          3,
+          4,
+          5
+        ],
+        "bytes": 7948,
+        "prompt_bytes": 8209,
+        "seconds": 0.39968868100000066,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/index.ts",
+          "src/checks/moderation.ts",
+          "src/client.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail registry default configuration specification construction",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "guardrail context requirements lookup registration mechanism",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "guardrail system remove specification default configuration",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "guardrail registry lookup remove specification default configuration context requirements",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail specification construct default context requirements registration",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 11
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 16128,
+        "prompt_bytes": 16428,
+        "seconds": 0.0000024440000032655007,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/index.ts",
+          "src/checks/keywords.ts",
+          "src/checks/jailbreak.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4644,
+        "prompt_bytes": 4853,
+        "seconds": 0.2041894249999956,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/llm-base.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 15878,
+        "prompt_bytes": 16233,
+        "seconds": 0.23662088999999753,
+        "paths": [
+          "src/registry.ts",
+          "src/client.ts",
+          "src/index.ts",
+          "src/checks/competitors.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/runtime.ts",
+          "package-lock.json",
+          "src/agents.ts",
+          "src/checks/llm-base.ts",
+          "src/checks/pii.ts",
+          "src/checks/index.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "register it",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "look it up",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and remove it",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 16099,
+        "prompt_bytes": 16636,
+        "seconds": 0.35821683800000415,
+        "paths": [
+          "src/registry.ts",
+          "src/index.ts",
+          "src/runtime.ts",
+          "src/checks/keywords.ts",
+          "src/checks/moderation.ts",
+          "src/checks/pii.ts",
+          "src/spec.ts",
+          "src/client.ts",
+          "src/test-registration.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail registry default configuration specification construction",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail context requirements lookup registration mechanism",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail system remove specification default configuration",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail registry lookup remove specification default configuration context requirements",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail specification construct default context requirements registration",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 24
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 30847,
+        "prompt_bytes": 32020,
+        "seconds": 0.000004950000004555477,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/competitors.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/index.ts",
+          "src/checks/keywords.ts",
+          "src/checks/jailbreak.ts",
+          "src/__tests__/unit/registry.test.ts"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4644,
+        "prompt_bytes": 4853,
+        "seconds": 0.2024261480000007,
+        "paths": [
+          "src/registry.ts",
+          "src/runtime.ts",
+          "src/checks/llm-base.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements, register it, look it up, and remove it?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 21660,
+        "prompt_bytes": 22110,
+        "seconds": 0.2113773880000025,
+        "paths": [
+          "src/registry.ts",
+          "src/client.ts",
+          "src/index.ts",
+          "src/checks/competitors.ts",
+          "src/checks/hallucination-detection.ts",
+          "src/runtime.ts",
+          "package-lock.json",
+          "src/agents.ts",
+          "src/checks/llm-base.ts",
+          "src/checks/pii.ts",
+          "src/checks/index.ts",
+          "src/checks/urls.ts",
+          "src/checks/jailbreak.ts",
+          "tsconfig.json"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does the guardrail registry construct a specification with default configuration and context requirements",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "register it",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "look it up",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and remove it",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 24
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bytes": 19460,
+        "prompt_bytes": 20082,
+        "seconds": 0.35058185600000513,
+        "paths": [
+          "src/registry.ts",
+          "src/index.ts",
+          "src/runtime.ts",
+          "src/checks/keywords.ts",
+          "src/checks/moderation.ts",
+          "src/checks/pii.ts",
+          "src/spec.ts",
+          "src/client.ts",
+          "src/test-registration.ts",
+          "src/utils/context.ts",
+          "src/checks/urls.ts"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "guardrail registry default configuration specification construction",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail context requirements lookup registration mechanism",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail system remove specification default configuration",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail registry lookup remove specification default configuration context requirements",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "guardrail specification construct default context requirements registration",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      }
+    ]
+  },
+  {
+    "case": "retrieval-flow",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "revision": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "question": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+    "checks": [
+      [
+        "server/main.py",
+        "credentials.credentials != BEARER_TOKEN"
+      ],
+      [
+        "server/main.py",
+        "app = FastAPI(dependencies=[Depends(validate_token)])"
+      ],
+      [
+        "datastore/datastore.py",
+        "document_id=document.id"
+      ],
+      [
+        "datastore/datastore.py",
+        "chunks = get_document_chunks(documents, chunk_token_size)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._upsert(chunks)"
+      ],
+      [
+        "datastore/datastore.py",
+        "query_embeddings = get_embeddings(query_texts)"
+      ],
+      [
+        "datastore/datastore.py",
+        "return await self._query(queries_with_embeddings)"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "authentication method API request token",
+          "vector document insertion replacement strategy",
+          "query text transformation provider search"
+        ],
+        "usage": {
+          "prompt_tokens": 140,
+          "completion_tokens": 32,
+          "total_tokens": 172,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": true,
+        "queries": [
+          "API request authentication methods (OAuth2, JWT, API keys, session tokens) in client-server communication",
+          "Document vector replacement logic during insertion (update strategies, vector index updates, conflict resolution)",
+          "Text transformation pipelines for query preprocessing (tokenization, embedding normalization, provider-specific formatting)",
+          "Search provider-specific query adjustments (weighting, field mapping, query expansion before execution)",
+          "Authentication boundary handling (inbound request validation, outbound token propagation)"
+        ],
+        "usage": {
+          "prompt_tokens": 127,
+          "completion_tokens": 104,
+          "total_tokens": 231,
+          "cost": 0.0000231,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000231,
+          "gateway_cost": 0.0000231
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7996,
+        "prompt_bytes": 8117,
+        "seconds": 4.709999998908643E-7,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/datastore.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7876,
+        "prompt_bytes": 8062,
+        "seconds": 0.06923970700000126,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "README.md",
+          "docs/deployment/other-options.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 5
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [
+          2
+        ],
+        "bytes": 7902,
+        "prompt_bytes": 7967,
+        "seconds": 0.08777178000000063,
+        "paths": [
+          "server/main.py",
+          "local_server/main.py",
+          "datastore/datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "services/pii_detection.py",
+          "services/chunks.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how are existing document vectors replaced on insertion",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "and how are query texts transformed before provider-specific search",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7904,
+        "prompt_bytes": 8029,
+        "seconds": 0.0866742159999987,
+        "paths": [
+          "local_server/main.py",
+          "server/main.py",
+          "README.md",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "authentication method API request token",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "vector document insertion replacement strategy",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "query text transformation provider search",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7926,
+        "prompt_bytes": 7965,
+        "seconds": 0.12138155499999925,
+        "paths": [
+          "local_server/main.py",
+          "datastore/providers/postgres_datastore.py",
+          "services/chunks.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          ".well-known/openapi.yaml",
+          "local_server/openapi.yaml"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "API request authentication methods (OAuth2, JWT, API keys, session tokens) in client-server communication",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "Document vector replacement logic during insertion (update strategies, vector index updates, conflict resolution)",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "Text transformation pipelines for query preprocessing (tokenization, embedding normalization, provider-specific formatting)",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "Search provider-specific query adjustments (weighting, field mapping, query expansion before execution)",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "Authentication boundary handling (inbound request validation, outbound token propagation)",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 7
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bytes": 16160,
+        "prompt_bytes": 16354,
+        "seconds": 0.0000018130000007943181,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "local_server/openapi.yaml",
+          "datastore/datastore.py",
+          "server/main.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 12241,
+        "prompt_bytes": 12482,
+        "seconds": 0.0642551900000008,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "README.md",
+          "docs/deployment/other-options.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          2
+        ],
+        "bytes": 16006,
+        "prompt_bytes": 16083,
+        "seconds": 0.09593850099999912,
+        "paths": [
+          "server/main.py",
+          "local_server/main.py",
+          "models/api.py",
+          "datastore/datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "docs/deployment/removing-unused-dependencies.md",
+          "README.md",
+          "services/pii_detection.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are existing document vectors replaced on insertion",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how are query texts transformed before provider-specific search",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 9
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          2
+        ],
+        "bytes": 16165,
+        "prompt_bytes": 16400,
+        "seconds": 0.0884715000000007,
+        "paths": [
+          "README.md",
+          "local_server/main.py",
+          ".github/pull_request_template.md",
+          "datastore/datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "authentication method API request token",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "vector document insertion replacement strategy",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "query text transformation provider search",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 16384,
+        "hits": [],
+        "bytes": 16095,
+        "prompt_bytes": 16296,
+        "seconds": 0.14284339199999962,
+        "paths": [
+          "README.md",
+          "datastore/providers/postgres_datastore.py",
+          "datastore/providers/analyticdb_datastore.py",
+          "services/chunks.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          ".well-known/openapi.yaml",
+          "local_server/openapi.yaml",
+          "datastore/providers/milvus_datastore.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "API request authentication methods (OAuth2, JWT, API keys, session tokens) in client-server communication",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "Document vector replacement logic during insertion (update strategies, vector index updates, conflict resolution)",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "Text transformation pipelines for query preprocessing (tokenization, embedding normalization, provider-specific formatting)",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Search provider-specific query adjustments (weighting, field mapping, query expansion before execution)",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "Authentication boundary handling (inbound request validation, outbound token propagation)",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 12
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bytes": 32557,
+        "prompt_bytes": 33449,
+        "seconds": 0.000002443999999712787,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "local_server/openapi.yaml",
+          "datastore/datastore.py",
+          "server/main.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 12241,
+        "prompt_bytes": 12482,
+        "seconds": 0.06903450200000094,
+        "paths": [
+          "datastore/providers/qdrant_datastore.py",
+          "README.md",
+          "docs/deployment/other-options.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated, how are existing document vectors replaced on insertion, and how are query texts transformed before provider-specific search?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          2,
+          3,
+          4
+        ],
+        "bytes": 23514,
+        "prompt_bytes": 23758,
+        "seconds": 0.0836911580000006,
+        "paths": [
+          "server/main.py",
+          "local_server/main.py",
+          "models/api.py",
+          "datastore/datastore.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/pinecone_datastore.py",
+          "docs/deployment/removing-unused-dependencies.md",
+          "README.md",
+          "services/pii_detection.py",
+          "docs/deployment/flyio.md",
+          "docs/deployment/heroku.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How are API requests authenticated",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are existing document vectors replaced on insertion",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how are query texts transformed before provider-specific search",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          2,
+          6
+        ],
+        "bytes": 30337,
+        "prompt_bytes": 30810,
+        "seconds": 0.1033361769999992,
+        "paths": [
+          "README.md",
+          "local_server/main.py",
+          "server/main.py",
+          ".github/pull_request_template.md",
+          "datastore/datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/qdrant_datastore.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "authentication method API request token",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "vector document insertion replacement strategy",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "query text transformation provider search",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 32768,
+        "hits": [],
+        "bytes": 32500,
+        "prompt_bytes": 33012,
+        "seconds": 0.13726562799999797,
+        "paths": [
+          "README.md",
+          "local_server/main.py",
+          "datastore/providers/elasticsearch_datastore.py",
+          "datastore/providers/postgres_datastore.py",
+          "datastore/providers/analyticdb_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "services/chunks.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          ".well-known/openapi.yaml",
+          "local_server/openapi.yaml",
+          "datastore/providers/azuresearch_datastore.py",
+          "tests/datastore/providers/mongodb_atlas/test_integration.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "API request authentication methods (OAuth2, JWT, API keys, session tokens) in client-server communication",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Document vector replacement logic during insertion (update strategies, vector index updates, conflict resolution)",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Text transformation pipelines for query preprocessing (tokenization, embedding normalization, provider-specific formatting)",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Search provider-specific query adjustments (weighting, field mapping, query expansion before execution)",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Authentication boundary handling (inbound request validation, outbound token propagation)",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 23
+        }
+      }
+    ]
+  },
+  {
+    "case": "retrieval-upload",
+    "repo": "openai/chatgpt-retrieval-plugin",
+    "revision": "b28ddce58474441da332d4e15c6dd60ddaa953ab",
+    "question": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+    "checks": [
+      [
+        "server/main.py",
+        "DocumentMetadata.parse_raw(metadata)"
+      ],
+      [
+        "server/main.py",
+        "metadata_obj = DocumentMetadata(source=Source.file)"
+      ],
+      [
+        "server/main.py",
+        "document = await get_document_from_file(file, metadata_obj)"
+      ],
+      [
+        "server/main.py",
+        "ids = await datastore.upsert([document])"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = await extract_text_from_form_file(file)"
+      ],
+      [
+        "services/file.py",
+        "doc = Document(text=extracted_text, metadata=metadata)"
+      ],
+      [
+        "services/file.py",
+        "file_stream = await file.read()"
+      ],
+      [
+        "services/file.py",
+        "extracted_text = extract_text_from_filepath(temp_file_path, mimetype)"
+      ],
+      [
+        "services/file.py",
+        "os.remove(temp_file_path)\n        raise e"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "upload document metadata extraction flow",
+          "convert document to text storage pipeline",
+          "uploaded file temporary deletion on failure"
+        ],
+        "usage": {
+          "prompt_tokens": 146,
+          "completion_tokens": 34,
+          "total_tokens": 180,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": true,
+        "queries": [
+          "metadata extraction triggered on uploaded document after file upload boundary",
+          "text conversion pipeline processes document contents via inbound boundary before datastore storage",
+          "temporary file handling during text extraction failure: cleanup behavior post-boundary failure",
+          "datastore ingestion workflow for uploaded document metadata and extracted text content",
+          "temporary file lifecycle analysis: retention/removal after extraction boundary failure"
+        ],
+        "usage": {
+          "prompt_tokens": 133,
+          "completion_tokens": 87,
+          "total_tokens": 220,
+          "cost": 0.000022,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.000022,
+          "gateway_cost": 0.000022
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [
+          4,
+          7
+        ],
+        "bytes": 8020,
+        "prompt_bytes": 7922,
+        "seconds": 4.3200003574384027E-7,
+        "paths": [
+          "services/file.py",
+          "services/openai.py",
+          "datastore/providers/analyticdb_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/postgres_datastore.py",
+          "datastore/providers/azuresearch_datastore.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [
+          6
+        ],
+        "bytes": 7785,
+        "prompt_bytes": 7868,
+        "seconds": 0.0772825189999935,
+        "paths": [
+          "services/file.py",
+          "scripts/process_zip/README.md",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 3
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 8032,
+        "prompt_bytes": 8176,
+        "seconds": 0.11586387299996659,
+        "paths": [
+          "examples/function-calling/README.md",
+          "services/file.py",
+          "local_server/main.py",
+          "docs/providers/weaviate/setup.md",
+          "services/date.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "get its file contents converted into text",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "and reach the datastore",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "What happens to the temporary file when extraction fails",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7811,
+        "prompt_bytes": 8062,
+        "seconds": 0.09988546400001042,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "tests/datastore/providers/weaviate/docker-compose.yml"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "upload document metadata extraction flow",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "convert document to text storage pipeline",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "uploaded file temporary deletion on failure",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 8192,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 7898,
+        "prompt_bytes": 8068,
+        "seconds": 0.14262912700002062,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "local_server/main.py",
+          "services/extract_metadata.py",
+          "examples/docker/milvus/docker-compose.yaml"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "metadata extraction triggered on uploaded document after file upload boundary",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "text conversion pipeline processes document contents via inbound boundary before datastore storage",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "temporary file handling during text extraction failure: cleanup behavior post-boundary failure",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "datastore ingestion workflow for uploaded document metadata and extracted text content",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "temporary file lifecycle analysis: retention/removal after extraction boundary failure",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 11
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16199,
+        "prompt_bytes": 16113,
+        "seconds": 0.0000019230000134484726,
+        "paths": [
+          "services/file.py",
+          "services/openai.py",
+          "datastore/providers/analyticdb_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/postgres_datastore.py",
+          "datastore/providers/pgvector_datastore.py",
+          "scripts/process_zip/process_zip.py",
+          "datastore/providers/azuresearch_datastore.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 9121,
+        "prompt_bytes": 9270,
+        "seconds": 0.07239996800001336,
+        "paths": [
+          "services/file.py",
+          "scripts/process_zip/README.md",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16156,
+        "prompt_bytes": 16208,
+        "seconds": 0.1468878090000203,
+        "paths": [
+          "README.md",
+          "services/file.py",
+          "services/pii_detection.py",
+          "services/extract_metadata.py",
+          "docs/providers/weaviate/setup.md",
+          "datastore/datastore.py",
+          "datastore/factory.py",
+          "scripts/process_zip/README.md",
+          "services/date.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "get its file contents converted into text",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and reach the datastore",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "What happens to the temporary file when extraction fails",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16205,
+        "prompt_bytes": 16479,
+        "seconds": 0.10122543099998893,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "local_server/main.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "scripts/process_zip/README.md",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "upload document metadata extraction flow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "convert document to text storage pipeline",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "uploaded file temporary deletion on failure",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 12
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 16384,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 16105,
+        "prompt_bytes": 16242,
+        "seconds": 0.18178681000000552,
+        "paths": [
+          "services/file.py",
+          "local_server/main.py",
+          "server/main.py",
+          "docs/providers/supabase/setup.md",
+          "README.md",
+          "services/extract_metadata.py",
+          "services/pii_detection.py",
+          "scripts/process_zip/README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "metadata extraction triggered on uploaded document after file upload boundary",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "text conversion pipeline processes document contents via inbound boundary before datastore storage",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "temporary file handling during text extraction failure: cleanup behavior post-boundary failure",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "datastore ingestion workflow for uploaded document metadata and extracted text content",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "temporary file lifecycle analysis: retention/removal after extraction boundary failure",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 13
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 31941,
+        "prompt_bytes": 32363,
+        "seconds": 0.000002241000004232774,
+        "paths": [
+          "services/file.py",
+          "services/openai.py",
+          "datastore/providers/analyticdb_datastore.py",
+          "services/extract_metadata.py",
+          "datastore/providers/postgres_datastore.py",
+          "datastore/providers/pgvector_datastore.py",
+          "scripts/process_zip/process_zip.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "scripts/process_zip/README.md"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 9121,
+        "prompt_bytes": 9270,
+        "seconds": 0.06969510099997933,
+        "paths": [
+          "services/file.py",
+          "scripts/process_zip/README.md",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata, get its file contents converted into text, and reach the datastore? What happens to the temporary file when extraction fails?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32566,
+        "prompt_bytes": 32949,
+        "seconds": 0.08820676300001651,
+        "paths": [
+          "README.md",
+          "examples/function-calling/README.md",
+          "tests/datastore/providers/mongodb_atlas/test_mongodb_datastore.py",
+          "services/file.py",
+          "services/pii_detection.py",
+          "docs/providers/weaviate/setup.md",
+          "datastore/datastore.py",
+          "datastore/factory.py",
+          "scripts/process_zip/README.md",
+          "datastore/providers/milvus_datastore.py",
+          "services/date.py",
+          "services/openai.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does an uploaded document acquire metadata",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "get its file contents converted into text",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and reach the datastore",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "What happens to the temporary file when extraction fails",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 23
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 24439,
+        "prompt_bytes": 24830,
+        "seconds": 0.07206405599998789,
+        "paths": [
+          "services/file.py",
+          "datastore/providers/azuresearch_datastore.py",
+          "README.md",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "datastore/providers/redis_datastore.py",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/milvus_datastore.py",
+          "scripts/process_zip/README.md",
+          "local_server/main.py",
+          "server/main.py",
+          "tests/datastore/providers/weaviate/docker-compose.yml"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "upload document metadata extraction flow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "convert document to text storage pipeline",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "uploaded file temporary deletion on failure",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bytes": 32408,
+        "prompt_bytes": 32876,
+        "seconds": 0.11328659899999138,
+        "paths": [
+          "services/file.py",
+          "README.md",
+          "local_server/main.py",
+          "docs/providers/supabase/setup.md",
+          "datastore/providers/azurecosmosdb_datastore.py",
+          "datastore/providers/mongodb_atlas_datastore.py",
+          "scripts/process_zip/README.md",
+          "services/extract_metadata.py",
+          "services/pii_detection.py",
+          "examples/docker/milvus/docker-compose.yaml",
+          "tests/datastore/providers/azuresearch/test_azuresearch_datastore.py",
+          "server/main.py",
+          "datastore/providers/pgvector_datastore.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "metadata extraction triggered on uploaded document after file upload boundary",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "text conversion pipeline processes document contents via inbound boundary before datastore storage",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "temporary file handling during text extraction failure: cleanup behavior post-boundary failure",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "datastore ingestion workflow for uploaded document metadata and extracted text content",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "temporary file lifecycle analysis: retention/removal after extraction boundary failure",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 29
+        }
+      }
+    ]
+  },
+  {
+    "case": "tokenizer-registration",
+    "repo": "openai/tiktoken",
+    "revision": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "question": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+    "checks": [
+      [
+        "tiktoken/model.py",
+        "if model_name in MODEL_TO_ENCODING:"
+      ],
+      [
+        "tiktoken/model.py",
+        "if model_name.startswith(model_prefix):"
+      ],
+      [
+        "tiktoken/model.py",
+        "return get_encoding(encoding_name_for_model(model_name))"
+      ],
+      [
+        "tiktoken/registry.py",
+        "pkgutil.iter_modules(tiktoken_ext.__path__"
+      ],
+      [
+        "tiktoken/registry.py",
+        "mod = importlib.import_module(mod_name)"
+      ],
+      [
+        "tiktoken/registry.py",
+        "if enc_name in ENCODING_CONSTRUCTORS:"
+      ],
+      [
+        "tiktoken/registry.py",
+        "enc = Encoding(**constructor())"
+      ],
+      [
+        "tiktoken/registry.py",
+        "ENCODINGS[encoding_name] = enc"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "how model name selects tokenizer",
+          "how third-party encodings discovered checked duplicates",
+          "how encoding objects cached",
+          "third-party encoding discovery",
+          "encoding object caching mechanism"
+        ],
+        "usage": {
+          "prompt_tokens": 144,
+          "completion_tokens": 44,
+          "total_tokens": 188,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": true,
+        "queries": [
+          "how does model name influence tokenizer selection in implementation",
+          "third-party encoding discovery methods in model initialization code",
+          "duplicate encoding checks during third-party encoding integration",
+          "how encoding objects are cached in model construction workflow",
+          "tokenizer selection logic based on model-specific configuration files"
+        ],
+        "usage": {
+          "prompt_tokens": 131,
+          "completion_tokens": 67,
+          "total_tokens": 198,
+          "cost": 0.0000198,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000198,
+          "gateway_cost": 0.0000198
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          5
+        ],
+        "bytes": 7899,
+        "prompt_bytes": 7770,
+        "seconds": 4.81000000718268E-7,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/load.py",
+          "tiktoken/__init__.py",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [
+          4,
+          5
+        ],
+        "bytes": 6080,
+        "prompt_bytes": 6241,
+        "seconds": 0.016712903999998474,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "src/lib.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [
+          0,
+          1
+        ],
+        "bytes": 7871,
+        "prompt_bytes": 7997,
+        "seconds": 0.037681272000000376,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "tiktoken/load.py",
+          "src/py.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how are third-party encodings discovered and checked for duplicates",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how are constructed encoding objects cached",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7823,
+        "prompt_bytes": 7990,
+        "seconds": 0.048897673000002584,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/core.py",
+          "tiktoken/__init__.py",
+          "src/lib.rs",
+          "README.md",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how model name selects tokenizer",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "how third-party encodings discovered checked duplicates",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how encoding objects cached",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "third-party encoding discovery",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "encoding object caching mechanism",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 9
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          5
+        ],
+        "bytes": 7861,
+        "prompt_bytes": 7936,
+        "seconds": 0.04261128699999972,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          ".github/workflows/build_wheels.yml",
+          "src/lib.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how does model name influence tokenizer selection in implementation",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "third-party encoding discovery methods in model initialization code",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "duplicate encoding checks during third-party encoding integration",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how encoding objects are cached in model construction workflow",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "tokenizer selection logic based on model-specific configuration files",
+              "first_pass_windows": 2
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "bytes": 16124,
+        "prompt_bytes": 16068,
+        "seconds": 0.000001623000002837216,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/load.py",
+          "tiktoken/__init__.py",
+          "src/py.rs",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [
+          4,
+          5
+        ],
+        "bytes": 6080,
+        "prompt_bytes": 6241,
+        "seconds": 0.011268078000000514,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "src/lib.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "bytes": 15817,
+        "prompt_bytes": 16093,
+        "seconds": 0.01427742499999951,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "README.md",
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "src/lib.rs",
+          "tiktoken/load.py",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are third-party encodings discovered and checked for duplicates",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how are constructed encoding objects cached",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          5
+        ],
+        "bytes": 16057,
+        "prompt_bytes": 16422,
+        "seconds": 0.043844844000002325,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "README.md",
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "tiktoken/load.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "src/py.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how model name selects tokenizer",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how third-party encodings discovered checked duplicates",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding objects cached",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "third-party encoding discovery",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding object caching mechanism",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 21
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          5
+        ],
+        "bytes": 16104,
+        "prompt_bytes": 16324,
+        "seconds": 0.04984528100000318,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/_educational.py",
+          "CHANGELOG.md",
+          "tiktoken/model.py",
+          "setup.py",
+          "tiktoken/registry.py",
+          "src/lib.rs",
+          ".github/workflows/build_wheels.yml",
+          "scripts/wheel_download.py",
+          "tiktoken/core.py",
+          "src/py.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how does model name influence tokenizer selection in implementation",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "third-party encoding discovery methods in model initialization code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "duplicate encoding checks during third-party encoding integration",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding objects are cached in model construction workflow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "tokenizer selection logic based on model-specific configuration files",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 17
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bytes": 32281,
+        "prompt_bytes": 33034,
+        "seconds": 0.0000022530000016729446,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "tiktoken/registry.py",
+          "tiktoken/load.py",
+          "tiktoken/__init__.py",
+          "src/py.rs",
+          "tiktoken/_educational.py",
+          "README.md"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [
+          4,
+          5
+        ],
+        "bytes": 6080,
+        "prompt_bytes": 6241,
+        "seconds": 0.011079496000000688,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/benchmark.py",
+          "tiktoken/registry.py",
+          "src/lib.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer, how are third-party encodings discovered and checked for duplicates, and how are constructed encoding objects cached?",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 6
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "bytes": 16487,
+        "prompt_bytes": 16808,
+        "seconds": 0.013311238000000003,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "README.md",
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "src/lib.rs",
+          "tiktoken/load.py",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does a model name select its tokenizer",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how are third-party encodings discovered and checked for duplicates",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "and how are constructed encoding objects cached",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "bytes": 26081,
+        "prompt_bytes": 26708,
+        "seconds": 0.016903960000000495,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/model.py",
+          "README.md",
+          "tiktoken/core.py",
+          "tiktoken/registry.py",
+          "src/lib.rs",
+          "tiktoken/load.py",
+          "tiktoken/_educational.py",
+          "src/py.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how model name selects tokenizer",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how third-party encodings discovered checked duplicates",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding objects cached",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "third-party encoding discovery",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding object caching mechanism",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "bytes": 29145,
+        "prompt_bytes": 29694,
+        "seconds": 0.017287405000001144,
+        "paths": [
+          "scripts/benchmark.py",
+          "tiktoken/_educational.py",
+          "src/lib.rs",
+          "tiktoken/model.py",
+          "setup.py",
+          "tiktoken/registry.py",
+          "CHANGELOG.md",
+          ".github/workflows/build_wheels.yml",
+          "scripts/wheel_download.py",
+          "tiktoken/core.py",
+          "src/py.rs",
+          "tiktoken/load.py",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how does model name influence tokenizer selection in implementation",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "third-party encoding discovery methods in model initialization code",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "duplicate encoding checks during third-party encoding integration",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding objects are cached in model construction workflow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "tokenizer selection logic based on model-specific configuration files",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      }
+    ]
+  },
+  {
+    "case": "tokenizer-special",
+    "repo": "openai/tiktoken",
+    "revision": "79dc2c0533685b893616c78160b5d9e40876e724",
+    "question": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+    "checks": [
+      [
+        "tiktoken/core.py",
+        "allowed_special = self.special_tokens_set"
+      ],
+      [
+        "tiktoken/core.py",
+        "disallowed_special = self.special_tokens_set - allowed_special"
+      ],
+      [
+        "tiktoken/core.py",
+        "raise_disallowed_special_token(match.group())"
+      ],
+      [
+        "tiktoken/core.py",
+        "return self._core_bpe.encode(text, allowed_special)"
+      ],
+      [
+        "tiktoken/core.py",
+        "text.encode(\"utf-16\", \"surrogatepass\").decode(\"utf-16\", \"replace\")"
+      ]
+    ],
+    "plans": {
+      "nemotron": {
+        "admitted": true,
+        "queries": [
+          "encoding special token permit disallow",
+          "unicode encoding recovery protocol",
+          "encoding boundary reject inbound outbound",
+          "encoding failure handling mechanism",
+          "token permission filtering encoding"
+        ],
+        "usage": {
+          "prompt_tokens": 137,
+          "completion_tokens": 48,
+          "total_tokens": 185,
+          "cost": 0,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0
+        },
+        "status": "complete"
+      },
+      "ministral3": {
+        "admitted": true,
+        "queries": [
+          "how encoding systems validate special tokens against allowed character sets",
+          "search for mechanisms rejecting disallowed text in encoding pipelines",
+          "Unicode error handling strategies in encoding conversion workflows",
+          "how encoding frameworks recover from malformed Unicode input errors",
+          "boundary conditions for encoding validation in text processing pipelines"
+        ],
+        "usage": {
+          "prompt_tokens": 124,
+          "completion_tokens": 71,
+          "total_tokens": 195,
+          "cost": 0.0000195,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000195,
+          "gateway_cost": 0.0000195
+        },
+        "status": "complete"
+      }
+    },
+    "rows": [
+      {
+        "arm": "fusion-v3",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7939,
+        "prompt_bytes": 7985,
+        "seconds": 4.210000028592731E-7,
+        "paths": [
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "tiktoken/_educational.py",
+          "src/py.rs"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4461,
+        "prompt_bytes": 4640,
+        "seconds": 0.017779201999999827,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+              "first_pass_windows": 1
+            }
+          ],
+          "windows": 4
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 8192,
+        "hits": [
+          4
+        ],
+        "bytes": 7712,
+        "prompt_bytes": 7951,
+        "seconds": 0.038651616999999305,
+        "paths": [
+          "src/lib.rs",
+          "tiktoken/core.py",
+          "CHANGELOG.md",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "reject disallowed text",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "and recover from Unicode encoding failures",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 8
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 8192,
+        "hits": [],
+        "bytes": 7845,
+        "prompt_bytes": 8101,
+        "seconds": 0.07783608500000128,
+        "paths": [
+          "CHANGELOG.md",
+          "src/py.rs",
+          "src/lib.rs",
+          "tiktoken/__init__.py",
+          "README.md",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "encoding special token permit disallow",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "unicode encoding recovery protocol",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "encoding boundary reject inbound outbound",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "encoding failure handling mechanism",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "token permission filtering encoding",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 8192,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 7764,
+        "prompt_bytes": 7919,
+        "seconds": 0.07566571099999919,
+        "paths": [
+          "tiktoken/core.py",
+          "scripts/redact.py",
+          ".github/workflows/build_wheels.yml",
+          "tiktoken/_educational.py",
+          "src/lib.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how encoding systems validate special tokens against allowed character sets",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "search for mechanisms rejecting disallowed text in encoding pipelines",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "Unicode error handling strategies in encoding conversion workflows",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "how encoding frameworks recover from malformed Unicode input errors",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "boundary conditions for encoding validation in text processing pipelines",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 10
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 16100,
+        "prompt_bytes": 16324,
+        "seconds": 0.00000202900000090267,
+        "paths": [
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "tiktoken/_educational.py",
+          "src/py.rs",
+          "tiktoken_ext/openai_public.py"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4461,
+        "prompt_bytes": 4640,
+        "seconds": 0.015621002999999689,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+              "first_pass_windows": 1
+            }
+          ],
+          "windows": 4
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 14766,
+        "prompt_bytes": 15223,
+        "seconds": 0.019007665000003726,
+        "paths": [
+          "src/lib.rs",
+          "tiktoken/core.py",
+          "src/py.rs",
+          "CHANGELOG.md",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "reject disallowed text",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "and recover from Unicode encoding failures",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 16
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15986,
+        "prompt_bytes": 16452,
+        "seconds": 0.06272834499999647,
+        "paths": [
+          "CHANGELOG.md",
+          "src/lib.rs",
+          "tiktoken/core.py",
+          "src/py.rs",
+          "tiktoken/_educational.py",
+          "README.md"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "encoding special token permit disallow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "unicode encoding recovery protocol",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding boundary reject inbound outbound",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding failure handling mechanism",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "token permission filtering encoding",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 20
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 16384,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 15919,
+        "prompt_bytes": 16284,
+        "seconds": 0.06312386899999467,
+        "paths": [
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "tiktoken/model.py",
+          ".github/workflows/build_wheels.yml",
+          "tiktoken/_educational.py",
+          "CHANGELOG.md",
+          "src/py.rs"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how encoding systems validate special tokens against allowed character sets",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "search for mechanisms rejecting disallowed text in encoding pipelines",
+              "first_pass_windows": 2
+            },
+            {
+              "query": "Unicode error handling strategies in encoding conversion workflows",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding frameworks recover from malformed Unicode input errors",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "boundary conditions for encoding validation in text processing pipelines",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 18
+        }
+      },
+      {
+        "arm": "fusion-v3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 32381,
+        "prompt_bytes": 33156,
+        "seconds": 0.000001908000001549226,
+        "paths": [
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "tiktoken/_educational.py",
+          "src/py.rs",
+          "tiktoken_ext/openai_public.py",
+          "tests/test_encoding.py",
+          "CHANGELOG.md"
+        ],
+        "audit": {}
+      },
+      {
+        "arm": "full-question",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 4461,
+        "prompt_bytes": 4640,
+        "seconds": 0.01586894799999783,
+        "paths": [
+          "tiktoken/core.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted, reject disallowed text, and recover from Unicode encoding failures?",
+              "first_pass_windows": 1
+            }
+          ],
+          "windows": 4
+        }
+      },
+      {
+        "arm": "mechanical-split",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 14766,
+        "prompt_bytes": 15223,
+        "seconds": 0.0187817420000016,
+        "paths": [
+          "src/lib.rs",
+          "tiktoken/core.py",
+          "src/py.rs",
+          "CHANGELOG.md",
+          "tiktoken/_educational.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "How does encoding decide whether a special token is permitted",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "reject disallowed text",
+              "first_pass_windows": 1
+            },
+            {
+              "query": "and recover from Unicode encoding failures",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 16
+        }
+      },
+      {
+        "arm": "nemotron",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 22963,
+        "prompt_bytes": 23629,
+        "seconds": 0.026305614000001754,
+        "paths": [
+          "CHANGELOG.md",
+          "src/lib.rs",
+          "tiktoken/core.py",
+          "src/py.rs",
+          "tiktoken/_educational.py",
+          "README.md",
+          "scripts/benchmark.py",
+          "tiktoken/__init__.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "encoding special token permit disallow",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "unicode encoding recovery protocol",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding boundary reject inbound outbound",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "encoding failure handling mechanism",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "token permission filtering encoding",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      },
+      {
+        "arm": "ministral3",
+        "budget": 32768,
+        "hits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": 24781,
+        "prompt_bytes": 25360,
+        "seconds": 0.028040218000001005,
+        "paths": [
+          "tiktoken/core.py",
+          "src/lib.rs",
+          "src/py.rs",
+          "tiktoken/model.py",
+          "scripts/redact.py",
+          ".github/workflows/build_wheels.yml",
+          "tiktoken/_educational.py",
+          "CHANGELOG.md",
+          "scripts/wheel_download.py"
+        ],
+        "audit": {
+          "facets": [
+            {
+              "query": "how encoding systems validate special tokens against allowed character sets",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "search for mechanisms rejecting disallowed text in encoding pipelines",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "Unicode error handling strategies in encoding conversion workflows",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "how encoding frameworks recover from malformed Unicode input errors",
+              "first_pass_windows": 3
+            },
+            {
+              "query": "boundary conditions for encoding validation in text processing pipelines",
+              "first_pass_windows": 3
+            }
+          ],
+          "windows": 30
+        }
+      }
+    ]
+  }
+]
