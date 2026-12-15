@@ -9,6 +9,7 @@ def index(file,text):
     out={}
     def put(k,n,projection=None):
         key=file+":"+k
+        if key not in S["catalogue"]:return
         if key in out:raise ValueError("duplicate "+key)
         out[key]={"source":ast.unparse(n),"full":sha(dump(n)),"body":sha(canon(projection)) if projection is not None else sha(dump(n))}
     def method(k,n):
