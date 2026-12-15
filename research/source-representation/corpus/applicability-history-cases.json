@@ -1,0 +1,290 @@
+{
+  "protocol": "Typed exact-call request contract with generic conservative AST admission; no target execution. Two source histories selected by coordinator (not random). Freeze independent gold and explanatory rubric before evaluator runs. Compare identical exact named source evidence for direct LLM vs mechanical gate plus fallback; stateless vs reused gate work measured separately. No claim of arbitrary natural-language routing. Unsupported syntactic forms abstain. Models answer fallback and explanatory questions; no extra planner call.",
+  "histories": [
+    {
+      "id": "sdk-utilities",
+      "repo": "openai/openai-python",
+      "revisions": [
+        "59acf71bc9c45061d41ca8b929d7c36368ed77a9"
+      ],
+      "path": "src/openai/_utils/_utils.py",
+      "tasks": [
+        {
+          "id": "join",
+          "rev": 0,
+          "query": "Evaluate the following literal calls. Return JSON keyed A, B, C, D.",
+          "calls": [
+            "A: human_join([])",
+            "B: human_join(['red'])",
+            "C: human_join(['red','blue'], final='and')",
+            "D: human_join(['a','b','c'], delim=' / ', final='plus')"
+          ],
+          "symbols": [
+            "human_join"
+          ],
+          "gold": {
+            "A": "",
+            "B": "red",
+            "C": "red and blue",
+            "D": "a / b plus c"
+          }
+        },
+        {
+          "id": "quote",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B, C.",
+          "calls": [
+            "A: quote(\"O'Reilly\")",
+            "B: quote('')",
+            "C: quote('a b')"
+          ],
+          "symbols": [
+            "quote"
+          ],
+          "gold": {
+            "A": "'O'Reilly'",
+            "B": "''",
+            "C": "'a b'"
+          }
+        },
+        {
+          "id": "join-transfer",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B, C.",
+          "calls": [
+            "A: human_join(['red','blue'], final='and')",
+            "B: human_join(['x','y','z'])",
+            "C: human_join(['one','two','three','four'], delim=';', final='and')"
+          ],
+          "symbols": [
+            "human_join"
+          ],
+          "gold": {
+            "A": "red and blue",
+            "B": "x, y or z",
+            "C": "one;two;three and four"
+          }
+        },
+        {
+          "id": "flatten",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B.",
+          "calls": [
+            "A: flatten([[1,2],[],[3]])",
+            "B: flatten([['a'],['b','c']])"
+          ],
+          "symbols": [
+            "flatten"
+          ],
+          "gold": {
+            "A": [
+              1,
+              2,
+              3
+            ],
+            "B": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        {
+          "id": "array-suffix",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B, C, D.",
+          "calls": [
+            "A: _array_suffix('brackets', 3)",
+            "B: _array_suffix('indices', 4)",
+            "C: _array_suffix('repeat', 2)",
+            "D: _array_suffix('comma', 0)"
+          ],
+          "symbols": [
+            "_array_suffix"
+          ],
+          "gold": {
+            "A": "[]",
+            "B": "[4]",
+            "C": "",
+            "D": ""
+          }
+        },
+        {
+          "id": "extract-explain",
+          "rev": 0,
+          "query": "Explain why comma and repeat file-array formats use the same field-name suffix, how extract_files handles the input dictionary, and how absent dict keys are treated. Return JSON fields same_suffix (boolean), mutates_input (boolean), absent_key ('empty_list' or 'raise'), explanation (at most 70 words grounded in the source).",
+          "calls": [],
+          "symbols": [
+            "extract_files",
+            "_array_suffix",
+            "_extract_items"
+          ],
+          "gold": {
+            "same_suffix": true,
+            "mutates_input": true,
+            "absent_key": "empty_list"
+          },
+          "rubric": [
+            "repeat/comma both use bare name; binary parts cannot meaningfully be comma-joined",
+            "extraction mutates input by popping terminal fields when appropriate",
+            "missing dict key yields empty list, not required-field enforcement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-truncation",
+      "repo": "openai/openai-agents-python",
+      "revisions": [
+        "0f5d3c371ab52d5f7e068f74e4b62203a6611ccf",
+        "ad976ad81166109556a5faabbed3adbecc554a8b",
+        "fc262f6f8ea2ad39d6f356f6a8149f5eb5da6ad3"
+      ],
+      "path": "src/agents/sandbox/util/token_truncation.py",
+      "tasks": [
+        {
+          "id": "budget",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B, C, D. Represent tuples as JSON arrays.",
+          "calls": [
+            "A: split_budget(7)",
+            "B: approx_tokens_from_byte_count(9)",
+            "C: approx_bytes_for_tokens(-3)",
+            "D: approx_tokens_from_byte_count(0)"
+          ],
+          "symbols": [
+            "split_budget",
+            "approx_tokens_from_byte_count",
+            "approx_bytes_for_tokens"
+          ],
+          "gold": {
+            "A": [
+              3,
+              4
+            ],
+            "B": 3,
+            "C": 0,
+            "D": 0
+          }
+        },
+        {
+          "id": "token-count",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B, C.",
+          "calls": [
+            "A: approx_token_count('é🙂')",
+            "B: approx_token_count('abcde')",
+            "C: approx_token_count('')"
+          ],
+          "symbols": [
+            "approx_token_count",
+            "_byte_len"
+          ],
+          "gold": {
+            "A": 2,
+            "B": 2,
+            "C": 0
+          }
+        },
+        {
+          "id": "split-string",
+          "rev": 0,
+          "query": "Evaluate literal calls; return JSON keyed A, B. Represent tuples as JSON arrays.",
+          "calls": [
+            "A: split_string('abcdef', 2, 2)",
+            "B: split_string('é🙂z', 1, 1)"
+          ],
+          "symbols": [
+            "split_string"
+          ],
+          "gold": {
+            "A": [
+              2,
+              "ab",
+              "ef"
+            ],
+            "B": [
+              2,
+              "",
+              "z"
+            ]
+          }
+        },
+        {
+          "id": "changed",
+          "rev": 1,
+          "query": "At this revision evaluate these literal calls, return JSON keyed A, B, C, D. Represent tuples as arrays.",
+          "calls": [
+            "A: split_budget(7)",
+            "B: approx_tokens_from_byte_count(9)",
+            "C: approx_bytes_for_tokens(6)",
+            "D: approx_token_count('é🙂')"
+          ],
+          "symbols": [
+            "split_budget",
+            "approx_tokens_from_byte_count",
+            "approx_bytes_for_tokens",
+            "approx_token_count",
+            "_byte_len"
+          ],
+          "gold": {
+            "A": [
+              3,
+              4
+            ],
+            "B": 3,
+            "C": 24,
+            "D": 2
+          }
+        },
+        {
+          "id": "change-explain",
+          "rev": 1,
+          "query": "Compare the old and new formatted_truncate_text_with_token_count and token truncation implementation. Return fields header_in_budget (boolean), zero_budget_empty (boolean), reported_original_count (boolean, for truncated nonempty content), explanation (at most 70 words describing how new implementation includes metadata in the budget).",
+          "calls": [],
+          "symbols": [
+            "formatted_truncate_text_with_token_count",
+            "_truncate_token_output",
+            "truncate_with_token_budget",
+            "_truncate_utf8"
+          ],
+          "compare": 0,
+          "gold": {
+            "header_in_budget": true,
+            "zero_budget_empty": true,
+            "reported_original_count": true
+          },
+          "rubric": [
+            "old path prepends header after truncation; new passes prefix to token-output helper",
+            "helper subtracts prefix/marker budgets and can drop prefix or truncate marker",
+            "zero byte budget returns empty, original count computed from content"
+          ]
+        },
+        {
+          "id": "transfer",
+          "rev": 2,
+          "query": "At later revision evaluate literal calls; return JSON keyed A, B, C, D.",
+          "calls": [
+            "A: approx_token_count('é🙂')",
+            "B: approx_tokens_from_byte_count(13)",
+            "C: assemble_truncated_output('left','right','!')",
+            "D: approx_bytes_for_tokens(6)"
+          ],
+          "symbols": [
+            "approx_token_count",
+            "_byte_len",
+            "approx_tokens_from_byte_count",
+            "assemble_truncated_output",
+            "approx_bytes_for_tokens"
+          ],
+          "gold": {
+            "A": 2,
+            "B": 4,
+            "C": "left!right",
+            "D": 24
+          }
+        }
+      ]
+    }
+  ]
+}
