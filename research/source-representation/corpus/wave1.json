@@ -1,0 +1,149 @@
+[
+  {
+    "id": "cc-transfer",
+    "repo": "openai/codex-plugin-cc",
+    "rev": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+    "license": "Apache-2.0",
+    "file": "plugins/codex/scripts/lib/claude-session-transfer.mjs",
+    "question": "What local transcript is accepted, and where is the admission boundary?",
+    "terms": [
+      "session",
+      "sourcePath",
+      "realpath",
+      "relative",
+      "jsonl",
+      "projects"
+    ],
+    "checks": [
+      "path.extname(sourcePath)",
+      "fs.realpathSync(sourcePath)",
+      "path.relative(projects, source)",
+      "path.isAbsolute(relative)"
+    ]
+  },
+  {
+    "id": "swarm-handoff",
+    "repo": "openai/swarm",
+    "rev": "6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22",
+    "license": "MIT",
+    "file": "swarm/core.py",
+    "question": "How is the active agent selected and changed, and where does the model request go?",
+    "terms": [
+      "active_agent",
+      "partial_response",
+      "tool_calls",
+      "completions",
+      "handle_tool_calls"
+    ],
+    "checks": [
+      "self.client.chat.completions.create",
+      "partial_response.agent = result.agent",
+      "active_agent = partial_response.agent",
+      "agent=active_agent"
+    ],
+    "focus": [
+      "Swarm.run",
+      "Swarm.handle_tool_calls",
+      "Swarm.get_chat_completion"
+    ]
+  },
+  {
+    "id": "mcpfs-input",
+    "repo": "openai/mcpfs",
+    "rev": "48b359f59fb58b7d679594d42dadaa205fd2e62c",
+    "license": "Apache-2.0",
+    "file": "vfs/src/tool.rs",
+    "question": "How are named and stdin tool input converted into a JSON object?",
+    "terms": [
+      "input",
+      "named_input",
+      "stdin",
+      "serde_json",
+      "object",
+      "option_value"
+    ],
+    "checks": [
+      "fn named_input(",
+      "pub fn input(",
+      "expected a JSON object on stdin",
+      "expected a JSON object"
+    ]
+  },
+  {
+    "id": "tunnel-correlation",
+    "repo": "openai/tunnel-client",
+    "rev": "243c92a90a150bb2623aaeb5bb4cb36fc1d223a5",
+    "license": "Apache-2.0",
+    "file": "pkg/dispatcher/internal/processor.go",
+    "question": "Which request/session identifiers are propagated and how is a response posted?",
+    "terms": [
+      "RequestID",
+      "SessionID",
+      "postTunnelResponse",
+      "PostResponse",
+      "processJsonRpcCommand"
+    ],
+    "checks": [
+      "requestID := cmd.RequestID()",
+      "tunnelctx.ContextWithRequestID",
+      "tunnelctx.ContextWithSessionID",
+      "p.tunnelResponder.PostResponse"
+    ]
+  },
+  {
+    "id": "harmony-message",
+    "repo": "openai/harmony",
+    "rev": "abd677f7ac962629c808197caa1feb9e3e95d2b0",
+    "license": "Apache-2.0",
+    "file": "src/chat.rs",
+    "question": "Which fields represent message author, recipient, content and channel?",
+    "terms": [
+      "struct Message",
+      "pub author",
+      "pub recipient",
+      "pub content",
+      "pub channel",
+      "with_recipient"
+    ],
+    "checks": [
+      "pub author: Author",
+      "pub recipient: Option<String>",
+      "pub content: Vec<Content>",
+      "pub channel: Option<String>"
+    ]
+  },
+  {
+    "id": "mcp-extension-manifest",
+    "repo": "openai/mcp-extensions",
+    "rev": "37f3e8b599ace3bca6bfcf6f7ee3d0df4154e794",
+    "license": "Apache-2.0",
+    "file": "plugins/bits-and-bolts/.mcp.json",
+    "question": "What local executable and arguments does this MCP plugin manifest configure?",
+    "terms": [
+      "mcpServers",
+      "command",
+      "args",
+      "cwd"
+    ],
+    "checks": [
+      "\"mcpServers\"",
+      "\"command\": \"node\"",
+      "\"./dist/server.js\"",
+      "\"cwd\": \".\""
+    ]
+  },
+  {
+    "id": "model-spec-manifest",
+    "repo": "openai/model_spec",
+    "rev": "38fe813406f7bdcbee07b18a058e90ec09ae117a",
+    "license": "CC0-1.0",
+    "file": "docs/version-manifest.json",
+    "question": "What version is explicitly selected in the specification manifest?",
+    "terms": [
+      "latest_version"
+    ],
+    "checks": [
+      "\"latest_version\": \"2026-10-29\""
+    ]
+  }
+]
