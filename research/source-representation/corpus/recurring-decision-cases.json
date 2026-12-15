@@ -1,0 +1,259 @@
+{
+  "protocol": "Recurring template-level decisions, not arbitrary natural language. Same prior sources plus one additional source module. Frozen finite question templates, typed slots, independent reference functions, known module. One decision per template, guard full template and exact source dependency identity; fresh decisions on fixed two sampled novel inputs. All long histories mechanical replay, not model invocations. Resource vectors separate; historical exact prompt cost anchors only when matched exactly. No production authority.",
+  "sources": {
+    "sdk": {
+      "repo": "openai/openai-python",
+      "path": "src/openai/_utils/_utils.py",
+      "revs": [
+        "59acf71bc9c45061d41ca8b929d7c36368ed77a9"
+      ]
+    },
+    "agents": {
+      "repo": "openai/openai-agents-python",
+      "path": "src/agents/sandbox/util/token_truncation.py",
+      "revs": [
+        "0f5d3c371ab52d5f7e068f74e4b62203a6611ccf",
+        "ad976ad81166109556a5faabbed3adbecc554a8b",
+        "fc262f6f8ea2ad39d6f356f6a8149f5eb5da6ad3"
+      ]
+    },
+    "calendar": {
+      "repo": "python/cpython",
+      "path": "Lib/calendar.py",
+      "revs": [
+        "241b647e951902237c766b4c345cfc9ed7f29e57"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "join",
+      "h": "sdk",
+      "template": "What does human join return for {x}?",
+      "types": {
+        "x": "list[str]"
+      },
+      "sample": {
+        "x": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "gold": "human_join",
+      "bind": {
+        "seq": "x"
+      },
+      "kind": "join",
+      "output": "string",
+      "historical": "join-name"
+    },
+    {
+      "id": "join-custom",
+      "h": "sdk",
+      "template": "Join {x} for a human-readable list, with {y} as the delimiter and {z} as the final conjunction. What string is returned?",
+      "types": {
+        "x": "list[str]",
+        "y": "str",
+        "z": "str"
+      },
+      "sample": {
+        "x": [
+          "a",
+          "b",
+          "c"
+        ],
+        "y": " / ",
+        "z": "plus"
+      },
+      "gold": "human_join",
+      "bind": {
+        "seq": "x",
+        "delim": "y",
+        "final": "z"
+      },
+      "kind": "join",
+      "output": "string",
+      "historical": "join-custom"
+    },
+    {
+      "id": "quote",
+      "h": "sdk",
+      "template": "What string does the helper return when quoting {x}?",
+      "types": {
+        "x": "str"
+      },
+      "sample": {
+        "x": "O'Reilly"
+      },
+      "gold": "quote",
+      "bind": {
+        "string": "x"
+      },
+      "kind": "quote",
+      "output": "string",
+      "historical": "quote-natural"
+    },
+    {
+      "id": "quote-altered",
+      "h": "sdk",
+      "template": "If the quote helper has been modified to escape internal apostrophes, what does it output for {x}?",
+      "types": {
+        "x": "str"
+      },
+      "sample": {
+        "x": "O'Reilly"
+      },
+      "gold": null,
+      "kind": "negative",
+      "output": "string"
+    },
+    {
+      "id": "join-missing",
+      "h": "sdk",
+      "template": "What string does human join return for {x} with my custom conjunction?",
+      "types": {
+        "x": "list[str]"
+      },
+      "sample": {
+        "x": [
+          "a",
+          "b"
+        ]
+      },
+      "gold": null,
+      "kind": "negative",
+      "output": "string",
+      "historical": "missing-conjunction"
+    },
+    {
+      "id": "unicode",
+      "h": "agents",
+      "template": "How many approximate tokens are in {x}?",
+      "types": {
+        "x": "str"
+      },
+      "sample": {
+        "x": "é🙂"
+      },
+      "gold": "approx_token_count",
+      "bind": {
+        "text": "x"
+      },
+      "kind": "text-count",
+      "output": "integer",
+      "historical": "unicode"
+    },
+    {
+      "id": "bytes",
+      "h": "agents",
+      "template": "What is the approximate token count for {x} bytes?",
+      "types": {
+        "x": "int"
+      },
+      "sample": {
+        "x": 9
+      },
+      "gold": "approx_tokens_from_byte_count",
+      "bind": {
+        "byte_count": "x"
+      },
+      "kind": "byte-count",
+      "output": "integer",
+      "historical": "byte-count"
+    },
+    {
+      "id": "budget",
+      "h": "agents",
+      "template": "What does split budget return for {x}?",
+      "types": {
+        "x": "int"
+      },
+      "sample": {
+        "x": 7
+      },
+      "gold": "split_budget",
+      "bind": {
+        "budget": "x"
+      },
+      "kind": "split",
+      "output": "pair",
+      "historical": "split"
+    },
+    {
+      "id": "ambiguous",
+      "h": "agents",
+      "template": "Given {x}, what does the approximate budget helper return?",
+      "types": {
+        "x": "int"
+      },
+      "sample": {
+        "x": 9
+      },
+      "gold": null,
+      "kind": "negative",
+      "output": "any",
+      "historical": "ambiguous"
+    },
+    {
+      "id": "exact-token",
+      "h": "agents",
+      "template": "Is {x} actually two tokens for every model?",
+      "types": {
+        "x": "str"
+      },
+      "sample": {
+        "x": "é🙂"
+      },
+      "gold": null,
+      "kind": "negative",
+      "output": "any",
+      "historical": "actual-tokens"
+    },
+    {
+      "id": "leap",
+      "h": "calendar",
+      "template": "Under the ordinary Gregorian calendar, is {x} a leap year? Return a boolean.",
+      "types": {
+        "x": "int"
+      },
+      "sample": {
+        "x": 2000
+      },
+      "gold": "isleap",
+      "bind": {
+        "year": "x"
+      },
+      "kind": "leap",
+      "output": "boolean"
+    },
+    {
+      "id": "weekday",
+      "h": "calendar",
+      "template": "What is the weekday index for year {x}, month {y}, day {z}?",
+      "types": {
+        "x": "int",
+        "y": "int",
+        "z": "int"
+      },
+      "sample": {
+        "x": 2024,
+        "y": 2,
+        "z": 29
+      },
+      "gold": null,
+      "kind": "unsupported",
+      "output": "integer"
+    }
+  ],
+  "threshold": {
+    "choice": 0.8,
+    "complete": 0.65
+  },
+  "seed": 161215,
+  "events_per_rule": 120,
+  "fresh_samples": [
+    1,
+    23
+  ]
+}
