@@ -1,0 +1,57 @@
+{
+  "stateless_builds": 4,
+  "stateless_name_evaluations": 19,
+  "cached_builds": 2,
+  "cached_name_evaluations": 16,
+  "all_equal": true,
+  "comparison": "same admitted evaluator rebuilt per demand; no model calls, not an independent semantic checker; identical model-facing fact values, no claimed token saving from memoization alone",
+  "steps": [
+    {
+      "step": "01-lookup",
+      "source_hash": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+      "values": {
+        "gpt-5": "o200k_base",
+        "gpt-5-preview": "o200k_base",
+        "gpt-5x": "KeyError",
+        "gpt-oss-77": "o200k_harmony",
+        "unrelated-model": "KeyError"
+      },
+      "matches_reused": true
+    },
+    {
+      "step": "04-revision",
+      "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+      "values": {
+        "gpt-5": "o200k_base",
+        "gpt-5-preview": "o200k_base",
+        "gpt-5x": "o200k_base",
+        "gpt-4x": "KeyError",
+        "ft:gpt-4o:abc": "o200k_base",
+        "unrelated-model": "KeyError"
+      },
+      "matches_reused": true
+    },
+    {
+      "step": "05-unrelated-revision",
+      "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+      "values": {
+        "gpt-5x": "o200k_base",
+        "ft:gpt-4:my": "cl100k_base"
+      },
+      "matches_reused": true
+    },
+    {
+      "step": "06-transfer",
+      "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+      "values": {
+        "GPT-5": "KeyError",
+        "gpt-4x": "KeyError",
+        "gpt-5-not-real": "o200k_base",
+        "ft:gpt-4o-foo": "o200k_base",
+        "gpt2": "gpt2",
+        "gpt-5x": "o200k_base"
+      },
+      "matches_reused": true
+    }
+  ]
+}

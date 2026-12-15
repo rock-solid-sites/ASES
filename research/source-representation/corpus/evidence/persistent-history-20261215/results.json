@@ -1,0 +1,229 @@
+{
+  "arms": [
+    {
+      "arm": "full-persistent",
+      "histories": 2,
+      "steps": 12,
+      "accepted_first": 7,
+      "accepted_final": 8,
+      "correct_fields_final": 64,
+      "fields": 70,
+      "bypassed": 0,
+      "calls": 17,
+      "completed": 17,
+      "unknown_usage": 0,
+      "reported_input": 70784,
+      "reported_completion": 1119,
+      "reported_total": 71903,
+      "reported_cache_read": 38464,
+      "reported_cost": 0,
+      "per_model": [
+        {
+          "model": "nemotron",
+          "accepted": 2,
+          "calls": 10,
+          "reported_total": 45657
+        },
+        {
+          "model": "solar",
+          "accepted": 6,
+          "calls": 7,
+          "reported_total": 26246
+        }
+      ]
+    },
+    {
+      "arm": "fusion-fresh",
+      "histories": 2,
+      "steps": 12,
+      "accepted_first": 2,
+      "accepted_final": 6,
+      "correct_fields_final": 57,
+      "fields": 70,
+      "bypassed": 0,
+      "calls": 22,
+      "completed": 22,
+      "unknown_usage": 0,
+      "reported_input": 134895,
+      "reported_completion": 1443,
+      "reported_total": 136338,
+      "reported_cache_read": 35968,
+      "reported_cost": 0,
+      "per_model": [
+        {
+          "model": "solar",
+          "accepted": 4,
+          "calls": 11,
+          "reported_total": 66136
+        },
+        {
+          "model": "nemotron",
+          "accepted": 2,
+          "calls": 11,
+          "reported_total": 70202
+        }
+      ]
+    },
+    {
+      "arm": "focus-persistent",
+      "histories": 2,
+      "steps": 12,
+      "accepted_first": 4,
+      "accepted_final": 5,
+      "correct_fields_final": 51,
+      "fields": 70,
+      "bypassed": 0,
+      "calls": 20,
+      "completed": 16,
+      "unknown_usage": 4,
+      "reported_input": 112301,
+      "reported_completion": 1056,
+      "reported_total": 113357,
+      "reported_cache_read": 73152,
+      "reported_cost": 0,
+      "per_model": [
+        {
+          "model": "nemotron",
+          "accepted": 2,
+          "calls": 10,
+          "reported_total": 82002
+        },
+        {
+          "model": "solar",
+          "accepted": 3,
+          "calls": 10,
+          "reported_total": 31355
+        }
+      ]
+    },
+    {
+      "arm": "focus-fresh",
+      "histories": 2,
+      "steps": 12,
+      "accepted_first": 5,
+      "accepted_final": 7,
+      "correct_fields_final": 52,
+      "fields": 70,
+      "bypassed": 0,
+      "calls": 19,
+      "completed": 15,
+      "unknown_usage": 4,
+      "reported_input": 34396,
+      "reported_completion": 1000,
+      "reported_total": 35396,
+      "reported_cache_read": 5952,
+      "reported_cost": 0,
+      "per_model": [
+        {
+          "model": "solar",
+          "accepted": 5,
+          "calls": 9,
+          "reported_total": 16267
+        },
+        {
+          "model": "nemotron",
+          "accepted": 2,
+          "calls": 10,
+          "reported_total": 19129
+        }
+      ]
+    },
+    {
+      "arm": "facts-fresh",
+      "histories": 2,
+      "steps": 12,
+      "accepted_first": 12,
+      "accepted_final": 12,
+      "correct_fields_final": 70,
+      "fields": 70,
+      "bypassed": 6,
+      "calls": 6,
+      "completed": 6,
+      "unknown_usage": 0,
+      "reported_input": 4495,
+      "reported_completion": 357,
+      "reported_total": 4852,
+      "reported_cache_read": 0,
+      "reported_cost": 0,
+      "per_model": [
+        {
+          "model": "nemotron",
+          "accepted": 6,
+          "calls": 3,
+          "reported_total": 2454
+        },
+        {
+          "model": "solar",
+          "accepted": 6,
+          "calls": 3,
+          "reported_total": 2398
+        }
+      ]
+    }
+  ],
+  "stateless_control": {
+    "stateless_builds": 4,
+    "stateless_name_evaluations": 19,
+    "cached_builds": 2,
+    "cached_name_evaluations": 16,
+    "all_equal": true,
+    "comparison": "same admitted evaluator rebuilt per demand; no model calls, not an independent semantic checker; identical model-facing fact values, no claimed token saving from memoization alone",
+    "steps": [
+      {
+        "step": "01-lookup",
+        "source_hash": "779ee48b1b24b08bfa5444a77558ef9860518fc2eb485180c14095e7166dc519",
+        "values": {
+          "gpt-5": "o200k_base",
+          "gpt-5-preview": "o200k_base",
+          "gpt-5x": "KeyError",
+          "gpt-oss-77": "o200k_harmony",
+          "unrelated-model": "KeyError"
+        },
+        "matches_reused": true
+      },
+      {
+        "step": "04-revision",
+        "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+        "values": {
+          "gpt-5": "o200k_base",
+          "gpt-5-preview": "o200k_base",
+          "gpt-5x": "o200k_base",
+          "gpt-4x": "KeyError",
+          "ft:gpt-4o:abc": "o200k_base",
+          "unrelated-model": "KeyError"
+        },
+        "matches_reused": true
+      },
+      {
+        "step": "05-unrelated-revision",
+        "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+        "values": {
+          "gpt-5x": "o200k_base",
+          "ft:gpt-4:my": "cl100k_base"
+        },
+        "matches_reused": true
+      },
+      {
+        "step": "06-transfer",
+        "source_hash": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+        "values": {
+          "GPT-5": "KeyError",
+          "gpt-4x": "KeyError",
+          "gpt-5-not-real": "o200k_base",
+          "ft:gpt-4o-foo": "o200k_base",
+          "gpt2": "gpt2",
+          "gpt-5x": "o200k_base"
+        },
+        "matches_reused": true
+      }
+    ]
+  },
+  "notes": [
+    "exact output contracts, not open-ended semantic grade",
+    "one oracle-triggered repair or transport retry per turn; failed-key list but no gold values",
+    "rate-limit attempts unmetered; reported totals are lower bounds where unknown usage",
+    "source prep and static evaluator cost not provider tokens; prep CI receipt separate",
+    "persistent arms resubmit growing API messages, provider-reported cache tokens tracked separately",
+    "fact extraction scope manually defined and exact AST shape admitted; no target execution; no general applicability detector"
+  ]
+}
