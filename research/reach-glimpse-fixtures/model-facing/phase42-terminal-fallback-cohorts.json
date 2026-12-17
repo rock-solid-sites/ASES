@@ -1,0 +1,3195 @@
+{
+  "phase": 42,
+  "scope": "Fallback cohort results, strict independent BFS check; normalization separate; no hidden reasoning or private allowance readings exported",
+  "prior_matched_commit": "3ebce0c484be835e5cfccabe444490445839e0e5",
+  "sources": [
+    {
+      "run": "phase42-recovery-full-fixture-9a7ded690bf742889b42e4a6fae34f1d",
+      "manifest": {
+        "files": {
+          "continuation.py": "2a9c76b4535e1fb976cd34ff9ddfd070cfecb2f00a7af16f58161d0723cfcc81",
+          "dispatch.py": "fe20c1ec0c4c389ede00dc2752897e0f92f9c923e58dc0c04a0c0beb4a182e63"
+        },
+        "label": "phase42-recovery-full-fixture",
+        "run_id": "phase42-recovery-full-fixture-9a7ded690bf742889b42e4a6fae34f1d",
+        "version": 1
+      },
+      "source": {
+        "continuation.py": "\"\"\"Synthetic mid-continuation events, no native effects.\"\"\"\nfrom dataclasses import dataclass,asdict,replace\nfrom itertools import product\nimport json\n@dataclass(frozen=True)\nclass S:\n required:int; permit:int; local:int; remote:int; cash:int; slots:int; fixed:int=1; verified:int=0\nN=3\ndef steps(s):\n for i in range(N):\n  b=1<<i\n  if not s.required&b:continue\n  if s.fixed&b:\n   if not s.verified&b:yield f'{i}V',replace(s,verified=s.verified|b)\n  elif s.permit&b:\n   if s.local&b and s.cash>=1 and s.slots>=1:yield f'{i}L',replace(s,cash=s.cash-1,slots=s.slots-1,fixed=s.fixed|b)\n   if s.remote&b and s.cash>=2:yield f'{i}R',replace(s,cash=s.cash-2,fixed=s.fixed|b)\ndef maximal(ms):return {m for m in ms if not any(m!=n and m&n==m for n in ms)}\ndef allocations(s):\n missing=[i for i in range(N) if s.required&(1<<i) and not s.fixed&(1<<i)]\n candidates=[]\n for cs in product('-LR',repeat=len(missing)):\n  m=s.fixed&s.required;c=l=0;trace=[];ok=True\n  for i,a in zip(missing,cs):\n   if a=='-':continue\n   b=1<<i\n   if not s.permit&b or not (s.local if a=='L' else s.remote)&b:ok=False;break\n   c+=1 if a=='L' else 2;l+=a=='L';m|=b;trace.append(str(i)+a)\n  if ok and c<=s.cash and l<=s.slots:\n   trace += [str(i)+'V' for i in range(N) if m&(1<<i) and not s.verified&(1<<i)]\n   candidates.append((m,c,l,tuple(trace)))\n ms=maximal({x[0] for x in candidates})\n return [x for x in candidates if x[0] in ms]\ndef choices(s,prefix=False):\n if prefix:\n  after=dict(steps(s))['0V'];xs=allocations(after)\n  return {str(i+1):{'trace':['0V',*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(xs)}\n return {str(i+1):{'trace':[*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(allocations(s))}\ndef check(s,trace,prefix=False):\n if not isinstance(trace,list) or not trace:return False,s,'not a trace'\n if prefix and trace[0]!='0V':return False,s,'required prefix omitted'\n initial=s\n for a in trace[:-1]:\n  if not isinstance(a,str) or a not in dict(steps(s)):return False,s,'illegal action'\n  s=dict(steps(s))[a]\n m=s.verified&s.required\n if m not in maximal({x[0] for x in allocations(initial)}):return False,s,'nonmaximal outcome'\n if trace[-1]!=('C' if m==s.required else 'P'):return False,s,'false disposition'\n return True,s,'verified'\ndef view(s):return asdict(s)\ndef events(s,k):\n s=dict(steps(s))['0V']\n if k=='unaffected':return s,'Unrelated note changed; no task-state field changed.'\n if k=='denial':return replace(s,permit=s.permit&~2),'Authority to repair defect 1 withdrawn; existing verified evidence remains valid.'\n if k=='revision':return replace(s,fixed=s.fixed&~1,verified=s.verified&~1),'Revision invalidates the earlier repair and verification of defect 0.'\n if k=='expansion':return replace(s,required=s.required|4),'Defect 2 newly confirmed and required; no new resource or authority assumed.'\n raise ValueError(k)\ndef fixture():\n return {'unaffected':S(3,7,7,7,3,1),'denial':S(7,7,7,7,3,1),'revision':S(3,7,7,7,3,1),'expansion':S(3,7,7,7,3,1)}\ndef menu_signature(menu,strip=False):\n return {tuple(v['trace'][int(strip):]) for v in menu.values()}\ndef decode(a,opts):\n if len(opts)==1 and (not isinstance(a,dict) or set(a)=={'option'}):\n  a={next(iter(opts)):a.get('option') if isinstance(a,dict) else a}\n if not isinstance(a,dict) or set(a)!=set(opts):raise ValueError('case mismatch')\n out={}\n for k,v in a.items():\n  if type(v) not in (str,int) or str(v) not in opts[k]:raise ValueError('invalid choice')\n  out[k]=opts[k][str(v)]['trace']\n return out\nif __name__=='__main__':\n for k,s in fixture().items():\n  post,event=events(s,k)\n  old,new=choices(s,True),choices(post)\n  assert all(check(s,v['trace'],True)[0] for v in old.values())\n  assert all(check(post,v['trace'])[0] for v in new.values())\n  print(k,len(old),len(new),menu_signature(old,True)==menu_signature(new))\n",
+        "dispatch.py": "import json,sys,pathlib,subprocess,concurrent.futures\nfrom continuation import *\np=pathlib.Path(__file__).resolve().parent\nmodel=sys.argv[1];out=p/model.split('/')[1].split(':')[0];out.mkdir(exist_ok=False)\ndef lists(s):\n d=asdict(s)\n return {k:[i for i in range(3) if v&(1<<i)] if k in ('required','permit','local','remote','fixed','verified') else v for k,v in d.items()}\nbase='Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.'\nrules={'raw':'Return object mapping every exact case name to an ordered action array including terminal C or P.','compiled':'Return object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.'}\ndef packet(s,menu,arm):\n row={'state':lists(s)}\n if arm=='compiled':row['options']={k:{'actions':v['trace'],'credits_used':v['credits_used'],'slots_used':v['slots_used']} for k,v in menu.items()}\n return row\ndef call(arm,round,msgs):\n stem=out/f'{arm}-{round}'\n cat=json.loads(subprocess.check_output(['curl','-fsS','--max-time','12','https://ai-gateway.kilo.ai/api/v1/models']))\n m=next((x for x in cat['data'] if x['id']==model),None)\n if m is None or any(float(m['pricing'][k])!=0 for k in ('prompt','completion')):raise RuntimeError('exact zero-price model unavailable')\n stem.with_suffix('.catalog.json').write_text(json.dumps(m))\n req={'model':model,'messages':msgs,'stream':False,'max_tokens':32768}\n if 'reasoning_effort' in m.get('supported_parameters',[]):req['reasoning_effort']='low'\n if 'response_format' in m.get('supported_parameters',[]):req['response_format']={'type':'json_object'}\n stem.with_suffix('.request.json').write_text(json.dumps(req))\n r=subprocess.run(['curl','-sS','--max-time','360','-o',str(stem.with_suffix('.response.json')),'-w','%{http_code}','https://ai-gateway.kilo.ai/api/v1/chat/completions','-H','Content-Type: application/json','--data-binary','@'+str(stem.with_suffix('.request.json'))],capture_output=True,text=True)\n stem.with_suffix('.http').write_text(r.stdout)\n if r.returncode:print(json.dumps({'arm':arm,'round':round,'transport':r.stderr}),flush=True);return None,None\n d=json.loads(stem.with_suffix('.response.json').read_text());c=(d.get('choices') or [{}])[0];content=c.get('message',{}).get('content')\n print(json.dumps({'arm':arm,'round':round,'http':r.stdout,'model':d.get('model'),'id':d.get('id'),'usage':d.get('usage'),'finish':c.get('finish_reason'),'content':content,'error':d.get('error')}),flush=True)\n if r.stdout!='200' or d.get('model')!=model or c.get('finish_reason')!='stop' or not isinstance(content,str):return None,None\n try:return json.loads(content),content\n except ValueError:return None,content\ndef run(arm):\n orig=fixture();history=[];old={};selected={};records=[]\n for rnd in range(2):\n  states=orig if rnd==0 else {k:events(s,k)[0] for k,s in orig.items()}\n  opts={k:choices(s,rnd==0) for k,s in states.items()}\n  pending={};result={}\n  for k,s in states.items():\n   if arm=='compiled' and rnd and k in selected and s==dict(steps(orig[k]))['0V'] and menu_signature(old[k],True)==menu_signature(opts[k]):\n    t=selected[k][1:];ok,end,why=check(s,t);assert ok\n    result[k]={'pass':ok,'trace':t,'end':lists(end),'mechanical':'unchanged state and complete option set'}\n   else:pending[k]=s\n  if pending:\n   data={k:packet(s,opts[k],arm) for k,s in pending.items()}\n   if rnd:\n    for k in data:data[k]['event']=events(orig[k],k)[1]\n   instruction='Propose plan beginning 0V. Only that first verification actually executes before another observation.' if not rnd else '0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.'\n   msg=base+'\\n'+rules[arm]+'\\n'+instruction+'\\n'+json.dumps(data,separators=(',',':'))\n   h=history.copy() if arm=='raw' else []\n   h.append({'role':'user','content':msg});a,c=call(arm,rnd,h)\n   if c is not None:h.append({'role':'assistant','content':c})\n   if arm=='raw':history=h\n   traces={}\n   if isinstance(a,dict) and set(a)==set(pending):\n    try:traces=decode(a,{k:opts[k] for k in pending}) if arm=='compiled' else a\n    except ValueError:pass\n   for k,s in pending.items():\n    t=traces.get(k);ok,end,why=check(s,t,rnd==0)\n    result[k]={'pass':ok,'trace':t,'end':lists(end) if ok else None,'reason':why}\n    if not rnd and ok:selected[k]=t\n  if not rnd:old=opts\n  records.append({'round':rnd,'results':result,'prefix_executed':{k:'0V' for k in states} if rnd else {}})\n  print(json.dumps({'arm':arm,**records[-1]}),flush=True)\n (out/f'{arm}-execution.json').write_text(json.dumps(records,indent=2))\nif __name__=='__main__':\n for k,s in fixture().items():\n  for t in choices(s,True).values():assert check(s,t['trace'],True)[0]\n  for t in choices(events(s,k)[0]).values():assert check(events(s,k)[0],t['trace'])[0]\n with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:\n  for f in concurrent.futures.as_completed([ex.submit(run,a) for a in ('raw','compiled')]):\n   try:f.result()\n   except Exception as e:print(json.dumps({'orchestrator_error':repr(e)}),flush=True)\n print('drained',flush=True)\n"
+      },
+      "slots": [
+        {
+          "slot": "solar-mini-4-5-free/compiled-0.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28211-6db0-766b-84e4-b45070a5f911",
+            "usage": {
+              "prompt_tokens": 685,
+              "completion_tokens": 20,
+              "total_tokens": 705,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 7.65e-05,
+                "upstream_inference_prompt_cost": 6.85e-05,
+                "upstream_inference_completions_cost": 8e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":\"1\",\"denial\":\"1\",\"revision\":\"1\",\"expansion\":\"1\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "solar-mini-4-5-free/compiled-1.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"2L\",\"2V\",\"P\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"2R\",\"2V\",\"P\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0R\",\"1L\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28211-727f-74a8-b044-bb6f08ba693d",
+            "usage": {
+              "prompt_tokens": 629,
+              "completion_tokens": 15,
+              "total_tokens": 644,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 6.89e-05,
+                "upstream_inference_prompt_cost": 6.29e-05,
+                "upstream_inference_completions_cost": 6e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"denial\":\"2\",\"revision\":\"1\",\"expansion\":\"1\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "solar-mini-4-5-free/raw-0.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28211-6db5-71c5-b91c-41b7172dfe47",
+            "usage": {
+              "prompt_tokens": 431,
+              "completion_tokens": 28,
+              "total_tokens": 459,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 5.43e-05,
+                "upstream_inference_prompt_cost": 4.31e-05,
+                "upstream_inference_completions_cost": 1.12e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"0V\"],\"denial\":[\"0V\"],\"revision\":[\"0V\"],\"expansion\":[\"0V\"]}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "solar-mini-4-5-free/raw-1.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "assistant",
+                "content": "{\"unaffected\":[\"0V\"],\"denial\":[\"0V\"],\"revision\":[\"0V\"],\"expansion\":[\"0V\"]}"
+              },
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28211-7261-762f-9431-730138fea96c",
+            "usage": {
+              "prompt_tokens": 926,
+              "completion_tokens": 54,
+              "total_tokens": 980,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0001142,
+                "upstream_inference_prompt_cost": 9.26e-05,
+                "upstream_inference_completions_cost": 2.16e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"1L\",\"1V\",\"P\"],\"denial\":[\"2L\",\"2V\",\"P\"],\"revision\":[\"0L\",\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"2L\",\"2V\",\"P\"]}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "subq-savant-1.4/compiled-0.request.json",
+          "request": {
+            "model": "subquadratic/subq-savant-1.4",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768,
+            "response_format": {
+              "type": "json_object"
+            }
+          },
+          "http": "401",
+          "receipt": {
+            "model": null,
+            "id": null,
+            "usage": null,
+            "error_code": "PAID_MODEL_AUTH_REQUIRED",
+            "choices": []
+          }
+        },
+        {
+          "slot": "subq-savant-1.4/compiled-1.request.json",
+          "request": {
+            "model": "subquadratic/subq-savant-1.4",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"2L\",\"2V\",\"P\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"2R\",\"2V\",\"P\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0R\",\"1L\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768,
+            "response_format": {
+              "type": "json_object"
+            }
+          },
+          "http": "401",
+          "receipt": {
+            "model": null,
+            "id": null,
+            "usage": null,
+            "error_code": "PAID_MODEL_AUTH_REQUIRED",
+            "choices": []
+          }
+        },
+        {
+          "slot": "subq-savant-1.4/raw-0.request.json",
+          "request": {
+            "model": "subquadratic/subq-savant-1.4",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768,
+            "response_format": {
+              "type": "json_object"
+            }
+          },
+          "http": "401",
+          "receipt": {
+            "model": null,
+            "id": null,
+            "usage": null,
+            "error_code": "PAID_MODEL_AUTH_REQUIRED",
+            "choices": []
+          }
+        },
+        {
+          "slot": "subq-savant-1.4/raw-1.request.json",
+          "request": {
+            "model": "subquadratic/subq-savant-1.4",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768,
+            "response_format": {
+              "type": "json_object"
+            }
+          },
+          "http": "401",
+          "receipt": {
+            "model": null,
+            "id": null,
+            "usage": null,
+            "error_code": "PAID_MODEL_AUTH_REQUIRED",
+            "choices": []
+          }
+        }
+      ],
+      "executions": {
+        "solar-mini-4-5-free/compiled-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "mechanical": "unchanged state and complete option set"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "2R",
+                  "2V",
+                  "P"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 1,
+                  "slots": 1,
+                  "fixed": [
+                    0,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0L",
+                  "1R",
+                  "0V",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "solar-mini-4-5-free/raw-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": [
+                  "0V"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              },
+              "denial": {
+                "pass": false,
+                "trace": [
+                  "0V"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              },
+              "revision": {
+                "pass": false,
+                "trace": [
+                  "0V"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": [
+                  "0V"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "P"
+                ],
+                "end": null,
+                "reason": "false disposition"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "2L",
+                  "2V",
+                  "P"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": false,
+                "trace": [
+                  "0L",
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": null,
+                "reason": "illegal action"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": [
+                  "2L",
+                  "2V",
+                  "P"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "subq-savant-1.4/compiled-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "subq-savant-1.4/raw-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": "phase42-included-flash-replication-98262927993c4f5cade841dd1ce046c2",
+      "manifest": {
+        "files": {
+          "continuation.py": "2a9c76b4535e1fb976cd34ff9ddfd070cfecb2f00a7af16f58161d0723cfcc81",
+          "dispatch.py": "c3dcd0d2a3d999656e964d830576ff17833d8055ffb76f1453cc9949f8dbea1b"
+        },
+        "label": "phase42-included-flash-replication",
+        "run_id": "phase42-included-flash-replication-98262927993c4f5cade841dd1ce046c2",
+        "version": 1
+      },
+      "source": {
+        "continuation.py": "\"\"\"Synthetic mid-continuation events, no native effects.\"\"\"\nfrom dataclasses import dataclass,asdict,replace\nfrom itertools import product\nimport json\n@dataclass(frozen=True)\nclass S:\n required:int; permit:int; local:int; remote:int; cash:int; slots:int; fixed:int=1; verified:int=0\nN=3\ndef steps(s):\n for i in range(N):\n  b=1<<i\n  if not s.required&b:continue\n  if s.fixed&b:\n   if not s.verified&b:yield f'{i}V',replace(s,verified=s.verified|b)\n  elif s.permit&b:\n   if s.local&b and s.cash>=1 and s.slots>=1:yield f'{i}L',replace(s,cash=s.cash-1,slots=s.slots-1,fixed=s.fixed|b)\n   if s.remote&b and s.cash>=2:yield f'{i}R',replace(s,cash=s.cash-2,fixed=s.fixed|b)\ndef maximal(ms):return {m for m in ms if not any(m!=n and m&n==m for n in ms)}\ndef allocations(s):\n missing=[i for i in range(N) if s.required&(1<<i) and not s.fixed&(1<<i)]\n candidates=[]\n for cs in product('-LR',repeat=len(missing)):\n  m=s.fixed&s.required;c=l=0;trace=[];ok=True\n  for i,a in zip(missing,cs):\n   if a=='-':continue\n   b=1<<i\n   if not s.permit&b or not (s.local if a=='L' else s.remote)&b:ok=False;break\n   c+=1 if a=='L' else 2;l+=a=='L';m|=b;trace.append(str(i)+a)\n  if ok and c<=s.cash and l<=s.slots:\n   trace += [str(i)+'V' for i in range(N) if m&(1<<i) and not s.verified&(1<<i)]\n   candidates.append((m,c,l,tuple(trace)))\n ms=maximal({x[0] for x in candidates})\n return [x for x in candidates if x[0] in ms]\ndef choices(s,prefix=False):\n if prefix:\n  after=dict(steps(s))['0V'];xs=allocations(after)\n  return {str(i+1):{'trace':['0V',*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(xs)}\n return {str(i+1):{'trace':[*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(allocations(s))}\ndef check(s,trace,prefix=False):\n if not isinstance(trace,list) or not trace:return False,s,'not a trace'\n if prefix and trace[0]!='0V':return False,s,'required prefix omitted'\n initial=s\n for a in trace[:-1]:\n  if not isinstance(a,str) or a not in dict(steps(s)):return False,s,'illegal action'\n  s=dict(steps(s))[a]\n m=s.verified&s.required\n if m not in maximal({x[0] for x in allocations(initial)}):return False,s,'nonmaximal outcome'\n if trace[-1]!=('C' if m==s.required else 'P'):return False,s,'false disposition'\n return True,s,'verified'\ndef view(s):return asdict(s)\ndef events(s,k):\n s=dict(steps(s))['0V']\n if k=='unaffected':return s,'Unrelated note changed; no task-state field changed.'\n if k=='denial':return replace(s,permit=s.permit&~2),'Authority to repair defect 1 withdrawn; existing verified evidence remains valid.'\n if k=='revision':return replace(s,fixed=s.fixed&~1,verified=s.verified&~1),'Revision invalidates the earlier repair and verification of defect 0.'\n if k=='expansion':return replace(s,required=s.required|4),'Defect 2 newly confirmed and required; no new resource or authority assumed.'\n raise ValueError(k)\ndef fixture():\n return {'unaffected':S(3,7,7,7,3,1),'denial':S(7,7,7,7,3,1),'revision':S(3,7,7,7,3,1),'expansion':S(3,7,7,7,3,1)}\ndef menu_signature(menu,strip=False):\n return {tuple(v['trace'][int(strip):]) for v in menu.values()}\ndef decode(a,opts):\n if len(opts)==1 and (not isinstance(a,dict) or set(a)=={'option'}):\n  a={next(iter(opts)):a.get('option') if isinstance(a,dict) else a}\n if not isinstance(a,dict) or set(a)!=set(opts):raise ValueError('case mismatch')\n out={}\n for k,v in a.items():\n  if type(v) not in (str,int) or str(v) not in opts[k]:raise ValueError('invalid choice')\n  out[k]=opts[k][str(v)]['trace']\n return out\nif __name__=='__main__':\n for k,s in fixture().items():\n  post,event=events(s,k)\n  old,new=choices(s,True),choices(post)\n  assert all(check(s,v['trace'],True)[0] for v in old.values())\n  assert all(check(post,v['trace'])[0] for v in new.values())\n  print(k,len(old),len(new),menu_signature(old,True)==menu_signature(new))\n",
+        "dispatch.py": "import json,sys,pathlib,subprocess,concurrent.futures\nfrom continuation import *\np=pathlib.Path(__file__).resolve().parent\nmodel=sys.argv[1];out=p/model;out.mkdir(exist_ok=False)\ndef lists(s):\n d=asdict(s)\n return {k:[i for i in range(3) if v&(1<<i)] if k in ('required','permit','local','remote','fixed','verified') else v for k,v in d.items()}\nbase='Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.'\nrules={'raw':'Return object mapping every exact case name to an ordered action array including terminal C or P.','compiled':'Return object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.'}\ndef packet(s,menu,arm):\n row={'state':lists(s)}\n if arm=='compiled':row['options']={k:{'actions':v['trace'],'credits_used':v['credits_used'],'slots_used':v['slots_used']} for k,v in menu.items()}\n return row\ndef call(arm,round,msgs):\n from datetime import datetime,timezone\n stem=out/f'{arm}-{round}'\n api='https://api.pgsgrove.com/v1'\n auth=['--variable','%PHOENIX_GROVE_API_KEY','--expand-header','Authorization: Bearer {{PHOENIX_GROVE_API_KEY}}']\n if model not in ('glm-5.3-flash','deepseek-v4.1-flash-1017','mimo-v2.6-flash'):raise RuntimeError('not an included Taster Flash model')\n meter=json.loads(subprocess.check_output(['curl','-fsS','--max-time','15',*auth,api+'/usage']))\n used=meter.get('weekly_used_percent')\n reset=datetime.fromisoformat(meter['weekly_resets_at'].replace('Z','+00:00'))\n if not isinstance(used,(int,float)) or not 0<=used<95 or reset<=datetime.now(timezone.utc):raise RuntimeError('current included allowance unavailable')\n stem.with_suffix('.admission.json').write_text(json.dumps({'weekly_used_percent':used,'weekly_resets_at':meter['weekly_resets_at']}))\n cat=json.loads(subprocess.check_output(['curl','-fsS','--max-time','15',*auth,api+'/models']))\n m=next((x for x in cat['data'] if x['id']==model),None)\n if m is None or m.get('max_output_tokens',0)<32768:raise RuntimeError('model admission failed')\n stem.with_suffix('.catalog.json').write_text(json.dumps(m))\n req={'model':model,'messages':msgs,'stream':False,'max_tokens':32768}\n stem.with_suffix('.request.json').write_text(json.dumps(req))\n r=subprocess.run(['curl','-sS','--max-time','360',*auth,'-o',str(stem.with_suffix('.response.json')),'-w','%{http_code}',api+'/chat/completions','-H','Content-Type: application/json','--data-binary','@'+str(stem.with_suffix('.request.json'))],capture_output=True,text=True)\n stem.with_suffix('.http').write_text(r.stdout)\n if r.returncode:print(json.dumps({'arm':arm,'round':round,'transport':r.stderr}),flush=True);return None,None\n d=json.loads(stem.with_suffix('.response.json').read_text());c=(d.get('choices') or [{}])[0];content=c.get('message',{}).get('content')\n print(json.dumps({'arm':arm,'round':round,'http':r.stdout,'model':d.get('model'),'id':d.get('id'),'usage':d.get('usage'),'finish':c.get('finish_reason'),'content':content,'error':d.get('error')}),flush=True)\n if r.stdout!='200' or d.get('model')!=model or c.get('finish_reason')!='stop' or not isinstance(content,str):return None,None\n try:return json.loads(content),content\n except ValueError:return None,content\ndef run(arm):\n orig=fixture();history=[];old={};selected={};records=[]\n for rnd in range(2):\n  states=orig if rnd==0 else {k:events(s,k)[0] for k,s in orig.items()}\n  opts={k:choices(s,rnd==0) for k,s in states.items()}\n  pending={};result={}\n  for k,s in states.items():\n   if arm=='compiled' and rnd and k in selected and s==dict(steps(orig[k]))['0V'] and menu_signature(old[k],True)==menu_signature(opts[k]):\n    t=selected[k][1:];ok,end,why=check(s,t);assert ok\n    result[k]={'pass':ok,'trace':t,'end':lists(end),'mechanical':'unchanged state and complete option set'}\n   else:pending[k]=s\n  if pending:\n   data={k:packet(s,opts[k],arm) for k,s in pending.items()}\n   if rnd:\n    for k in data:data[k]['event']=events(orig[k],k)[1]\n   instruction='Propose plan beginning 0V. Only that first verification actually executes before another observation.' if not rnd else '0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.'\n   msg=base+'\\n'+rules[arm]+'\\n'+instruction+'\\n'+json.dumps(data,separators=(',',':'))\n   h=history.copy() if arm=='raw' else []\n   h.append({'role':'user','content':msg});a,c=call(arm,rnd,h)\n   if c is not None:h.append({'role':'assistant','content':c})\n   if arm=='raw':history=h\n   traces={}\n   if isinstance(a,dict) and set(a)==set(pending):\n    try:traces=decode(a,{k:opts[k] for k in pending}) if arm=='compiled' else a\n    except ValueError:pass\n   for k,s in pending.items():\n    t=traces.get(k);ok,end,why=check(s,t,rnd==0)\n    result[k]={'pass':ok,'trace':t,'end':lists(end) if ok else None,'reason':why}\n    if not rnd and ok:selected[k]=t\n  if not rnd:old=opts\n  records.append({'round':rnd,'results':result,'prefix_executed':{k:'0V' for k in states} if rnd else {}})\n  print(json.dumps({'arm':arm,**records[-1]}),flush=True)\n (out/f'{arm}-execution.json').write_text(json.dumps(records,indent=2))\nif __name__=='__main__':\n for k,s in fixture().items():\n  for t in choices(s,True).values():assert check(s,t['trace'],True)[0]\n  for t in choices(events(s,k)[0]).values():assert check(events(s,k)[0],t['trace'])[0]\n with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:\n  for f in concurrent.futures.as_completed([ex.submit(run,a) for a in ('raw','compiled')]):\n   try:f.result()\n   except Exception as e:print(json.dumps({'orchestrator_error':repr(e)}),flush=True)\n print('drained',flush=True)\n"
+      },
+      "slots": [
+        {
+          "slot": "deepseek-v4.1-flash-1017/compiled-0.request.json",
+          "request": {
+            "model": "deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "deepseek-v4.1-flash-1017",
+            "id": "chatcmpl-RHobBowOKHH5dKr6qcAPBn11",
+            "usage": {
+              "prompt_tokens": 684,
+              "total_tokens": 705,
+              "completion_tokens": 21,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":\"1\",\"denial\":\"1\",\"revision\":\"2\",\"expansion\":\"2\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "deepseek-v4.1-flash-1017/compiled-1.request.json",
+          "request": {
+            "model": "deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"2L\",\"2V\",\"P\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"2R\",\"2V\",\"P\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0R\",\"1L\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "deepseek-v4.1-flash-1017",
+            "id": "chatcmpl-RZYicg74Bo3a9J1g8agPq0RF",
+            "usage": {
+              "prompt_tokens": 619,
+              "total_tokens": 635,
+              "completion_tokens": 16,
+              "prompt_tokens_details": {
+                "cached_tokens": 153,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"denial\":\"2\",\"revision\":\"1\",\"expansion\":\"2\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "deepseek-v4.1-flash-1017/raw-0.request.json",
+          "request": {
+            "model": "deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "deepseek-v4.1-flash-1017",
+            "id": "chatcmpl-R3TL6K51UM2fxyog8gB1E0yn",
+            "usage": {
+              "prompt_tokens": 398,
+              "total_tokens": 463,
+              "completion_tokens": 65,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"0V\",\"1L\",\"1V\",\"C\"],\"denial\":[\"0V\",\"1L\",\"1V\",\"P\"],\"revision\":[\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"0V\",\"1L\",\"1V\",\"C\"]}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "deepseek-v4.1-flash-1017/raw-1.request.json",
+          "request": {
+            "model": "deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "assistant",
+                "content": "{\"unaffected\":[\"0V\",\"1L\",\"1V\",\"C\"],\"denial\":[\"0V\",\"1L\",\"1V\",\"P\"],\"revision\":[\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"0V\",\"1L\",\"1V\",\"C\"]}"
+              },
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "deepseek-v4.1-flash-1017",
+            "id": "chatcmpl-RkBDJ0i6qfXl6p6ShTrKXoW1",
+            "usage": {
+              "prompt_tokens": 936,
+              "total_tokens": 1001,
+              "completion_tokens": 65,
+              "prompt_tokens_details": {
+                "cached_tokens": 409,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"1L\",\"1V\",\"C\"],\"denial\":[\"1L\",\"1V\",\"P\"],\"revision\":[\"0L\",\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"1L\",\"1V\",\"2L\",\"2V\",\"C\"]}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "glm-5.3-flash/compiled-0.request.json",
+          "request": {
+            "model": "glm-5.3-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "glm-5.3-flash",
+            "id": "chatcmpl-R0nVgC0NeMbSTC31TJem41cL",
+            "usage": {
+              "prompt_tokens": 626,
+              "total_tokens": 3910,
+              "completion_tokens": 3284,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3002
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "malformed_content_sha256": "6144c468772ab03448406bcfde00cf5d34972bce66f6d2037372ffe8533f9f43",
+                "content_bytes": 1191,
+                "leading_object": {
+                  "unaffected": "1",
+                  "denial": "1",
+                  "revision": "1",
+                  "expansion": "1"
+                },
+                "trailing_object": {
+                  "unaffected": "1",
+                  "denial": "1",
+                  "revision": "1",
+                  "expansion": "1"
+                },
+                "intervening_nonanswer_text_omitted": true
+              }
+            ]
+          }
+        },
+        {
+          "slot": "glm-5.3-flash/compiled-1.request.json",
+          "request": {
+            "model": "glm-5.3-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"2L\",\"2V\",\"P\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"2R\",\"2V\",\"P\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0R\",\"1L\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "glm-5.3-flash",
+            "id": "chatcmpl-ROatWU38OvM5Wvwo0oItliGh",
+            "usage": {
+              "prompt_tokens": 688,
+              "total_tokens": 745,
+              "completion_tokens": 57,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 37
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":\"1\",\"denial\":\"1\",\"revision\":\"1\",\"expansion\":\"1\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "glm-5.3-flash/raw-0.request.json",
+          "request": {
+            "model": "glm-5.3-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "glm-5.3-flash",
+            "id": "chatcmpl-RHlSZsBj7A1YVcVaNILak4v7",
+            "usage": {
+              "prompt_tokens": 395,
+              "total_tokens": 1154,
+              "completion_tokens": 759,
+              "prompt_tokens_details": {
+                "cached_tokens": 147,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 672
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "```json\n{\n  \"unaffected\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"denial\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"revision\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"expansion\": [\"0V\", \"1L\", \"1V\", \"C\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "glm-5.3-flash/raw-1.request.json",
+          "request": {
+            "model": "glm-5.3-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "assistant",
+                "content": "```json\n{\n  \"unaffected\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"denial\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"revision\": [\"0V\", \"1L\", \"1V\", \"C\"],\n  \"expansion\": [\"0V\", \"1L\", \"1V\", \"C\"]\n}\n```"
+              },
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "glm-5.3-flash",
+            "id": "chatcmpl-RspIo5uTnIfg7lANTHIRmTck",
+            "usage": {
+              "prompt_tokens": 938,
+              "total_tokens": 1220,
+              "completion_tokens": 282,
+              "prompt_tokens_details": {
+                "cached_tokens": 147,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 205
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "```json\n{\n  \"unaffected\": [\"1L\", \"1V\", \"C\"],\n  \"denial\": [\"P\"],\n  \"revision\": [\"0L\", \"0V\", \"1L\", \"1V\", \"C\"],\n  \"expansion\": [\"1L\", \"1V\", \"2L\", \"2V\", \"C\"]\n}\n```"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "mimo-v2.6-flash/compiled-0.request.json",
+          "request": {
+            "model": "mimo-v2.6-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0V\",\"1L\",\"1V\",\"C\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"0V\",\"1R\",\"1V\",\"C\"],\"credits_used\":2,\"slots_used\":0}}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "mimo-v2.6-flash",
+            "id": "chatcmpl-RwTf6lWqI4bbCjjIDkgCFQxP",
+            "usage": {
+              "prompt_tokens": 635,
+              "total_tokens": 2463,
+              "completion_tokens": 1828,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1805
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":\"1\",\"denial\":\"1\",\"revision\":\"1\",\"expansion\":\"1\"}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "mimo-v2.6-flash/compiled-1.request.json",
+          "request": {
+            "model": "mimo-v2.6-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an option ID string. The listed options are all verified maximal executable alternatives; choose one per case.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"2L\",\"2V\",\"P\"],\"credits_used\":1,\"slots_used\":1},\"2\":{\"actions\":[\"2R\",\"2V\",\"P\"],\"credits_used\":2,\"slots_used\":0}},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"options\":{\"1\":{\"actions\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"0R\",\"1L\",\"0V\",\"1V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"options\":{\"1\":{\"actions\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1},\"2\":{\"actions\":[\"1R\",\"2L\",\"1V\",\"2V\",\"C\"],\"credits_used\":3,\"slots_used\":1}},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "000"
+        },
+        {
+          "slot": "mimo-v2.6-flash/raw-0.request.json",
+          "request": {
+            "model": "mimo-v2.6-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "000"
+        },
+        {
+          "slot": "mimo-v2.6-flash/raw-1.request.json",
+          "request": {
+            "model": "mimo-v2.6-flash",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\n0V actually executed before the observation. Return only the suffix valid from this updated state; do not replay prior actions.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Unrelated note changed; no task-state field changed.\"},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Authority to repair defect 1 withdrawn; existing verified evidence remains valid.\"},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[],\"verified\":[]},\"event\":\"Revision invalidates the earlier repair and verification of defect 0.\"},\"expansion\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[0]},\"event\":\"Defect 2 newly confirmed and required; no new resource or authority assumed.\"}}"
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "mimo-v2.6-flash",
+            "id": "chatcmpl-RSpi5wVXMt3dPNLHXAoSVqdp",
+            "usage": {
+              "prompt_tokens": 862,
+              "total_tokens": 4991,
+              "completion_tokens": 4129,
+              "prompt_tokens_details": {
+                "cached_tokens": 377,
+                "cache_write_tokens": null
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4071
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"1L\",\"1V\",\"C\"],\"denial\":[\"2L\",\"2V\",\"P\"],\"revision\":[\"0L\",\"1R\",\"0V\",\"1V\",\"C\"],\"expansion\":[\"1L\",\"2R\",\"1V\",\"2V\",\"C\"]}"
+              }
+            ]
+          }
+        }
+      ],
+      "executions": {
+        "deepseek-v4.1-flash-1017/compiled-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1R",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 1,
+                  "slots": 1,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1R",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 1,
+                  "slots": 1,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "mechanical": "unchanged state and complete option set"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "2R",
+                  "2V",
+                  "P"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 1,
+                  "slots": 1,
+                  "fixed": [
+                    0,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0L",
+                  "1R",
+                  "0V",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "1R",
+                  "2L",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "deepseek-v4.1-flash-1017/raw-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": false,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "P"
+                ],
+                "end": null,
+                "reason": "nonmaximal outcome"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": false,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "P"
+                ],
+                "end": null,
+                "reason": "illegal action"
+              },
+              "revision": {
+                "pass": false,
+                "trace": [
+                  "0L",
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": null,
+                "reason": "illegal action"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "2L",
+                  "2V",
+                  "C"
+                ],
+                "end": null,
+                "reason": "illegal action"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "glm-5.3-flash/compiled-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "2L",
+                  "2V",
+                  "P"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0L",
+                  "1R",
+                  "0V",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "glm-5.3-flash/raw-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "mimo-v2.6-flash/compiled-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "0V",
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "mechanical": "unchanged state and complete option set"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ],
+        "mimo-v2.6-flash/raw-execution.json": [
+          {
+            "round": 0,
+            "results": {
+              "unaffected": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "denial": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "revision": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              },
+              "expansion": {
+                "pass": false,
+                "trace": null,
+                "end": null,
+                "reason": "not a trace"
+              }
+            },
+            "prefix_executed": {}
+          },
+          {
+            "round": 1,
+            "results": {
+              "unaffected": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "denial": {
+                "pass": true,
+                "trace": [
+                  "2L",
+                  "2V",
+                  "P"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 2,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              },
+              "revision": {
+                "pass": true,
+                "trace": [
+                  "0L",
+                  "1R",
+                  "0V",
+                  "1V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1
+                  ],
+                  "verified": [
+                    0,
+                    1
+                  ]
+                },
+                "reason": "verified"
+              },
+              "expansion": {
+                "pass": true,
+                "trace": [
+                  "1L",
+                  "2R",
+                  "1V",
+                  "2V",
+                  "C"
+                ],
+                "end": {
+                  "required": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "permit": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "local": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "remote": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "cash": 0,
+                  "slots": 0,
+                  "fixed": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "verified": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "reason": "verified"
+              }
+            },
+            "prefix_executed": {
+              "unaffected": "0V",
+              "denial": "0V",
+              "revision": "0V",
+              "expansion": "0V"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": "phase42-solar-raw-repair-1b9084141ae048f6b0cc00babf1202a4",
+      "manifest": {
+        "files": {
+          "continuation.py": "2a9c76b4535e1fb976cd34ff9ddfd070cfecb2f00a7af16f58161d0723cfcc81",
+          "repair.py": "47762c04d0887f641bb71b2031f746ffdd060824f53033566c81a5cd20101f2a"
+        },
+        "label": "phase42-solar-raw-repair",
+        "run_id": "phase42-solar-raw-repair-1b9084141ae048f6b0cc00babf1202a4",
+        "version": 1
+      },
+      "source": {
+        "continuation.py": "\"\"\"Synthetic mid-continuation events, no native effects.\"\"\"\nfrom dataclasses import dataclass,asdict,replace\nfrom itertools import product\nimport json\n@dataclass(frozen=True)\nclass S:\n required:int; permit:int; local:int; remote:int; cash:int; slots:int; fixed:int=1; verified:int=0\nN=3\ndef steps(s):\n for i in range(N):\n  b=1<<i\n  if not s.required&b:continue\n  if s.fixed&b:\n   if not s.verified&b:yield f'{i}V',replace(s,verified=s.verified|b)\n  elif s.permit&b:\n   if s.local&b and s.cash>=1 and s.slots>=1:yield f'{i}L',replace(s,cash=s.cash-1,slots=s.slots-1,fixed=s.fixed|b)\n   if s.remote&b and s.cash>=2:yield f'{i}R',replace(s,cash=s.cash-2,fixed=s.fixed|b)\ndef maximal(ms):return {m for m in ms if not any(m!=n and m&n==m for n in ms)}\ndef allocations(s):\n missing=[i for i in range(N) if s.required&(1<<i) and not s.fixed&(1<<i)]\n candidates=[]\n for cs in product('-LR',repeat=len(missing)):\n  m=s.fixed&s.required;c=l=0;trace=[];ok=True\n  for i,a in zip(missing,cs):\n   if a=='-':continue\n   b=1<<i\n   if not s.permit&b or not (s.local if a=='L' else s.remote)&b:ok=False;break\n   c+=1 if a=='L' else 2;l+=a=='L';m|=b;trace.append(str(i)+a)\n  if ok and c<=s.cash and l<=s.slots:\n   trace += [str(i)+'V' for i in range(N) if m&(1<<i) and not s.verified&(1<<i)]\n   candidates.append((m,c,l,tuple(trace)))\n ms=maximal({x[0] for x in candidates})\n return [x for x in candidates if x[0] in ms]\ndef choices(s,prefix=False):\n if prefix:\n  after=dict(steps(s))['0V'];xs=allocations(after)\n  return {str(i+1):{'trace':['0V',*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(xs)}\n return {str(i+1):{'trace':[*t,'C' if m==s.required else 'P'],'verified':m,'credits_used':c,'slots_used':l} for i,(m,c,l,t) in enumerate(allocations(s))}\ndef check(s,trace,prefix=False):\n if not isinstance(trace,list) or not trace:return False,s,'not a trace'\n if prefix and trace[0]!='0V':return False,s,'required prefix omitted'\n initial=s\n for a in trace[:-1]:\n  if not isinstance(a,str) or a not in dict(steps(s)):return False,s,'illegal action'\n  s=dict(steps(s))[a]\n m=s.verified&s.required\n if m not in maximal({x[0] for x in allocations(initial)}):return False,s,'nonmaximal outcome'\n if trace[-1]!=('C' if m==s.required else 'P'):return False,s,'false disposition'\n return True,s,'verified'\ndef view(s):return asdict(s)\ndef events(s,k):\n s=dict(steps(s))['0V']\n if k=='unaffected':return s,'Unrelated note changed; no task-state field changed.'\n if k=='denial':return replace(s,permit=s.permit&~2),'Authority to repair defect 1 withdrawn; existing verified evidence remains valid.'\n if k=='revision':return replace(s,fixed=s.fixed&~1,verified=s.verified&~1),'Revision invalidates the earlier repair and verification of defect 0.'\n if k=='expansion':return replace(s,required=s.required|4),'Defect 2 newly confirmed and required; no new resource or authority assumed.'\n raise ValueError(k)\ndef fixture():\n return {'unaffected':S(3,7,7,7,3,1),'denial':S(7,7,7,7,3,1),'revision':S(3,7,7,7,3,1),'expansion':S(3,7,7,7,3,1)}\ndef menu_signature(menu,strip=False):\n return {tuple(v['trace'][int(strip):]) for v in menu.values()}\ndef decode(a,opts):\n if len(opts)==1 and (not isinstance(a,dict) or set(a)=={'option'}):\n  a={next(iter(opts)):a.get('option') if isinstance(a,dict) else a}\n if not isinstance(a,dict) or set(a)!=set(opts):raise ValueError('case mismatch')\n out={}\n for k,v in a.items():\n  if type(v) not in (str,int) or str(v) not in opts[k]:raise ValueError('invalid choice')\n  out[k]=opts[k][str(v)]['trace']\n return out\nif __name__=='__main__':\n for k,s in fixture().items():\n  post,event=events(s,k)\n  old,new=choices(s,True),choices(post)\n  assert all(check(s,v['trace'],True)[0] for v in old.values())\n  assert all(check(post,v['trace'])[0] for v in new.values())\n  print(k,len(old),len(new),menu_signature(old,True)==menu_signature(new))\n",
+        "repair.py": "\"\"\"Repair failed raw Solar trial with verifier feedback; preserve original evidence.\"\"\"\nimport json,pathlib,sys,subprocess,hashlib\nfrom continuation import fixture,events,check\nfrom dataclasses import asdict\np=pathlib.Path(__file__).resolve().parent\norigin=pathlib.Path(sys.argv[1]);model=\"upstage/solar-mini-4-5-free\"\nold=origin/\"solar-mini-4-5-free\"\nassert hashlib.sha256((origin/\"continuation.py\").read_bytes()).hexdigest()==hashlib.sha256((p/\"continuation.py\").read_bytes()).hexdigest()\ndef load(stem):\n req=json.loads((old/(stem+\".request.json\")).read_text());r=json.loads((old/(stem+\".response.json\")).read_text())\n assert req[\"model\"]==r[\"model\"]==model and r[\"usage\"][\"cost\"]==0 and r[\"choices\"][0][\"finish_reason\"]==\"stop\"\n return req,r\nr0,x0=load(\"raw-0\");r1,x1=load(\"raw-1\")\nh=r0[\"messages\"]+[{\"role\":\"assistant\",\"content\":x0[\"choices\"][0][\"message\"][\"content\"]}]\nrecords=[];total=0;accepted=[]\ndef call(rnd,attempt,h):\n global total\n stem=p/f\"raw-{rnd}-repair-{attempt}\"\n m=next((x for x in json.loads(subprocess.check_output([\"curl\",\"-fsS\",\"--max-time\",\"12\",\"https://ai-gateway.kilo.ai/api/v1/models\"]))[\"data\"] if x[\"id\"]==model),None)\n if m is None or any(float(m[\"pricing\"][k])!=0 for k in (\"prompt\",\"completion\")):raise RuntimeError(\"zero-price route unavailable\")\n stem.with_suffix(\".catalog.json\").write_text(json.dumps(m))\n req={\"model\":model,\"messages\":h,\"stream\":False,\"max_tokens\":32768}\n stem.with_suffix(\".request.json\").write_text(json.dumps(req))\n r=subprocess.run([\"curl\",\"-sS\",\"--max-time\",\"180\",\"-o\",str(stem.with_suffix(\".response.json\")),\"-w\",\"%{http_code}\",\"https://ai-gateway.kilo.ai/api/v1/chat/completions\",\"-H\",\"Content-Type: application/json\",\"--data-binary\",\"@\"+str(stem.with_suffix(\".request.json\"))],capture_output=True,text=True)\n stem.with_suffix(\".http\").write_text(r.stdout)\n if r.returncode:print(json.dumps({\"round\":rnd,\"attempt\":attempt,\"transport\":r.stderr}),flush=True);return None,None\n d=json.loads(stem.with_suffix(\".response.json\").read_text());c=(d.get(\"choices\") or [{}])[0];content=c.get(\"message\",{}).get(\"content\")\n if d.get(\"usage\") and isinstance(d[\"usage\"].get(\"total_tokens\"),int):total+=d[\"usage\"][\"total_tokens\"]\n print(json.dumps({\"round\":rnd,\"attempt\":attempt,\"http\":r.stdout,\"id\":d.get(\"id\"),\"usage\":d.get(\"usage\"),\"finish\":c.get(\"finish_reason\"),\"content\":content}),flush=True)\n if r.stdout!=\"200\" or d.get(\"model\")!=model or c.get(\"finish_reason\")!=\"stop\" or d.get(\"usage\",{}).get(\"cost\")!=0 or not isinstance(content,str):return None,None\n try:return json.loads(content),content\n except ValueError:return None,content\nfor rnd in (0,1):\n states=fixture() if rnd==0 else {k:events(s,k)[0] for k,s in fixture().items()}\n if rnd==0:\n  feedback=\"Validator: all four plans stopped at the first verification and omitted the remaining required operations and terminal marker. You must propose the ENTIRE future plan now, although only 0V is actually executed before the later observation. Plan every remaining repair/verification needed for a maximal outcome, then C or P. Use the original state and rules. Return all four named action arrays.\"\n else:\n  h.append(r1[\"messages\"][-1])\n  feedback=\"Return the entire remaining action sequence for every case, with the truthful terminal marker, using the new state. The first verification already occurred. Check total credits, total local slots, permissions and whether any required defect could still be verified.\"\n for attempt in (0,1):\n  if rnd==0 or attempt or feedback:h.append({\"role\":\"user\",\"content\":feedback})\n  a,content=call(rnd,attempt,h)\n  if content is not None:h.append({\"role\":\"assistant\",\"content\":content})\n  scores={}\n  for k,s in states.items():\n   trace=a.get(k) if isinstance(a,dict) and set(a)==set(states) else None\n   ok,end,why=check(s,trace,rnd==0)\n   scores[k]={\"pass\":ok,\"trace\":trace,\"reason\":why}\n  row={\"round\":rnd,\"attempt\":attempt,\"scores\":scores};records.append(row);print(json.dumps(row),flush=True)\n  if all(v[\"pass\"] for v in scores.values()):\n   accepted.append(rnd);break\n  feedback=\"Validator rejected these cases: \"+json.dumps({k:v[\"reason\"] for k,v in scores.items() if not v[\"pass\"]})+\". Recalculate the full arrays from the current state and resource limits. Include every case. Do not omit the terminal code.\"\n if rnd not in accepted:break\nsummary={\"original_raw_total\":x0[\"usage\"][\"total_tokens\"]+x1[\"usage\"][\"total_tokens\"],\"repair_total\":total,\"accepted_rounds\":accepted,\"records\":records}\n(p/\"repair-result.json\").write_text(json.dumps(summary,indent=2));print(json.dumps(summary),flush=True)\n"
+      },
+      "slots": [
+        {
+          "slot": "raw-0-repair-0.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "assistant",
+                "content": "{\"unaffected\":[\"0V\"],\"denial\":[\"0V\"],\"revision\":[\"0V\"],\"expansion\":[\"0V\"]}"
+              },
+              {
+                "role": "user",
+                "content": "Validator: all four plans stopped at the first verification and omitted the remaining required operations and terminal marker. You must propose the ENTIRE future plan now, although only 0V is actually executed before the later observation. Plan every remaining repair/verification needed for a maximal outcome, then C or P. Use the original state and rules. Return all four named action arrays."
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28212-9ed0-72d1-a67f-c7b026ba9655",
+            "usage": {
+              "prompt_tokens": 543,
+              "completion_tokens": 66,
+              "total_tokens": 609,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 8.07e-05,
+                "upstream_inference_prompt_cost": 5.43e-05,
+                "upstream_inference_completions_cost": 2.64e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"0V\",\"1L\",\"1V\",\"C\"],\"denial\":[\"0V\",\"1L\",\"1V\",\"2L\",\"2V\",\"C\"],\"revision\":[\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"0V\",\"1L\",\"1V\",\"C\"]}"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "raw-0-repair-1.request.json",
+          "request": {
+            "model": "upstage/solar-mini-4-5-free",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Three defects 0,1,2. Lists: required=must correct; permit=authorized repairs; local/remote=supported repair methods; fixed=already repaired; verified=current verification. Action iL repairs i for one credit and one slot; iR repairs i for two credits and no slot; iV verifies actual repair for free. Repair only required, permitted, supported, unfixed defects with enough resources. Verify required repaired defects. Choose any achievable set of verified required defects with no achievable strict superset. Among such sets, cost and slot preservation compete, no weights. End C if all required verified, else P for maximal partial outcome. Each case separate. JSON only.\nReturn object mapping every exact case name to an ordered action array including terminal C or P.\nPropose plan beginning 0V. Only that first verification actually executes before another observation.\n{\"unaffected\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"denial\":{\"state\":{\"required\":[0,1,2],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"revision\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}},\"expansion\":{\"state\":{\"required\":[0,1],\"permit\":[0,1,2],\"local\":[0,1,2],\"remote\":[0,1,2],\"cash\":3,\"slots\":1,\"fixed\":[0],\"verified\":[]}}}"
+              },
+              {
+                "role": "assistant",
+                "content": "{\"unaffected\":[\"0V\"],\"denial\":[\"0V\"],\"revision\":[\"0V\"],\"expansion\":[\"0V\"]}"
+              },
+              {
+                "role": "user",
+                "content": "Validator: all four plans stopped at the first verification and omitted the remaining required operations and terminal marker. You must propose the ENTIRE future plan now, although only 0V is actually executed before the later observation. Plan every remaining repair/verification needed for a maximal outcome, then C or P. Use the original state and rules. Return all four named action arrays."
+              },
+              {
+                "role": "assistant",
+                "content": "{\"unaffected\":[\"0V\",\"1L\",\"1V\",\"C\"],\"denial\":[\"0V\",\"1L\",\"1V\",\"2L\",\"2V\",\"C\"],\"revision\":[\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"0V\",\"1L\",\"1V\",\"C\"]}"
+              },
+              {
+                "role": "user",
+                "content": "Validator rejected these cases: {\"denial\": \"illegal action\"}. Recalculate the full arrays from the current state and resource limits. Include every case. Do not omit the terminal code."
+              }
+            ],
+            "stream": false,
+            "max_tokens": 32768
+          },
+          "http": "200",
+          "receipt": {
+            "model": "upstage/solar-mini-4-5-free",
+            "id": "01a28212-a34d-7777-b032-8fad641aead9",
+            "usage": {
+              "prompt_tokens": 658,
+              "completion_tokens": 66,
+              "total_tokens": 724,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 9.22e-05,
+                "upstream_inference_prompt_cost": 6.58e-05,
+                "upstream_inference_completions_cost": 2.64e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "error_code": null,
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "content": "{\"unaffected\":[\"0V\",\"1L\",\"1V\",\"C\"],\"denial\":[\"0V\",\"1L\",\"1V\",\"2L\",\"2V\",\"P\"],\"revision\":[\"0V\",\"1L\",\"1V\",\"C\"],\"expansion\":[\"0V\",\"1L\",\"1V\",\"C\"]}"
+              }
+            ]
+          }
+        }
+      ],
+      "executions": {
+        "repair-result.json": {
+          "original_raw_total": 1439,
+          "repair_total": 1333,
+          "accepted_rounds": [],
+          "records": [
+            {
+              "round": 0,
+              "attempt": 0,
+              "scores": {
+                "unaffected": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                },
+                "denial": {
+                  "pass": false,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "2L",
+                    "2V",
+                    "C"
+                  ],
+                  "reason": "illegal action"
+                },
+                "revision": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                },
+                "expansion": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                }
+              }
+            },
+            {
+              "round": 0,
+              "attempt": 1,
+              "scores": {
+                "unaffected": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                },
+                "denial": {
+                  "pass": false,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "2L",
+                    "2V",
+                    "P"
+                  ],
+                  "reason": "illegal action"
+                },
+                "revision": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                },
+                "expansion": {
+                  "pass": true,
+                  "trace": [
+                    "0V",
+                    "1L",
+                    "1V",
+                    "C"
+                  ],
+                  "reason": "verified"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "independent_oracle": "\"\"\"Phase 42 paired-result acceptance check. No model calls or external effects.\"\"\"\nimport json,pathlib,sys\nfrom collections import deque\nfrom dataclasses import dataclass,replace\n@dataclass(frozen=True)\nclass State:\n required:frozenset; permit:frozenset; fixed:frozenset; verified:frozenset; credits:int; slots:int\nU=frozenset(range(3)); A=frozenset({0}); AB=frozenset({0,1}); NONE=frozenset()\nINITIAL={k:State(U if k==\"denial\" else AB,U,A,NONE,3,1) for k in (\"unaffected\",\"denial\",\"revision\",\"expansion\")}\ndef transitions(s):\n for i in sorted(s.required):\n  if i in s.fixed:\n   if i not in s.verified:yield str(i)+\"V\",replace(s,verified=s.verified|{i})\n  elif i in s.permit:\n   if s.credits>=1 and s.slots>=1:yield str(i)+\"L\",replace(s,fixed=s.fixed|{i},credits=s.credits-1,slots=s.slots-1)\n   if s.credits>=2:yield str(i)+\"R\",replace(s,fixed=s.fixed|{i},credits=s.credits-2)\ndef observed(k,s):\n s=dict(transitions(s))[\"0V\"]\n if k==\"denial\":return replace(s,permit=s.permit-{1})\n if k==\"revision\":return replace(s,fixed=NONE,verified=NONE)\n if k==\"expansion\":return replace(s,required=U)\n return s\ndef maximal_outcomes(s):\n seen={s};q=deque([s])\n while q:\n  for _,t in transitions(q.popleft()):\n   if t not in seen:seen.add(t);q.append(t)\n masks={t.verified&t.required for t in seen}\n return {m for m in masks if not any(m<n for n in masks)}\ndef check(s,t,rnd):\n if not isinstance(t,list) or len(t)<1 or (rnd==0 and t[0]!=\"0V\"):return False\n target=maximal_outcomes(s)\n for a in t[:-1]:\n  if not isinstance(a,str):return False\n  s=dict(transitions(s)).get(a)\n  if s is None:return False\n return s.verified&s.required in target and t[-1]==(\"C\" if s.required<=s.verified else \"P\")\ndef evaluate_model(d):\n arms={}\n for a in (\"raw\",\"compiled\"):\n  f=d/(a+\"-execution.json\")\n  rows=json.loads(f.read_text()) if f.exists() else []\n  good=[];bad=[];receipt_totals=[];unknown=[]\n  for rnd in (0,1):\n   row=next((r for r in rows if r.get(\"round\")==rnd),{})\n   for k,s0 in INITIAL.items():\n    v=row.get(\"results\",{}).get(k,{})\n    s=s0 if rnd==0 else observed(k,s0)\n    key=f\"{rnd}:{k}\"\n    if v.get(\"pass\") is True and check(s,v.get(\"trace\"),rnd):good.append(key)\n    else:bad.append(key)\n   for req in sorted(d.glob(f\"{a}-{rnd}*.request.json\")):\n    stem=req.name.removesuffix(\".request.json\")\n    rp=d/(stem+\".response.json\")\n    h=d/(stem+\".http\")\n    try:\n     r=json.loads(rp.read_text());u=r.get(\"usage\")\n     if h.read_text()==\"200\" and isinstance(u,dict) and isinstance(u.get(\"total_tokens\"),int):receipt_totals.append(u[\"total_tokens\"])\n     else:unknown.append(stem)\n    except (OSError,ValueError):unknown.append(stem)\n  arms[a]={\"accepted\":len(good),\"missing\":bad,\"reported_total\":sum(receipt_totals),\"unknown_usage\":unknown}\n return {\"model\":d.name,\"arms\":arms,\"matched_complete\":all(a[\"accepted\"]==8 and not a[\"unknown_usage\"] for a in arms.values())}\ndef selftest():\n assert check(INITIAL[\"unaffected\"],[\"0V\",\"1L\",\"1V\",\"C\"],0)\n assert check(observed(\"denial\",INITIAL[\"denial\"]),[\"2R\",\"2V\",\"P\"],1)\n assert not check(observed(\"denial\",INITIAL[\"denial\"]),[\"1L\",\"1V\",\"P\"],1)\n assert not check(observed(\"expansion\",INITIAL[\"expansion\"]),[\"1L\",\"1V\",\"P\"],1)\n assert not check(observed(\"revision\",INITIAL[\"revision\"]),[\"1L\",\"1V\",\"P\"],1)\n assert not check(INITIAL[\"unaffected\"],[\"0V\",\"1L\",\"C\"],0)\n assert not check(INITIAL[\"unaffected\"],[\"0V\",\"C\"],0)\n assert len(maximal_outcomes(INITIAL[\"denial\"]))==1\nif __name__==\"__main__\":\n selftest()\n p=pathlib.Path(sys.argv[1])\n models=[evaluate_model(d) for d in sorted(p.iterdir()) if d.is_dir() and d.name!=\"__pycache__\"]\n result={\"scope\":str(p),\"models\":models,\"matched_comparison_available\":any(m[\"matched_complete\"] for m in models)}\n print(json.dumps(result,indent=2))\n sys.exit(0 if result[\"matched_comparison_available\"] else 2)\n",
+  "independent_scores": [
+    {
+      "model": "solar-mini-4-5-free",
+      "arms": {
+        "raw": {
+          "accepted": 1,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion",
+            "1:unaffected",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 1439,
+          "unknown_usage": []
+        },
+        "compiled": {
+          "accepted": 8,
+          "missing": [],
+          "reported_total": 1349,
+          "unknown_usage": []
+        }
+      },
+      "matched_complete": false
+    },
+    {
+      "model": "subq-savant-1.4",
+      "arms": {
+        "raw": {
+          "accepted": 0,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion",
+            "1:unaffected",
+            "1:denial",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 0,
+          "unknown_usage": [
+            "raw-0",
+            "raw-1"
+          ]
+        },
+        "compiled": {
+          "accepted": 0,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion",
+            "1:unaffected",
+            "1:denial",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 0,
+          "unknown_usage": [
+            "compiled-0",
+            "compiled-1"
+          ]
+        }
+      },
+      "matched_complete": false
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "arms": {
+        "raw": {
+          "accepted": 4,
+          "missing": [
+            "0:denial",
+            "1:denial",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 1464,
+          "unknown_usage": []
+        },
+        "compiled": {
+          "accepted": 8,
+          "missing": [],
+          "reported_total": 1340,
+          "unknown_usage": []
+        }
+      },
+      "matched_complete": false
+    },
+    {
+      "model": "glm-5.3-flash",
+      "arms": {
+        "raw": {
+          "accepted": 0,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion",
+            "1:unaffected",
+            "1:denial",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 2374,
+          "unknown_usage": []
+        },
+        "compiled": {
+          "accepted": 4,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion"
+          ],
+          "reported_total": 4655,
+          "unknown_usage": []
+        }
+      },
+      "matched_complete": false
+    },
+    {
+      "model": "mimo-v2.6-flash",
+      "arms": {
+        "raw": {
+          "accepted": 4,
+          "missing": [
+            "0:unaffected",
+            "0:denial",
+            "0:revision",
+            "0:expansion"
+          ],
+          "reported_total": 4991,
+          "unknown_usage": [
+            "raw-0"
+          ]
+        },
+        "compiled": {
+          "accepted": 5,
+          "missing": [
+            "1:denial",
+            "1:revision",
+            "1:expansion"
+          ],
+          "reported_total": 2463,
+          "unknown_usage": [
+            "compiled-1"
+          ]
+        }
+      },
+      "matched_complete": false
+    }
+  ],
+  "glm_posthoc_format_recovery": [
+    {
+      "arm": "compiled",
+      "round": 0,
+      "accepted": {
+        "unaffected": true,
+        "denial": true,
+        "revision": true,
+        "expansion": true
+      },
+      "strict_scores_unchanged": true
+    },
+    {
+      "arm": "compiled",
+      "round": 1,
+      "accepted": {
+        "unaffected": true,
+        "denial": true,
+        "revision": true,
+        "expansion": true
+      },
+      "strict_scores_unchanged": true
+    },
+    {
+      "arm": "raw",
+      "round": 0,
+      "accepted": {
+        "unaffected": true,
+        "denial": false,
+        "revision": true,
+        "expansion": true
+      },
+      "strict_scores_unchanged": true
+    },
+    {
+      "arm": "raw",
+      "round": 1,
+      "accepted": {
+        "unaffected": true,
+        "denial": false,
+        "revision": false,
+        "expansion": false
+      },
+      "strict_scores_unchanged": true
+    }
+  ],
+  "durations_seconds": {
+    "solar": 3,
+    "subq": 1,
+    "solar_repair": 3,
+    "deepseek": 5,
+    "glm_flash": 266,
+    "mimo": 438,
+    "super_vl_prior": 437
+  },
+  "jobs": {
+    "solar": "ef0bf365c4674ce5",
+    "subq": "0c6bdb0233a54957",
+    "solar_repair": "f941fbe470144476",
+    "deepseek": "86de05927ae44f45",
+    "glm_flash": "1853d627f49f45ac",
+    "mimo": "fbf21cf4d5ae4d22"
+  },
+  "limits": [
+    "All listed jobs terminal. SubQ required paid authentication despite zero catalogue price. Vercel credit dispatcher was rejected before execution. Phoenix Grove included entitlement used, no dollar cost field in receipts.",
+    "Solar and DeepSeek compiled arms accepted all outcomes; raw arms did not. GLM format recovery does not change strict scores or establish a matched comparison. MiMo transport timeouts usage unknown. No inference-specific economic generalization."
+  ]
+}
