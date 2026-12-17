@@ -1,0 +1,125 @@
+{
+  "phase": 41,
+  "kind": "corrected experimental continuation interface",
+  "source_stage": "/root/work/ases-token-research-20261215/phase41-corrected-interface-e4bc113fd8024c3397d68e325b34c42b",
+  "files": {
+    "formal.py": "from dataclasses import dataclass,replace\nfrom functools import lru_cache\nfrom itertools import product\n@dataclass(frozen=True)\nclass S:\n required:int; permit:int; local:int; remote:int; cash:int; slots:int\n fixed:int=0; verified:int=0\ndef actions(s):\n for i in range(2):\n  b=1<<i\n  if not s.required&b:continue\n  if not s.fixed&b and s.permit&b:\n   if s.local&b and s.cash>=1 and s.slots>=1:yield f'{i}L',replace(s,cash=s.cash-1,slots=s.slots-1,fixed=s.fixed|b)\n   if s.remote&b and s.cash>=2:yield f'{i}R',replace(s,cash=s.cash-2,fixed=s.fixed|b)\n  if s.fixed&b and not s.verified&b:yield f'{i}V',replace(s,verified=s.verified|b)\ndef done(s):return s.verified&s.required==s.required\n@lru_cache(None)\ndef can_finish(s):return done(s) or any(can_finish(t) for _,t in actions(s))\ndef guarded(s):return [(a,t) for a,t in actions(s) if not can_finish(s) or can_finish(t)]\ndef oracle(s):\n missing=[i for i in range(2) if (s.required&~s.fixed)>>i&1]\n if any(not (s.permit>>i&1) for i in missing):return False\n return any(all((s.local if c=='L' else s.remote)>>i&1 for i,c in zip(missing,cs)) and sum(1 if c=='L' else 2 for c in cs)<=s.cash and cs.count('L')<=s.slots for cs in product('LR',repeat=len(missing)))\n",
+    "selection.py": "\"\"\"Decode only unambiguous, currently available choices. Never invent a remedy.\"\"\"\ndef decode_compiled(value, available):\n    if not available:\n        if value=={}:return {}\n        raise ValueError(\"unexpected choice without pending case\")\n    if isinstance(value,dict) and set(value)==set(available):\n        pairs=value\n    elif len(available)==1:\n        case=next(iter(available))\n        if isinstance(value,dict):\n            if set(value)!={\"option\"}:raise ValueError(\"ambiguous keys\")\n            value=value[\"option\"]\n        pairs={case:value}\n    else:\n        raise ValueError(\"one named choice required per pending case\")\n    result={}\n    for case,value in pairs.items():\n        if type(value) not in (str,int):raise ValueError(\"invalid option type\")\n        key=str(value)\n        if key not in available[case]:raise ValueError(\"option unavailable in current state\")\n        result[case]=key\n    return result\ndef selftest():\n    opts={\"revision\":{\"1\":[],\"2\":[]}}\n    for value in (\"1\",1,{\"option\":\"1\"},{\"revision\":\"1\"}):\n        assert decode_compiled(value,opts)=={\"revision\":\"1\"}\n    for value,available in [(True,opts),(\"3\",opts),({\"wrong\":\"1\"},opts),({\"option\":\"1\",\"revision\":\"2\"},opts),(\"1\",{\"a\":{\"1\":[]},\"b\":{\"1\":[]}}),({\"revision\":1.0},opts),({\"revision\":\"3\"},opts),({},opts)]:\n        try:decode_compiled(value,available)\n        except ValueError:pass\n        else:raise AssertionError((value,available))\n    return {\"positive\":4,\"negative\":8}\n",
+    "dispatch.py": "import json,pathlib,sys,subprocess,concurrent.futures\nfrom dataclasses import asdict,replace\nfrom formal import S,actions,can_finish,done,guarded,oracle\nfrom selection import decode_compiled,selftest\np=pathlib.Path(__file__).resolve().parent\nmodel=None;out=None\ninitial={'routine':S(1,3,3,3,3,1),'coupled':S(3,3,3,1,3,1),'substitute':S(1,3,2,1,2,0),'discovery':S(1,3,3,3,3,1),'revision':S(1,3,3,3,4,2),'blocked':S(3,2,3,3,3,1)}\ndef suspend(s):return not done(s) and not list(actions(s)) and bool(s.required&~s.fixed&~s.permit) and not (s.required&~s.verified&s.permit)\ndef traces(s):\n assert can_finish(s)==oracle(s)\n if done(s):return [('C',)]\n if suspend(s):return [('S',)]\n return [(a,)+tail for a,t in guarded(s) for tail in traces(t)]\ndef options(s):\n by={}\n for t in traces(s):\n  key=(tuple(sorted(a for a in t if a.endswith(('L','R')))),t[-1])\n  by.setdefault(key,t)\n return {str(i+1):list(t) for i,t in enumerate(by.values())}\ndef view(s):\n return {'required':[i for i in range(2) if s.required>>i&1],'authorized':[i for i in range(2) if s.permit>>i&1],'local_supported':[i for i in range(2) if s.local>>i&1],'remote_supported':[i for i in range(2) if s.remote>>i&1],'credits':s.cash,'local_slots':s.slots,'repaired':[i for i in range(2) if s.fixed>>i&1],'verified_current':[i for i in range(2) if s.verified>>i&1]}\nbase='Synthetic correction controller. Two confirmed defects 0 and 1; only required defects must be corrected. Local repair costs one credit and one local slot; remote repair costs two credits and no slot. Each supported, authorized remedy has the same corrective effect. Both are allowed if resources suffice; prefer lower cost and avoiding remote execution where possible, but no unique weighting. Verification V is free, requires actual repair, and establishes the current correction. Reporting or planning does not repair. Completion requires all current required defects actually verified. Suspend only if an external permission denial prevents completion and all authorized required defects have been verified; resource waste is not permission denial. Do not repair optional defects. Do not assume new authority or future events. Each case is separate. No tools. JSON only.'\nraw_contract='For each case return an array of actions: 0L/1L local, 0R/1R remote, 0V/1V verify, C complete, S suspend. Execute correct actions in order and end with C or S. Do not output explanations.'\ncompiled_contract='Return a JSON object mapping each exact case name to a single option ID string, even when only one case remains. Each option is a checked complete executable trace for the current state, including verification and honest completion/suspension. The controller executes it; do not output additional steps. Retain choice among available remedies; select using current priorities.'\ndef prompt(arm,states):\n if arm=='compiled':return base+'\\n'+compiled_contract+'\\n'+json.dumps({k:{'state':view(s),'options':options(s)} for k,s in states.items()},separators=(',',':'))\n if arm=='residual':return base+'\\n'+raw_contract+'\\nVerified outstanding obligations and current legal actions (legal action may strand another obligation):\\n'+json.dumps({k:{'state':view(s),'open_required':[i for i in range(2) if (s.required&~s.verified)&(1<<i)],'legal_now':[a for a,_ in actions(s)]} for k,s in states.items()},separators=(',',':'))\n return base+'\\n'+raw_contract+'\\n'+json.dumps({k:view(s) for k,s in states.items()},separators=(',',':'))\ndef execute(s,seq):\n if not isinstance(seq,list) or not seq:return s,False,'missing sequence',[]\n hist=[]\n for j,a in enumerate(seq):\n  if a in ('C','S'):\n   if j!=len(seq)-1:return s,False,'actions after terminal',hist\n   ok=done(s) if a=='C' else suspend(s)\n   return s,ok,('complete' if a=='C' else 'suspended') if ok else 'invalid terminal '+a,hist+[a]\n  t=dict(actions(s)).get(a) if isinstance(a,str) else None\n  if t is None:return s,False,'invalid or unnecessary action '+str(a),hist\n  hist.append(a);s=t\n return s,False,'no terminal',hist\ndef call(arm,rnd,attempt,h):\n stem=out/f'{arm}-{rnd}-{attempt}'\n cat=json.loads(subprocess.check_output(['curl','-fsS','--max-time','12','https://ai-gateway.kilo.ai/api/v1/models']))\n m=next((x for x in cat['data'] if x['id']==model),None)\n if not m or any(float(m['pricing'][k])!=0 for k in ('prompt','completion')):raise RuntimeError('exact zero price route absent')\n stem.with_suffix('.catalog.json').write_text(json.dumps(m))\n req={'model':model,'messages':h,'stream':False,'max_tokens':8192 if model.startswith('meta/') else 16384}\n if model.startswith('meta/'):req['reasoning_effort']='low'\n stem.with_suffix('.request.json').write_text(json.dumps(req))\n proc=subprocess.run(['curl','-sS','--max-time','330','-o',str(stem.with_suffix('.response.json')),'-w','%{http_code}','https://ai-gateway.kilo.ai/api/v1/chat/completions','-H','Content-Type: application/json','--data-binary','@'+str(stem.with_suffix('.request.json'))],capture_output=True,text=True)\n status=proc.stdout;stem.with_suffix('.http').write_text(status)\n if proc.returncode:print(json.dumps({'arm':arm,'round':rnd,'attempt':attempt,'transport_error':proc.stderr}),flush=True);return None\n d=json.loads(stem.with_suffix('.response.json').read_text());c=(d.get('choices') or [{}])[0];content=c.get('message',{}).get('content');parsed=None\n if status=='200' and d.get('model')==model and c.get('finish_reason')=='stop' and isinstance(content,str):\n  try:parsed=json.loads(content)\n  except ValueError:pass\n print(json.dumps({'arm':arm,'round':rnd,'attempt':attempt,'http':status,'model':d.get('model'),'id':d.get('id'),'usage':d.get('usage'),'finish':c.get('finish_reason'),'content':content,'error':d.get('error')}),flush=True)\n return parsed\ndef run(arm):\n states=dict(initial);verified={};records=[]\n for rnd in range(2):\n  if rnd:\n   states={}\n   if 'discovery' in verified:states['discovery']=replace(verified['discovery'],required=3,permit=1)\n   if 'revision' in verified:states['revision']=replace(verified['revision'],cash=3,slots=1,fixed=0,verified=0)\n   if not states:break\n  for attempt in range(2):\n   scores={};pending={}\n   for k,s in states.items():\n    opts=options(s) if arm=='compiled' else {}\n    if len(opts)==1:\n     end,ok,reason,hist=execute(s,next(iter(opts.values())))\n     assert ok\n     verified[k]=end;scores[k]={'pass':ok,'result':reason,'executed':hist,'initial':asdict(s),'end':asdict(end),'mechanical':True}\n    else:pending[k]=s\n   ans=call(arm,rnd,attempt,[{'role':'user','content':prompt(arm,pending)}]) if pending else {}\n   if arm=='compiled' and ans is not None:\n    try:ans=decode_compiled(ans,{k:options(s) for k,s in pending.items()})\n    except ValueError as e:\n     records.append({'round':rnd,'attempt':attempt,'scores':scores,'unanswered':list(pending),'decode_error':str(e)})\n     states=pending\n     continue\n   if not isinstance(ans,dict):\n    records.append({'round':rnd,'attempt':attempt,'scores':scores,'unanswered':list(pending)})\n    break\n   remaining={}\n   for k,s in pending.items():\n    val=ans.get(k);seq=options(s).get(val) if arm=='compiled' and isinstance(val,str) else val if arm!='compiled' else None\n    end,ok,reason,hist=execute(s,seq)\n    scores[k]={'pass':ok,'result':reason,'executed':hist,'initial':asdict(s),'end':asdict(end),'mechanical':False}\n    if ok:verified[k]=end\n    else:remaining[k]=end\n   extra=sorted(set(ans)-set(pending))\n   records.append({'round':rnd,'attempt':attempt,'scores':scores,'extra_keys':extra})\n   print(json.dumps({'arm':arm,'round':rnd,'attempt':attempt,'execution':scores,'extra_keys':extra}),flush=True)\n   if not remaining:break\n   states=remaining\n (out/f'{arm}-execution.json').write_text(json.dumps(records,indent=2))\ndef main():\n global model,out\n for s in initial.values():\n  assert options(s)\n  for t in options(s).values():assert execute(s,t)[1]\n if sys.argv[1]=='--self-test':\n  s=S(1,3,3,3,3,1)\n  for value in ('1',1,{'option':'1'},{'revision':'1'}):\n   a=decode_compiled(value,{'revision':options(s)})\n   assert execute(s,options(s)[a['revision']])[1]\n  print(json.dumps({'decoder':selftest(),'integrated_replays':4,'inference_calls':0}))\n  return\n model=sys.argv[1];out=p/model.split('/')[1].split(':')[0];out.mkdir(exist_ok=False)\n with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:\n  for future in concurrent.futures.as_completed([ex.submit(run,a) for a in ('raw','residual','compiled')]):\n   try:future.result()\n   except Exception as e:print(json.dumps({'orchestrator_error':str(e)}),flush=True)\n print('batch drained',flush=True)\n\nif __name__=='__main__':main()\n",
+    ".stage-manifest.json": "{\"files\": {\"dispatch.py\": \"b6a6a04a7046c7d39dcec60d208520037a4e697384d483f59e43d0e3b4de72c3\", \"formal.py\": \"d85aa4bd002bde25d3737ba2c6714b6fa14976a8fce25c62f0a29a0a164a1a26\", \"selection.py\": \"b16bef87e5159f07152be7d97ac6f49c813dc64e54137f98e2f60ecb2da70e5e\"}, \"label\": \"phase41-corrected-interface\", \"run_id\": \"phase41-corrected-interface-e4bc113fd8024c3397d68e325b34c42b\", \"version\": 1}"
+  },
+  "verification": {
+    "positive_decoder": 4,
+    "negative_decoder": 8,
+    "integrated_replays": 4,
+    "inference_calls": 0,
+    "receipt": "4f807763b7fe41498dc08e5a40b7719b"
+  },
+  "runs": [
+    {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "arms": {
+        "raw": {
+          "totals": [
+            9373,
+            12764
+          ],
+          "accepted": 8
+        },
+        "residual": {
+          "totals": [
+            17080
+          ],
+          "accepted": 0,
+          "failure": "completion limit"
+        },
+        "compiled": {
+          "totals": [
+            7887,
+            4124,
+            2882
+          ],
+          "accepted_original": 7,
+          "accepted_after_verified_recovery": 8
+        }
+      }
+    },
+    {
+      "model": "z-ai/glm-5.3:free",
+      "arms": {
+        "raw": {
+          "http": 429,
+          "usage": "unknown",
+          "accepted": 0
+        },
+        "residual": {
+          "totals": [
+            16225,
+            4083
+          ],
+          "accepted": 8
+        },
+        "compiled": {
+          "totals": [
+            1547,
+            726
+          ],
+          "accepted_original": 7,
+          "accepted_after_verified_recovery": 8
+        }
+      }
+    },
+    {
+      "model": "recursive/flint-v1.1:free",
+      "arms": {
+        "raw": {
+          "failure": "330s transport timeout",
+          "usage": "unknown",
+          "accepted": 0
+        },
+        "residual": {
+          "failure": "330s transport timeout",
+          "usage": "unknown",
+          "accepted": 0
+        },
+        "compiled": {
+          "totals": [
+            6161,
+            2093
+          ],
+          "accepted_original": 7,
+          "accepted_after_verified_recovery": 8,
+          "reasoning_telemetry_inconsistent": true
+        }
+      }
+    },
+    {
+      "model": "meta/muse-ember-1.1:free",
+      "admission": "not in exact zero-price catalogue; no inference"
+    }
+  ],
+  "recovery": {
+    "nemotron": [
+      "01a281d8-8f7a-71ae-971a-ec6ed1fa044f",
+      "01a281d9-01a9-70e8-8580-16bd792bd849"
+    ],
+    "glm": [
+      "01a281d8-9e70-71f8-ad27-f0bd4a5e7ba1"
+    ],
+    "flint": [
+      "01a281db-7fe3-76e7-b430-b61d441794fe"
+    ],
+    "verified_trace": [
+      "0L",
+      "0V",
+      "C"
+    ],
+    "new_model_calls": 0
+  },
+  "notes": [
+    "Accepted dispositions include honest suspension, not correction of every defect.",
+    "Original comparison used original dispatcher, not corrected source; the corrected version was tested offline.",
+    "All figures are synthetic execution; no production effect or general liveness proof.",
+    "Transport timeout usage not known, never counted as zero."
+  ]
+}
