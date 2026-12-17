@@ -1,6 +1,6 @@
 ---
 title: ASES Bounded Project Build Method
-version: 2026-11-24.2
+version: 2026-12-17.1
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -18,7 +18,7 @@ related_documents:
   - docs/research/prompting/Ontological Connection to Review Skill.md
   - docs/methodology/Clean Room Execution Guide.md
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
-last_updated: 2026-11-24
+last_updated: 2026-12-17
 ---
 
 # ASES Bounded Project Build Method
@@ -54,7 +54,7 @@ Search broadly for existing implementations, protocols, standards, adjacent desi
 
 ### 3. Requirements and design
 
-Define required behavior, states, boundaries, failure semantics and interfaces. Search findings are evidence: they may supply mechanisms or cause requirements/design to change.
+Define required behavior, states, boundaries, failure semantics and interfaces. Search findings are evidence: they may supply mechanisms or cause requirements/design to change. When building or modifying user-facing or model-facing systems, consult the relevant [Issues and Feedback](../../issues-and-feedback/INDEX.md) records alongside current owner requirements. Separate original observations from candidate solutions and adopted decisions; consider cognitive, discovery, interaction, recovery and epistemic friction where material. Translate accepted improvements into observable behavior and discriminating checks rather than adding a parallel implementation process.
 
 ### 4. Targeted source inspection and reuse map
 
@@ -106,6 +106,8 @@ The builder integrates and verifies rather than repeating research or product de
 ### 10. Verify independently
 
 Operational acceptance may use the packet. Formal post-build review follows the [current review modes and provenance](AI%20Orchestration%20Guide.md#review-modes-and-provenance) and [clean-room rules](Clean%20Room%20Execution%20Guide.md): the packet is process history and should not be supplied wholesale. Provide the artifact, concrete claim/invariant, explicit assumptions and the minimum canonical definitions needed to judge it.
+
+For an adopted usability improvement, evaluate the original reference workload or a comparable one, including relevant failure/recovery and legitimate positive cases. Measure actual task outcome, evidence and authority first, and observed interaction/inference cost where available. Link the result and limits back to the originating feedback. A fixture, preference, lower call count or token estimate is not proof of better ordinary-use outcomes.
 
 ### 11. Preserve reusable results
 

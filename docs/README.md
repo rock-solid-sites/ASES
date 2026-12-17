@@ -1,6 +1,6 @@
 ---
 title: ASES Documentation Navigation and Authority Index
-version: 1.0.42
+version: 1.0.43
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -12,7 +12,7 @@ depends_on:
   - docs/methodology/ASES Task-Scoped Information and Handoff Method.md
 related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
-last_updated: 2026-12-02
+last_updated: 2026-12-17
 ---
 
 # ASES documentation: current sources, history and status
@@ -39,6 +39,10 @@ last_updated: 2026-12-02
 | Research evidence | [Agent information topology research](../research/agent-information-topology/greenfield-task-context/README.md) | Accepted decision's evidence; remains non-normative |
 
 Other documents under `docs/methodology/`, `docs/standards/`, `docs/requirements/`, `docs/architecture/`, `docs/research/`, `research/` and other repository-owned paths are **not automatically retired or endorsed** by this shortlist. Inspect their own metadata and current owner before applying them.
+
+## Shared system-design feedback
+
+[Issues and Feedback](../issues-and-feedback/INDEX.md) records model/operator experience of using systems, operational friction and successful interaction patterns, with candidate improvements and evaluation links. Consult relevant entries during design and construction; this is design evidence, not a second capability registry or adopted requirements. The Failure Matrix retains failure evidence and the existing capability registry retains model/route observations.
 
 ## Individual ASES projects
 

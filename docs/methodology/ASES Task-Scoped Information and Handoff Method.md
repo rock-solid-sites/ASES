@@ -1,6 +1,6 @@
 ---
 title: ASES Task-Scoped Information and Handoff Method
-version: 1.1.14
+version: 2026-12-17.1
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -21,7 +21,7 @@ related_documents:
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
   - research/agent-information-topology/greenfield-task-context/TASK-VIEW-CONTRACT.md
   - research/agent-information-topology/greenfield-task-context/comparison/RESULTS-2026-11-20.md
-last_updated: 2026-12-13
+last_updated: 2026-12-17
 ---
 
 # ASES Task-Scoped Information and Handoff Method
@@ -129,6 +129,12 @@ Verify material writes at the durable destination. When reading a body for repla
 Record the smallest attributable material delta in the appropriate existing model/route record or a dated evidence entry. Preserve source/run/turn identity or a privacy-safe pointer, date, exact model/version when known (including distinct variants), provider/access route, harness/configuration and task conditions as relevant, observation and evidence basis, verification status, uncertainty and attribution limits. Distinguish operator reports, model claims, independently reproduced findings, provider/transport/harness failures and untested hypotheses; retain unavailable identity or usage as unknown, not a guessed variant, zero or a definitive ranking. Record changed or corrected assessments without erasing prior observations. Deduplicate by evidence identity and use cross-family independent checks where relevant; same-family preference is a possible assessment bias. A periodic synthesis may update a profile but does not replace prompt intake. No full profile, score, new file or registry write is required for a repeated or immaterial observation already captured.
 
 The coordinator owns intake and verifies the durable receipt (repository ref/path or authorized private evidence record). Retain private source material and account-sensitive telemetry only at authorized destinations; publish sanitized evidence where permitted. If registry persistence is blocked, retain the pending intake and source pointer in the existing Work Notes checkpoint or authorized private record, identify the missing persistence explicitly, and reconcile it when access is restored. Do not report an unverified write as complete. This rule concerns ASES capability learning; it does not automatically impose ASES lifecycle or publication rules on independent projects. The capture requirement is procedural until a controlled execution boundary or independently validated archive reconciliation implements it; a document or successful model output does not prove mechanical enforcement.
+
+### System usability and operational feedback
+
+For material observations about the experience of using ASES-related systems (human or model), preserve or link the attributable original in [Issues and Feedback](../../issues-and-feedback/INDEX.md). Include successful patterns as well as friction; distinguish firsthand preference, observed outcome, mechanism hypothesis and subsequent evaluation. Keep the existing capability registry for model/route capability evidence and Failure Matrix for failure evidence. Reuse a single original with links when several records are relevant; preserve different perspectives and privacy scope. Do not collect routine immaterial feedback, impose a new per-task checklist or treat a suggestion as an implementation decision.
+
+When designing or changing a system, retrieve only feedback that could change the current requirements or acceptance. Route justified changes through existing owner decisions and work records, then link evaluation against actual comparable workloads back to the feedback. Include correctness, authority, recovery and useful task outcome alongside cognitive and interaction cost; never infer improvement from lower token/call counts alone. Existing Paperclips multi-perspective retrospectives may contribute original accounts and independent synthesis without a new mandatory ceremony. This is an intake and design-use convention, not an automatic dispatch or runtime enforcement rule.
 
 ### Cross-chat related-work flags
 

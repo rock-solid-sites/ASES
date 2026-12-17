@@ -1,6 +1,6 @@
 ---
 name: workflow-orchestration
-version: 1.0.15
+version: 1.0.16
 description: Coordinate project work and substantive discussions; select the smallest evidence-driven execution loop and preserve recoverable progress.
 status: current
 ---
@@ -22,6 +22,8 @@ Choose execution environment according to task: bounded GitHub Actions work unit
 **Ordinary Chat coordination and discussion:** Before concluding a substantive turn, identify the material changes and resolve existing records by subject and information ownership. Apply the [canonical Chat persistence and record granularity rules](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#chat-persistence-and-record-granularity): Projektor for intent, decisions and evolving questions; repository for durable artifacts, findings and evidence; Work Notes for operational progress, blockers and resume pointers. Reuse records across conversations; replace stale checkpoints, use targeted patches or concise comments where appropriate, and avoid duplicate narratives or artificial writes. Verify complete retrieval before replacing a body, use revision-aware mutations where supported, read back material writes and report any missing durability explicitly. Discussion capture is not execution authorization. Do not impose the ASES lifecycle on other projects; resolve their applicable conventions. This is a model-followed procedure, not a platform hook.
 
 **Model feedback:** Apply [per-turn capability evidence intake](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#model-capability-evidence-intake) whenever new material model feedback arrives, including operator corrections, results, failures and usage. Verify registry intake or preserve a pending receipt before concluding; do not wait for session closeout.
+
+**System usability feedback:** Use the [shared Issues and Feedback index](../../../issues-and-feedback/INDEX.md) when relevant to a design/build decision, or when a material system-use observation arises (including successful interaction patterns). Apply the [task-scoped system feedback convention](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#system-usability-and-operational-feedback). Preserve original perspectives and evidence, route accepted changes to existing owners, and link actual evaluations back. Do not add a compulsory retrospective or a second model-capability intake ritual.
 
 **Material related work:** Apply the [canonical cross-chat related-work flag procedure](../../../docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md#cross-chat-related-work-flags) when findings materially affect another active checkpoint, and consult relevant flags encountered during ordinary recovery before advancing the affected question.
 
