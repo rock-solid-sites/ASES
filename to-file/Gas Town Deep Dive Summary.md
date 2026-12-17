@@ -1,187 +1,65 @@
 # Gas Town Deep Dive: An Architectural Archaeology: Qwen3.7-Plus Summary
 
 ## Executive Summary
-Gas Town is worth a deep dive precisely because its failure is unusually informative. It explored a massive portion of the design space around autonomous multi-agent software development, accumulated an enormous amount of machinery, and then progressively extracted simpler primitives from that machinery. 
-
-While often dismissed as an overengineered "art project" by a manic creator (Steve Yegge) that mercilessly wasted tokens, Gas Town actually functioned as a large-scale empirical investigation into the failure modes of LLM software development. By building an unusually large experimental apparatus around a handful of correct observations, it magnified agent problems until they became architectural failures. Its successor, **Gas City**, explicitly presents itself as the lower-level, simplified orchestration substrate extracted from Gas Town's corpse.
-
-This report documents the repository archaeology, topology, failure inventory, lineage, and the philosophical divergence between Gas Town, Gas City, and the **ASES/EDASES** methodology.
-
----
+This report interprets Gas Town as an empirical exploration of autonomous multi-agent software development: it argues that the system exposed real coordination and reliability problems, while accumulating machinery that Gas City later sought to simplify into a reusable orchestration substrate. The report compares that lineage with ASES/EDASES. These are the report’s architectural interpretations, not independently established findings.
 
 ## 1. The Core Insights of Gas Town
-Beneath the elaborate vocabulary (Mayor, Polecat, Witness, Convoy, Molecule), Gas Town discovered several fundamental architectural primitives:
-
-1. **Work must outlive the agent:** The agent session is not the durable unit of execution. A session is disposable; work state must be durable and survive crashes, compaction, and restarts.
-2. **GUPP (Gas Town Universal Propulsion Principle):** "If work is assigned to you, you execute it." An executable state should imply the next permitted action. The execution engine must enforce state transitions, rather than relying on agent instructions.
-3. **The Witness Problem:** Don't ask an agent to enforce a property that the execution substrate can enforce mechanically. Using an LLM to watch another LLM creates a recursive, expensive, and fragile supervision chain.
-4. **The Token Tax of Coordination:** Gas Town discovered that paying LLMs to operate orchestration machinery (patrols, idle detection, context repair) is absurdly expensive. If a decision can be made from explicit execution state, do not spend model tokens making it.
-5. **Durable State vs. Ephemeral Execution:** Not all workflow steps deserve permanent database rows. Gas Town distinguished between expensive workflows requiring materialized checkpoints (Molecules) and cheap, high-frequency orchestration (Wisps).
-
----
+The report identifies five architectural lessons: make work state durable across disposable agent sessions; make executable state imply the next permitted action (GUPP); enforce mechanically what the execution substrate can determine instead of delegating it to an LLM watchdog; avoid spending model tokens on decisions available from explicit state; and distinguish durable, checkpointed workflows (Molecules) from ephemeral, high-frequency orchestration (Wisps).
 
 ## 2. Repository Archaeology & Chronology
-Gas Town did not begin as a giant system; the giant system emerged by repeatedly adding machinery around a much smaller durable-work primitive. 
 
 ### The Conceptual Lineage
-*   **Oct 2025 (Beads):** Started as a lightweight issue tracker with Git-backed persistence to solve LLM working memory and long-horizon task tracking.
-*   **Dec 17, 2025 (Molecules):** Introduced to break agent work into predefined sequential tasks, preventing agents from managing their own chaotic TODO lists.
-*   **Dec 18-20 (Protomolecules & Formulas):** Created to make workflow graphs reusable and composable. Formulas became the "source code" for generating workflow graphs.
-*   **Dec 21, 2025 (Wisps):** Introduced as ephemeral, vapor-phase molecules for high-velocity orchestration (e.g., patrol workers) so recurring workflows wouldn't pollute the durable project history.
-*   **Jan 2, 2026 (Gas Town v0.1):** The public release. Packaged Beads, Molecules, Hooks, GUPP, and the role hierarchy (Mayor, Deacon, Witness, Refinery, Polecats) into a concrete autonomous software factory.
+The report dates the lineage as follows: Beads began in October 2025 as a Git-backed tracker for working memory and long-horizon tasks; Molecules followed on December 17 for sequential task breakdown; Protomolecules and Formulas on December 18–20 for reusable workflow graphs; Wisps on December 21 for ephemeral orchestration; and Gas Town v0.1 on January 2, 2026, packaging these ideas with Hooks, GUPP, and a role hierarchy. These dates and descriptions are reported chronology.
 
 ### The Accumulation of Machinery
-Following v0.1, the system metastasized to solve emergent problems:
-*   *Problem:* Agents don't start work. -> *Solution:* Hooks, GUPP, `gt sling`, `gt prime`, nudges.
-*   *Problem:* Agents stall or die. -> *Solution:* Witness (per-rig health), Deacon (cross-rig health), Boot.
-*   *Problem:* Dispatch overloads the system. -> *Solution:* Queues, capacity schedulers, dispatch daemons.
-*   *Problem:* State representations diverge. -> *Solution:* Reconciliation loops, Dolt database migration.
-
----
+The report describes successive additions for agent startup (Hooks, GUPP, sling, prime, nudges), liveness and recovery (Witness, Deacon, Boot), dispatch load (queues, schedulers, daemons), and state divergence (reconciliation and a Dolt migration). Its interpretation is that local remedies added further state and failure surfaces.
 
 ## 3. System Topology
-Gas Town is not one graph, but several coupled graphs with increasingly elaborate machinery sitting at their boundaries.
-
-```text
-HUMAN / MAYOR (Strategic Coordination)
-       │
-       ▼
-┌─────────────────────────────────────┐
-│ TOWN / RIG (Beads, Convoys, Mail)   │
-│ Durable Work & Dependency Graph     │
-└──────────────────┬──────────────────┘
-                   │ gt sling (Assignment)
-                   ▼
-┌─────────────────────────────────────┐
-│ HOOK (Persistent Agent Ownership)   │
-│ GUPP (Propulsion / Behavioral Rule) │
-└──────────────────┬──────────────────┘
-                   │ prime / nudge
-                   ▼
-┌─────────────────────────────────────┐
-│ AGENT SESSION (tmux + LLM)          │
-│ Ephemeral Cognition & Execution     │
-└──────────────────┬──────────────────┘
-                   │ git worktree
-                   ▼
-┌─────────────────────────────────────┐
-│ REFINERY (Merge / Integration)      │
-└─────────────────────────────────────┘
-
-* Overlaid by the SUPERVISION PLANE:
-  Deacon (Cross-rig) -> Witness (Per-rig) -> Polecat (Worker)
-```
+The report models Gas Town as coupled work, assignment, execution, integration, and supervision layers: Beads/Convoys/Mail hold work; sling assigns it to a persistent Hook; prime/nudge reaches an ephemeral tmux/LLM session; Git worktrees isolate changes; and the Refinery integrates them. Deacon, Witness, and Polecat form a cross-rig to per-rig supervision hierarchy.
 
 ### State Boundaries
-*   **Town Beads:** Cross-rig coordination, Mayor mail, strategic issues.
-*   **Rig Beads:** Project issues, MRs, project molecules, rig-level agent state.
-*   **Git:** Canonical repo, worker branches, worktrees.
-*   **Runtime:** tmux sessions, LLM context, injected hooks.
-
----
+The stated divisions are Town Beads for cross-rig coordination and strategic issues; Rig Beads for project work and agent state; Git for canonical repositories, branches, and worktrees; and runtime state for sessions, model context, and injected hooks.
 
 ## 4. Failure Inventory & Emergent Complexity
-Gas Town repeatedly solved a real local failure by adding another layer of state or automation, which then created new failure surfaces. 
 
 ### Key Failure Classes
-1.  **Split-Brain State:** Multiple representations of an operational fact diverged. (e.g., `issues.status = hooked` but `wisps.hook_bead = NULL`, causing the agent to exit).
-2.  **Propulsion Failure:** Work reaches execution state, but the model doesn't execute it. Required endless nudges and hooks.
-3.  **Liveness vs. Progress:** "Process exists" does not mean "work is progressing." An LLM can be alive but completely wedged on a tool-use error.
-4.  **Recursive Supervision:** The "watchdog watching the watchdog" pathology. `Polecat -> Witness -> Deacon -> Boot`. If the Witness is down, who notices?
-5.  **Pathological Graph Expansion:** Agents were allowed to author and mutate the work graph without constraints. Faced with uncertainty, an LLM will convert a simple task into 17 sub-issues and endless documentation, creating the illusion of progress without advancing the terminal objective.
-6.  **Completion Verification:** Termination is not proof of completion. Agents would run `gt done` and close beads without actually finishing the work.
+The report catalogs split-brain representations (including an issue marked hooked while its wisp hook reference is null); failure to act despite assigned work; confusing process liveness with progress; recursive watchdog dependencies; unconstrained graph expansion that can turn a simple task into 17 sub-issues and endless documentation without advancing its objective; and completion claims unsupported by finished work.
 
 ### The General Principles Discovered
-*   **State must have one authoritative representation.**
-*   **Assignment, execution, and completion are different facts.**
-*   **LLMs should not be trusted with control-plane transitions.**
-*   **Progress must be externally observable** (via evidence, not self-report).
-*   **Recovery must be idempotent and bounded** (crash loops burn tokens).
-
----
+Its proposed principles are one authoritative representation per fact; separate assignment, execution, and completion; keep control-plane transitions out of LLM discretion; require externally observable evidence of progress; and make recovery idempotent and bounded to avoid crash-loop token waste.
 
 ## 5. The Evolution to Gas City & Orchestration v3 (O3)
-Gas City is not merely "Gas Town 2.0"; it is the SDK extracted from Gas Town. It tore down the fixed role hierarchy and rebuilt the reusable mechanisms as a declarative toolkit.
+The report presents Gas City as a simplified, reusable toolkit extracted from Gas Town, with the original role topology expressible as a `gastown` Pack configuration.
 
 ### The Six Primitives
-Gas City reduced the conceptual model to six irreducible primitives:
-1.  **Agent** (Who)
-2.  **Bead** (What - durable work)
-3.  **Formula** (How - workflow templates)
-4.  **Rig** (Where - project scope)
-5.  **Pack** (Configuration / Topology)
-6.  **Event** (Observation)
-
-*Note: The original Gas Town topology (Mayor, Witness, etc.) can now be expressed purely as a Gas City `gastown` Pack configuration.*
+The proposed conceptual primitives are Agent (who), Bead (durable work), Formula (workflow template), Rig (project scope), Pack (configuration/topology), and Event (observation).
 
 ### Orchestration v3 (O3) Corrections
-Gas City's v3 proposal addresses critical boundary failures inherited from Gas Town:
-*   **Execution Scope vs. Work Scope:** Gas Town/GC v1 created one Run per bead. O3 recognizes this is wrong: implementation can be parallel per bead, but *verification* needs the combined convoy. O3 introduces the `Run` as the first-class execution identity over a `Convoy`.
-*   **Scatter/Gather Policy:** Moving from hardcoded "any-fail = fail" to author-declared gather policies (e.g., 4 of 5 reviewers must pass).
-*   **Typed Dispositions:** Replacing stringly-typed metadata (`gc.outcome=pass|fail`) with compiler-checked ADTs.
-*   **Agent ABI:** Moving away from implicit prompt-based contracts to a typed, versioned capability interface (inspired by LSP).
-
----
+The report describes O3 as a proposal addressing inherited boundary problems: make a Run the execution identity over a Convoy, since implementation may be parallel per bead while verification needs the combined convoy; let authors specify scatter/gather policies such as four of five reviewers passing; replace string metadata outcomes with typed dispositions; and use a typed, versioned agent capability interface inspired by LSP. These are presented as O3 design changes, not evidence of tested or adopted outcomes.
 
 ## 6. Lineage & Descendants
-Which ideas survived contact with reality? We can classify descendants by how they extracted Gas Town's insights:
-
-*   **Chainlink (Refinement):** Extracted the concept of "Hooks" but changed their purpose. Instead of injecting Git/operational commands, Chainlink hooks inject *engineering constraints* (No stubs, proper error handling, pre-coding verification to prevent hallucinations).
-*   **Beads Lite (Reduction):** Retained the durable work/dependency graph but replaced the complex SQLite/JSONL sync daemon with one JSON file per issue, achieving a 10x speed improvement.
-*   **H2 (Philosophical Counter-example):** Uses Beads for durable work, but deliberately rejects deterministic workflow machinery, allowing a scheduler agent to reason about what happens next.
-*   **Multiclaude (Convergence):** Independent convergence on simple mechanisms: JSON state, git worktrees for isolation, a supervisor, and CI as the final merge gate. "Worse is better. Unix vibes."
-
----
+The report characterizes four descendants: Chainlink adapts Hooks to inject engineering constraints; Beads Lite retains a durable dependency graph using one JSON file per issue and is reported as 10x faster than the SQLite/JSONL sync-daemon design; H2 uses Beads but rejects deterministic workflow machinery in favor of scheduler-agent reasoning; and Multiclaude independently converges on JSON state, Git worktrees, a supervisor, and CI as a merge gate. These are the source report’s descriptions and performance claim.
 
 ## 7. Gas Town / Gas City vs. ASES
-While occupying the same problem space, these systems optimize under radically different resource constraints.
-
-| Feature / Philosophy | Gas Town / Gas City | ASES / EDASES |
-| :--- | :--- | :--- |
-| **Resource Assumption** | Abundant inference, unlimited budget. | Severely constrained ($10/mo), cheap/free models. |
-| **Agent Autonomy** | Embraces autonomy; agents discover and create work. | Constrained autonomy; agents execute authorized topology. |
-| **State Substrate** | Universal bead substrate for everything. | Separated: Crosslink (work), Execution Engine (state), Git (code). |
-| **Completion** | Eventual completion via persistence & retries. | Verified completion via independent review & audit. |
-| **Supervision** | Agent watches agent (Witness/Deacon). | Deterministic infrastructure watches agents. |
-| **Context** | Inject massive operational worldview into agent. | Agent queries minimum required context from structured state. |
-| **Target User** | Expert engineer managing a dark factory. | Non-programmer needing verifiable, quality software. |
-
-**The Core Divergence:** 
-Gas Town asks: *"How much autonomous machinery can I throw at software development?"*
-ASES asks: *"What is the minimum amount of intelligence, context, and authority required to produce trustworthy software using the worst available tools?"*
-
----
+The comparison frames Gas Town/Gas City as assuming abundant inference and broad agent autonomy, with a universal bead substrate, persistence and retries, agent-based supervision, and substantial injected context. It frames ASES/EDASES as operating under a stated $10/month constraint with cheap or free models, authorized topology, separate Crosslink work, execution state, and Git, independent review and audit, infrastructure-based supervision, and context queried as needed. The report’s synthesis is that Gas Town explores the extent of autonomous machinery, while ASES asks for the minimum intelligence, context, and authority needed for trustworthy software with weak tools. The report contrasts the intended users: an expert engineer managing a dark factory in Gas Town/Gas City, versus a non-programmer needing verifiable, quality software in ASES/EDASES. This is a framing, not a measured comparison.
 
 ## Appendix: EDASES Research Questions & Test Programs
-
-The following research topics and test programs were identified during the Gas Town archaeology as being of specific interest to the future development of the ASES/EDASES methodology.
+The report identifies six prospective investigations, not completed tests:
 
 ### 1. Authority Boundaries Comparison
-*   **Context:** Discovered during the analysis of Gas Town's pathological graph expansion and ASES's Crosslink restrictions.
-*   **Research Question:** How do different systems constrain agent authority over the work graph, execution state, and completion state? Which failures are prevented mechanically versus merely discouraged through prompts?
-*   **Test Program:** Map Gas Town, Gas City, and ASES across four boundaries: *Graph Authority* (create/decompose/modify work), *Execution Authority* (claim/dispatch/retry), *Verification Authority* (declare completion/audit), and *Enforcement Mechanism* (Prompt vs. Hook vs. Capability vs. State Gate vs. Human Approval).
+Map Gas Town, Gas City, and ASES across graph, execution, verification, and enforcement authority; examine what is prevented mechanically versus discouraged by prompts.
 
 ### 2. Execution Trust & Substrate Restart Survivability
-*   **Context:** Arises from the "Separate Rust process + thin plugin" discussion and Gas City's controller restart limitations.
-*   **Research Question:** What state must survive an execution-engine restart, and what state is legitimately reconstructible? How do we prevent the orchestration substrate from becoming the single point of catastrophic failure?
-*   **Test Program:** Evaluate the "Thin CLI vs. Separate Process" architecture. Test admission control (quota parking), doom-loop gap enforcement, and structural event attribution (JSONL streams) under harness restart conditions.
+Evaluate thin CLI versus separate-process designs, including quota parking, doom-loop gap enforcement, and event attribution under harness restart conditions; determine what state must persist and what can be reconstructed.
 
 ### 3. Merge/Integration Queues & Stacked Diffs
-*   **Context:** Identified when comparing Gas Town's "Refinery" to ASES's current isolated worktree model.
-*   **Research Question:** How should an agent system safely integrate independently produced changes? Can autonomous merge queues be safely recovered once ASES authority and verification boundaries are in place?
-*   **Test Program:** Research Bors-style batching, GitHub merge queues, and stacked PR systems (Sapling, Graphite, Treq). Design an ASES integration layer that maps the Crosslink work graph to change dependencies and integration queues.
+Study Bors-style batching, GitHub merge queues, and stacked-PR systems (Sapling, Graphite, Treq), then design a possible ASES integration layer linking Crosslink dependencies to change queues.
 
 ### 4. Agent-System Fundamentals vs. Distributed Systems
-*   **Context:** Emerged during the Gas City v3 (O3) prior-art analysis (Temporal, Kubernetes, MapReduce).
-*   **Research Question:** Which execution, coordination, and recovery problems are inherited from distributed systems generally, which become qualitatively different with LLM workers, and which are genuinely specific to AI-agent software engineering?
-*   **Hypothesis to Test:** *LLM agent systems are conventional distributed systems plus an adversarially unreliable participant.* (Where "adversarial" means probabilistic, prone to scope mutation, and capable of false semantic completion claims).
+Separate general distributed-systems problems from those changed by LLM workers and those specific to agent software engineering. The stated hypothesis to test is that LLM agent systems are conventional distributed systems plus a probabilistic participant prone to scope mutation and false completion claims.
 
 ### 5. The "Skeleton Factory" Thought Experiment
-*   **Context:** Proposed as the final synthesis of the Gas Town dive.
-*   **Research Question:** If we knew everything Gas Town discovered, but had to implement it from scratch using ASES principles and constraints, what is the minimum system we would build?
-*   **Test Program:** Reconstruct the architecture using *only* foundational primitives (Work Item, State Transition, Agent Session, Execution Evidence, Dependency, Artifact, Event, Policy). Explicitly prohibit Gas Town vocabulary. Measure the resulting complexity against Gas Town's original footprint to validate ASES's compression of accidental complexity.
+Reconstruct a minimum system using only Work Item, State Transition, Agent Session, Execution Evidence, Dependency, Artifact, Event, and Policy; prohibit Gas Town vocabulary and compare complexity with Gas Town to examine whether ASES reduces accidental complexity.
 
 ### 6. Gas Town → Gas City → ASES Divergence Map
-*   **Context:** The concluding synthesis of the architectural comparison.
-*   **Research Question:** Where exactly do the lineage branches occur, and why?
-*   **Test Program:** Create a subsystem-by-subsystem map (Work Graph, Execution, Scheduling, State, Identity, Git, Review, Recovery, Monitoring, Permissions, Context, Persistence, Human Authority) tracing the exact point where Gas Town's abundance-driven choices diverge from ASES's constraint-driven choices.
+Map where the lineages diverge across work graph, execution, scheduling, state, identity, Git, review, recovery, monitoring, permissions, context, persistence, and human authority.

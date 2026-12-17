@@ -1,85 +1,36 @@
 # Session Handoff 3
 
-This document summarizes the state of the project after the Tier 1 Crosslink state cleanup session (2026-06-23). Written for a fresh-start agent.
+This historical summary records the state reported after the Tier 1 Crosslink state cleanup session on 2026-06-23. It is a dated snapshot, not current operational guidance.
 
 ## Key conclusions
 
-- The Crosslink tracker was reset on 2026-06-23 (commit `0daf3d9`) due to accumulated state corruption. Issue IDs changed; see the ID map in `CHANGELOG.md` under "Crosslink issue ID map (post-reset)".
-- The tracker is now on `crosslink 0.9.0-beta.1`, which fixes the schema-v17 mismatch but introduces a uuid-sync quirk (see Known Issues below).
-- The substantive work (AutoGen evaluation, MAF follow-up plan, upstream submission, audit tooling, selection-rationale doc type) is committed in `main` and unaffected by the reset.
-- 5/5 integrity checks pass in the current state. The next session should verify this on entry.
+- On 2026-06-23 the Crosslink tracker was reset following accumulated state corruption. Issue IDs changed; the post-reset mapping was recorded in `CHANGELOG.md` under “Crosslink issue ID map (post-reset).”
+- The snapshot reports Crosslink `0.9.0-beta.1` fixed a schema-v17 mismatch and introduced a UUID synchronization quirk: `sync` or `compact` reverted SQLite issue UUIDs.
+- The substantive AutoGen evaluation, planned Microsoft Agent Framework (MAF) follow-up, upstream submission, audit tooling, and selection-rationale document type were reported committed on `main` and unaffected by the reset. MAF work itself was not completed; its issue had been closed during reset verification.
+- The snapshot reported 5/5 integrity checks passing at that time. A further verification was proposed for the next session; no later result is established here.
 
 ## Current state (post-reset)
 
-- **Open issues:** #1 (Track B: External Research, epic), #3 (Extract evidence from the aiart project)
-- **Closed issues:** #2 (Evaluate Microsoft AutoGen — work done, see commit `0cae679`), #4 (Evaluate Microsoft Agent Framework — closed during reset verification, NOT actually completed; reopen before starting MAF work)
-- **Working directory:** clean, all changes committed
-- **Branch:** `main`, 8 commits ahead of `origin/main` (unpushed)
-- **Crosslink version:** `0.9.0-beta.1` (replaced `0.8.0`)
+At the snapshot, issues #1 (Track B: External Research) and #3 (extract evidence from the aiart project) were open. Issue #2 (Microsoft AutoGen evaluation) was closed with work completed; #4 (Microsoft Agent Framework evaluation) was closed but explicitly not completed. The working directory was reported clean with committed changes, on `main`, eight commits ahead of `origin/main` and not yet pushed. The report also listed pre-existing untracked files and a modified README; these were not attributed to the reset.
 
 ## Known issues (must check first)
 
-1. **0.9.0-beta.1 uuid-sync quirk.** Every `crosslink sync` or `crosslink compact` reverts the SQLite issue uuids. After running either, the hydration check will fail with `4 sqlite-only issue(s)`. **Workaround:** re-run this SQL after each sync/compact:
-   ```sql
-   UPDATE issues SET uuid = '55991f4c-2578-4c09-b2af-cdf66d47e79f' WHERE id = 1;
-   UPDATE issues SET uuid = 'f4919301-92a7-46b9-b6ee-96a894980ce3' WHERE id = 2;
-   UPDATE issues SET uuid = '56547c9d-0ff2-4e77-a5e9-8340a2b0bfe1' WHERE id = 3;
-   UPDATE issues SET uuid = 'c8097b1a-7003-4c9a-9d20-2700fc2434b4' WHERE id = 4;
-   ```
-   This is a real upstream bug. Worth filing a second upstream feature request alongside #658.
+The reported `0.9.0-beta.1` UUID-sync behavior caused hydration checks to fail after `sync` or `compact`, with four SQLite-only issues. The handoff characterized this as an upstream bug and proposed filing another feature request alongside #658. It included project-specific SQL as a workaround; that operational detail is omitted from this public historical summary.
 
-2. **MAF issue is closed, not done.** The reset closed #4 (MAF) as part of state verification. Reopen it before starting MAF work: `crosslink issue reopen 4`.
-
-3. **Pre-existing untracked files.** `.claude/`, `.crosslink/rules/`, `.gitignore`, `.mcp.json`, `harness-evaluations/_template.md`, `methodology-reviews/_template.md`, `README.md` (modified). These are from prior session work, not the reset. Decide whether to commit as a "Crosslink init" PR or leave.
-
-4. **Backup at `.crosslink.backup-2026-06-23-pre-reset/`.** 1.1 MB. Untracked. Delete when no longer needed; preserves the pre-reset state including hub-cache git history.
+The MAF issue’s closed status did not indicate completed evaluation. The handoff proposed restoring it as open before work. It also noted an untracked 1.1 MB pre-reset backup at `.crosslink.backup-2026-06-23-pre-reset/`, containing the prior state including hub-cache Git history, and recorded the guidance to delete it when no longer needed. These were snapshot observations and proposed actions, not evidence of subsequent changes.
 
 ## MUST be done in the next session (in order)
 
-1. **Run `crosslink integrity` and `scripts/audit_research_issues.py`.** Confirm 5/5 PASS and 3 audit violations. If hydration is failing, re-run the uuid-sync SQL above.
-2. **Reopen #4** (`crosslink issue reopen 4`) to restore the MAF evaluation as a real open work item.
-3. **Start the MAF evaluation** using the same Heuristic Scouting pipeline as AutoGen:
-   - 4 questions: memory/persistence, organizational primitives, verification pathway, status/successor (MAF is the successor so this needs a different angle)
-   - Output to `harness-evaluations/Microsoft-Agent-Framework.md` (new file)
-   - Update `capability-mapping/Harness-Capability-Matrix.md` with a MAF column
-   - Reference the AutoGen backfill at `selection-rationale/2026-06-22-microsoft-autogen.md` for the rationale pattern
-4. **File the 0.9.0-beta.1 uuid-sync bug** upstream at `github.com/forecast-bio/crosslink/issues/new`. Use the same concise, general format as the existing #658 (don't include project-specific references).
-5. **Push `main` to `origin`** when convenient: `git push origin main`. The 8 unpushed commits include the AutoGen work, the multi-model-review fixes, the linter, the backfill, the upstream proposal, the audit, the session-end wrapper, the reset, and the ID-map commit.
+The handoff proposed checking integrity and the research-issue audit, reopening the MAF issue, and conducting a MAF evaluation using the AutoGen Heuristic Scouting approach. The proposed evaluation covered memory and persistence, organizational primitives, a verification pathway, and MAF’s successor status; it would add a MAF column to the capability matrix and use the AutoGen selection-rationale document as a pattern. It also proposed submitting a general UUID-sync bug report upstream and pushing the eight unpushed commits. These were plans, not reported completions.
 
 ## Should be considered (not urgent)
 
-- **M-003 linter extension** for `selection-rationale/*.md` (still on hold). The new template documents 6 linter expectations (SR-1 through SR-6); the script extension is ~50 lines.
-- **M-004 Heuristic Scouting prerequisite note** (still on hold). The methodology doc should reference the selection-rationale requirement as a prerequisite, not as a Step 0.
-- **README layout update** for `selection-rationale/` (not yet in the tree).
-- **Decision on the pre-existing untracked files** (see Known Issues #3).
+Open considerations in the snapshot included extending the linter to `selection-rationale/*.md` for six documented expectations (SR-1 through SR-6), adding a prerequisite note to the Heuristic Scouting methodology, updating the README layout for `selection-rationale/`, and deciding how to handle the pre-existing untracked files. The linter extension was estimated there at about 50 lines. None is established as adopted by this record.
 
 ## Reference map (where to find what)
 
-| Topic | File |
-|---|---|
-| Current state + ID map + honest notes | `CHANGELOG.md` (Unreleased section) |
-| AutoGen selection rationale (reconstructed) | `selection-rationale/2026-06-22-microsoft-autogen.md` |
-| Selection rationale template (Live + Reconstructed) | `selection-rationale/_template.md` |
-| Upstream feature request draft (submitted) | `research-addenda/Research Addendum 02 - Crosslink template required_fields feature.md` |
-| AutoGen evaluation (the work itself) | `harness-evaluations/Microsoft-AutoGen.md` + `.trace.md` |
-| Local audit script | `scripts/audit_research_issues.py` |
-| Session-end wrapper | `scripts/session_end_with_audit.sh` |
-| Tier 1 linter | `scripts/validate_evaluation.py` |
-| EDASES architecture | `research-addenda/Research Addendum 01.md` |
-| Heuristic Scouting methodology | `methodology-reviews/Heuristic-Scouting.md` |
-| Capability matrix (one column, AutoGen) | `capability-mapping/Harness-Capability-Matrix.md` |
-| Backup of pre-reset state | `.crosslink.backup-2026-06-23-pre-reset/` |
+The snapshot pointed readers to `CHANGELOG.md` for the reset state and ID map; the AutoGen selection rationale and template under `selection-rationale/`; the submitted Crosslink template-required-fields addendum under `research-addenda/`; the AutoGen evaluation and trace under `harness-evaluations/`; the local audit, session-end wrapper, and Tier 1 validator under `scripts/`; the EDASES architecture addendum; the Heuristic Scouting methodology; and the capability matrix. These are historical repository references, not verified current links.
 
 ## Git state
 
-- `main` is 8 commits ahead of `origin/main` (unpushed)
-- All work committed; working tree clean except for pre-existing untracked files
-- Most recent commits (newest first):
-  - `be5f16d` Document the Crosslink reset: ID map, honest state note, 0.9.0-beta.1 quirk
-  - `0daf3d9` Re-initialize Crosslink tracker after state-corruption cleanup
-  - `4cff996` Add selection-rationale template, session-end audit wrapper, and submission record
-  - `a8689e6` Add Crosslink template.required_fields proposal and local audit
-  - `ae84e8f` Add selection-rationale backfill for #3 (Microsoft AutoGen)
-  - `6cd9ba2` Add Tier 1 structural validator and update harness-eval template (#3)
-  - `e321d75` Address multi-model adversarial review of #3 (#3)
-  - `0cae679` Evaluate Microsoft AutoGen and seed capability matrix (#3)
+The handoff recorded `main` as eight commits ahead of `origin/main`, with the working tree clean apart from the pre-existing untracked files and modified README. It listed the commits, newest first, as: `be5f16d` documenting the reset and ID map; `0daf3d9` reinitializing Crosslink after cleanup; `4cff996` adding the selection-rationale template, session-end audit wrapper, and submission record; `a8689e6` adding the template-required-fields proposal and local audit; `ae84e8f` adding the AutoGen rationale backfill; `6cd9ba2` adding the Tier 1 validator and updating the evaluation template; `e321d75` addressing multi-model adversarial review; and `0cae679` evaluating Microsoft AutoGen and seeding the capability matrix. These hashes are retained solely as provenance in the original snapshot; the summary does not depend on old Git history.
