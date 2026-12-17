@@ -27,6 +27,8 @@ Start here for relevant feedback; select only the records that can change the ta
 
 | [IF-007 Live free-model source-tool panel](model-feedback/live-source-tool-panel-2026-12-17.md) | Model users, exploratory trial | Source examination, Console, Solver; cognitive, interaction, recovery, epistemic | Real retained-source use; expansion feedback; composed interface untested |
 
+| [IF-008 Source interaction candidate comparison](model-feedback/source-interaction-candidates-2026-12-17.md) | Bounded external experiment and two model families | Source examination; cognitive, interaction, epistemic | Adaptive promising; contiguous optional; trace replacement rejected; no production change |
+
 ## Use in design and construction
 
 1. Consult relevant records while determining requirements and interfaces; preserve original observations separately from interpretation. Add attributable counterexamples or additional perspectives without editing away disagreement.
