@@ -1,0 +1,90 @@
+{
+  "scope": "post-hoc deterministic read-only replay; not a new model trial or production deployment",
+  "replays": [
+    {
+      "original_args": {
+        "request": {
+          "version": 1,
+          "operation": "discover",
+          "group": "instruments"
+        }
+      },
+      "original_status": "blocked",
+      "replayed_status": "discovered",
+      "operations": [
+        "inspect_experiment",
+        "inspect_manifest"
+      ],
+      "unknown": [],
+      "groups": []
+    },
+    {
+      "original_args": {
+        "request": {
+          "version": 1,
+          "operation": "discover",
+          "group": "recovery"
+        }
+      },
+      "original_status": "blocked",
+      "replayed_status": "discovered",
+      "operations": [
+        "status",
+        "collect",
+        "inspect_receipt"
+      ],
+      "unknown": [],
+      "groups": []
+    },
+    {
+      "original_args": {
+        "request": {
+          "version": 1,
+          "operation": "discover",
+          "operations": [
+            "inspect_experiment",
+            "collect",
+            "resolve_citation_batch",
+            "view_source",
+            "source_manifest",
+            "list_manifest"
+          ]
+        }
+      },
+      "original_status": "blocked",
+      "replayed_status": "discovered",
+      "operations": [
+        "collect",
+        "resolve_citation_batch",
+        "inspect_experiment"
+      ],
+      "unknown": [
+        "view_source",
+        "source_manifest",
+        "list_manifest"
+      ],
+      "groups": []
+    },
+    {
+      "original_args": {
+        "request": {
+          "version": 1,
+          "operation": "discover"
+        }
+      },
+      "original_status": "blocked",
+      "replayed_status": "discovered",
+      "operations": [],
+      "unknown": [],
+      "groups": [
+        "evidence",
+        "recovery",
+        "citations",
+        "placement",
+        "instruments"
+      ]
+    }
+  ],
+  "manifest_schema_and_result": true,
+  "dispatch_denied": true
+}
