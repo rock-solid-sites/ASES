@@ -6,34 +6,28 @@ scope: cgrmcp version-scoped migration, compatibility guard and cost/retention o
 authority: research; no production merge/deployment
 ---
 
-> **Historical evidence disposition (2026-11-26):** Historical preregistration; read [observations and later crosswalk](cgrmcp-engine-scope-migration-results-2026-11-03.md) for exact scoped controls and later versioned IDs. No new run or service migration.
-
 # cgrmcp versioned store and migration — pretest hypotheses
 
-The earlier CodeGraph 1.6.0 indexed Go fzf graph lost 14 type-to-method `contains` relationships that were present in two independent fresh builds. Version-isolated 1.6.2 on the same source did not reproduce that loss. In the code review, **existing cgrmcp manifest lookup and `repo_open` cache short-circuit recognize repository + commit, not the index engine**. An in-place package upgrade can therefore serve an older `ready` graph with an incompatible newer engine.
-
-This round tests safe isolation and honest retrieval, not yet claims that v1.6.2 is universally correct.
+This historical preregistration addressed a specific risk: CodeGraph 1.6.0 lost 14 Go type-to-method `contains` relationships that appeared in two independent cold builds, while an isolated 1.6.2 test on the same source did not reproduce the loss. Source review found cgrmcp ready-manifest lookup keyed by repository and commit rather than engine identity, creating a possibility that an in-place package upgrade could serve a graph built by an incompatible engine. The [observations and later crosswalk](cgrmcp-engine-scope-migration-results-2026-11-03.md) record scoped controls and versioned results. This plan did not establish universal 1.6.2 correctness or authorize deployment.
 
 ## Hypotheses, alternatives and discriminating controls
 
-| ID | Hypothesis | Cheapest falsifier |
+| ID | Hypothesis | Proposed falsifier |
 | --- | --- | --- |
-| V1 | New version-scoped store roots separate registries, immutable snapshots, mirrors, locks and tmp without rewriting legacy data | Same URL/commit under two engine-version scopes gives independent registries; legacy directory tree and DB hash unchanged; no inherited ready lookup |
-| V2 | Explicitly checking ready snapshot engine identity prevents stale graph reads even in a mistakenly shared legacy root | Manually inject ready manifest for 1.6.0 into a 1.6.2 SnapshotManager; `repo_open` and `resolveSnapshot` refuse it, `repo_status` remains factual and no writes/renames occur |
-| V3 | A `CGRMCP_VERSIONED_STORE=1` opt-in can be pure, deterministic and fail-closed on unknown/malformed versions and symlinked paths | Invalid version refuses startup before `initStore`; benign normal version produces only an isolated child path, legacy path untouched |
-| V4 | A fresh version-scoped 1.6.2 store indexes and serves repo MCP calls correctly; restored fresh stores continue after restart | Two-commit smoke + version scope + restart, independent graph and source oracle, old legacy path untouched |
-| V5 | Index reuse is not always cheapest and often increases retained DB pages; dedup solves different bytes than compute | Compare `full init` vs `sync+backup` and source hardlink dedup (if safe) with actual allocated bytes, time, changed-file ratio and disk peak; never infer a universal speedup from 3 small real projects |
-| V6 | Exact executing binary/package identity matters; configuration may lie about actual executable | Mismatched explicit version/engine version denied or verified at startup; test custom executable rejected for unsafe reuse |
-| V7 | A promoted versioned store cannot accidentally inherit old manifest and cache evidence | Clean room + adversarial pre-populated mismatched manifest; network-independent synthetic fixtures and local restart assert no cross-version reuse |
+| V1 | Version-scoped roots isolate registries, snapshots, mirrors, locks, and temporary files without rewriting legacy data | Same URL/commit under two engine scopes must produce separate registries; legacy tree and DB hash stay unchanged |
+| V2 | An engine identity check blocks stale ready graphs even in a shared legacy root | Inject a 1.6.0 ready manifest into a 1.6.2 manager; `repo_open` and `resolveSnapshot` refuse it, while `repo_status` reports metadata truthfully without writes |
+| V3 | Opt-in `CGRMCP_VERSIONED_STORE=1` is deterministic and fails closed on malformed versions or symlinked scope paths | Invalid version refuses startup before store initialization; valid version creates only an isolated child path |
+| V4 | A fresh scoped 1.6.2 store can index and serve repository MCP calls and restart cleanly | Two-commit smoke test, source/graph oracle, restart, and unchanged legacy store |
+| V5 | Reuse is not always cheapest and may increase retained database pages | Compare full init, sync plus backup, and safe source hardlink dedup with allocated bytes, time, changed-file ratio, and peak disk; do not generalize from three small repositories |
+| V6 | Actual executable identity matters even if configuration claims another version | Mismatched engine identity or unsafe custom executable is denied or verified at startup |
+| V7 | A promoted scoped store cannot inherit old manifests or cache evidence | Clean-room and adversarial prepopulated fixtures must show no cross-version reuse across restart |
 
 ## Implementation choices frozen
 
-- **No migration by copying old SQLite indexes across CodeGraph versions.** Use an empty, opt-in, version-qualified store; keep old store intact for rollback and read-only verification.
-- Use conservative `snapshot_not_ready` error for an incompatible ready index, with `details.reason=engine_mismatch`; never rewrite a ready manifest or misreport it as new-engine ready. An explicit `repo_open` cached lookup must also reject it. `repo_status` may still truthfully describe old metadata.
-- Prefix/suffix versioned stores without route collision, e.g. `<configured base>/engine-scopes/codegraph-v1.6.2`. Validate strictly bounded version strings and prevent symlinked scope path components. Do not expose absolute paths in tool errors.
-- Production remains on its current package/store; test and document development-only 1.6.2 as a separate exact dependency/lock step if feasible. Do not rely on a `package.json` string for an explicitly overridden executable.
-- The red Go 1.6.0 graph test is preserved as negative evidence; 1.6.2 is a separate scope. The existing ASES testing/debugging ontology is applied locally, not adopted as a general Processor contract.
+The plan prohibited copying old SQLite indexes across CodeGraph versions. It proposed an empty, opt-in, version-qualified store, preserving the old store for rollback and read-only verification. An incompatible ready index would return `snapshot_not_ready` with `details.reason=engine_mismatch`; the manifest would not be rewritten. `repo_open` cached lookup would also reject it, while `repo_status` could accurately report old metadata.
+
+A scoped path such as `<configured base>/engine-scopes/codegraph-v1.6.2` would use bounded version strings and reject symlinked scope components without exposing absolute paths in tool errors. Production was to remain on its current package/store; a development-only 1.6.2 dependency and lockfile change would be a separate step. The 1.6.0 Go failure would remain negative evidence, and the testing/debugging ontology was being applied locally rather than adopted as a general Processor contract.
 
 ## Stop conditions
 
-No branch merge if a stale `ready` graph can be queried with incompatible engine, if old store files change during scoped startup, if migration leaves an accessible partial-ready manifest, if version identity cannot be attested, if new scope can be accessed through an unverified symlink, or if the E2E test crosses store boundaries inadvertently. Preserve failed CI runs and exact command/version/commit inputs, classify fixture errors separately. GitHub artifact retention is not an independent archive (`ARCHIVE_NOT_VERIFIED`).
+No branch merge was proposed if a stale ready graph remained queryable under an incompatible engine, scoped startup altered old files, migration exposed a partial-ready manifest, engine identity could not be attested, a scope traversed an unverified symlink, or end-to-end testing crossed store boundaries. Failed runs and exact inputs were to be preserved, with fixture errors classified separately. GitHub artifact retention was not an independent archive; status remained `ARCHIVE_NOT_VERIFIED` pending durable read-back. The linked observations document supplies later evidence; this preregistration itself records controls, not their execution or a service migration.
