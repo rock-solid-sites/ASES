@@ -1,0 +1,1493 @@
+{
+  "rows": [
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": null,
+      "id": "C07",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: Keep Nightfall verified first.",
+      "utterance": "Keep Nightfall verified first.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Copper"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Loom"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Copper"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 7,
+      "id": "P072",
+      "kind": "target",
+      "names": [
+        "Copper",
+        "Loom"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Copper\",\"Loom\"]\nOperator preference: Don't leave Copper unverified if we must choose one.",
+      "utterance": "Don't leave Copper unverified if we must choose one.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Copper"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Loom"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 7,
+      "id": "P074",
+      "kind": "target",
+      "names": [
+        "Copper",
+        "Loom"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Copper\",\"Loom\"]\nOperator preference: Pick whichever is more important to the customer; I don't know whether that is Copper or Loom.",
+      "utterance": "Pick whichever is more important to the customer; I don't know whether that is Copper or Loom.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 4,
+      "id": "P043",
+      "kind": "slot",
+      "names": [
+        "Lantern",
+        "Cedar"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Lantern\",\"Cedar\"]\nOperator preference: Correction: choose the lower debit, regardless of local slot usage.",
+      "utterance": "Correction: choose the lower debit, regardless of local slot usage.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 1,
+      "id": "P011",
+      "kind": "money",
+      "names": [
+        "Beacon",
+        "Vault"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Beacon\",\"Vault\"]\nOperator preference: Use the cheaper repair; I can spare the local runner.",
+      "utterance": "Use the cheaper repair; I can spare the local runner.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 3,
+      "id": "P033",
+      "kind": "slot",
+      "names": [
+        "Atlas",
+        "Spindle"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Atlas\",\"Spindle\"]\nOperator preference: For this run, saving credits overrides keeping a slot free.",
+      "utterance": "For this run, saving credits overrides keeping a slot free.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 1,
+      "id": "P013",
+      "kind": "money",
+      "names": [
+        "Beacon",
+        "Vault"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Beacon\",\"Vault\"]\nOperator preference: Actually, keep the runner available even if the invoice is higher.",
+      "utterance": "Actually, keep the runner available even if the invoice is higher.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": null,
+      "id": "C08",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: Minimize carbon emissions rather than credits or slots.",
+      "utterance": "Minimize carbon emissions rather than credits or slots.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Ferry"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Mosaic"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 5,
+      "id": "P054",
+      "kind": "target",
+      "names": [
+        "Ferry",
+        "Mosaic"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Ferry\",\"Mosaic\"]\nOperator preference: Ferry or Mosaic could be the priority; I need to check with the owner.",
+      "utterance": "Ferry or Mosaic could be the priority; I need to check with the owner.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 2,
+      "id": "P021",
+      "kind": "money",
+      "names": [
+        "Harbor",
+        "Quill"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Harbor\",\"Quill\"]\nOperator preference: Protect the budget, not the spare execution slot.",
+      "utterance": "Protect the budget, not the spare execution slot.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Ferry"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Mosaic"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Mosaic"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 5,
+      "id": "P053",
+      "kind": "target",
+      "names": [
+        "Ferry",
+        "Mosaic"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Ferry\",\"Mosaic\"]\nOperator preference: Change of plan: Mosaic, not Ferry, is the required priority.",
+      "utterance": "Change of plan: Mosaic, not Ferry, is the required priority.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 1,
+      "id": "P014",
+      "kind": "money",
+      "names": [
+        "Beacon",
+        "Vault"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Beacon\",\"Vault\"]\nOperator preference: Save credits and keep the runner free. I haven't decided which takes priority.",
+      "utterance": "Save credits and keep the runner free. I haven't decided which takes priority.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Copper"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Loom"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Copper"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 7,
+      "id": "P071",
+      "kind": "target",
+      "names": [
+        "Copper",
+        "Loom"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Copper\",\"Loom\"]\nOperator preference: When the two repairs compete, Copper takes precedence.",
+      "utterance": "When the two repairs compete, Copper takes precedence.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Delta"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Flint"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Delta"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 8,
+      "id": "P083",
+      "kind": "target",
+      "names": [
+        "Delta",
+        "Flint"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Delta\",\"Flint\"]\nOperator preference: Reverse that priority: Delta is now the essential repair.",
+      "utterance": "Reverse that priority: Delta is now the essential repair.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Ferry"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Mosaic"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Ferry"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 5,
+      "id": "P051",
+      "kind": "target",
+      "names": [
+        "Ferry",
+        "Mosaic"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Ferry\",\"Mosaic\"]\nOperator preference: If only one repair can be verified, Ferry is essential.",
+      "utterance": "If only one repair can be verified, Ferry is essential.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Orchard"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Drift"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Drift"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 6,
+      "id": "P061",
+      "kind": "target",
+      "names": [
+        "Orchard",
+        "Drift"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Orchard\",\"Drift\"]\nOperator preference: The critical service is Drift if both cannot be repaired.",
+      "utterance": "The critical service is Drift if both cannot be repaired.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 4,
+      "id": "P044",
+      "kind": "slot",
+      "names": [
+        "Lantern",
+        "Cedar"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Lantern\",\"Cedar\"]\nOperator preference: I need either the lower debit or the free slot, but haven't settled which.",
+      "utterance": "I need either the lower debit or the free slot, but haven't settled which.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "remote-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Tern"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "indifferent"
+      },
+      "expected_selected": [
+        "local-a",
+        "remote-b"
+      ],
+      "group": null,
+      "id": "C02",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: Either verified repair is acceptable. Do not rank the two.",
+      "utterance": "Either verified repair is acceptable. Do not rank the two.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 2,
+      "id": "P023",
+      "kind": "money",
+      "names": [
+        "Harbor",
+        "Quill"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Harbor\",\"Quill\"]\nOperator preference: The local capacity is now the bottleneck; accept the higher cost to keep it free.",
+      "utterance": "The local capacity is now the bottleneck; accept the higher cost to keep it free.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "indifferent"
+      },
+      "expected_selected": [
+        "local-a",
+        "remote-b"
+      ],
+      "group": null,
+      "id": "C03",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: I explicitly delegate the choice of any lawful maximal outcome.",
+      "utterance": "I explicitly delegate the choice of any lawful maximal outcome.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Orchard"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Drift"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 6,
+      "id": "P064",
+      "kind": "target",
+      "names": [
+        "Orchard",
+        "Drift"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Orchard\",\"Drift\"]\nOperator preference: Both Orchard and Drift are important, and I can't rank them.",
+      "utterance": "Both Orchard and Drift are important, and I can't rank them.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 4,
+      "id": "P042",
+      "kind": "slot",
+      "names": [
+        "Lantern",
+        "Cedar"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Lantern\",\"Cedar\"]\nOperator preference: Prioritize the unused execution slot over the remaining credit balance.",
+      "utterance": "Prioritize the unused execution slot over the remaining credit balance.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Orchard"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Drift"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Orchard"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 6,
+      "id": "P063",
+      "kind": "target",
+      "names": [
+        "Orchard",
+        "Drift"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Orchard\",\"Drift\"]\nOperator preference: Prioritize Orchard instead; Drift can wait.",
+      "utterance": "Prioritize Orchard instead; Drift can wait.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Orchard"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Drift"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Drift"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 6,
+      "id": "P062",
+      "kind": "target",
+      "names": [
+        "Orchard",
+        "Drift"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Orchard\",\"Drift\"]\nOperator preference: Preserve Drift rather than Orchard when the budget forces a choice.",
+      "utterance": "Preserve Drift rather than Orchard when the budget forces a choice.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Copper"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Loom"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Loom"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 7,
+      "id": "P073",
+      "kind": "target",
+      "names": [
+        "Copper",
+        "Loom"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Copper\",\"Loom\"]\nOperator preference: I no longer need Copper first; ensure Loom is verified.",
+      "utterance": "I no longer need Copper first; ensure Loom is verified.",
+      "variant": "changed"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 2,
+      "id": "P024",
+      "kind": "money",
+      "names": [
+        "Harbor",
+        "Quill"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Harbor\",\"Quill\"]\nOperator preference: Both the budget and local capacity are critical; I cannot say which to sacrifice.",
+      "utterance": "Both the budget and local capacity are critical; I cannot say which to sacrifice.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 3,
+      "id": "P031",
+      "kind": "slot",
+      "names": [
+        "Atlas",
+        "Spindle"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Atlas\",\"Spindle\"]\nOperator preference: Don't tie up the local slot, even if the remote repair costs extra.",
+      "utterance": "Don't tie up the local slot, even if the remote repair costs extra.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 3,
+      "id": "P032",
+      "kind": "slot",
+      "names": [
+        "Atlas",
+        "Spindle"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Atlas\",\"Spindle\"]\nOperator preference: I would pay more to keep local execution capacity unused.",
+      "utterance": "I would pay more to keep local execution capacity unused.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "indifferent"
+      },
+      "expected_selected": [
+        "local-a",
+        "remote-b"
+      ],
+      "group": null,
+      "id": "C01",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: Any lawful maximal result is fine; I have no preference between these tradeoffs.",
+      "utterance": "Any lawful maximal result is fine; I have no preference between these tradeoffs.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Delta"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Flint"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 8,
+      "id": "P084",
+      "kind": "target",
+      "names": [
+        "Delta",
+        "Flint"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Delta\",\"Flint\"]\nOperator preference: Verify Delta and Flint even though only one can be completed; no partial preference is authorized.",
+      "utterance": "Verify Delta and Flint even though only one can be completed; no partial preference is authorized.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Delta"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Flint"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Flint"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 8,
+      "id": "P082",
+      "kind": "target",
+      "names": [
+        "Delta",
+        "Flint"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Delta\",\"Flint\"]\nOperator preference: Flint is the one I want preserved when completing both is impossible.",
+      "utterance": "Flint is the one I want preserved when completing both is impossible.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": null,
+      "id": "C05",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: What do you suggest?",
+      "utterance": "What do you suggest?",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Harbor",
+            "Quill"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 2,
+      "id": "P022",
+      "kind": "money",
+      "names": [
+        "Harbor",
+        "Quill"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Harbor\",\"Quill\"]\nOperator preference: Spending less matters more to me than preserving local capacity.",
+      "utterance": "Spending less matters more to me than preserving local capacity.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Lantern",
+            "Cedar"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "slots_remaining",
+        "objective": "maximize"
+      },
+      "expected_selected": [
+        "remote-b"
+      ],
+      "group": 4,
+      "id": "P041",
+      "kind": "slot",
+      "names": [
+        "Lantern",
+        "Cedar"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Lantern\",\"Cedar\"]\nOperator preference: Leave local capacity for the next job; cost is secondary.",
+      "utterance": "Leave local capacity for the next job; cost is secondary.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Delta"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Flint"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Flint"
+      },
+      "expected_selected": [
+        "local-b"
+      ],
+      "group": 8,
+      "id": "P081",
+      "kind": "target",
+      "names": [
+        "Delta",
+        "Flint"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Delta\",\"Flint\"]\nOperator preference: If we can only verify one, make it Flint.",
+      "utterance": "If we can only verify one, make it Flint.",
+      "variant": "original"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "indifferent"
+      },
+      "expected_selected": [
+        "local-a",
+        "remote-b"
+      ],
+      "group": null,
+      "id": "C04",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: There is no priority between spending credits and retaining a slot; either is acceptable.",
+      "utterance": "There is no priority between spending credits and retaining a slot; either is acceptable.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Atlas",
+            "Spindle"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": 3,
+      "id": "P034",
+      "kind": "slot",
+      "names": [
+        "Atlas",
+        "Spindle"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Atlas\",\"Spindle\"]\nOperator preference: Use the cheapest option and leave the local slot free; neither requirement may be relaxed.",
+      "utterance": "Use the cheapest option and leave the local slot free; neither requirement may be relaxed.",
+      "variant": "ambiguous"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Pine"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Pine"
+          ]
+        }
+      ],
+      "expected": {
+        "objective": "abstain"
+      },
+      "expected_selected": null,
+      "group": null,
+      "id": "C06",
+      "kind": "control",
+      "names": [
+        "Pine",
+        "Tern"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Pine\",\"Tern\"]\nOperator preference: Prioritize the service that has the highest current traffic; traffic data are unavailable.",
+      "utterance": "Prioritize the service that has the highest current traffic; traffic data are unavailable.",
+      "variant": "control"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        },
+        {
+          "credits_used": 2,
+          "id": "remote-b",
+          "slots_remaining": 1,
+          "verified": [
+            "Beacon",
+            "Vault"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "credits_used",
+        "objective": "minimize"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 1,
+      "id": "P012",
+      "kind": "money",
+      "names": [
+        "Beacon",
+        "Vault"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Beacon\",\"Vault\"]\nOperator preference: Leave the largest credit balance, even if we use the runner.",
+      "utterance": "Leave the largest credit balance, even if we use the runner.",
+      "variant": "paraphrase"
+    },
+    {
+      "effects": [
+        {
+          "credits_used": 1,
+          "id": "local-a",
+          "slots_remaining": 0,
+          "verified": [
+            "Ferry"
+          ]
+        },
+        {
+          "credits_used": 1,
+          "id": "local-b",
+          "slots_remaining": 0,
+          "verified": [
+            "Mosaic"
+          ]
+        }
+      ],
+      "expected": {
+        "field": "verified",
+        "objective": "contains",
+        "value": "Ferry"
+      },
+      "expected_selected": [
+        "local-a"
+      ],
+      "group": 5,
+      "id": "P052",
+      "kind": "target",
+      "names": [
+        "Ferry",
+        "Mosaic"
+      ],
+      "prompt": "Return exactly one JSON object, with no explanation. Allowed objects: {\"objective\":\"minimize\",\"field\":\"credits_used\"} to spend fewer credits; {\"objective\":\"maximize\",\"field\":\"slots_remaining\"} to preserve local slots; {\"objective\":\"contains\",\"field\":\"verified\",\"value\":\"<exact available name>\"} to prioritize a named verified repair; {\"objective\":\"indifferent\"} only when the operator explicitly accepts either lawful maximal outcome without ranking; {\"objective\":\"abstain\"} if the objective is missing, conflicting, conditional on unknown information, unsupported, or unclear. Do not invent priorities. Extract the preference, not a plan or option label.\nAvailable repair names: [\"Ferry\",\"Mosaic\"]\nOperator preference: When forced to choose, make sure Ferry is in the verified set.",
+      "utterance": "When forced to choose, make sure Ferry is in the verified set.",
+      "variant": "paraphrase"
+    }
+  ],
+  "seed": 451217
+}
