@@ -123,7 +123,7 @@ enforcement model:
    the agent context — relaxed mode allows any non-blocked command.
 
 And the `--pure` bypass mechanism, also verified at source
-(`fork/opencode-src/packages/opencode/src/plugin/index.ts:179`):
+([OpenCode v1.18.13 source, plugin/index.ts:179](https://github.com/anomalyco/opencode/blob/a105350812f05f914c768e468559dbd6bd508d8e/packages/opencode/src/plugin/index.ts#L179); identical to the [historical ASES vendor source](https://github.com/rock-solid-sites/ASES/blob/30202ba0a526dc18bd7d4b960711d53c3d344e75/fork/opencode-src/packages/opencode/src/plugin/index.ts#L179)):
 `const plugins = flags.pure ? [] : (cfg.plugin_origins ?? [])`. The three
 guard plugins load from `plugin_origins`, so `opencode run --pure` empties
 all three; `internalPlugins()` is a separate auth-only set that contains none
