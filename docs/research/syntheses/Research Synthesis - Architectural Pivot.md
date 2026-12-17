@@ -8,10 +8,7 @@ authority: Canonical
 canonical_repository: edases
 
 depends_on:
-  - Synthesis of Adversarial Reviews: Decisional Provenance Architecture
-  - https://github.com/rock-solid-sites/ASES/blob/deeb6ae439bf3ea92b161dc78ea32556fd0276b6/.design/reframe-chatgpt.md
-  - https://github.com/rock-solid-sites/ASES/blob/deeb6ae439bf3ea92b161dc78ea32556fd0276b6/.design/reframe-deepseekpro.md
-  - https://github.com/rock-solid-sites/ASES/blob/deeb6ae439bf3ea92b161dc78ea32556fd0276b6/.design/reframe-glm52.md
+  - docs/research/syntheses/Decisional Provenance Design Lineage.md
   - Concept: Levels of Abstraction
 
 consumed_by:
@@ -28,7 +25,7 @@ last_updated: 2026-06-29
 
 > **Current interpretation (2026-11-24, local reconciliation):** This EDASES research synthesis remains the historical rationale for treating engineering reasoning, not commits or storage mechanics, as the object of interest. The abstraction hierarchy and the need for evidence-backed reasoning continuity remain applicable. The pinned June synthesis preserves the original reviewers' conclusions; claims that a dedicated validation layer is necessary or that particular causes are proven are historical interpretations, not current architectural requirements. EDASES upstream revision is unverified.
 
-> **Source-location clarification (2026-11-27):** The three named reframe reviews are retained in the excluded `.design/` historical evidence area, with exact verified source pins in the metadata above. These are evidence dependencies, not current agent instructions.
+> **Source-location clarification (2026-12-17):** The [design-lineage synthesis](Decisional%20Provenance%20Design%20Lineage.md) provides the historical alternatives, objections and reviewer attributions in the current public tree. Original standalone research records and the complete June synthesis are retained separately. The remaining reframe conversation pins are optional evidence references, not current operational dependencies; their separate disposition is pending. Original source identifiers: `reframe-chatgpt.md`, `reframe-deepseekpro.md`, `reframe-glm52.md` (historical revision `deeb6ae439bf3ea92b161dc78ea32556fd0276b6`).
 
 ## Where the investigation led
 
@@ -53,4 +50,4 @@ The governing ASES decision is the [Task-Scoped Information Architecture ADR](..
 
 ## Preserved original June synthesis
 
-[Original local source](https://github.com/rock-solid-sites/ASES/blob/aa34b51f8f89cffb42ac307d5ae4ed33802c9e33/docs/research/syntheses/Research%20Synthesis%20-%20Architectural%20Pivot.md) preserves the complete June synthesis, exact source identities, reviewer attribution, and original metadata. Its historical next steps and architectural claims are not current requirements.
+The complete original June synthesis with November reconciliation context is retained as a research document. Its substantive findings, alternatives and reviewer disagreements are summarized in the [design-lineage synthesis](Decisional%20Provenance%20Design%20Lineage.md). The earlier claims that particular causes were proven or that a dedicated validation layer was required remain historical interpretations, not current requirements. No dependency on the historical Git version is necessary to understand the research conclusion.

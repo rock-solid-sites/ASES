@@ -2,6 +2,8 @@
 
 Generated: 2026-07-20 13:25:15
 
+> Historical path names below record the original drafting activity. The retired decisional-provenance design documents are represented in the [design-lineage synthesis](syntheses/Decisional%20Provenance%20Design%20Lineage.md); the old paths are not current contracts.
+
 ## Methodology
 
 ### Evidence Sources
