@@ -25,3 +25,8 @@ Raw tool results, preflight, source packets, exact runner and every original ans
 ## Repaired disclosure follow-up
 
 [Four fresh trials and original responses](followup/README.md): corrected discovery interface plus same batch guidance; narrow vs prerequisite-complete view. Only Solar complete met stricter actual evidence and final-response criterion (52430 tokens, 0 blocked, all five citations and manifest); narrow still failed. Nemotron complete returned fabricated findings and malformed citation attempts; metrics writer defect recovered from exact retained rounds, no inference replay. Preserve independent semantic acceptance. Separate FP-COMP-02 actual detector experiment succeeded. No new production adapter.
+
+
+## Result-conditioned disclosure follow-up
+
+[Four state/static trials](state-disclosure/README.md): deterministic dynamic insertion qualified on actual retained control evidence. Both Solar operationally complete, both Nemotron omit citations, none fully semantically accepted. State did not reduce total tokens in either pair. Only one small schema deferred; no general efficiency claim. Next test genuinely branch-dependent tasks with repeated pairs and separate typed-result clarity.
