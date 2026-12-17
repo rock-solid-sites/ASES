@@ -339,3 +339,39 @@ fn cancel_and_grant_race_has_one_winner(){
         assert_eq!(balances(&mut s,at),vec![100,50,1000]);
     }
 }
+
+#[test]
+fn lost_permit_can_close_only_the_exact_granted_invocation(){
+    let (_d,mut s,p,_policy,at,rev)=fixture();
+    let i=identity(&p);
+    s.reserve(&p,rev,at).unwrap();
+    s.acknowledge(&p.job_id,"ack",rev,at).unwrap();
+    let nonce="a".repeat(32);let other="b".repeat(32);
+    assert!(s.begin_launch_with_invocation(&p.job_id,&i.attempt_id,Some(&i),Some("malformed"),rev,at).is_err());
+    assert!(matches!(s.begin_launch_with_invocation(&p.job_id,&i.attempt_id,Some(&i),Some(&nonce),rev,at).unwrap(),
+        BeginLaunchResult::DispatchGranted(_)));
+    for n in [&nonce,&other]{
+        assert!(matches!(s.begin_launch_with_invocation(&p.job_id,&i.attempt_id,Some(&i),Some(n),rev,at).unwrap(),
+            BeginLaunchResult::PendingObservation{..}));
+    }
+    let false_proof=LaunchObservation::PermitNotDelivered{invocation_id:other,detail:"fixture".into()};
+    assert!(s.observe_launch(&p.job_id,&i.attempt_id,&false_proof,at).is_err());
+    assert_eq!(balances(&mut s,at),vec![60,30,900]);
+    let proof=LaunchObservation::PermitNotDelivered{invocation_id:nonce,detail:"fixture".into()};
+    assert!(s.observe_launch(&p.job_id,&i.attempt_id,&proof,at).is_ok());
+    assert_eq!(balances(&mut s,at),vec![100,50,1000]);
+    assert_eq!(s.job(&p.job_id).unwrap()["state"],"CLOSED");
+    assert!(s.observe_launch(&p.job_id,&i.attempt_id,&proof,at).is_ok());
+    assert!(s.resume_view(&p.job_id).is_ok());
+}
+
+#[test]
+fn lost_permit_proof_cannot_release_legacy_grant(){
+    let (_d,mut s,p,_policy,at,rev)=fixture();
+    let i=identity(&p);
+    s.reserve(&p,rev,at).unwrap();s.acknowledge(&p.job_id,"ack",rev,at).unwrap();
+    s.begin_launch_with_identity(&p.job_id,&i.attempt_id,Some(&i),rev,at).unwrap();
+    let proof=LaunchObservation::PermitNotDelivered{invocation_id:"a".repeat(32),detail:"fixture".into()};
+    assert!(s.observe_launch(&p.job_id,&i.attempt_id,&proof,at).is_err());
+    assert_eq!(balances(&mut s,at),vec![60,30,900]);
+}

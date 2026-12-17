@@ -25,7 +25,7 @@ enum Request {
     Quote { proposal: Proposal },
     Reserve { proposal: Proposal, expected_catalog: i64 },
     Acknowledge { job_id:String, acknowledgement_id:String, expected_catalog:i64 },
-    BeginLaunch { job_id:String, launch_id:String, identity:Option<LaunchIdentity>, expected_catalog:i64 },
+    BeginLaunch { job_id:String, launch_id:String, identity:Option<LaunchIdentity>, invocation_id:Option<String>, expected_catalog:i64 },
     ObserveLaunch { job_id:String, launch_id:String, observation:LaunchObservation },
     ObserveLaunchExit { job_id:String, launch_id:String, observation:LaunchExitObservation },
     LaunchMock { job_id:String, launch_id:String },
@@ -95,14 +95,18 @@ fn run()->Result<(),Box<dyn std::error::Error>> {
         Request::Acknowledge{job_id,acknowledgement_id,expected_catalog}=>json!({
             "authorization":store.acknowledge(&job_id,&acknowledgement_id,expected_catalog,time)?
         }),
-        Request::BeginLaunch{job_id,launch_id,identity,expected_catalog}=>{
-            let result=store.begin_launch_with_identity(&job_id,&launch_id,identity.as_ref(),expected_catalog,time)?;
+        Request::BeginLaunch{job_id,launch_id,identity,invocation_id,expected_catalog}=>{
+            let result=store.begin_launch_with_invocation(&job_id,&launch_id,identity.as_ref(),invocation_id.as_deref(),expected_catalog,time)?;
             let (status,job,launch)=match result {
                 BeginLaunchResult::DispatchGranted(grant)=>("DispatchGranted",grant.job_id().to_string(),grant.launch_id().to_string()),
                 BeginLaunchResult::PendingObservation{job_id,launch_id}=>("PendingObservation",job_id,launch_id),
                 BeginLaunchResult::RunningObservation{job_id,launch_id}=>("RunningObservation",job_id,launch_id),
             };
-            json!({"status":status,"job_id":job,"launch_id":launch})
+            let mut response=json!({"status":status,"job_id":job,"launch_id":launch});
+            if status=="DispatchGranted" {
+                if let Some(id)=invocation_id {response["invocation_id"]=json!(id);}
+            }
+            response
         },
         Request::ObserveLaunch{job_id,launch_id,observation}=>{
             let result=store.observe_launch(&job_id,&launch_id,&observation,time)?;

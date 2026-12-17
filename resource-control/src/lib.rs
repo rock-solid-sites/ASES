@@ -341,6 +341,9 @@ pub struct LaunchExitObservation {
 pub enum LaunchObservation {
     Started { process: ProcessIdentity },
     DefinitelyNotCreated { error_kind: String, detail: String },
+    /// Trusted launcher proves this exact one-use permit invocation returned
+    /// without a dispatch capability; another invocation is not evidence.
+    PermitNotDelivered { invocation_id: String, detail: String },
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -923,7 +926,20 @@ impl Store {
     /// The non-serializable dispatch capability is returned only for the first
     /// successful transaction; replays are observations.
     pub fn begin_launch_with_identity(&mut self,job:&str,launch_id:&str,identity:Option<&LaunchIdentity>,expected_catalog:i64,at:i64)->Result<BeginLaunchResult>{
+        self.begin_launch_with_invocation(job,launch_id,identity,None,expected_catalog,at)
+    }
+
+    /// Optional invocation correlation, not an additional capability.
+    /// First successful grant alone retains the exact nonce. Replays,
+    /// including replays with that nonce, never return a second grant.
+    pub fn begin_launch_with_invocation(&mut self,job:&str,launch_id:&str,identity:Option<&LaunchIdentity>,
+        invocation_id:Option<&str>,expected_catalog:i64,at:i64)->Result<BeginLaunchResult>{
         check_id(job,"job")?;check_id(launch_id,"launch")?;
+        if let Some(id)=invocation_id {
+            if identity.is_none() || id.len()!=32 || !id.bytes().all(|c|matches!(c,b'0'..=b'9'|b'a'..=b'f')) {
+                return Err(Error::Invalid("invocation ID requires bound attempt and 32 lowercase hex characters".into()));
+            }
+        }
         let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let row:Option<(String,Option<String>,i64,Option<String>,Option<String>)>=tx.query_row(
             "SELECT state,ack_id,catalog_version,launch_id,proposal FROM jobs WHERE id=?1",[job],
@@ -960,9 +976,10 @@ impl Store {
         let mut meter_bindings=Vec::with_capacity(p.claims.len());
         for claim in &p.claims {meter_bindings.push(Self::receipt_binding(&tx,&claim.meter_id)?);}
         tx.execute("UPDATE jobs SET state='LAUNCHING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
-        Self::log(&tx,&format!("launch-intent:{job}"),Some(job),"LAUNCH_INTENT",at,
-                  json!({"launch_id":launch_id,"identity":identity,"meter_bindings":meter_bindings,
-                         "catalog_version":version,"dispatch_granted":true}))?;
+        let mut payload=json!({"launch_id":launch_id,"identity":identity,"meter_bindings":meter_bindings,
+                              "catalog_version":version,"dispatch_granted":true});
+        if let Some(id)=invocation_id {payload["invocation_id"]=json!(id);}
+        Self::log(&tx,&format!("launch-intent:{job}"),Some(job),"LAUNCH_INTENT",at,payload)?;
         tx.commit()?;
         Ok(BeginLaunchResult::DispatchGranted(LaunchDispatch{job_id:job.into(),launch_id:launch_id.into()}))
     }
@@ -983,6 +1000,14 @@ impl Store {
                 ("LAUNCH_NOT_CREATED_OBSERVED",json!({"launch_id":launch_id,"error_kind":error_kind,
                     "detail":detail}))
             }
+            LaunchObservation::PermitNotDelivered{invocation_id,detail}=>{
+                if invocation_id.len()!=32 || !invocation_id.bytes().all(|c|matches!(c,b'0'..=b'9'|b'a'..=b'f')) {
+                    return Err(Error::Invalid("invalid permit invocation identity".into()));
+                }
+                nonblank(detail,"permit delivery proof detail")?;
+                ("LAUNCH_NOT_CREATED_OBSERVED",json!({"launch_id":launch_id,"error_kind":"PermitNotDelivered",
+                    "detail":detail,"invocation_id":invocation_id}))
+            }
         };
         let event_id=format!("launch-observation:{job}");
         let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -992,6 +1017,14 @@ impl Store {
         let (state,prior_launch)=row.ok_or_else(||Error::Invalid("unknown job".into()))?;
         if prior_launch.as_deref()!=Some(launch_id) || !Self::has_launch_intent(&tx,job,launch_id)? {
             return Err(Error::Conflict("observation does not match durable launch intent".into()));
+        }
+        if let LaunchObservation::PermitNotDelivered{invocation_id,..}=observation {
+            let raw:String=tx.query_row("SELECT payload FROM events WHERE id=?1 AND job_id=?2 AND kind='LAUNCH_INTENT'",
+                params![format!("launch-intent:{job}"),job],|r|r.get(0))?;
+            let intent:Value=serde_json::from_str(&raw)?;
+            if intent.get("invocation_id").and_then(Value::as_str)!=Some(invocation_id.as_str()) {
+                return Err(Error::Conflict("permit invocation does not match granted intent".into()));
+            }
         }
         let prior:Option<(String,String)>=tx.query_row(
             "SELECT kind,payload FROM events WHERE id=?1",[&event_id],
@@ -1008,7 +1041,7 @@ impl Store {
             LaunchObservation::Started{..}=>{
                 tx.execute("UPDATE jobs SET state='RUNNING' WHERE id=?1",[job])?;
             }
-            LaunchObservation::DefinitelyNotCreated{..}=>{
+            LaunchObservation::DefinitelyNotCreated{..}|LaunchObservation::PermitNotDelivered{..}=>{
                 tx.execute("UPDATE jobs SET state='CLOSED',outcome='failed' WHERE id=?1",[job])?;
             }
         }
@@ -1016,7 +1049,7 @@ impl Store {
         tx.commit()?;
         Ok(match observation {
             LaunchObservation::Started{..}=>RecordLaunchObservationResult::Started,
-            LaunchObservation::DefinitelyNotCreated{..}=>RecordLaunchObservationResult::DefinitelyNotCreated,
+            LaunchObservation::DefinitelyNotCreated{..}|LaunchObservation::PermitNotDelivered{..}=>RecordLaunchObservationResult::DefinitelyNotCreated,
         })
     }
 
