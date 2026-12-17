@@ -1,0 +1,600 @@
+{
+  "protocol_sha256": "4c411376d13390343ae2a68634e3dfbb31f0ee2b3f588e608aa0f390537413f4",
+  "targets_sha256": "3fec50b6982fab910f853fd3f755627cfcf914ea0910e6683d1f2a83b9b992e0",
+  "cases": {
+    "uuid": {
+      "baseline": {
+        "bytes": 12966,
+        "lines": 347,
+        "files": 8,
+        "intersecting_definitions": 21,
+        "complete_definitions": 11,
+        "checks": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "adaptive": {
+        "bytes": 16269,
+        "lines": 472,
+        "files": 8,
+        "intersecting_definitions": 21,
+        "complete_definitions": 21,
+        "checks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "targets": {
+        "Parse": [
+          86,
+          145
+        ],
+        "Validate": [
+          217,
+          268
+        ]
+      },
+      "baseline_target_coverage": {
+        "Parse": {
+          "covered": 9,
+          "total": 60,
+          "complete": false
+        },
+        "Validate": {
+          "covered": 12,
+          "total": 52,
+          "complete": false
+        }
+      },
+      "adaptive_target_coverage": {
+        "Parse": {
+          "covered": 60,
+          "total": 60,
+          "complete": true
+        },
+        "Validate": {
+          "covered": 52,
+          "total": 52,
+          "complete": true
+        }
+      },
+      "preserved": true,
+      "oracle_checks": [
+        {
+          "phrase": "switch len(s)",
+          "oracle_lines": [
+            97,
+            224
+          ],
+          "available": true
+        },
+        {
+          "phrase": "strings.EqualFold",
+          "oracle_lines": [
+            103,
+            230
+          ],
+          "available": true
+        },
+        {
+          "phrase": "xtob(",
+          "oracle_lines": [
+            116,
+            138,
+            245,
+            261
+          ],
+          "available": true
+        },
+        {
+          "phrase": "s[8]",
+          "oracle_lines": [
+            127,
+            257
+          ],
+          "available": true
+        },
+        {
+          "phrase": "s[13]",
+          "oracle_lines": [
+            127,
+            257
+          ],
+          "available": true
+        },
+        {
+          "phrase": "s[18]",
+          "oracle_lines": [
+            127,
+            257
+          ],
+          "available": true
+        },
+        {
+          "phrase": "s[23]",
+          "oracle_lines": [
+            127,
+            257
+          ],
+          "available": true
+        }
+      ],
+      "expansions": {
+        "Parse": {
+          "status": "expanded",
+          "added_lines": 51,
+          "delta_bytes": 1720,
+          "contiguous_bytes": 2328,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "Parse": {
+              "covered": 60,
+              "total": 60,
+              "complete": true
+            },
+            "Validate": {
+              "covered": 12,
+              "total": 52,
+              "complete": false
+            }
+          }
+        },
+        "Validate": {
+          "status": "expanded",
+          "added_lines": 40,
+          "delta_bytes": 1725,
+          "contiguous_bytes": 1927,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "Parse": {
+              "covered": 9,
+              "total": 60,
+              "complete": false
+            },
+            "Validate": {
+              "covered": 52,
+              "total": 52,
+              "complete": true
+            }
+          }
+        }
+      }
+    },
+    "go-humanize": {
+      "baseline": {
+        "bytes": 13517,
+        "lines": 386,
+        "files": 8,
+        "intersecting_definitions": 27,
+        "complete_definitions": 5,
+        "checks": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "adaptive": {
+        "bytes": 16127,
+        "lines": 469,
+        "files": 8,
+        "intersecting_definitions": 27,
+        "complete_definitions": 15,
+        "checks": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "targets": {
+        "ParseBytes": [
+          163,
+          215
+        ],
+        "humanateBytes": [
+          78,
+          114
+        ]
+      },
+      "baseline_target_coverage": {
+        "ParseBytes": {
+          "covered": 11,
+          "total": 53,
+          "complete": false
+        },
+        "humanateBytes": {
+          "covered": 12,
+          "total": 37,
+          "complete": false
+        }
+      },
+      "adaptive_target_coverage": {
+        "ParseBytes": {
+          "covered": 11,
+          "total": 53,
+          "complete": false
+        },
+        "humanateBytes": {
+          "covered": 37,
+          "total": 37,
+          "complete": true
+        }
+      },
+      "preserved": true,
+      "oracle_checks": [
+        {
+          "phrase": "strings.ToLower",
+          "oracle_lines": [
+            193
+          ],
+          "available": true
+        },
+        {
+          "phrase": "strconv.ParseFloat",
+          "oracle_lines": [
+            188
+          ],
+          "available": true
+        },
+        {
+          "phrase": "math.MaxUint64",
+          "oracle_lines": [
+            197,
+            208
+          ],
+          "available": true
+        },
+        {
+          "phrase": "math.Floor",
+          "oracle_lines": [
+            82,
+            93
+          ],
+          "available": true
+        },
+        {
+          "phrase": "math.Log",
+          "oracle_lines": [],
+          "available": false
+        },
+        {
+          "phrase": "math.Pow",
+          "oracle_lines": [
+            83,
+            92
+          ],
+          "available": true
+        }
+      ],
+      "expansions": {
+        "ParseBytes": {
+          "status": "expanded",
+          "added_lines": 42,
+          "delta_bytes": 1502,
+          "contiguous_bytes": 2058,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "ParseBytes": {
+              "covered": 53,
+              "total": 53,
+              "complete": true
+            },
+            "humanateBytes": {
+              "covered": 12,
+              "total": 37,
+              "complete": false
+            }
+          }
+        },
+        "humanateBytes": {
+          "status": "expanded",
+          "added_lines": 25,
+          "delta_bytes": 1497,
+          "contiguous_bytes": 1977,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "ParseBytes": {
+              "covered": 11,
+              "total": 53,
+              "complete": false
+            },
+            "humanateBytes": {
+              "covered": 37,
+              "total": 37,
+              "complete": true
+            }
+          }
+        }
+      }
+    },
+    "click": {
+      "baseline": {
+        "bytes": 14633,
+        "lines": 325,
+        "files": 8,
+        "intersecting_definitions": 64,
+        "complete_definitions": 13,
+        "checks": [
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "adaptive": {
+        "bytes": 16334,
+        "lines": 387,
+        "files": 8,
+        "intersecting_definitions": 68,
+        "complete_definitions": 33,
+        "checks": [
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "targets": {
+        "invoke": [
+          872,
+          922
+        ],
+        "forward": [
+          924,
+          941
+        ]
+      },
+      "baseline_target_coverage": {
+        "invoke": {
+          "covered": 2,
+          "total": 51,
+          "complete": false
+        },
+        "forward": {
+          "covered": 6,
+          "total": 18,
+          "complete": false
+        }
+      },
+      "adaptive_target_coverage": {
+        "invoke": {
+          "covered": 2,
+          "total": 51,
+          "complete": false
+        },
+        "forward": {
+          "covered": 6,
+          "total": 18,
+          "complete": false
+        }
+      },
+      "preserved": true,
+      "oracle_checks": [
+        {
+          "phrase": "isinstance(",
+          "oracle_lines": [
+            892,
+            934
+          ],
+          "available": true
+        },
+        {
+          "phrase": "ctx =",
+          "oracle_lines": [
+            902,
+            919
+          ],
+          "available": true
+        },
+        {
+          "phrase": "kwargs",
+          "oracle_lines": [
+            873,
+            886,
+            905,
+            913,
+            915,
+            917,
+            922,
+            924,
+            930,
+            938,
+            939,
+            941
+          ],
+          "available": true
+        },
+        {
+          "phrase": "with ctx",
+          "oracle_lines": [],
+          "available": false
+        },
+        {
+          "phrase": "self.invoke(",
+          "oracle_lines": [
+            941
+          ],
+          "available": true
+        }
+      ],
+      "expansions": {
+        "invoke": {
+          "status": "expanded",
+          "added_lines": 49,
+          "delta_bytes": 2804,
+          "contiguous_bytes": 2884,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "invoke": {
+              "covered": 51,
+              "total": 51,
+              "complete": true
+            },
+            "forward": {
+              "covered": 6,
+              "total": 18,
+              "complete": false
+            }
+          }
+        },
+        "forward": {
+          "status": "expanded",
+          "added_lines": 12,
+          "delta_bytes": 1068,
+          "contiguous_bytes": 1388,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "invoke": {
+              "covered": 2,
+              "total": 51,
+              "complete": false
+            },
+            "forward": {
+              "covered": 18,
+              "total": 18,
+              "complete": true
+            }
+          }
+        }
+      }
+    },
+    "requests": {
+      "baseline": {
+        "bytes": 14611,
+        "lines": 308,
+        "files": 8,
+        "intersecting_definitions": 45,
+        "complete_definitions": 4,
+        "checks": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "adaptive": {
+        "bytes": 16328,
+        "lines": 345,
+        "files": 8,
+        "intersecting_definitions": 45,
+        "complete_definitions": 9,
+        "checks": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "targets": {
+        "resolve_redirects": [
+          186,
+          307
+        ]
+      },
+      "baseline_target_coverage": {
+        "resolve_redirects": {
+          "covered": 9,
+          "total": 122,
+          "complete": false
+        }
+      },
+      "adaptive_target_coverage": {
+        "resolve_redirects": {
+          "covered": 9,
+          "total": 122,
+          "complete": false
+        }
+      },
+      "preserved": true,
+      "oracle_checks": [
+        {
+          "phrase": "hist.append(",
+          "oracle_lines": [
+            209
+          ],
+          "available": true
+        },
+        {
+          "phrase": "resp.history",
+          "oracle_lines": [
+            208,
+            216
+          ],
+          "available": true
+        },
+        {
+          "phrase": "urljoin(",
+          "oracle_lines": [
+            241
+          ],
+          "available": true
+        },
+        {
+          "phrase": "self.rebuild_method(",
+          "oracle_lines": [
+            247
+          ],
+          "available": true
+        },
+        {
+          "phrase": "prepared_request.headers.pop(",
+          "oracle_lines": [
+            257
+          ],
+          "available": true
+        },
+        {
+          "phrase": "extract_cookies_to_jar(",
+          "oracle_lines": [
+            267,
+            303
+          ],
+          "available": true
+        },
+        {
+          "phrase": "self.rebuild_auth(",
+          "oracle_lines": [
+            273
+          ],
+          "available": true
+        }
+      ],
+      "expansions": {
+        "resolve_redirects": {
+          "status": "expanded",
+          "added_lines": 113,
+          "delta_bytes": 5267,
+          "contiguous_bytes": 5676,
+          "complete_requested_range": true,
+          "target_coverage_after": {
+            "resolve_redirects": {
+              "covered": 122,
+              "total": 122,
+              "complete": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

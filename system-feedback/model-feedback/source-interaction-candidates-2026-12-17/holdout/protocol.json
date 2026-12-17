@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "cap": 16384,
+  "cases": [
+    {
+      "id": "uuid",
+      "repo": "google/uuid",
+      "revision": "2d3c2a9cc518326daf99a383f07c4d3c44317e4d",
+      "question": "How do Parse and Validate handle canonical, raw hexadecimal, URN and braced UUID forms, including invalid hexadecimal and delimiter checks?"
+    },
+    {
+      "id": "go-humanize",
+      "repo": "dustin/go-humanize",
+      "revision": "40bf541cde2525d6f62c860877790fbe918b67e1",
+      "question": "How do ParseBytes and humanateBytes handle suffix normalization, fractional values, overflow and rounding?"
+    },
+    {
+      "id": "click",
+      "repo": "pallets/click",
+      "revision": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "question": "How does Context.invoke and Context.forward resolve commands, fill missing parameters and propagate context and callbacks?"
+    },
+    {
+      "id": "requests",
+      "repo": "psf/requests",
+      "revision": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "question": "How does SessionRedirectMixin.resolve_redirects handle history, relative URLs, method changes, body and header removal, cookies and authorization?"
+    }
+  ],
+  "policy": "preservation-first complete intersecting Go/Python declarations <=160 lines; no removal, no unsupported parser claims; compare fixed question variants baseline/adaptive/targeted expansion; compact span references versus exact quote on identical evidence; no production promotion until review",
+  "metrics": [
+    "complete definitions",
+    "preserved original lines",
+    "serialized bytes",
+    "exact source-supported facts",
+    "citation validity",
+    "provider usage",
+    "additional retrieval calls"
+  ],
+  "model_design": "independent prompts with identical tasks; provider/model fixed per pair; no supplied answers"
+}
