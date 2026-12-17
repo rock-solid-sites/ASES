@@ -25,6 +25,8 @@ Start here for relevant feedback; select only the records that can change the ta
 | [IF-005 Compact source examination](successful-patterns/compact-source-examination-2026-12-15.md) | Operator-directed design, measured operation | Console, source representation; cognitive, discovery, interaction | Bounded positive evidence; model-efficiency benefit not yet measured |
 | [IF-006 Operation-boundary continuity](model-feedback/operation-boundary-continuity-2026-12-17.md) | Model, GPT-6.2 implementing Chat | Console, provider adapters, Solver, Observer; interaction, recovery, epistemic, cognitive | Firsthand bounded observations; composed interface evaluation pending |
 
+| [IF-007 Live free-model source-tool panel](model-feedback/live-source-tool-panel-2026-12-17.md) | Model users, exploratory trial | Source examination, Console, Solver; cognitive, interaction, recovery, epistemic | Real retained-source use; expansion feedback; composed interface untested |
+
 ## Use in design and construction
 
 1. Consult relevant records while determining requirements and interfaces; preserve original observations separately from interpretation. Add attributable counterexamples or additional perspectives without editing away disagreement.

@@ -1,0 +1,48 @@
+---
+title: IF-007 — Live free-model source-tool panel
+version: 2026-12-17.1
+program: ASES
+layer: Research
+document_type: Research Finding
+status: Draft
+authority: Derived
+canonical_repository: ases
+last_updated: 2026-12-17
+---
+
+# IF-007 — Live free-model source-tool panel
+
+Operator request: firsthand feedback from free models varying family, size and capability. Small exploratory trial, not matched efficiency comparison or qualification of the proposed composed Console. Related IF-001, IF-005, IF-006. Private operational evidence: vps-bootstrap commit 53bfc835189c4b1307f38834992f00900e54a319, evidence/2026-12-17-console-usability-panel/.
+
+## Method
+
+Actual retained source packet and receipt readback via installed ases-source, exact public question on tg immutable-commit pipeline triggers and log streaming at Tangled revision e488f8a75f264b33b65595e286b171a207846dbf. Real verified evidence (14,323 JSON bytes; tool result 14,978 bytes); no fresh acquisition or CI dispatch. Route preflight calls execute deployed policy function on a clearly synthetic GitLab project; no actual production admission. A compound pilot requested source answer, preflight and structured feedback together with eight read-only tool actions allowed. A focused protocol separated source retrieval from explicit free-text interface feedback. Protocol differences are confounds. External inference, VPS orchestration only. Anonymous evaluation or exact zero-priced models, no paid fallback, no confidential inputs.
+
+## Observed outcomes
+
+| Model | Actual outcome |
+|---|---|
+| Nemotron Nano Omni 30B/3B active | Compound: source/receipt, skipped preflight, feedback fields confused with target-code critique. Focused: source retrieval and interface feedback, 20.593 s, 8,064 provider-reported tokens over two calls; omitted log streaming from answer. |
+| Reflection Beam Contributor | Focused: source retrieval, substantive answer covering both trigger/log paths, interface feedback, 22.078 s, 8,843 reported tokens, cost and market_cost zero. Exact claims not independently audited in full. |
+| Recursive Flint 1.1 (39.8B/2.5B active) | Compound: two source reads, three preflights, one receipt, two rejected narrower queries; eight-action limit reached without final feedback (328.828 s). Focused Vercel attempt successfully retrieved source; final state recorded below. |
+| ScaleDown Toolcall Fast (specialized constrained decoder; size unknown) | One source read, five receipt reads, two rejected repository/question variants; eight-action limit reached without feedback (29.566 s). Not a conversational answerer qualification. |
+| GLM-5.3 | After definite upstream rate-limit rejection, separate retry obtained source, three preflights and receipt; later HTTP 429 before feedback. |
+| Qwen3.5-9B | Corrected catalogue/runtime ID mismatch, obtained source; final feedback and subsequent continuation rejected HTTP 429. |
+| GPT-OSS-120B | Source retrieved, subsequent call HTTP 429; focused attempt also rate-limited. |
+| Mistral Small 3.2 24B | Corrected catalogue/runtime ID mismatch, then HTTP 429 before tool use. No model behavior result. |
+
+Seven model families retrieved source; two provided substantive interface feedback at initial evidence snapshot. Provider failures are not model failures.
+
+## Firsthand feedback
+
+Nemotron Nano Omni: “The tool saved time by delivering the exact revision and relevant code excerpts; however, because the coverage was incomplete, a manual clone and `git grep` would still be needed for a fully confident understanding.” Requested full file or complete function on demand. This is a preference and limitation of the evaluation surface, not proof a clone is necessary.
+
+Reflection Beam: “The packet included exact file paths and line-numbered spans, which made it possible to cite implementation locations directly.” Requested follow-up retrieval of omitted files or symbols, full referenced struct definitions, and explicit app/wire-level distinction. “For targeted questions, yes: the verified, line-numbered evidence is faster than manual browsing.” No matched timing/token baseline measured.
+
+## Design implications and evaluation
+
+Offer targeted expansion of existing immutable evidence handles by path/range, complete enclosing function/type, or referenced definition, reusing verified source stores with bounded output and authorization. Keep default packet compact, attach minimal verified provenance and scope by default; make deep receipt inspection optional. Normalize equivalent repository identifiers where safe; return actionable scope-denial continuation. Flint's rejected decomposed queries were reasonable and blocked by the fixed-question evaluation harness, not general incompetence. Repeated identical reads reveal a candidate deduplication and unchanged-state signal. Distinguish specialist selectors from answerers or coordinators when Solver assesses role suitability. Do not infer capability from tool schema support alone.
+
+Separate substantive task and feedback prompts; structured output alone did not guarantee correct semantic fields. Compare actual tasks and genuine manual baseline once composed Console exists, including small models, specialists, scope denials, requested expansions, recoveries, actual completed answer, calls/usage and provider failures. Treat expansion as a candidate, not yet implemented. No universal model ranking, efficiency gain, automatic reset, new service, funding or deployment authority claimed.
+
+Focused Flint state at documentation: running.
