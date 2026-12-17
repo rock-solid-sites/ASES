@@ -23,3 +23,6 @@ Upstage Solar Mini 4.5 (34B total, 3B active according to the live provider cata
 ## Implementation follow-up
 
 - [Solar Mini — expansion regression](solar-expansion-regression.md): original response from new verified delta operations, not a repeat of the baseline trial.
+
+- [Solar Mini — composed Console smoke](solar-mini-console-smoke.md)
+- [Nemotron Lightning — composed Console smoke](nemotron-lightning-console-smoke.md)
