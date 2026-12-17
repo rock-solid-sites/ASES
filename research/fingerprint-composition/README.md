@@ -51,3 +51,8 @@ Commit IDs returned by GitHub commits/HEAD on 2026-11-26 (re-fetch immutable fil
 ## Execution and evidence
 
 Persistent, replaceable orchestrator controls dynamic bounded workers; no calendar or fixed concurrency. Parallelize independent questions; sequence dependent checks. Publish source manifests, experiments and evidence here on main, explicitly experimental. Disposable isolated workspaces; short recoverable remote checkpoints; verify publication. Work Notes WNASES-33 holds operational position; Projektor ASES-26 holds human scope. No paid inference fallback, no unverified resource entitlement, no secrets or private chats in public artifacts. Actual host, launcher, model and billing verification remain prerequisites to dispatch. No agents launched or runtime tests performed yet. Initial observations are source inspection, not verified runtime findings.
+
+
+## 2026-12-17 field-trial checkpoint
+
+[FP-COMP-01 executable native-policy results](field-trial-20261217/README.md): all five pinned repos and 54 dataset shards, controlled Go/Python/TypeScript unit witnesses, actual Researcher Harness preflight. 3992 shared names, 3311 differing raw records; 1172 order-dependent recursive merges, 1123 still different ignoring list ordering. Regex lowercasing counterexample in Go/Python. No full detector equivalence, real website scan, upstream change or adoption. Continue from the narrow falsifier in the report, not historical source inspection alone.

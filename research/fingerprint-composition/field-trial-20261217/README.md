@@ -1,0 +1,27 @@
+# FP-COMP-01 — first executable composition field trial
+
+2026-12-17. Experimental research; ASES-26 / WNASES-33. No adoption, upstream proposal, live scan or production change. [Frozen worker](https://github.com/rock-solid-sites/ASES/commit/8a15803af6d23004d250818b30ce649bfc794818), [successful public CI run](https://github.com/rock-solid-sites/ASES/actions/runs/50063972843), [artifact receipt](artifact-receipt.json), [protocol](protocol.json), [native results](results/report.json), [exact source manifest](results/manifest.json). All five historical repository commit pins resolved. 54 real dataset shards and four implementation files independently verified as Git blobs (SHA-1 and SHA-256). All five separately retrieved Console spans matched the actual executed file hashes/revisions ([source identity](source-identity.json)). No donor dataset redistribution.
+
+## Results
+
+| Donor | Raw unique exact names | Normalized | Errors | Records with omitted keys |
+| --- | ---: | ---: | ---: | ---: |
+| enthec/webappanalyzer | 7715 | 7715 | 0 | 6598 |
+| HTTPArchive/wappalyzer | 4009 | 4009 | 0 | 2874 |
+
+Exact-name union 7732; shared 3992; exclusive A 3723, B 17; 3311 shared raw records differ. With the pinned Python normalizer, 1507 normalized shared records differ, and merging the 3992 overlapping normalized pairs in both directions produces 1172 different results (29.36%); 1123 remain different after recursively sorting lists. Only 49 of those differences disappear under that artificial list-order comparison. Neither normalized structural equality nor list sorting establishes semantic equivalence. Omitted-key counts include empty/default/unsupported fields; do not equate them to lost detection rules.
+
+### Native controlled witnesses
+
+- [Go updater](https://github.com/projectdiscovery/wappalyzergo/blob/305f999a80e22863971870b7a56ac479651715c6/cmd/update-fingerprints/main.go#L129-L186): exact full reviewed updater source with original gather/normalize functions called in a stdlib Go test against synthetic loopback JSON. Whole-record replacement for equal key: A then B retains B's header and HTML, B then A retains A's. Distinct technology keys are not cleared. Not a full native network updater or detector run.
+- [Python recursive merge](https://github.com/jakubkoje/wappalyzerpy/blob/130567cdf369087c6bd75a641795341f37eb678e/src/wappalyzer_pure/sync_data.py#L563-L597): exact extracted AST functions, not a full package/sync execution. Disjoint fields retained; lists concatenate and deduplicate by serialized identity; nonempty primary scalar wins, swapping arguments changes x-mode and description. The first donor wins these scalar conflicts, in contrast to the Go helper's last-donor assignment. Actual donor structural counts above are from these native functions.
+- [Python normalization](https://github.com/jakubkoje/wappalyzerpy/blob/130567cdf369087c6bd75a641795341f37eb678e/src/wappalyzer_pure/sync_data.py#L648-L767) and Go header normalization: both lowercased the synthetic pattern ^\D+$ to ^\d+$. Under case-insensitive standard Go regexp and Python re, ABC matched before but not after; 123 matched after but not before. This is a counterexample to regex-language preservation, not a demonstrated detector-level missed technology. More generally casing a pattern is not equivalent to casing its input or choosing case-insensitive matching.
+- [TypeScript converter](https://github.com/Houseofmvps/opentechalyzer/blob/a3d30e479c91c06732ef88867d69b7feef8f3f35/src/fingerprints/external.ts#L132-L248): exact imported module via Node v26 strip-types; synthetic array [^alpha$,^beta$] in map becomes first pattern only, DOM text predicate becomes selector only, body-marker and URL-marker become scriptSrc patterns, implies confidence suffix removed. [Index](https://github.com/Houseofmvps/opentechalyzer/blob/a3d30e479c91c06732ef88867d69b7feef8f3f35/src/fingerprints/index.ts#L61-L77) exact extracted function with controlled dependencies: builtin Fixture wins case-folded collision with external fixture, not a union. This is not an entire live native detector or full pipeline.
+ 
+## Consequence and next falsifier
+
+Retain per-donor original rules, provenance and observation-channel identity before normalization. Treat scalar conflict, unsupported pattern forms, relationship constraints and regex transformations as explicit decisions rather than declaring a merge lossless. Candidate union of compatible rules must be compared against both independent native detector baselines using a frozen observation corpus and exact same matchers/flags; verify positives, negatives, conflicts, version capture and confidence/relationship behavior. Test whether the composed detector preserves both donors on admitted compatible examples and exposes conflict instead of silently changing meaning. No merger or upstream adoption selected. First test is intentionally limited to source-pinned composition/normalization units and real dataset structural comparison; no claim of representative real-web accuracy.
+
+## Harness field trial
+
+Existing Researcher Harness mechanical preflight against actual branch and governing packet passed with zero issues; Execution not-authorized-by-console (preparation is not dispatch authority). See [packet](results/harness-packet.json) and [report](results/harness-report.json). Separate model-user/capability-disclosure evaluation recorded in System Feedback. No duplicate scheduler, service or registry.

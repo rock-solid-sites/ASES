@@ -1,0 +1,197 @@
+{
+  "protocol_sha256": "f54683e508b33e0498a3c92ae10b7b78d65c7711f1d99c3e76c411a0c42cc1bd",
+  "go": {
+    "A_then_B": {
+      "headers": {
+        "x-mode": "^b$",
+        "x-second": "^yes$"
+      },
+      "html": [
+        "^beta$"
+      ],
+      "description": "B"
+    },
+    "B_then_A": {
+      "headers": {
+        "x-first": "^yes$",
+        "x-mode": "^a$"
+      },
+      "html": [
+        "^alpha$"
+      ],
+      "description": "A"
+    },
+    "regex": {
+      "123_after": true,
+      "123_before": false,
+      "ABC_after": false,
+      "ABC_before": true,
+      "after": "^\\d+$",
+      "before": "^\\D+$"
+    }
+  },
+  "python": {
+    "A_then_B": {
+      "description": "A",
+      "headers": {
+        "x-first": "^yes$",
+        "x-mode": "^a$",
+        "x-second": "^yes$"
+      },
+      "html": [
+        "^alpha$",
+        "^beta$"
+      ]
+    },
+    "B_then_A": {
+      "description": "B",
+      "headers": {
+        "x-first": "^yes$",
+        "x-mode": "^b$",
+        "x-second": "^yes$"
+      },
+      "html": [
+        "^beta$",
+        "^alpha$"
+      ]
+    },
+    "regex": {
+      "before": "^\\D+$",
+      "after": "^\\d+$",
+      "ABC_before": true,
+      "ABC_after": false,
+      "123_before": false,
+      "123_after": true
+    },
+    "extracted_functions": [
+      {
+        "name": "_merge_normalized_value",
+        "start": 563,
+        "end": 597
+      },
+      {
+        "name": "_normalize_fingerprint",
+        "start": 648,
+        "end": 715
+      },
+      {
+        "name": "_normalize_integer_list",
+        "start": 728,
+        "end": 733
+      },
+      {
+        "name": "_normalize_string_or_list",
+        "start": 736,
+        "end": 745
+      },
+      {
+        "name": "_normalize_string_map",
+        "start": 748,
+        "end": 767
+      },
+      {
+        "name": "_normalize_meta_map",
+        "start": 770,
+        "end": 785
+      },
+      {
+        "name": "_normalize_dom",
+        "start": 788,
+        "end": 814
+      },
+      {
+        "name": "_as_string_sequence",
+        "start": 817,
+        "end": 822
+      },
+      {
+        "name": "_require_text",
+        "start": 825,
+        "end": 828
+      },
+      {
+        "name": "_coerce_int",
+        "start": 831,
+        "end": 838
+      },
+      {
+        "name": "_sort_mapping",
+        "start": 841,
+        "end": 846
+      },
+      {
+        "name": "_sort_value",
+        "start": 849,
+        "end": 854
+      }
+    ]
+  },
+  "typescript": {
+    "converted": {
+      "name": "Fixture",
+      "categories": [
+        "misc"
+      ],
+      "weight": 0.9,
+      "headers": {
+        "x-mode": {
+          "re": "^alpha$"
+        }
+      },
+      "scriptSrc": [
+        {
+          "re": "body-marker"
+        },
+        {
+          "re": "url-marker"
+        }
+      ],
+      "dom": [
+        "div.notice"
+      ],
+      "implies": [
+        "Other"
+      ]
+    },
+    "casefold_builtin_override": [
+      {
+        "name": "Fixture",
+        "headers": {
+          "built": "yes"
+        }
+      }
+    ],
+    "node_version": "v26.13.1",
+    "index_function_lines": [
+      61,
+      77
+    ]
+  },
+  "inventory": {
+    "donors": {
+      "enthec/webappanalyzer": {
+        "records": 7715,
+        "duplicate_exact_names": 0,
+        "normalized": 7715,
+        "normalization_errors": {},
+        "records_with_fields_omitted": 6598
+      },
+      "HTTPArchive/wappalyzer": {
+        "records": 4009,
+        "duplicate_exact_names": 0,
+        "normalized": 4009,
+        "normalization_errors": {},
+        "records_with_fields_omitted": 2874
+      }
+    },
+    "raw_overlap": 3992,
+    "exclusive_A": 3723,
+    "exclusive_B": 17,
+    "raw_overlap_different": 3311,
+    "both_normalized_overlap": 3992,
+    "normalized_overlap_different": 1507,
+    "recursive_merge_order_different": 1172,
+    "differences_after_list_order_ignored": 1123
+  },
+  "limits": "Exact native composition/normalization units and synthetic case-insensitive regex witness; no full detector accuracy, no real website scan; TypeScript index dependencies controlled."
+}
