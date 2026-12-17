@@ -309,3 +309,14 @@ Two identical-input three-family panels, a deliberately flawed four-row syntheti
 - **Inkling 2 Mini**, Fireworks, low: 2s initial review and 2s confirmation, both substantively and structurally correct. **Qwen 4 35B A3B**, Alibaba, low: 5s initial and 5s confirmation, both valid, precise. **HY4 Flash**, Fireworks, high: 10s targeted confirmation, valid. Prior successful slots not repeated after replacement. No general ranking or effort comparison.
 
 Design feedback: machine-bound request/result identity should not depend on model transcription of long cryptographic values; distinguish open material findings from confirmed resolutions. Keep mismatched or contradictory historical reports intact; do not silently normalize them into accepted evidence. Results retained in restricted operational evidence; no private repository locators published here. No route authorization or retention attestation implied.
+
+
+### 2026-12-17 — Scoped agent lifecycle static review and corrected delta
+
+Two three-family identical-input static panels (86,955 and 91,048 UTF-8 bytes), Phoenix Grove included subscription, default provider reasoning configuration, no tool use or external reviewer test execution. All six exact-model streams finished successfully. Coordinator independently adjudicated findings against source and 93 local passing regression tests, plus actual historic-state readback and a targeted cross-lineage test. These are restricted engineering observations, not benchmark rankings, blanket route admission or independent retention attestation.
+
+- **DeepSeek V4.1 Flash 1017**: 42s initial, changes required, several allegations relied on misinterpreting intended global-instruction and coordinator-commission boundaries; nevertheless useful lineage and test-gap suggestions. 42s corrected delta, accept; no material counterexample; differentiated coverage from actual defects. Do not interpret verdict changes as controlled improvement in model capability.
+- **HY4 Flash**: 28s initial, changes required, useful explicit projection/authority labels and restart-test gap. 36s delta, changes required; alleged wrong-predecessor path refuted by supported-API execution, remaining malformed-record concern outside single trusted-writer scope. Useful adversarial reviewer; reproduce claims, avoid equating a hypothetical gap with an executable violation.
+- **GLM 5.3 Flash**: 106s initial, accept with relevant follow-ups; accurately distinguished declared boundaries from unsupported claims and surfaced historical-review projection gap. 50s corrected delta, accept, concrete function-level analysis and sensible test suggestions. One matched pair, no general latency/quality ranking.
+
+Observed shared plan usage 61.0% → 63.4% → 65.5%; not attributable currency cost or isolated consumption. No paid fallback. Detailed artifacts retained privately. Separate actual synthetic model-cycle evidence remains in the preceding entry.
