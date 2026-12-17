@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """VPS orchestration only: dispatch public-source evidence jobs and return compact output."""
 import argparse,hashlib,json,os,pathlib,re,subprocess,sys,time,uuid,zipfile,io
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent/"corpus"))
+from public_source import normalize,resolve_head
 P=pathlib.Path
 REPO="rock-solid-sites/ASES"
-BRANCH="tools/source-representation-cli-v1"
+BRANCH="tools/source-representation-platform-v2"
 WORKFLOW="codegraph-public-explore.yml"
-STATE=P("/var/lib/ases-source")
-CONFIG=P("/etc/ases-source/worker.json")
+STATE=P("/var/lib/ases-source-v2")
+CONFIG=P("/etc/ases-source/platform-v2.json")
 ENGINE="e1fc8ab27dad45d3fcd2b4269ce3db244454f034"
 def fail(s):raise RuntimeError(s)
 def log(s):print(s,file=sys.stderr,flush=True)
@@ -53,16 +55,18 @@ def cache_for(repo,rev,pin):
 def submit(a):
     if not a.public:fail("This backend has public inputs/logs/artifacts. Supply --public only for a public repository and non-confidential question.")
     if not a.repo or not a.question:fail("repository and question are required")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",a.repo):fail("expected GitHub owner/repository")
     if not 0<len(a.question.strip())<=4000:fail("question must be 1–4000 characters")
-    meta=api("repos/"+a.repo)
-    if meta.get("private") or meta.get("visibility")!="public":fail("private repository is not admitted")
-    repo=meta["full_name"]
-    if a.rev:
-        if not re.fullmatch(r"[0-9a-fA-F]{40}",a.rev):fail("--rev requires a full 40-hex commit")
-        rev=api(f"repos/{repo}/commits/{a.rev}")["sha"]
-        if rev!=a.rev.lower():fail("revision mismatch")
-    else:rev=api(f"repos/{repo}/commits/HEAD")["sha"]
+    repo,url,_=normalize(a.repo)
+    if a.rev and not re.fullmatch(r"[0-9a-fA-F]{40}",a.rev):fail("--rev requires a full 40-hex commit")
+    if url.startswith("https://github.com/"):
+        meta=api("repos/"+repo)
+        if meta.get("private") or meta.get("visibility")!="public":fail("private repository is not admitted")
+        repo=meta["full_name"]
+        rev=api(f"repos/{repo}/commits/{a.rev or 'HEAD'}")["sha"]
+        if a.rev and rev!=a.rev.lower():fail("revision mismatch")
+    else:
+        rev=a.rev.lower() if a.rev else resolve_head(repo)
+    if not re.fullmatch(r"[0-9a-f]{40}",rev):fail("unsupported commit object ID")
     pin=config()
     ref=api(f"repos/{REPO}/git/ref/heads/{BRANCH}")["object"]["sha"]
     if ref!=pin:fail("worker branch differs from installed trusted pin")
@@ -85,7 +89,7 @@ def submit(a):
 def find_run(req):
     if "run_id" in req:r=api(f"repos/{REPO}/actions/runs/{req['run_id']}")
     else:
-        rows=api(f"repos/{REPO}/actions/workflows/{WORKFLOW}/runs?branch=tools%2Fsource-representation-cli-v1&event=workflow_dispatch&per_page=50")["workflow_runs"]
+        rows=api(f"repos/{REPO}/actions/workflows/{WORKFLOW}/runs?branch=tools%2Fsource-representation-platform-v2&event=workflow_dispatch&per_page=50")["workflow_runs"]
         found=[x for x in rows if x["display_title"]=="ases-source "+req["id"]]
         if len(found)>1:fail("duplicate runs for request")
         if not found:return None
@@ -142,8 +146,8 @@ def collect(req,timeout,fmt=None):
     sys.stdout.buffer.write(packet if (fmt or req["format"])=="json" else prompt);sys.stdout.buffer.write(b"\n")
     return 0
 def main():
-    p=argparse.ArgumentParser(description="Compact public source evidence from pinned GitHub repositories. VPS orchestration only.")
-    p.add_argument("repo",nargs="?",help="public GitHub owner/repository");p.add_argument("question",nargs="?")
+    p=argparse.ArgumentParser(description="Compact public source evidence from pinned approved Git repositories. VPS orchestration only.")
+    p.add_argument("repo",nargs="?",help="GitHub owner/repository or approved public HTTPS repository URL");p.add_argument("question",nargs="?")
     p.add_argument("--rev",help="exact commit; defaults to resolved HEAD")
     p.add_argument("--public",action="store_true",help="confirm question and resulting artifacts may be public")
     p.add_argument("--graph",action="store_true",help="include approved CodeGraph exploration; default lexical-only")
@@ -161,6 +165,6 @@ def main():
         a.format=a.format or "text";req=submit(a)
         if a.submit:print(req["id"]);return 0
         return collect(req,a.timeout)
-    except (RuntimeError,ValueError,KeyError,OSError,subprocess.TimeoutExpired,zipfile.BadZipFile) as e:
+    except (RuntimeError,ValueError,KeyError,OSError,subprocess.TimeoutExpired,subprocess.CalledProcessError,zipfile.BadZipFile) as e:
         log("ases-source: "+str(e));return 1
 if __name__=="__main__":sys.exit(main())

@@ -2,6 +2,7 @@
 import argparse,hashlib,json,os,re,shutil,subprocess,time,zipfile
 from pathlib import Path
 from discover import source
+from public_source import normalize
 from fusion import encode,verify
 from fusion_v3 import fused,render
 from run import sha
@@ -14,7 +15,7 @@ def digest(path):
 def put(p,o):p.write_bytes(encode(o))
 def run():
     repo=os.environ["SOURCE_REPO"];rev=os.environ["SOURCE_REV"];req=json.loads(os.environ["SOURCE_REQUEST"])
-    assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo) and re.fullmatch(r"[0-9a-f]{40}",rev)
+    assert normalize(repo)[0]==repo and re.fullmatch(r"[0-9a-f]{40}",rev)
     assert set(req)=={"id","question","budget","graph","cache","version"}
     assert re.fullmatch(r"[0-9a-f]{32}",req["id"]) and req["version"]==1
     q=req["question"];budget=req["budget"];graph=req["graph"];prior=req["cache"]

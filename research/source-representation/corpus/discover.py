@@ -2,6 +2,7 @@
 Oracle is used only after selecting evidence. No repository code is executed."""
 import argparse,collections,hashlib,json,math,os,pathlib,re,subprocess,time,zipfile,shutil
 from run import sha,dump,git,norm
+from public_source import fetch_exact
 P=pathlib.Path;HERE=P(__file__).resolve().parent
 STOP=set("how does do did the a an and or of to for in from it its is are by as with on into at what which where when this these that".split())
 EXT=set(".py .mjs .js .ts .tsx .rs .go .ex .exs .swift .java .kt .c .h .cpp .cs .gleam .sh .yaml .yml .json .toml .md .mdx .rb .lua .zig".split())
@@ -10,8 +11,7 @@ def terms(s):
     return [t[:-1] if len(t)>3 and t.endswith("s") else t for t in re.findall(r"[a-z0-9]+",s.casefold()) if len(t)>1 and t not in STOP]
 def source(repo,rev,root):
     env=dict(os.environ,GIT_TERMINAL_PROMPT="0",GIT_CONFIG_GLOBAL="/dev/null",GIT_CONFIG_SYSTEM="/dev/null")
-    git("init","-q","--bare",root,env=env);git("-C",root,"-c","credential.helper=","fetch","--depth=1","--no-tags","https://github.com/"+repo+".git",rev,env=env)
-    assert git("-C",root,"rev-parse","FETCH_HEAD",env=env).decode().strip()==rev
+    fetch_exact(repo,rev,root)
     inv=[];files={};total=0
     for e in git("-C",root,"ls-tree","-rl","-z",rev,env=env).split(b"\0"):
         if not e:continue

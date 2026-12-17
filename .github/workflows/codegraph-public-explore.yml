@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       repository:
-        description: Public GitHub owner/repository
+        description: Public GitHub shorthand or approved HTTPS Git repository
         required: true
         type: string
       revision:
@@ -26,6 +26,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify public acquisition contract
+        run: |
+          python3 .github/scripts/test-codegraph-source.py
+          python3 research/source-representation/corpus/test_public_source.py
       - name: Setup approved graph worker
         if: ${{ fromJSON(inputs.question).graph == true }}
         run: |
