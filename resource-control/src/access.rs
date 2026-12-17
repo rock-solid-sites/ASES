@@ -61,7 +61,7 @@ impl Policy {
             .ok_or_else(||Error::Invalid("request missing op".into()))?;
         let allowed = match grant.role.as_str() {
             "orchestrator" => ["snapshot","quote","reserve","acknowledge",
-               "begin_launch","launch_mock","job","events","timeline","catalog_states","catalog_models","evaluate_route"].contains(&op),
+               "begin_launch","launch_mock","cancel_unlaunched","job","events","timeline","catalog_states","catalog_models","evaluate_route"].contains(&op),
             "collector" => ["snapshot","job","events","timeline","observe_usage",
                "observe_lifecycle","observe_launch","observe_launch_exit","observe_receipt","provider_report","finalize","reconcile"].contains(&op),
             "viewer" => ["snapshot","job","events","timeline",
@@ -102,6 +102,17 @@ impl Policy {
                     return Err(Error::Invalid("launch identity outside reserved attempt".into()));
                 }
                 self.validate_route_bindings(&p,store)?;
+            }
+            "cancel_unlaunched" => {
+                let job=request.get("job_id").and_then(Value::as_str)
+                    .ok_or_else(||Error::Invalid("job scope required".into()))?;
+                let p=self.job_proposal(store,job)?;
+                self.authorize_proposal_scope(&grant,&p,store,true)?;
+                let supplied:LaunchIdentity=serde_json::from_value(request.get("identity").cloned()
+                    .ok_or_else(||Error::Invalid("cancellation identity required".into()))?)?;
+                if p.launch_identity().as_ref()!=Some(&supplied) {
+                    return Err(Error::Invalid("cancellation identity outside reserved attempt".into()));
+                }
             }
             "acknowledge"|"launch_mock" => {
                 let job=request.get("job_id").and_then(Value::as_str)

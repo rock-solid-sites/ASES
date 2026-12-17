@@ -258,3 +258,84 @@ fn bound_mock_direct_store_rejects_wrong_attempt() {
     assert_eq!(store.event_log(Some(&p.job_id)).unwrap(),events);
     assert_eq!(store.launch_mock(&p.job_id,"attempt-a",at+1).unwrap(),"MOCK_RUNNING");
 }
+
+#[test]
+fn exact_unlaunched_cancel_releases_claims_after_revocation_and_replays(){
+    let (_d,mut s,p,mut policy,at,rev)=fixture();
+    s.reserve(&p,rev,at).unwrap();
+    s.acknowledge(&p.job_id,"ack",rev,at).unwrap();
+    s.observe_usage("incidental",Some(&p.job_id),"meter-a",5,at,"fixture").unwrap();
+    let i=identity(&p);
+    policy.bindings.clear();
+    let request=json!({"op":"cancel_unlaunched","job_id":p.job_id,"identity":i});
+    assert!(policy.authorize(7001,&request,&s).is_ok());
+    let wrong=LaunchIdentity{request_fingerprint:"f".repeat(64),..i.clone()};
+    assert!(policy.authorize(7001,&json!({"op":"cancel_unlaunched","job_id":p.job_id,"identity":wrong}),&s).is_err());
+    assert!(s.cancel_unlaunched(&p.job_id,&wrong,at).is_err());
+    assert_eq!(balances(&mut s,at),vec![60,30,900]);
+    assert_eq!(s.cancel_unlaunched(&p.job_id,&i,at).unwrap(),"CLOSED");
+    assert_eq!(balances(&mut s,at),vec![95,50,1000]);
+    assert_eq!(s.cancel_unlaunched(&p.job_id,&i,at+1).unwrap(),"CLOSED_REPLAY");
+    assert!(s.begin_launch_with_identity(&p.job_id,&i.attempt_id,Some(&i),rev,at+1).is_err());
+    assert_eq!(s.event_log(Some(&p.job_id)).unwrap().iter().filter(|e|e["kind"]=="FINALIZED").count(),1);
+    assert!(s.resume_view(&p.job_id).is_ok());
+}
+
+#[test]
+fn exact_unlaunched_cancel_never_finalizes_granted_or_started_attempt(){
+    let (_d,mut s,p,_policy,at,rev)=fixture();
+    let i=identity(&p);
+    s.reserve(&p,rev,at).unwrap();
+    s.acknowledge(&p.job_id,"ack",rev,at).unwrap();
+    s.begin_launch_with_identity(&p.job_id,&i.attempt_id,Some(&i),rev,at).unwrap();
+    assert!(s.cancel_unlaunched(&p.job_id,&i,at).is_err());
+    let process=ProcessIdentity{pid:42,start_token:"fixture".into()};
+    s.observe_launch(&p.job_id,&i.attempt_id,&LaunchObservation::Started{process:process.clone()},at).unwrap();
+    s.observe_launch_exit(&p.job_id,&i.attempt_id,&LaunchExitObservation{
+        process,status:ProcessExitStatus::Code{code:0}},at).unwrap();
+    assert!(s.cancel_unlaunched(&p.job_id,&i,at).is_err());
+    assert_eq!(s.job(&p.job_id).unwrap()["state"],"RUNNING");
+    assert_eq!(balances(&mut s,at),vec![60,30,900]);
+}
+
+#[test]
+fn exact_unlaunched_cancel_requires_all_owners_and_orchestrator(){
+    let (_d,mut s,p,all,at,rev)=fixture();
+    s.reserve(&p,rev,at).unwrap();
+    let req=json!({"op":"cancel_unlaunched","job_id":p.job_id,"identity":identity(&p)});
+    assert!(all.authorize(7001,&req,&s).is_ok());
+    for (role,accounts) in [
+        ("orchestrator",vec!["account-a","account-b"]),
+        ("viewer",vec!["account-a","account-b","account-c"]),
+        ("collector",vec!["account-a","account-b","account-c"])] {
+        assert!(policy(7002,role,&accounts).authorize(7002,&req,&s).is_err());
+    }
+    assert_eq!(s.cancel_unlaunched(&p.job_id,&identity(&p),at).unwrap(),"CLOSED");
+    assert_eq!(balances(&mut s,at),vec![100,50,1000]);
+}
+
+#[test]
+fn cancel_and_grant_race_has_one_winner(){
+    use std::sync::{Arc,Barrier};
+    let (dir,mut s,p,_policy,at,rev)=fixture();
+    let path=dir.path().join("resource.sqlite");
+    s.reserve(&p,rev,at).unwrap();
+    s.acknowledge(&p.job_id,"ack",rev,at).unwrap();
+    let barrier=Arc::new(Barrier::new(2));
+    let b=barrier.clone();let p2=p.clone();let path2=path.clone();
+    let t=std::thread::spawn(move||{
+        let mut s=Store::open(path2).unwrap();let i=identity(&p2);
+        b.wait();s.cancel_unlaunched(&p2.job_id,&i,at).is_ok()
+    });
+    let i=identity(&p);barrier.wait();
+    let granted=s.begin_launch_with_identity(&p.job_id,&i.attempt_id,Some(&i),rev,at).is_ok();
+    let cancelled=t.join().unwrap();
+    assert_ne!(granted,cancelled);
+    if granted {
+        assert_eq!(s.job(&p.job_id).unwrap()["state"],"LAUNCHING");
+        assert_eq!(balances(&mut s,at),vec![60,30,900]);
+    } else {
+        assert_eq!(s.job(&p.job_id).unwrap()["state"],"CLOSED");
+        assert_eq!(balances(&mut s,at),vec![100,50,1000]);
+    }
+}

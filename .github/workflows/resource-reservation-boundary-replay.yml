@@ -19,6 +19,7 @@ jobs:
           cargo generate-lockfile
           rustc --version
           cargo --version
+          cargo test --locked --test resource_solver_functional --test access --test control --test resume_view --test route_evaluation --test launch_boundary_compare
           cargo build --locked --release --bin ases-resource-control --bin resource-gateway
           mkdir -p "$RUNNER_TEMP/rs-pilot"
           install -m 755 target/release/ases-resource-control target/release/resource-gateway "$RUNNER_TEMP/rs-pilot/"

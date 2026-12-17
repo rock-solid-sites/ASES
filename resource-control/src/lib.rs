@@ -1280,6 +1280,48 @@ impl Store {
         tx.commit()?;
         Ok("CLOSED".into())
     }
+    /// Abandon an exact, still-unlaunched bound attempt. Unlike finalize,
+    /// this operation can never close a running/launching job even if an
+    /// independent caller wins the admission race or the process exits.
+    /// It deliberately does not revalidate launch eligibility: revocation
+    /// must not prevent releasing an abandoned, unspent reservation.
+    pub fn cancel_unlaunched(&mut self,job:&str,identity:&LaunchIdentity,at:i64)->Result<String>{
+        check_id(job,"job")?;
+        let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let row:Option<(String,Option<String>,Option<String>,String)>=tx.query_row(
+            "SELECT state,outcome,launch_id,proposal FROM jobs WHERE id=?1",[job],
+            |r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
+        let (state,outcome,launch_id,raw)=row.ok_or_else(||Error::Invalid("unknown job".into()))?;
+        let p:Proposal=serde_json::from_str(&raw)?;
+        if p.job_id!=job || p.launch_identity().as_ref()!=Some(identity) {
+            return Err(Error::Conflict("cancellation identity outside reserved attempt".into()));
+        }
+        let effects:i64=tx.query_row(
+            "SELECT COUNT(*) FROM events WHERE job_id=?1 AND kind IN ('LAUNCH_INTENT','MOCK_LAUNCH','LAUNCH_STARTED_OBSERVED','LAUNCH_NOT_CREATED_OBSERVED','LAUNCH_EXIT_OBSERVED')",
+            [job],|r|r.get(0))?;
+        if launch_id.is_some() || effects!=0 {
+            return Err(Error::Conflict("launch intent or effect exists; cancellation requires reconciliation".into()));
+        }
+        let event_id=format!("{job}:final:cancelled");
+        let payload=json!({"outcome":"cancelled","profile":"exact_unlaunched_cancellation","identity":identity});
+        if state=="CLOSED" {
+            let old:Option<(String,String)>=tx.query_row("SELECT kind,payload FROM events WHERE id=?1 AND job_id=?2",
+                params![event_id,job],|r|Ok((r.get(0)?,r.get(1)?))).optional()?;
+            if outcome.as_deref()==Some("cancelled") &&
+               old.is_some_and(|(kind,raw)|kind=="FINALIZED" && serde_json::from_str::<Value>(&raw).ok().as_ref()==Some(&payload)) {
+                tx.commit()?;return Ok("CLOSED_REPLAY".into());
+            }
+            return Err(Error::Conflict("job has a different terminal disposition".into()));
+        }
+        if !matches!(state.as_str(),"RESERVED"|"AUTHORIZED") || outcome.is_some() {
+            return Err(Error::Conflict(format!("unlaunched cancellation forbidden from state {state}")));
+        }
+        tx.execute("UPDATE jobs SET state='CLOSED',outcome='cancelled' WHERE id=?1",[job])?;
+        Self::log(&tx,&event_id,Some(job),"FINALIZED",at,payload)?;
+        tx.commit()?;
+        Ok("CLOSED".into())
+    }
+
     pub fn expire_unlaunched(&mut self,at:i64)->Result<usize>{
         let tx=self.db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut stmt=tx.prepare("SELECT id FROM jobs WHERE state IN ('RESERVED','AUTHORIZED') AND expires_at<=?1")?;
