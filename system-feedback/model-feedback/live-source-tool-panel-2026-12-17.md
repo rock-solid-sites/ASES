@@ -46,3 +46,19 @@ Offer targeted expansion of existing immutable evidence handles by path/range, c
 Separate substantive task and feedback prompts; structured output alone did not guarantee correct semantic fields. Compare actual tasks and genuine manual baseline once composed Console exists, including small models, specialists, scope denials, requested expansions, recoveries, actual completed answer, calls/usage and provider failures. Treat expansion as a candidate, not yet implemented. No universal model ranking, efficiency gain, automatic reset, new service, funding or deployment authority claimed.
 
 Focused Flint state at documentation: running.
+
+## Feedback-only continuation — 2026-12-17
+
+The operator requested reattempting unfinished feedback without rerunning the test. Reconstructed visible transcripts, including actual previous tool calls/results, were submitted to the same model routes for feedback only. No new source acquisition, receipt inspection, policy preflight or CI dispatch was performed. This is a new inference from the recorded visible interaction, not exact restoration of hidden model state.
+
+ScaleDown Toolcall Fast returned one feedback-only structured call (HTTP 200). Its original observations include:
+
+> The primary friction was the strict validation on the `repository` parameter format. The initial call using the full URL (`https://tangled.org/...`) succeeded, but subsequent retries using the DID string (`did:plc:...`) were rejected with 'exact public evaluation scope required'.
+
+> ...the `inspect_source_receipt` calls were redundant; calling it multiple times with the same `request_id` yielded identical results without adding value, suggesting the interface could benefit from idempotency checks or a clearer indication that the packet was already processed.
+
+It requested accepting canonical equivalent repository identifiers or giving precise format guidance, and an already-verified signal for duplicate readback. It valued line-numbered evidence and verification, and acknowledged the uncompleted preflight task. The evaluator also required an exact question string; the rejected calls differed in both repository and question, so the individual contribution of each difference was not isolated. Do not attribute the harness restriction to the entire production CLI. The receipt establishes the verified evidence boundary, not complete source coverage. The structured feedback-only sink was deliberately used because this specialist is a constrained tool-call model; this result does not establish general conversational reasoning ability.
+
+Qwen3.5-9B and GPT-OSS-120B feedback-only retries returned HTTP 429 with Retry-After about 1,278,792 seconds (14.8 days); further immediate retries stopped. Initial GLM feedback-only retry returned upstream HTTP 429, Retry-After 5 seconds. The earlier focused Flint attempt had terminated with a remote connection closure after successful source retrieval; the new feedback-only attempt uses its earlier terminal compound transcript instead of repeating that ambiguous request. The fresh Flint continuation and one GLM retry after the indicated interval were still awaiting responses at the follow-up evidence snapshot.
+
+This increases the number of model families providing useful interface feedback to three at this snapshot, and independently supports canonical input normalization and compact default verification status. It does not qualify the composed Console or constitute a matched UX comparison. Raw follow-up evidence preserved privately in vps-bootstrap commit f6d5fcce21e5bb62fc839396434cef864e50ec9e, evidence/2026-12-17-console-usability-panel/followups/. No paid fallback.
