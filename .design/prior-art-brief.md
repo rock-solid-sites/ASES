@@ -11,49 +11,36 @@ purpose: Operator-conducted external prior-art scan; agents must not duplicate t
 
 # Purpose
 
-We run fleets of LLM agents (builders, reviewers, auditors) dispatched from a coordination CLI. On 2026-08-23 five froze silently across four distinct causes. We are building the support system so none of this needs a human noticing. Hard constraints: zero budget; consumers are agents, so outputs must be machine-readable first; one Linux server; every mechanism must survive the question - what if the monitor itself dies?
-
-This brief exists so the OPERATOR can check existing tools before we build, avoiding agent webfetch bursts entirely.
+This derived research brief documented an operator-conducted prior-art scan for support systems around fleets of LLM agents launched from a coordination CLI. Its evidence base was a five-agent freeze incident on 2026-08-23, attributed to four causes and recorded in issues #417, #419, #423, and #429 and their forensics comments. The brief set constraints of zero budget, machine-readable outputs for agent consumers, deployment on one Linux server, and resilience to monitor failure. It was intended to avoid duplicating research through agent webfetch; it did not report completed research or adopted designs. [Original lines 1–16, 56–57]
 
 # Component 1 - Semantic liveness detection (the core problem)
 
-Know within one minute whether a long-running agent is healthy, rate-limit-parked with a resume time, stream-dead, or stuck in a repetition spiral - and auto-kill only the spiral case.
-
-Classic supervisors (systemd, monit, pm2) detect process exit. Our failures are processes alive but uselessly waiting - liveness is semantic, signaled only in a shared log file (AI_APICallError lines versus bare silence versus repeated phrases).
-
-Check: log-tail alerting (Loki/Promtail, Vector); LLM-agent observability platforms (LangSmith, Langfuse, AgentOps, Arize Phoenix, OpenTelemetry GenAI conventions) - do any do runtime stall or parking detection rather than post-hoc tracing?
-
-Research question: does any agent framework expose agent-is-quota-parked-resumes-at-T as a first-class state?
+The central need was to distinguish, within one minute, a healthy agent, one parked by rate limits with a known resume time, a dead output stream, and a repetition spiral. Only the spiral case was proposed for automatic termination. The brief observed that conventional supervisors such as systemd, monit, and pm2 detect process exit, while the incident failures involved live but unproductive processes. It identified shared-log signals—API error lines, silence, or repeated phrases—as potential evidence, not validated detection criteria. It asked whether log shippers or agent observability tools could detect runtime stalls or quota parking, and whether any framework exposed “quota-parked-until-T” as a first-class state. [Original lines 18–26]
 
 # Component 2 - Continuous event-driven ingestion
 
-Replace polling with tail -F on the shared opencode log, attributing lines to agents, feeding a classifier. Check how existing shippers handle rotation plus multi-writer attribution within a single-box stdlib-python constraint.
+A proposed replacement for polling was to follow the shared OpenCode log, attribute lines to agents, and send them to a classifier. Open questions included log rotation and attribution when multiple writers share a file, under a single-server, standard-library Python constraint. [Original lines 28–30]
 
 # Component 3 - Repetition-spiral auto-kill
 
-Detect same-phrase-repeating output streams and terminate within roughly 90 seconds without killing legitimately verbose tasks. Check LLM-framework max-iteration and recursion-limit guards (LangGraph/LangChain) for sophistication level.
+The proposed control would detect repeated phrases and terminate a spiral in roughly 90 seconds while avoiding false kills of legitimately verbose tasks. The brief called for comparison with LangGraph/LangChain iteration and recursion limits; it did not establish that the target or safeguards had been implemented or tested. [Original lines 32–34]
 
 # Component 4 - Persistent status panel with lifecycle gates
 
-Side-pane table of every agent (role, model, state, age) updating itself; rows clear only through defined gates (merge clears green rows; frozen rows pin until human decides); click-to-intervene later. Check OpenCode 2 plugin UI capabilities and dashboards-for-agent-fleets prior art.
+The proposed panel would show each agent’s role, model, state, and age, with defined row-clearing rules: merged work would clear green rows, while frozen rows would remain until human decision. Click-to-intervene was deferred as a later possibility. OpenCode 2 UI capabilities and agent-fleet dashboards were research questions, not selected implementations. [Original lines 36–38]
 
 # Component 5 - Dispatch declarations and plan linter
 
-Every dispatch declares estimate duration, planned units, model provenance; a linter validates plans pre-launch (commit cadence achievable, dependencies exist, atomization granularity sane). Tonight's collator died because its inputs lived on unmerged branches - exactly what a dependency check catches. Check CI-pipeline linting and Terraform-plan validate-before-apply patterns.
+The proposal was to require dispatch declarations for estimated duration, planned units, and model provenance, then lint plans before launch for feasible commit cadence, valid dependencies, and appropriate task granularity. The brief cited a collator failure caused by inputs on unmerged branches as an example of a dependency problem such a check might catch. CI linting and Terraform validate-before-apply were comparison points, not adopted solutions. [Original lines 40–42]
 
 # Component 6 - Human transition gates as popups
 
-Git push and risky launches render a native yes/no prompt with context instead of hard-block or free-run. Check opencode permission ask action, GitHub Environment approvals, LangGraph interrupts.
+The proposal was to show a contextual native yes/no prompt for Git pushes and risky launches, instead of either blocking outright or allowing them freely. OpenCode permission prompts, GitHub Environment approvals, and LangGraph interrupts were listed for comparison. [Original lines 44–46]
 
 # Component 7 - Session archive and wind-down protocol
 
-Weekly export of session transcripts to compressed JSONL plus index; off-box sync via rclone to an unpinned provider; destination-side read-back verification; only then prune server copies. Check backup ecosystems with automated restore verification (restic, borg communities) and anything exporting LLM session histories to durable readable formats.
+The proposed archive flow was a weekly export of transcripts to compressed JSONL with an index, off-server synchronization through rclone to an unpinned provider, destination read-back verification, and pruning server copies only afterward. Restic/Borg restore verification and durable readable exports of LLM sessions were research topics. No archive workflow or backup result was reported as adopted or verified. [Original lines 48–50]
 
 # Cross-cutting research questions
 
-1. Has anyone built LLM-session-aware supervision rather than process supervision? Our exact niche may be empty.
-2. Prior art for machine-consumable status surfaces - dashboards designed for agent readers with token budgets?
-3. Has any retry-library or framework surfaced parked-versus-dead as a monitoring concern?
-4. Does the MAST/AdaMAST/ATLAS corpus taxonomize silent-freeze detection already?
-
-Note: component evidence base is the 2026-08-23 incident set documented on issues #417, #419, #423, #429 and the forensics result comments thereon.
+The scan asked whether prior work covered LLM-session-aware rather than process-level supervision, machine-consumable status displays for agents with token budgets, parked-versus-dead monitoring in retry libraries, and silent-freeze detection in the MAST/AdaMAST/ATLAS corpus. These were open questions; the brief supplied no findings answering them. [Original lines 52–57]

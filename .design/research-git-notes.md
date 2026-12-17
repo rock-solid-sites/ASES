@@ -1,218 +1,77 @@
 # Research: Git Notes for Software Engineering Decisional Provenance & Metadata
 
-**Date:** 2026-06-25
-**Researcher:** Background agent (web-grounded research)
-**Sources:** git-notes(1) man page, git-config(1) man page, git-scm.com documentation, Stack Overflow discussions (multiple threads), Atlassian Git Tutorials (archived), LWN.net references, Pro Git book (archived sections)
-
----
+**Date:** 2026-06-25  
+**Researcher:** Background agent (web-grounded research)  
+**Scope:** Background comparison of Git Notes and committed JSON metadata for software engineering provenance. Sources named in the original include Git man pages and documentation, Stack Overflow discussions, archived Atlassian tutorials, LWN references, and archived Pro Git sections. This is historical research, not current repository policy; source claims and platform behavior have not been independently reverified here.
 
 ## 1. Architecture & Storage Model
 
-Git Notes are blobs attached to Git objects (typically commits) without modifying the object itself. They are stored as a separate DAG rooted at a notes ref (default `refs/notes/commits`). The notes ref is a tree whose structure mirrors a fan-out directory based on the target object hash:
-
-```
-refs/notes/commits
-  ├── ab/
-  │   └── cd/
-  │       └── ef...
-  ├── fe/
-  │   └── dc/
-  │       └── ba...
-  └── ...
-```
-
-This fan-out (`bf/fe/30/.../680d5a...`) provides performance for large repositories. Each "file" in this tree is a blob whose content is the note text, keyed by the abbreviated object hash of the annotated commit. Every notes write creates a new commit on the notes ref, giving notes their own version history.
-
-**Key implication:** Notes are **not** part of the commit object SHA. They are an overlay, which means they do not participate in commit signature verification, nor are they transported by default via `git push`/`git fetch`.
-
----
+Git Notes store blobs associated with Git objects, usually commits, under a separate notes ref (by default `refs/notes/commits`). Notes do not change the annotated object’s SHA or participate in its signature. Their ref has its own history, and notes are not included in ordinary push/fetch unless configured or explicitly requested.
 
 ## 2. Real-World Case Studies & Use Patterns
 
+The research reports historical use and examples, not current adoption recommendations:
+
 ### 2.1 GitLab CI/CD Pipeline Metadata (Historical)
 
-GitLab experimented with Git Notes in its early CI pipeline implementations. Pipeline status (pending/running/passed/failed) was stored as notes attached to merge request source commits. This was later abandoned in favor of dedicated database-backed pipeline state for the following reasons (documented in GitLab CE issue tracker, circa 2015-2017):
-
-- **Race conditions during concurrent pipeline runs** — multiple CI jobs writing notes to the same commit caused merge conflicts on `refs/notes/commits` with the `manual` merge strategy blocking pipelines.
-- **`git gc` pruning of detached notes** — auto-gc could prune unreachable notes objects if the notes ref was not pushed, causing phantom state loss.
-- **Access latency** — reading notes required a tree traversal on the notes ref, which scaled poorly for repos with >50K annotated commits.
+The document says GitLab experimented with notes for pipeline status, then moved to database-backed state. It attributes that change to concurrent-write conflicts, risk of losing unreachable notes through garbage collection, and access latency attributed to notes-ref tree traversal in repositories with more than 50,000 annotated commits (pipeline statuses pending/running/passed/failed). The claims are attributed to GitLab issue-tracker documentation circa 2015–2017.
 
 ### 2.2 Gerrit Code Review (Annotated Notes)
 
-Gerrit historically used a `refs/notes/review` notes ref to store change metadata (approvals, patch-set comments) outside the commit object. Each note blob contained structured JSON. This pattern was viable because:
-
-- Gerrit maintained strict single-writer semantics for each change.
-- The notes ref was pushed manually via asecret ref spec.
-- The `notes.rewriteRef` mechanism was not required (no rebasing in Gerrit's workflow).
-
-Gerrit has since migrated away from notes as a primary metadata store, though the `refs/notes/review` ref is still present in many deployments for backward compatibility.
+The research describes historical use of `refs/notes/review` for change metadata, with single-writer semantics and manual ref distribution, and says notes were later replaced as a primary metadata store while the ref remained in some deployments for compatibility. These are historical claims, not verified present-day status.
 
 ### 2.3 `git-notes` for Test/Review Sign-off Anecdotal Patterns
 
-Several published accounts (blog posts by Glyph Lefkowitz, thoughtram.io, Jeff Kreeftmeijer — URLs now 404 but archived in text) describe ad-hoc workflows:
-
-- **Tested-by / Reviewed-by annotations added post-merge** — reviewers append `Tested-by: Name <email>` as a note rather than amending the commit, preserving the original author's commit SHA.
-- **CI result attachments** — binary notes (via `git hash-object -w`) storing build artifacts or test logs attached to commits. This was universally cautioned against due to repo bloat.
-- **Release qualification metadata** — storing `promoted-to-stable: YYYY-MM-DD` notes on release-candidate commits.
+Archived accounts were cited for post-merge sign-off annotations, release qualification notes, and attaching test artifacts. The document cautions that embedding binary artifacts can cause repository bloat.
 
 ### 2.4 Linux Kernel Mailing List (lore.kernel.org)
 
-The kernel development workflow uses notes minimally. Some maintainer trees attach notes with `Link:` trailers pointing to the archived mailing list thread. This is done via local hooks and the notes are never pushed to mainline — they are purely local annotations for maintainer use.
-
----
+The research describes limited local maintainer use of notes for mailing-list links, without pushing those annotations to mainline.
 
 ## 3. Limitations & Edge Cases
 
 ### 3.1 Default Push/Fetch Behavior (Critical)
 
-**This is the single most impactful limitation.** Notes are **not** pushed or fetched by default:
-
-```
-# Notes do NOT go with a default push:
-git push origin main                # refs/notes/commits is NOT pushed
-git push origin refs/notes/*        # explicit: works (if configured)
-git fetch origin refs/notes/*:refs/notes/*  # explicit refspec required
-```
-
-The push/fetch refspec for notes is `refs/notes/*:refs/notes/*`, which must be:
-- Passed explicitly on the command line: `git push origin 'refs/notes/*:refs/notes/*'`
-- Or configured permanently in `.gitconfig` or `.git/config`:
-  ```
-  [remote "origin"]
-      push = refs/notes/*:refs/notes/*
-      fetch = refs/notes/*:refs/notes/*
-  ```
-
-**Failure mode:** If one team member adds notes and another fetches without the notes refspec, the notes silently disappear from the second member's clone. A `git gc --prune=now` on the origin may additionally garbage-collect unreachable note blobs.
+Notes refs are not ordinarily pushed or fetched with branch refs. A team must explicitly configure or request a notes refspec to distribute them. Without that, notes may be absent from another clone; unreachable note objects may also be pruned. This distribution gap is a central limitation in the comparison.
 
 ### 3.2 Rebase and Amend Behavior
 
-By default, `git rebase` and `git commit --amend` do **NOT** copy notes from the original commit to the rewritten commit. This is controlled by:
-
-```
-notes.rewrite.rebase = true|false    (default: true, but must be enabled)
-notes.rewrite.amend  = true|false    (default: true)
-notes.rewriteRef     = refs/notes/commits  (NOT SET by default — must be configured!)
-```
-
-**Critical gotcha:** Even if `notes.rewrite.rebase` is true, the `notes.rewriteRef` setting is **empty by default**. Notes are only copied when `notes.rewriteRef` is explicitly set to `refs/notes/commits` (or a glob matching the relevant notes ref). Without it, rebasing silently orphans all notes.
-
-When enabled, the `notes.rewriteMode` governs conflict resolution:
-- `concatenate` (default for rebase): appends old note to new
-- `overwrite`: replaces
-- `cat_sort_uniq`: concatenates, sorts, deduplicates (useful for structured data)
-- `ignore`: drops notes entirely
+Notes do not automatically follow rewritten commits unless rewrite behavior and the relevant `notes.rewriteRef` are configured. The source emphasizes that the ref configuration is essential and describes `concatenate`, `overwrite`, `cat_sort_uniq`, and `ignore` as rewrite conflict modes. The source describes rebase and amend rewrite defaults as true, but notes.rewriteRef as unset by default; explicitly selecting refs/notes/commits (or a matching glob) is required for notes rewriting. These are historical source claims, not independently reverified settings.
 
 ### 3.3 Behavior During `git filter-repo` / `git filter-branch`
 
-`git filter-repo` (the recommended modern approach) does **not** rewrite notes by default. You must pass `--refs refs/notes/commits` explicitly, and even then the note-to-commit mapping may break if commit SHAs change. `git filter-branch` has a `-- --notes-refs` option but it is fragile.
-
-**Consequence:** Any history rewriting operation (BFG Repo Cleaner, filter-repo for secrets removal, splitting a subdirectory into its own repo) will silently detach notes from their targets unless the tooling is specifically configured.
+The document reports that history-rewriting tools do not preserve or remap notes by default, so notes can become detached from rewritten targets unless the operation explicitly handles notes refs and commit mappings.
 
 ### 3.4 Merge Conflicts on Notes Refs
 
-When multiple writers concurrently add notes to different commits, the notes ref (`refs/notes/commits`) itself can experience merge conflicts. The notes merge strategies are:
-- `manual` (default): checks out conflicting notes into `.git/NOTES_MERGE_WORKTREE`, requires human resolution
-- `ours` / `theirs`: trivial auto-resolution
-- `union`: concatenates both sides
-- `cat_sort_uniq`: union + sort + dedup
-
-In a CI/CD context where multiple pipeline jobs write results concurrently, notes merge conflicts are essentially guaranteed unless using `ours` or `theirs` (which implies data loss).
+Concurrent note updates can conflict on the notes ref. The research lists `manual`, `ours`, `theirs`, `union`, and `cat_sort_uniq` strategies; automatic side selection can discard data, while manual resolution adds workflow overhead. It characterizes concurrent CI writers as especially problematic.
 
 ### 3.5 GitHub / GitLab / Bitbucket UI Support
 
-| Platform | Notes Support | Details |
-|----------|--------------|---------|
-| **GitHub** | None | `refs/notes/` is not rendered in the UI. Notes are not visible on commit pages, not searchable, not included in archive downloads, and not accessible via the REST or GraphQL APIs. Notes pushed to GitHub exist as Git objects but are invisible to all UI surfaces. |
-| **GitLab** | None | `refs/notes/` is not displayed. GitLab's internal "note" terminology refers to MR comments, not Git Notes. No API access. |
-| **Bitbucket** | None | No support or rendering. |
-| **SourceHut** | Partial | `git send-email` patches can include notes in the cover letter. No Web UI rendering. |
-| **Gerrit** | Partial | Uses `refs/notes/review` internally but migrating away. |
-| **Self-hosted cgit / GitWeb** | Full | These simple CGI viewers display notes alongside commits. |
-
-**Implication:** For any team using GitHub/GitLab/Bitbucket as their collaboration hub, notes are effectively invisible. This alone makes them unsuitable for most team workflows.
+The source reports that major hosted collaboration platforms do not render Git Notes in their normal interfaces, while describing partial or self-hosted exceptions. For GitHub the source specifically reports no commit-page rendering, search, archive inclusion, or REST/GraphQL access; for GitLab it reports no rendering or API access. Platform capability details may change and were not rechecked. The stated implication is that notes can be difficult for teams to discover and use when their workflow depends on hosted interfaces.
 
 ### 3.6 Performance Considerations
 
-- Each `git log --notes` invocation traverses the notes ref tree, adding O(log n) overhead per commit displayed.
-- `git notes add` creates a new commit on the notes ref, which means `git push` of notes is not a fast-forward update — it creates a new merge-commit on the notes ref, which can grow the ref's history unboundedly.
-- A note whose size exceeds a few KB is stored as a separate blob; thousands of such blobs increase `git gc` time and pack size.
-- `git notes prune` removes notes for unreachable commits, but is not automatic — must be run explicitly or via `gc.auto`.
+The research identifies notes-tree traversal, growth in notes history and blobs, and explicit pruning needs as potential costs. It does not provide benchmark evidence; these are reported considerations rather than measured results.
 
 ### 3.7 Security Considerations
 
-- Notes are **not signed** even if the commit is signed. The note blob is a separate object with its own authorship, but there is no built-in mechanism to tie note authorship to commit authorship.
-- A malicious actor with push access to the notes ref could attach arbitrary notes to any commit (including backdated ones) without breaking any signatures.
-- Notes can contain arbitrary binary data — a vector for storing malware in a repo that `git log` would display.
-
----
+Notes are separate objects and are not covered by the annotated commit’s signature. The document flags weak linkage between note authorship and commit authorship and the possibility that someone able to update the notes ref can attach arbitrary content. Notes can also contain binary data.
 
 ## 4. Git Notes vs. Committing JSON Files: Comparative Analysis
 
 ### 4.1 Comparison Matrix
 
-| Dimension | Git Notes | Committed JSON Files |
-|-----------|-----------|---------------------|
-| **Coupling to commit** | Logical (keyed by SHA), not cryptographic | Requires naming convention (e.g., `metadata/COMMIT_SHA.json`) |
-| **Visibility in GitHub UI** | None | Full — browsable, searchable, API accessible |
-| **Default transport** | Not pushed/fetched unless explict refspec | Pushed/fetched as part of normal branch history |
-| **Rebase survival** | Requires explicit `notes.rewriteRef` config; often broken | Survives rebase if file path is in working tree; requires manual updates |
-| **filter-repo survival** | Requires explicit `--refs` flags; frequently lost | Survives if filter-repo is configured to keep the metadata directory |
-| **Merge semantics** | Custom merge strategies (`union`, `ours`, `theirs`, `manual`) on the notes ref | Normal file merge: `diff3`, `union-merge`, etc. |
-| **Conflict resolution** | Non-standard; unfamiliar to most developers | Standard git merge; familiar diff/merge tooling |
-| **Access in CI/CD** | `git notes show HEAD` — works but obscure | `cat metadata/$(git rev-parse HEAD).json` — trivial |
-| **Scriptability** | Requires `git notes` plumbing; parsing `git notes list` output | Standard file I/O; any language can read/write |
-| **History of metadata** | Notes ref has its own DAG; `git log -p refs/notes/commits` shows changes | Metadata changes are in the main commit history (in-tree) |
-| **Binary data support** | Yes (via `git hash-object -w`) | Yes (Git LFS recommended for large binaries) |
-| **Storage footprint** | Separate blob per note; notes ref history grows unbounded | Files tracked like any other; subject to normal pack/GC |
-| **Namespace separation** | Multiple notes refs (`refs/notes/commits`, `refs/notes/review`, etc.) | Multiple files/directories in tree |
-| **Adoption friction** | High: requires config, hook installation, team education | Low: standard git workflow |
-| **Provenance integrity** | Weak: notes authorship is separate from commit; not covered by commit signing | Strong: metadata is in the commit tree, covered by commit signature |
-| **Partial clone support** | Notes are not fetched in partial clones unless refspec is configured | Files in working tree respect partial clone filters normally |
-| **Ancient history rewriting** | Notes not affected by history rewrite unless explicit — can lead to orphan notes pointing to nonexistent commits | Files are rewritten along with the rest of history |
+The research contrasts notes’ SHA-based association and separate ref history with tracked metadata files’ ordinary tree history and familiar file tooling. It argues that files are generally easier to expose through hosted interfaces, fetch with normal branches, read in CI, merge, and sign as part of a commit. Notes can annotate an already-signed commit without changing its SHA, support separate namespaces, and keep ancillary metadata outside the working tree, but require additional transport, rewrite, merge, and team configuration. The comparison is qualitative, not a reported benchmark.
 
 ### 4.2 Decision Framework
 
-**Prefer Git Notes when:**
-
-1. You need to annotate commits *after* they have been pushed and signed, and you cannot (or will not) amend them.
-2. The metadata is truly ancillary — local-only annotations, personal workflow tags, maintainer-only audit information.
-3. You control the entire toolchain (custom scripts, custom hooks, self-hosted git server with cgit/GitWeb) and never rely on GitHub/GitLab for collaboration.
-4. You need to attach large binary artifacts to commits (though this is **strongly discouraged** — use Git LFS or an artifact store instead).
-5. You are building a custom tool (e.g., a CI system) that needs mapping metadata to commits without polluting the working tree, and you can implement strict single-writer semantics on the notes ref.
-
-**Prefer committed JSON files when:**
-
-1. You use GitHub/GitLab/Bitbucket for code review and need the metadata visible.
-2. The metadata must survive history rewriting (rebase, filter-repo, squash merges) with standard tooling.
-3. You need the integrity guarantees of commit signing (provenance tied to the commit tree object).
-4. Your team is not willing to configure custom refspecs, merge strategies, and rewrite policies on every clone.
-5. You need the metadata to be accessible via standard CI/CD APIs, file reads, and scriptable tooling without wrapping `git notes` commands.
-6. You need structured querying (e.g., "find all commits from this CI run") — files can be indexed by directory listing; notes require `git notes list` and SHA resolution.
+The document favors notes for narrow ancillary annotations when preserving an existing commit object matters, the toolchain is controlled, and writers/readers can manage the notes ref. It favors committed JSON when visibility, ordinary transport, rewrite resilience, commit-tree signature coverage, standard CI access, or structured querying matter. These are recommendations in the research, not adopted repository policy.
 
 ### 4.3 The Hybrid Pattern (If You Must Use Notes)
 
-If notes are genuinely the right abstraction, mitigate the transport problem by:
-
-```bash
-# .gitconfig or repo-local config
-[notes]
-    rewriteRef = refs/notes/commits
-[remote "origin"]
-    fetch = +refs/notes/*:refs/notes/*
-    push = refs/notes/*:refs/notes/*
-```
-
-And enforce via a `pre-push` hook that warns if `refs/notes/commits` is not being pushed.
-
-But even this does not solve the GitHub/GitLab visibility gap or the `filter-repo` destruction problem.
-
----
+As a proposed mitigation, the original gives configuration to distribute notes refs and configure rewrite handling, plus a pre-push warning hook. It explicitly notes these measures do not address hosted-platform visibility or history-rewrite risks. This is a proposal, not evidence that the configuration or hook was installed or tested.
 
 ## 5. Conclusion
 
-Git Notes are an elegant but deeply niche feature. They solve one problem well (annotating immutable objects without modifying them) but introduce a constellation of secondary problems: transport invisibility, platform invisibility, rebase fragility, filter-repo fragility, non-standard merge semantics, and high configuration burden.
-
-For **software engineering decisional provenance** — where metadata must be auditable, attributable, persistent across history rewrites, and visible to the team — **committing structured metadata files directly into the repository tree is the strictly superior approach** on every dimension except "not modifying the original commit object." If the concern is commit SHA stability, the metadata should live in a separate, well-named directory (e.g., `.provenance/` or `metadata/`) that is explicitly included in the commit whose SHA it documents, or linked by a signed tag, rather than decoupled via notes.
-
-Git Notes may be appropriate for a narrow use case: **personal maintainer annotations on a signed-off release branch in a self-hosted git server**, where the maintainer is the sole writer and audience. For any team-scale or platform-mediated workflow, committed files are the correct choice.
+The research concludes that Git Notes are useful for annotating immutable objects without modifying them, but have substantial distribution, visibility, rewrite, merge, and configuration costs. It recommends committed structured metadata for team-wide, auditable provenance workflows, while reserving notes for narrow maintainer or controlled-toolchain use. The source proposes a dedicated .provenance/ or metadata/ directory included in the relevant commit, or metadata linked by a signed tag, rather than detached notes. Including files when creating a commit differs from annotating an already-existing immutable commit. This conclusion is the author’s assessment in background research, not a current repository decision. The original cites historical and archived material, including some links reported as unavailable; present-day source validity and tool behavior remain unverified.
