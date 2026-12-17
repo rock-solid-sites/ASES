@@ -1,6 +1,6 @@
 ---
 title: ASES Task-Scoped Information and Handoff Method
-version: 2026-12-17.1
+version: 2026-12-17.2
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -132,7 +132,7 @@ The coordinator owns intake and verifies the durable receipt (repository ref/pat
 
 ### System usability and operational feedback
 
-For material observations about the experience of using ASES-related systems (human or model), preserve or link the attributable original in [Issues and Feedback](../../issues-and-feedback/INDEX.md). Include successful patterns as well as friction; distinguish firsthand preference, observed outcome, mechanism hypothesis and subsequent evaluation. Keep the existing capability registry for model/route capability evidence and Failure Matrix for failure evidence. Reuse a single original with links when several records are relevant; preserve different perspectives and privacy scope. Do not collect routine immaterial feedback, impose a new per-task checklist or treat a suggestion as an implementation decision.
+For material observations about the experience of using ASES-related systems (human or model), preserve or link the attributable original in [System Feedback](../../system-feedback/INDEX.md). Include successful patterns as well as friction; distinguish firsthand preference, observed outcome, mechanism hypothesis and subsequent evaluation. Keep the existing capability registry for model/route capability evidence and Failure Matrix for failure evidence. Reuse a single original with links when several records are relevant; preserve different perspectives and privacy scope. Do not collect routine immaterial feedback, impose a new per-task checklist or treat a suggestion as an implementation decision.
 
 When designing or changing a system, retrieve only feedback that could change the current requirements or acceptance. Route justified changes through existing owner decisions and work records, then link evaluation against actual comparable workloads back to the feedback. Include correctness, authority, recovery and useful task outcome alongside cognitive and interaction cost; never infer improvement from lower token/call counts alone. Existing Paperclips multi-perspective retrospectives may contribute original accounts and independent synthesis without a new mandatory ceremony. This is an intake and design-use convention, not an automatic dispatch or runtime enforcement rule.
 

@@ -1,6 +1,6 @@
 ---
 title: ASES Documentation Navigation and Authority Index
-version: 1.0.43
+version: 1.0.44
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -42,7 +42,7 @@ Other documents under `docs/methodology/`, `docs/standards/`, `docs/requirements
 
 ## Shared system-design feedback
 
-[Issues and Feedback](../issues-and-feedback/INDEX.md) records model/operator experience of using systems, operational friction and successful interaction patterns, with candidate improvements and evaluation links. Consult relevant entries during design and construction; this is design evidence, not a second capability registry or adopted requirements. The Failure Matrix retains failure evidence and the existing capability registry retains model/route observations.
+[System Feedback](../system-feedback/INDEX.md) records model/operator experience of using systems, operational friction and successful interaction patterns, with candidate improvements and evaluation links. Consult relevant entries during design and construction; this is design evidence, not a second capability registry or adopted requirements. The Failure Matrix retains failure evidence and the existing capability registry retains model/route observations.
 
 ## Individual ASES projects
 

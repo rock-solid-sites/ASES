@@ -1,6 +1,6 @@
 ---
 title: ASES Bounded Project Build Method
-version: 2026-12-17.1
+version: 2026-12-17.2
 program: ASES
 layer: Methodology
 document_type: Methodology Specification
@@ -54,7 +54,7 @@ Search broadly for existing implementations, protocols, standards, adjacent desi
 
 ### 3. Requirements and design
 
-Define required behavior, states, boundaries, failure semantics and interfaces. Search findings are evidence: they may supply mechanisms or cause requirements/design to change. When building or modifying user-facing or model-facing systems, consult the relevant [Issues and Feedback](../../issues-and-feedback/INDEX.md) records alongside current owner requirements. Separate original observations from candidate solutions and adopted decisions; consider cognitive, discovery, interaction, recovery and epistemic friction where material. Translate accepted improvements into observable behavior and discriminating checks rather than adding a parallel implementation process.
+Define required behavior, states, boundaries, failure semantics and interfaces. Search findings are evidence: they may supply mechanisms or cause requirements/design to change. When building or modifying user-facing or model-facing systems, consult the relevant [System Feedback](../../system-feedback/INDEX.md) records alongside current owner requirements. Separate original observations from candidate solutions and adopted decisions; consider cognitive, discovery, interaction, recovery and epistemic friction where material. Translate accepted improvements into observable behavior and discriminating checks rather than adding a parallel implementation process.
 
 ### 4. Targeted source inspection and reuse map
 
