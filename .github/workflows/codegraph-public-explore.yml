@@ -1,14 +1,8 @@
-name: Source evidence expansion
-run-name: ases-expand ${{ fromJSON(inputs.question).id }}
+name: Source candidate comparison
+run-name: source-candidates-${{ inputs.question }}
 on:
   workflow_dispatch:
     inputs:
-      repository:
-        required: true
-        type: string
-      revision:
-        required: true
-        type: string
       question:
         required: true
         type: string
@@ -16,25 +10,21 @@ permissions:
   contents: read
   actions: read
 jobs:
-  expand:
+  compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Test evidence expansion
-        run: python3 research/source-representation/corpus/test_expansion.py
-      - name: Verify parent and expand cached source
-        id: expansion
+      - name: Compare frozen representations
+        id: compare
+        working-directory: research/source-representation/corpus
         env:
-          SOURCE_REPO: ${{ inputs.repository }}
-          SOURCE_REV: ${{ inputs.revision }}
-          SOURCE_REQUEST: ${{ inputs.question }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 research/source-representation/corpus/expansion_worker.py
+        run: python3 candidates.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: source-expansion
-          path: ${{ steps.expansion.outputs.out }}/
+          name: candidate-results
+          path: ${{ steps.compare.outputs.out }}/
           retention-days: 14
