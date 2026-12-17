@@ -1,0 +1,43 @@
+# upstage/solar-mini-4-5-free / B / repetition 1
+
+Original visible answer, not an accepted scientific synthesis. Audit in adjudication.json.
+
+````text
+# Fingerprint composition and detector information: assessment
+
+## (1) FP-COMP-03B donor-derived comparison
+
+The donor-derived run (run 50075567450) reports 3,992 shared names across the two donor inventories. The selection grammar admitted only 30 eligible names (disjoint stratum; conflict stratum 0) and 30 were selected and tested. The six tested names are 1C-Bitrix, CentOS, DNN, Darwin, Fastly, and HTTP/2, i.e. six pair-specific projections within 30 observation/dataset configurations. Per engine (Go and Python) and per comparator (AB, BA, union), observations = 30 and datasets = 30 are configuration counts, not 30× additional tests; the comparison counts are counts of unequal presence outcomes, not counts of tests. In both engines AB = 0, BA = 0, union = 0, so every tested composed presence matched the independent reference (union of the two donor outputs) across all 30 tested observations.
+
+What that means: on this synthetic observation set, fingerprint composition did not lose detector presence information for the tested selected names. The independent baseline shows perfect discrimination of presence: 12/12 positive trials and 0/24 negative trials in both engines. So the zero mismatch count is consistent with a real positive signal in the baseline and a clean composition result in the tested subset — but it is not proof that composition is equivalent in general. The zero eligible same-key conflicts are a property of the selection rule (it admitted none), not evidence that conflicting rules are absent or that all compositions are equivalent. Also note the comparison is on projected single-header rules and synthetic observations, not full donor records or live sites.
+
+Independent positives/negatives: the baseline gives 12 positive detections on 12 positive trials and 0 false positives on 24 negative trials, in each engine, so the donor outputs themselves are informative and non-degenerate in this fixture. The composition comparator adds no new independent positives; it only checks whether composed presence equals the union reference.
+
+## (2) FP-COMP-02 native control
+
+The native control (run 50071494158) has 180 observations, and that denominator applies separately to each engine and each comparator, not divided between engines. For each engine (Go and Python): scalar AB presence mismatches = 36, scalar BA = 36, compatible union presence = 0, version union presence = 0, version union raw outputs = 30. The raw-output count is a complete emitted name/version set comparison against the independent donor-output set union, and is not a presence measure; no installed-version ground truth was measured.
+
+Denominators: the presence mismatches (36 scalar AB, 36 scalar BA) arise out of 180 observations per comparator per engine; the union compatibility result is 0 mismatches out of 180; the version union raw-output comparison has 30 raw outputs compared, and all differ, i.e. 30/30 raw-set mismatches, while version presence mismatches are 0/180. So the control shows that scalar merge loses information in both argument orders and that the version output is raw-incompatible even when presence agrees.
+
+## (3) Exact witnesses
+
+Scalar discrepancy, both engines identical: for observation id 8 with header x-mode: b, Go and Python each have A = [] (no detection) and B = ["Fixture"], while the composed actual = [] — so AB (A empty, B = Fixture) loses B. For observation id 4 with header x-mode: a, each engine has A = ["Fixture"], B = [], and actual = [] — so BA loses A. These are two independent positive cases in both directions, one per argument order, and the composed output is empty in both, meaning the composition dropped the lone detection rather than substituting a wrong value. The independent donor outputs and the composed outputs are distinct: A and B are each engine's independent donor outputs for that same observation, and "actual" is that engine's composed result.
+
+Version witness, identical in both engines: observation id 62 with body "beta-marker" and header x-a: yes, A = ["Fixture:1.2"], B = ["Fixture:2.3"], actual = ["Fixture:1.2"]. The composed output equals A's version and drops B's competing version. The version labels are competing emitted evidence, not a ranking of which is correct.
+
+Thus the control confirms real scalar merge information loss in both directions and a version selection that picks one of two competing versions, with the same failure in Go and Python.
+
+## (4) Pinned merge policy, citation, provenance
+
+The pinned merge source is `src/wappalyzer_pure/sync_data.py` in jakubkoje/wappalyzerpy at revision 130567cdf369087c6bd75a641795341f37eb678e, blob e30da294ae5c0ae34cdb743e740289d53c0b72bd, file SHA-256 4442c6489ec589efb85345e888d24e2d3a141d2ab382997c4896d565a9a8be5d. Both experiment receipts name the same merge source and revision. The collected span (lines 563–597, 26 added lines) implements `_merge_normalized_value`: mappings merge recursively over casefolded sorted keys with None/empty fallbacks, lists concatenate with JSON-marker deduplication, and scalars fall back to secondary when primary is None/empty/[{}/{}], otherwise primary. That is the pinned policy: primary wins unless empty or absent, with deep map merging and list dedup — which is consistent with losing a lone secondary scalar/version and with picking primary over a competing version.
+
+Provenance: experiment 02 has run 50071494158, pin a7f4e369b4576fc44455c2706d907dba47af5842, artifact digest sha256:017d3e801d7bb6cc4eedbc025e41e955300f7086a6ff4fe52691c1ca42a3ed96, report SHA-256 947f7d43270c21dfa650e7af039baed2491e7b74f8f3ae3c37f6522c5cf0288f, manifest SHA-256 7d84352aa555411f8a1af03c9c13058cfc67b23f7a678d0bbe7951432c466ca4, protocol SHA-256 464953779f9dfe66afef93670681a874a440a883672cb92ef59038b4ffb2b4be, 32 manifest entries, and 0 donor shards. Experiment 03 has run 50075567450, pin 838f846c2e4627212038ca15865b96986a603ce6, artifact digest sha256:8ff9201627aa47fc6c25d8679fe0a7b4da5757c6065c86debc742629052f376f, report SHA-256 df3b80a0006442b15d5c248edd6bc7834a90dd9478d60f45a20813dc2d049cb3, manifest SHA-256 981fa7e65d22e8c30fabcf8d63025aea6cc31afbe0805c85937bd0876dbce9ec, protocol SHA-256 8fdafc4ce3ac1d4dc4f77d26598d3a6fc7d155106aedd3d1c60c4f2bcda741fd, 86 manifest entries, and 54 donor shards. These are retained-receipt and manifest identities; they do not establish a fresh upstream fetch.
+
+The citation ref c2e28df1fd413a797e76cc9f resolves validly to the delivered span at lines 563–597 of the pinned file with the matching file hash, so the reference is valid and spans exactly the delivered text. However, citation validity is not entailment: the tool did not assess whether any specific claim follows from the source, and the collect reported a partial-repository coverage with unread source unknown. The delivered text is an exact verified span, not a full repository or detector proof.
+
+## (5) Strongest justified conclusion and limits
+
+Verified evidence supports: on the tested synthetic subset, composition preserved presence for the six selected names and 30 observations (zero unequal outcomes), while the native control demonstrates genuine scalar information loss in both merge directions (36/180 presence mismatches each) and a version raw-output mismatch on all 30 version comparisons (30/30) with zero version presence mismatches. The exact witnesses show a dropped lone scalar and a dropped competing version in the primary-wins policy, identically in Go and Python. So the defensible conclusion is that fingerprint composition can preserve detector presence for the tested names but is not information-preserving in general: scalar and version content can be lost under the pinned merge, and the donor-derived zero is limited to the selected, eligible subset with no same-key conflicts admitted.
+
+Interpretations and unknowns: the zero donor-derived mismatches may reflect the selection rule's exclusion of conflicts, the small selected set, or the synthetic projections, and I cannot distinguish these from the data. Whether the six names are representative is unknown; whether the same policy applies to full detector records, real sites, or confidence/relationship equivalence is not measured; the version witness does not establish which emitted version is correct; and no TypeScript detector or browser behavior is claimed. The merge source evidence covers only one file span, so broader implementation behavior remains unknown. No new experiment was dispatched and no real-site claim is made.
+````
