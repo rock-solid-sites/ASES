@@ -1,1 +1,41 @@
-{"version":1,"date":"2026-12-17","scope":"exploratory frozen comparison on retained public evidence; no default change","cap":16384,"cases":[{"id":"trigger-lexical","handle":"8e094d2d23de48339f217b0dbe81a8d8"},{"id":"ownership-graph","handle":"46a70ef38c8145d6997bc7493e7f2077"},{"id":"scdoc-control","handle":"3662db1424a64f9eb61ed1c3f717b8b1"},{"id":"trigger-graph","handle":"0768607ca8954493be386f387a4c7b99"}],"hypotheses":{"view":"contiguous requested definition improves exact reconstruction at cost of duplicate bytes","adaptive":"bounded complete enclosing declarations improve completeness without losing prior source lines; unsupported syntax unchanged","trace":"explicit root, static syntax reference and graph-anchor prioritization may expose cross-layer evidence; unresolved receiver, multiple candidates, unsupported language remain unknown"},"metrics":["serialized bytes","verified prior lines preserved","complete intersecting declarations","new verified lines","frozen required source facts","model answer exactness and unknown handling","provider outcome"],"adoption":"no automatic adoption; compare results, state limitations","checks":{"trigger-lexical":[["internal/app/pipeline_trigger.go","return revision, \"\", nil"],["internal/app/pipeline_trigger.go","Pipeline = response.Pipelines[0]"],["spindle/ci_types.go","Content  string `json:\"content\"`"],["spindle/ci_types.go","Workflow string `json:\"workflow\"`"],["spindle/ci_trigger_pipeline.go","if wire.CI != nil"],["spindle/ci_trigger_pipeline.go","output.Pipelines = []string{wire.Pipeline}"]],"trigger-graph":[["internal/app/pipeline_trigger.go","return revision, \"\", nil"],["internal/app/pipeline_trigger.go","Pipeline = response.Pipelines[0]"],["spindle/ci_types.go","Content  string `json:\"content\"`"],["spindle/ci_types.go","Workflow string `json:\"workflow\"`"],["spindle/ci_trigger_pipeline.go","if wire.CI != nil"],["spindle/ci_trigger_pipeline.go","output.Pipelines = []string{wire.Pipeline}"]],"ownership-graph":[["internal/app/pipeline_logs.go","fetchOwnedPipeline(ctx, client, target, repoDID, pipelineID)"],["internal/app/pipeline_logs.go","org.tangled.ci.subscribePipelineLogs"],["internal/app/pipeline_logs.go","client.SubscribePipelineLogsWithOptions"],["internal/cli/pipeline_logs.go","json.NewEncoder(out).Encode(event)"]]},"trace_roots":{"trigger-graph":{"path":"internal/cli/pipeline_trigger.go","symbol":"newPipelineTriggerCommand"},"ownership-graph":{"path":"internal/cli/pipeline_logs.go","symbol":"newPipelineLogsCommand"}}}
+{
+  "version": 1,
+  "cap": 16384,
+  "cases": [
+    {
+      "id": "uuid",
+      "repo": "google/uuid",
+      "revision": "2d3c2a9cc518326daf99a383f07c4d3c44317e4d",
+      "question": "How do Parse and Validate handle canonical, raw hexadecimal, URN and braced UUID forms, including invalid hexadecimal and delimiter checks?"
+    },
+    {
+      "id": "go-humanize",
+      "repo": "dustin/go-humanize",
+      "revision": "40bf541cde2525d6f62c860877790fbe918b67e1",
+      "question": "How do ParseBytes and humanateBytes handle suffix normalization, fractional values, overflow and rounding?"
+    },
+    {
+      "id": "click",
+      "repo": "pallets/click",
+      "revision": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "question": "How does Context.invoke and Context.forward resolve commands, fill missing parameters and propagate context and callbacks?"
+    },
+    {
+      "id": "requests",
+      "repo": "psf/requests",
+      "revision": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "question": "How does SessionRedirectMixin.resolve_redirects handle history, relative URLs, method changes, body and header removal, cookies and authorization?"
+    }
+  ],
+  "policy": "preservation-first complete intersecting Go/Python declarations <=160 lines; no removal, no unsupported parser claims; compare fixed question variants baseline/adaptive/targeted expansion; compact span references versus exact quote on identical evidence; no production promotion until review",
+  "metrics": [
+    "complete definitions",
+    "preserved original lines",
+    "serialized bytes",
+    "exact source-supported facts",
+    "citation validity",
+    "provider usage",
+    "additional retrieval calls"
+  ],
+  "model_design": "independent prompts with identical tasks; provider/model fixed per pair; no supplied answers"
+}

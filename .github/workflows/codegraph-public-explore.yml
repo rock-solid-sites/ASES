@@ -1,5 +1,5 @@
 name: Source candidate comparison
-run-name: source-candidates-${{ inputs.question }}
+run-name: source-holdout-${{ inputs.question }}
 on:
   workflow_dispatch:
     inputs:
@@ -22,9 +22,9 @@ jobs:
         working-directory: research/source-representation/corpus
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 candidates.py
+        run: python3 holdout.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: candidate-results
+          name: holdout-results
           path: ${{ steps.compare.outputs.out }}/
           retention-days: 14
