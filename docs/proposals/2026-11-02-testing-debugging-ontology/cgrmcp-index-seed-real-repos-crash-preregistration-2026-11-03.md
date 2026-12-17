@@ -7,48 +7,45 @@ method: ASES proposed testing-and-assurance + debugging ontology, local applicat
 authority: research only; draft branches remain nonproduction
 ---
 
-> **Historical evidence disposition (2026-11-26):** Historical preregistration; [real-source observations](cgrmcp-real-source-crash-results-2026-11-03.md) and [later continuity results](cgrmcp-operational-continuity-archive-results-2026-11-05.md) preserve actual Go discrepancy, subsequent version-specific controls and later native crash/WAL tests. No new execution.
-
-
 # Index seeding: real-repository and crash/concurrency qualification — preregistration
 
-**This is prospective.** Original rationale/controls and synthetic evidence are separately in [seed preregistration](cgrmcp-index-seed-hypotheses-2026-11-03.md) and [observations](cgrmcp-index-seed-results-2026-11-03.md). Do not modify these predictions after running the new CI; append results in a separate record. Draft PR #24 is working code, not evidence of production acceptance.
+**Historical preregistration:** These were prospective hypotheses frozen before the described CI execution. Results are summarized in the [real-source observation record](cgrmcp-real-source-crash-results-2026-11-03.md). The original synthetic rationale and controls are in [seed preregistration](cgrmcp-index-seed-hypotheses-2026-11-03.md) and [observations](cgrmcp-index-seed-results-2026-11-03.md). Draft PR #24 was working code, not production acceptance.
 
 ## Reason for experiment
 
-Previous CodeGraph 1.6.0 trials on synthetic TypeScript and Go indicate that a new staged index can be backed up from a ready immutable commit, incrementally synchronized and queried without editing its source. The savings varied substantially (about 14–46% in single-run worker measurements), while whole-task latency was inconsistent. We need to find out if results generalize to **real public source trees with real developer commits**, whether an actual failed or killed backup leaves recoverable state, and whether online backup remains consistent with WAL writers/readers. Without these answers, changing automatic ASES Processor routing or production cgrmcp is premature.
+Prior CodeGraph 1.6.0 synthetic TypeScript and Go trials suggested that a staged index could be backed up from a ready immutable commit and synchronized without editing source. Savings varied roughly 14–46% in single-run worker measurements, while whole-task latency was inconsistent. The proposed experiment asked whether this generalized to real public source trees and adjacent developer commits, whether failed or killed staging left recoverable state, and whether online backup stayed consistent alongside WAL readers and writers. It did not authorize production routing changes.
 
 ## Frozen test cases and competing hypotheses
 
-| ID | Hypothesis / alternative | Discriminating measurement | Falsification or uncertainty |
-| --- | --- | --- | --- |
-| R1 | Index seeding is graph-equivalent to clean indexing for real TS source | Exact pinned parent/child of `unjs/ofetch`, full indexed file/node/edge counts, sampled symbol queries, complete callers, independent source facts | Stale/missing changed-file node, mismatched graph result, parser error; count-only equality insufficient |
-| R2 | A different parser/language is not accidentally assumed compatible | Rust `sharkdp/fd` and Go `junegunn/fzf` pinned adjacent commits, same oracle | Rust-specific module-scope known limitation may fail in both branches: classify upstream/shared-oracle issue rather than silently accepting |
-| R3 | Warm sync is cheaper in total than rebuilding | Repeated alternated A/B order, record prep/backup/index time, start-to-ready, DB growth, wall time; report medians/ranges, not a favorable sample | Backup/runtime overhead eliminates savings; CI variance makes claim inconclusive |
-| R4 | Existing valid source remains unchanged despite WAL writes and overlapping readers | Cross-process SQLite writer/readers active while backup, checksum/quick_check and row-set invariants before/after; WAL activity counts | Source mutated unexpectedly, backup corrupt, lost rows; classify BLOCKED on lock contention |
-| R5 | Kill during the backup/staging workflow does not create a ready snapshot | SIGKILL a disposable child producing an incomplete staging index; boot reconciliation marks pending attempt interrupted, clears tmp and locks; existing ready snapshot unaffected | Partial stage becomes ready, source modified, or boot cannot reconcile |
-| R6 | Wrong engine/config identity invalidation refuses unsafe reuse | Match canonical URL, commit format, actual engine executable and extraction version; wrong flags and corrupt metadata return clean path | Reuse despite changed identity, no fallback classification |
+| ID | Hypothesis and measurement | Falsification or uncertainty |
+| --- | --- | --- |
+| R1 | TypeScript `unjs/ofetch`: pinned parent/child, indexed files/nodes/edges, sampled symbols, complete callers, and source facts | Missing or stale graph result; count equality alone insufficient |
+| R2 | Rust `sharkdp/fd` and Go `junegunn/fzf` test language coverage with the same oracle | Shared Rust module-scope limitation or other parser issue must be classified, not silently accepted |
+| R3 | Alternated repeated trials measure prep, backup, indexing, readiness time, database growth, and ranges/medians | Backup overhead may erase savings; CI variance may leave result inconclusive |
+| R4 | Cross-process WAL writer/readers during backup; checksum, `quick_check`, and row-set invariants before/after | Source mutation, corruption, lost rows, or lock contention |
+| R5 | SIGKILL a disposable in-progress stage; verify interrupted status, cleanup, retained ready snapshot, retry, and second-boot no-op | Partial stage becomes ready, source changes, or reconciliation fails |
+| R6 | Canonical URL, commit format, executable and extraction identity gate reuse | Reuse despite wrong identity, corrupt metadata, or no clean fallback classification |
 
 ## Real repository fixtures (read-only public sources)
 
-Source revisions are immutable Git object IDs. Cloning is into disposable CI temp folders with hooks disabled; repository files are **never executed**, dependencies are not installed, and CodeGraph analysis only indexes source text. The test can fail closed on network failure or unexpected tree size rather than silently pick a different revision.
+The preregistration pinned immutable public Git revisions, cloned into disposable CI temporary folders with hooks disabled. Repository files were not to be executed and dependencies were not to be installed; indexing operated on source text. Unexpected tree size or network failure would fail closed rather than silently select another revision.
 
-| Language | Repository | Parent commit | Changed commit / case |
+| Language | Repository | Parent | Child and changed files |
 | --- | --- | --- | --- |
-| Rust | `sharkdp/fd` | `d96ed27204480561d07fe78de416bebc7b382845` | `4f757533d0b5861a82c24024e4efb450cc6fb5f7`: `src/filesystem.rs` modified |
-| Go | `junegunn/fzf` | `26ff936df038b6a62ec42cf18db27b2ea2bb8ec3` | `99bfd5aa0f66133d7dcfbf18f8044eb765f04649`: `src/actiontype_string.go`, `src/options.go`, `src/terminal.go`, plus docs/tests |
-| TypeScript | `unjs/ofetch` | `6a879d46bdf9f9d4e65b975b91ba3e005e132771` | `5f17585adc357ba4626874d69e377d970ae4b276`: `src/fetch.ts`, tests and package metadata |
+| Rust | `sharkdp/fd` | `d96ed27204480561d07fe78de416bebc7b382845` | `4f757533d0b5861a82c24024e4efb450cc6fb5f7`, `src/filesystem.rs` |
+| Go | `junegunn/fzf` | `26ff936df038b6a62ec42cf18db27b2ea2bb8ec3` | `99bfd5aa0f66133d7dcfbf18f8044eb765f04649`, `src/actiontype_string.go`, `src/options.go`, `src/terminal.go` plus docs/tests |
+| TypeScript | `unjs/ofetch` | `6a879d46bdf9f9d4e65b975b91ba3e005e132771` | `5f17585adc357ba4626874d69e377d970ae4b276`, `src/fetch.ts` plus tests/package metadata |
 
-These are three **public projects**, not the user's private production repositories. Pin and record SHA-256 digests of extracted input trees; report actual index/version sizes, not GitHub advertised sizes. Do not infer license or source safety from repository popularity; disable hooks, do not run repository scripts. If the selected CodeGraph version cannot index one project in CI under time limits, classify appropriately and retain the scope.
+The fixtures were three public projects, not private production repositories. The plan required source-tree SHA-256, actual index/version sizes, disabled hooks, and no repository script execution. A project that exceeded time limits would be scoped as blocked rather than substituted.
 
 ## Tests and acceptance boundaries
 
-Native fixed CodeGraph 1.6.0, Node 22, explicit query limits to avoid the documented 20-caller truncation. Compare independent cold index, seed copy+sync, direct expected source facts and file list; preserve errors as **ERROR**, a missing symbol as **FAIL** only if oracle confirms its presence, and unavailable network/runtime as **BLOCKED**. Include no-op/doc-only control if time permits. Run multiple trials with order alternation; report wall timing and variance separately from correct/incorrect state. No false claim of CPU/RSS or total provider savings without actual measurements. Limit disk/time/temporary file growth.
+The plan fixed CodeGraph 1.6.0 and Node 22, explicit query limits to avoid the documented 20-caller truncation, and comparison of independent cold index, seed-copy-plus-sync, direct expected source facts, and file lists. Errors, confirmed missing symbols, and unavailable network/runtime were to be classified separately as ERROR, FAIL, or BLOCKED. Multiple trials would alternate order; correctness was separate from timing, and no CPU/RSS or provider-cost claim was allowed without measurement.
 
-Crash and WAL tests use isolated synthetic stores. Require positive and negative controls: a valid preexisting ready snapshot, an interrupted in-progress attempt, a clean retry, and a second boot no-op. A healthy status from CodeGraph is not an independent proof of graph completeness. All three different levels (source-fact, direct graph query, and cold-index parity) matter.
+Crash and WAL tests were to use isolated synthetic stores with positive and negative controls: a valid ready snapshot, interrupted attempt, clean retry, and second-boot no-op. CodeGraph status alone was not an independent completeness proof; source facts, direct graph queries, and cold-index parity were separate evidence levels.
 
 ## Stop and next decision
 
-Stop promotion immediately on a substantive graph mismatch, changed original source DB, partial-ready artifact, failed automatic cleanup, or unexpected binary execution. If a fixture exposes CodeGraph 1.6.0's upstream defect, preserve and classify; optionally repeat against the newer upstream release **as a separate versioned experiment**, never quietly upgrade the pinned baseline. If all controls pass, continue to build a **reuse cost predictor** based on observed changed-file ratio and backup overhead—but remain opt-in until actual task-value, resource and recovery evidence exists.
+Promotion would stop for a substantive graph mismatch, mutation of the original source database, partial-ready artifact, failed cleanup, or unexpected binary execution. An upstream 1.6.0 defect would be preserved and classified; any newer release would be a separate versioned experiment. Only if controls passed would a changed-file-ratio and backup-overhead reuse cost predictor be considered, still opt-in pending task-value, resource, and recovery evidence.
 
-**Preservation:** commit fixtures, trial metadata, CI links and failure classifications. GitHub Actions logs are not a durable independent evidence copy; `ARCHIVE_NOT_VERIFIED` until downloaded, hashed, uploaded and read back. No external archive, no production or Backblaze B2 operations authorized in this research slice.
+The plan called for preserving fixtures, trial metadata, CI links, and failure classifications. GitHub Actions logs were not considered a durable independent archive; status remained `ARCHIVE_NOT_VERIFIED` until evidence was downloaded, hashed, uploaded, and read back. No external archive, production action, or Backblaze B2 operation was authorized.

@@ -1,13 +1,24 @@
+# Versioned snapshot identity — historical preregistration (2026-11-03)
 
-> **Historical evidence disposition (2026-11-26):** Later I1–I4 evidence exists in the [continuity results](cgrmcp-operational-continuity-archive-results-2026-11-05.md) and the [historical crosswalk](cgrmcp-engine-scope-migration-results-2026-11-03.md#local-reconciliation-historical-indexing-identity-and-continuity-research-2026-11-26): the two actual local endpoints minted distinct IDs, mutually rejected the opposing IDs and preserved the old database. Preserve the pre-observation predictions; no production session routing or old-ID migration established.
+Separate stores alone did not prevent an identity collision: the old public ID combined repository name, commit SHA prefix and truncated URL hash, without index-producer identity. The same commit indexed by CodeGraph 1.6.0 and 1.6.2 could receive the same ID. An endpoint switch could therefore silently change graph identity. Endpoint affinity is necessary for old IDs; version-scoped identity is an additional guard.
 
+## Frozen hypotheses and falsifiers
 
-> **Current applicability (2026-12-02):** The cgrmcp service and plugin discussed in this historical record have been retired; the supported public-repository structural research route is the [current CodeGraph repository research skill](../../../skills/current/codegraph-repository-research/SKILL.md). See the [implemented revision-selection proposal](../2026-11-26-codegraph-revision-selection.md) and [retirement archive](https://github.com/rock-solid-sites/ases-plugins/tree/5f699608342ebabd0efb36cf8500dfe36763ad17/archive/superseded/cgrmcp-2026-11-26). This preregistration remains historical hypothesis/provenance, not an active test or endpoint migration plan. The current route resolves exact source commits and uses producer-qualified cache identity; that is not a test of the old public snapshot-ID namespace or cross-endpoint identity semantics. Do not infer the preregistered outcomes from the replacement route.
+- I1: an opt-in producer namespace yields distinct, deterministic, protocol-valid IDs while leaving legacy generation unchanged (80-character prefix limit; 12-hex SHA and 6-hex URL suffix retained).
+- I2: the new endpoint rejects the old ID; the original endpoint retains its legacy ID.
+- I3: an imported unnamespaced ready manifest cannot pass the versioned cache fast path, even with a claimed 1.6.2 version.
+- I4: original unscoped provenance and compatibility tests remain unchanged.
 
-## Preregistration addendum: endpoint namespace collision discovered before ID tests
+Equal IDs, cross-scope acceptance, ambiguous routing, falsely accepted mismatches or invalid new IDs falsify the proposal. No legacy ID reassignment, store mutation or production cutover was authorized.
 
-Date 2026-11-03. Even when 1.6.0 and 1.6.2 stores are separate, their public snapshot ID uses only repository name, commit SHA prefix and truncated URL hash, not the index producer. The same Git commit can therefore produce **the same public ID in two different engine-version scopes**. If a long-lived client accidentally switches endpoints, a request with the old ID could silently resolve to a new 1.6.2 graph instead of being rejected. The earlier recommendation to retain two endpoints solves continuity only if endpoint affinity remains correct; an explicit versioned ID is a stronger defense.
+## Subsequent evidence and current applicability
 
-**New hypotheses:** (I1) for the same source commit, an opt-in version-scoped store can mint a different, protocol-valid ID (e.g. a digest of the producer version inserted before the frozen SHA/hash suffix) while leaving unscoped legacy ID generation unchanged; (I2) a new endpoint refuses an old ID, and the old endpoint retains its original ID; (I3) cache fast-path cannot silently accept an unnamespaced ready manifest imported into a versioned store, even if its version field claims 1.6.2; (I4) original unscoped source provenance and 1.6.0 compatibility tests remain unchanged.
+The [November 5 local continuity results](cgrmcp-operational-continuity-archive-results-2026-11-05.md) and [historical crosswalk](cgrmcp-engine-scope-migration-results-2026-11-03.md#local-reconciliation-historical-indexing-identity-and-continuity-research-2026-11-26) report distinct IDs, mutual endpoint rejection and an unchanged old database. They do not establish production session routing or old-ID migration.
 
-**Falsifiers:** same ID in old and new scopes, new routing of the old ID to the new index, mismatch misclassified as valid, ambiguous legacy routing, or a new ID rejected by `isValidSnapshotId`. The namespace marker must be deterministic and bounded within the existing 80-character prefix and retain the 12-hex SHA / 6-hex URL suffix structure. Do not change existing legacy IDs or reassign old `by-id` entries. No production cutover or data deletion authorized.
+The old cgrmcp service/plugin is retired. The [current CodeGraph research skill](../../../skills/current/codegraph-repository-research/SKILL.md) and [implemented revision-selection proposal](../2026-11-26-codegraph-revision-selection.md) use exact source commits and producer-qualified cache identity, not the former public snapshot-ID protocol. This preregistration is historical evidence, not a current migration plan.
+
+## Retained research qualifications
+
+The pre-observation predictions are preserved as historical hypotheses. Existing legacy IDs were to remain unchanged and old `by-id` entries were not to be reassigned. The replacement research route is not a test of the old snapshot-ID namespace or cross-endpoint identity semantics: do not infer these preregistered outcomes from it. The historical service/plugin was retired on the evidence disposition recorded on December 2; the old [retirement archive](https://github.com/rock-solid-sites/ases-plugins/tree/5f699608342ebabd0efb36cf8500dfe36763ad17/archive/superseded/cgrmcp-2026-11-26) is optional provenance, not a current dependency.
+
+No production cutover or data deletion was authorized.
