@@ -1,6 +1,6 @@
 ---
 title: Issues and Feedback — shared design evidence
-version: 2026-12-17.1
+version: 2026-12-17.2
 program: ASES
 layer: Research
 document_type: Registry
@@ -23,6 +23,8 @@ Start here for relevant feedback; select only the records that can change the ta
 | [IF-003 Live design collaboration](operator-feedback/live-design-collaboration-2026-12-15.md) | Operator | UI design, preview, coordinator; interaction, discovery, epistemic | Observed non-delivery; candidate checks |
 | [IF-004 Operator-mediated debugging](operator-feedback/operator-mediated-debugging-2026-12-01.md) | Operator | Tool access, debugging, coordinator; interaction, recovery | Existing failure evidence; candidate improvements |
 | [IF-005 Compact source examination](successful-patterns/compact-source-examination-2026-12-15.md) | Operator-directed design, measured operation | Console, source representation; cognitive, discovery, interaction | Bounded positive evidence; model-efficiency benefit not yet measured |
+
+| [IF-006 Operation-boundary continuity](model-feedback/operation-boundary-continuity-2026-12-17.md) | Model, GPT-6.2 implementing Chat | Console, provider adapters, Solver, Observer; interaction, recovery, epistemic, cognitive | Firsthand bounded observations; composed interface evaluation pending |
 
 ## Use in design and construction
 
