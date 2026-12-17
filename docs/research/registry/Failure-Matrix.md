@@ -91,6 +91,20 @@ The observed pattern is a **single project incident**, with repeated manifestati
 
 A detailed dated failure index with original artifact references, issue comments, actual execution receipts and unresolved disposition is retained in the restricted project incident record. Private source and operational locators are intentionally omitted from this public derived matrix. Existing review and recovery procedures remain authoritative; no new implementation requirement, permission, or acceptance is created by this entry.
 
+### Reasoning-inclusive cap and common-mode review loss — 2026-12-17
+
+Separate incident from the preceding pre-dispatch non-delivery case. Three independent model families received an identical substantial mathematical packet containing twelve claim groups. All three HTTP requests succeeded and terminated at the same caller-imposed 32,000-token completion limit. Provider receipts reported 96,000 reasoning tokens in aggregate, no visible report output and actual prepaid-credit debits. Terminal receipts and empty reports were archived and verified. No useful result or emitted partial finding was recoverable. This is not evidence of provider unavailability or comparative model weakness.
+
+| Established failure | Candidate protective semantic and limits |
+| --- | --- |
+| Coordinator failed to apply current review-launch policy; unvalidated reasoning-inclusive cap | Separate monetary authority from actual execution limits, qualify semantics and necessity, choose least disruptive safeguards. |
+| Monolithic assignment | Preserve independently deliverable questions with sufficient frozen context; diversity applies per question. Streaming alone cannot recover unemitted results. |
+| Common configuration exposure across families | Model diversity does not diversify shared coordination mistakes; qualify material common risks before committing a panel. |
+| General shell/API bypass of experimental controls | Convenient qualified Console path, current policy at the operation, actual boundary coverage, scoped exception authority. Structural validation is insufficient to establish suitability. |
+
+Operator-stated plans include normal Console-only access, explicit operator authorization for shell, policy attachment at point of action, and confirmation for questionable but legal requests. Coordinator recommends independent compliant correction before escalation. See [IF-010](../../../system-feedback/model-feedback/policy-at-point-of-action-2026-12-17.md) for separate design feedback and proposed deterministic regression alongside IF-009. Existing ASES-37/CHATWS-5 and related Falsework owners already address relevant gaps. Detailed cost and private evidence remain in restricted FWREV-F12–F17. No implementation or prevention claim follows from the proposals.
+
+
 ### Evidence accumulation and attribution
 
 Continue to use the original evidence hierarchy. Record dated observations with their actual system, route, task, outcome, source and limitations. Repeated symptoms can justify a strong failure-pattern assessment even when their root causes differ. Distinguish confidence in the observed pattern from confidence in the causal explanation or effectiveness of a proposed prevention mechanism. Retain earlier assessments; add qualifications rather than silently rewriting them. New findings should be added at their verified scope, with a reference to the original evidence; no fixed session-end ritual or compulsory review cadence is created here.

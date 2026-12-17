@@ -1,6 +1,6 @@
 ---
 title: System Feedback — shared design evidence
-version: 2026-12-17.3
+version: 2026-12-17.4
 program: ASES
 layer: Research
 document_type: Registry
@@ -30,6 +30,8 @@ Start here for relevant feedback; select only the records that can change the ta
 | [IF-008 Source interaction candidate comparison](model-feedback/source-interaction-candidates-2026-12-17.md) | Bounded external experiment and two model families | Source examination; cognitive, interaction, epistemic | Adaptive promising; contiguous optional; trace replacement rejected; no production change |
 
 | [IF-009 Item-level coordination](model-feedback/item-level-coordination-2026-12-17.md) | Model, GPT-6.2 coordinator | Falsework, Console, Solver, Observer, review and receipt lifecycle; cognitive, interaction, recovery, epistemic | Actual 31-document workload; positive pattern and observed friction; composed improvement untested |
+
+| [IF-010 Policy at the point of action](model-feedback/policy-at-point-of-action-2026-12-17.md) | Operator direction and model coordinator | Console, access boundary, Solver, launcher, Agent System, Observer; cognitive, recovery, discovery, interaction, epistemic | Actual costly non-delivery; planned safeguards and untested evaluation candidates |
 
 ## Use in design and construction
 
