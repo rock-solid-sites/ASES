@@ -1,0 +1,36 @@
+{
+  "scope": "posthoc candidate diagnostic; not model rerun or production deployment",
+  "replays": [
+    {
+      "args": {
+        "request": "{\"version\": 1, \"operation\": \"resolve_citation_batch\", \"groups\": [{\"evidence_id\": \"02b0d34257a533c41ac0d63a9e8a4bcb\", \"view\": \"contiguous\", \"citations\": [{\"ref\": \"d5ec9beb0ca8b0ea3b6dd30a\", \"start\": 61, \"end\": 77}]}]"
+      },
+      "parse_error": "Expecting ',' delimiter: line 1 column 216 (char 215)",
+      "old_status": "blocked",
+      "candidate_status": "blocked",
+      "reason": "Send a valid JSON object as request."
+    },
+    {
+      "args": {
+        "request": "{\"version\": 1, \"operation\": \"resolve_citation_batch\", \"groups\": [{\"evidence_id\": \"02b0d34257a533c41ac0d63a9e8a4bcb\", \"view\": \"delta\", \"citations\": [{\"ref\": \"d5ec9beb0ca8b0ea3b6dd30a\", \"start\": 61, \"end\": 77}]}]"
+      },
+      "parse_error": "Expecting ',' delimiter: line 1 column 211 (char 210)",
+      "old_status": "blocked",
+      "candidate_status": "blocked",
+      "reason": "Send a valid JSON object as request."
+    },
+    {
+      "args": {
+        "request": "{\"version\": 1, \"operation\": \"resolve_citation_batch\", \"groups\": [{\"evidence_id\": \"02b0d34257a533c41ac0d63a9e8a4bcb\", \"citations\": [{\"ref\": \"d5ec9beb0ca8b0ea3b6dd30a\", \"start\": 61, \"end\": 77}]}]"
+      },
+      "parse_error": "Expecting ',' delimiter: line 1 column 194 (char 193)",
+      "old_status": "blocked",
+      "candidate_status": "blocked",
+      "reason": "Send a valid JSON object as request."
+    }
+  ],
+  "explicit_coordinator_corrected_synthetic_request": "{\"version\": 1, \"operation\": \"resolve_citation_batch\", \"groups\": [{\"evidence_id\": \"02b0d34257a533c41ac0d63a9e8a4bcb\", \"view\": \"contiguous\", \"citations\": [{\"ref\": \"d5ec9beb0ca8b0ea3b6dd30a\", \"start\": 61, \"end\": 77}]}]}",
+  "corrected_test_all_valid": true,
+  "negative_tests": 4,
+  "disposition": "Do not silently repair malformed JSON. Retain strict request object and actionable errors; optional valid-string decoding is not established necessary."
+}
