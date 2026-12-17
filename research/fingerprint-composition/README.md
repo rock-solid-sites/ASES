@@ -56,3 +56,8 @@ Persistent, replaceable orchestrator controls dynamic bounded workers; no calend
 ## 2026-12-17 field-trial checkpoint
 
 [FP-COMP-01 executable native-policy results](field-trial-20261217/README.md): all five pinned repos and 54 dataset shards, controlled Go/Python/TypeScript unit witnesses, actual Researcher Harness preflight. 3992 shared names, 3311 differing raw records; 1172 order-dependent recursive merges, 1123 still different ignoring list ordering. Regex lowercasing counterexample in Go/Python. No full detector equivalence, real website scan, upstream change or adoption. Continue from the narrow falsifier in the report, not historical source inspection alone.
+
+
+## FP-COMP-02 native passive detector checkpoint
+
+[Native detector follow-up](field-trial-02/README.md): 180 synthetic observations, 22 configurations, 7920 native evaluations across Go and Python. Compatible disjoint union 0 presence/output differences; replacement 40 misses either order; conflicting scalar recursive merge 36 misses either order. Version union preserves presence but loses competing version evidence on 30 observations. Regex lowercasing witness reproduced in actual entrypoints. No full real donor equivalence or upstream adoption. Continue from explicit observable/provenance and conflict criteria.

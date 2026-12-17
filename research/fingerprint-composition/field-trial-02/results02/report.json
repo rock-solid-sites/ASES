@@ -1,0 +1,809 @@
+{
+  "datasets": 22,
+  "go_version": "go version go1.26.11 linux/amd64",
+  "input_sha256": "d0262f50db7c2df3aa9064a6d565f582c2383b8525ed954132f9bb6e33db7d8e",
+  "limits": "Full native passive entrypoints on synthetic fixture datasets only. No browser, real site, confidence/relationship equivalence, full donor dataset or TypeScript detector claim.",
+  "observations": 180,
+  "protocol_sha256": "464953779f9dfe66afef93670681a874a440a883672cb92ef59038b4ffb2b4be",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "results": {
+    "go": {
+      "compatible": {
+        "compatible_recursive_AB": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        },
+        "compatible_recursive_BA": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        },
+        "compatible_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "alpha-marker",
+              "headers": {},
+              "id": "1"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "alpha-marker",
+              "headers": {},
+              "id": "1"
+            }
+          },
+          "presence_mismatches": 40,
+          "raw_output_mismatches": 40
+        },
+        "compatible_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "presence_mismatches": 40,
+          "raw_output_mismatches": 40
+        },
+        "compatible_union": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        }
+      },
+      "conflict": {
+        "conflict_recursive_AB": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_recursive_BA": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        }
+      },
+      "regex": {
+        "123": {
+          "lower": [
+            "Fixture"
+          ],
+          "raw": []
+        },
+        "ABC": {
+          "lower": [],
+          "raw": [
+            "Fixture"
+          ]
+        }
+      },
+      "version": {
+        "version_recursive_AB": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        },
+        "version_recursive_BA": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        },
+        "version_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "60"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "60"
+            }
+          },
+          "presence_mismatches": 30,
+          "raw_output_mismatches": 60
+        },
+        "version_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "presence_mismatches": 60,
+          "raw_output_mismatches": 90
+        },
+        "version_union": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        }
+      },
+      "version_conflicts": {
+        "count": 30,
+        "first": {
+          "A": [
+            "Fixture:1.2"
+          ],
+          "B": [
+            "Fixture:2.3"
+          ],
+          "observation": {
+            "body": "beta-marker",
+            "headers": {
+              "x-a": [
+                "yes"
+              ]
+            },
+            "id": "62"
+          }
+        }
+      }
+    },
+    "python": {
+      "compatible": {
+        "compatible_recursive_AB": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        },
+        "compatible_recursive_BA": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        },
+        "compatible_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "alpha-marker",
+              "headers": {},
+              "id": "1"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "alpha-marker",
+              "headers": {},
+              "id": "1"
+            }
+          },
+          "presence_mismatches": 40,
+          "raw_output_mismatches": 40
+        },
+        "compatible_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "presence_mismatches": 40,
+          "raw_output_mismatches": 40
+        },
+        "compatible_union": {
+          "first_presence": null,
+          "first_raw": null,
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 0
+        }
+      },
+      "conflict": {
+        "conflict_recursive_AB": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_recursive_BA": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "a"
+                ]
+              },
+              "id": "4"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        },
+        "conflict_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-mode": [
+                  "b"
+                ]
+              },
+              "id": "8"
+            }
+          },
+          "presence_mismatches": 36,
+          "raw_output_mismatches": 36
+        }
+      },
+      "regex": {
+        "123": {
+          "lower": [
+            "Fixture"
+          ],
+          "raw": []
+        },
+        "ABC": {
+          "lower": [],
+          "raw": [
+            "Fixture"
+          ]
+        }
+      },
+      "version": {
+        "version_recursive_AB": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        },
+        "version_recursive_BA": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        },
+        "version_replace_AB": {
+          "first_presence": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "60"
+            }
+          },
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [],
+            "actual": [],
+            "observation": {
+              "body": "",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "60"
+            }
+          },
+          "presence_mismatches": 30,
+          "raw_output_mismatches": 60
+        },
+        "version_replace_BA": {
+          "first_presence": {
+            "A": [],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "first_raw": {
+            "A": [],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {},
+              "id": "2"
+            }
+          },
+          "presence_mismatches": 60,
+          "raw_output_mismatches": 90
+        },
+        "version_union": {
+          "first_presence": null,
+          "first_raw": {
+            "A": [
+              "Fixture:1.2"
+            ],
+            "B": [
+              "Fixture:2.3"
+            ],
+            "actual": [
+              "Fixture:1.2"
+            ],
+            "observation": {
+              "body": "beta-marker",
+              "headers": {
+                "x-a": [
+                  "yes"
+                ]
+              },
+              "id": "62"
+            }
+          },
+          "presence_mismatches": 0,
+          "raw_output_mismatches": 30
+        }
+      },
+      "version_conflicts": {
+        "count": 30,
+        "first": {
+          "A": [
+            "Fixture:1.2"
+          ],
+          "B": [
+            "Fixture:2.3"
+          ],
+          "observation": {
+            "body": "beta-marker",
+            "headers": {
+              "x-a": [
+                "yes"
+              ]
+            },
+            "id": "62"
+          }
+        }
+      }
+    }
+  }
+}
