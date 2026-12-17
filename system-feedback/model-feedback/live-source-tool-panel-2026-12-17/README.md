@@ -19,3 +19,7 @@ Nemotron and Reflection Beam used the focused protocol. ScaleDown, Flint and GLM
 Qwen3.5-9B and GPT-OSS-120B retrieved evidence but their follow-ups were rate-limited; OVH supplied Retry-After about 14.8 days. No verified free alternate exact-model route was established; an attempted alternative Groq read-only check was blocked before execution. Mistral never reached a tool call. These are availability limitations, not evidence of poor usability. No paid fallback. See [parent synthesis](../live-source-tool-panel-2026-12-17.md).
 
 Upstage Solar Mini 4.5 (34B total, 3B active according to the live provider catalogue) completed the fresh replacement trial in 10.605 s with one actual source retrieval and two zero-cost inference responses. It requested a consolidated request-handler-response-consumer trace, complete definitions, explicit omission reasons and log framing. This is a sixth independent model family contributing feedback, not evidence from Mistral. All feedback-only requests are terminal. Private terminal evidence: vps-bootstrap commit 1cb05cff48d051fe12f528fbf27ec5631084e3b3.
+
+## Implementation follow-up
+
+- [Solar Mini — expansion regression](solar-expansion-regression.md): original response from new verified delta operations, not a repeat of the baseline trial.
