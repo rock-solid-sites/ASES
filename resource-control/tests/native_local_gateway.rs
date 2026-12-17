@@ -29,7 +29,7 @@ fn policy_admin() -> Policy {
 fn policy_viewer() -> Policy {
     Policy { bindings: vec![], administrators: vec![], callers: vec![Grant {
         uid: unsafe { libc::geteuid() }, role: "viewer".into(),
-        accounts: vec![ACCOUNT.into()], projects: vec![PROJECT.into()],
+        accounts: vec![ACCOUNT.into()], egresses:vec![],projects: vec![PROJECT.into()],
     }] }
 }
 

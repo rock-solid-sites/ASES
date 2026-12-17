@@ -41,7 +41,7 @@ fn route_bindings()->Vec<RouteBinding>{
 }
 fn policy(uid:u32,role:&str,accounts:&[&str])->Policy{
     Policy{administrators:vec![],callers:vec![Grant{uid,role:role.into(),
-        accounts:accounts.iter().map(|a|(*a).into()).collect(),projects:vec!["project".into()]}],
+        accounts:accounts.iter().map(|a|(*a).into()).collect(),egresses:vec![],projects:vec!["project".into()]}],
         bindings:route_bindings()}
 }
 fn fixture()->(TempDir,Store,Proposal,Policy,i64,i64){
@@ -174,4 +174,87 @@ fn provider_usage_without_watermark_is_added_to_local_usage_not_zeroed(){
     let balance=store.balances(at+1).unwrap().into_iter().find(|b|b.meter_id=="meter-b").unwrap();
     assert_eq!(balance.effective_consumed,25);
     assert_eq!(balance.available,25);
+}
+
+// Restart the Store and use a new trusted policy, not caller JSON. Verify
+// no job, event or balance changes from a denied effect; restored authority
+// can still complete the same reserved operation.
+#[test]
+fn revoked_binding_after_reserve_denies_acknowledge() {
+    let (dir,mut store,p,policy,at,rev)=fixture();
+    policy.authorize(7001,&json!({"op":"reserve","proposal":p}),&store).unwrap();
+    store.reserve(&p,rev,at).unwrap();
+    let job=store.job(&p.job_id).unwrap();
+    let events=store.event_log(Some(&p.job_id)).unwrap();
+    let before=balances(&mut store,at);
+    drop(store);
+    let mut store=Store::open(dir.path().join("resource.sqlite")).unwrap();
+    let mut revoked=policy.clone();
+    revoked.bindings.retain(|b|b.meter_id!="meter-b");
+    let req=json!({"op":"acknowledge","job_id":p.job_id,
+                   "acknowledgement_id":"ack-1","expected_catalog":rev});
+    assert!(revoked.authorize(7001,&req,&store).is_err(),"revoked binding admitted acknowledgement");
+    assert_eq!(store.job(&p.job_id).unwrap(),job);
+    assert_eq!(store.event_log(Some(&p.job_id)).unwrap(),events);
+    assert_eq!(balances(&mut store,at),before);
+    policy.authorize(7001,&req,&store).unwrap();
+    assert_eq!(store.acknowledge(&p.job_id,"ack-1",rev,at).unwrap(),"AUTHORIZED");
+}
+
+#[test]
+fn revoked_binding_after_ack_denies_mock_and_native_launch() {
+    let (dir,mut store,p,policy,at,rev)=fixture();
+    policy.authorize(7001,&json!({"op":"reserve","proposal":p}),&store).unwrap();
+    store.reserve(&p,rev,at).unwrap();
+    policy.authorize(7001,&json!({"op":"acknowledge","job_id":p.job_id,
+                    "acknowledgement_id":"ack-1","expected_catalog":rev}),&store).unwrap();
+    store.acknowledge(&p.job_id,"ack-1",rev,at).unwrap();
+    let job=store.job(&p.job_id).unwrap();
+    let events=store.event_log(Some(&p.job_id)).unwrap();
+    let before=balances(&mut store,at);
+    drop(store);
+    let mut store=Store::open(dir.path().join("resource.sqlite")).unwrap();
+    let mut revoked=policy.clone();
+    revoked.bindings.retain(|b|b.meter_id!="meter-b");
+    let mock=json!({"op":"launch_mock","job_id":p.job_id,"launch_id":"attempt-a"});
+    let native=json!({"op":"begin_launch","job_id":p.job_id,"launch_id":"attempt-a",
+                       "identity":identity(&p),"expected_catalog":rev});
+    assert!(revoked.authorize(7001,&native,&store).is_err());
+    assert!(revoked.authorize(7001,&mock,&store).is_err(),"revoked binding admitted mock launch");
+    assert_eq!(store.job(&p.job_id).unwrap(),job);
+    assert_eq!(store.event_log(Some(&p.job_id)).unwrap(),events);
+    assert_eq!(balances(&mut store,at),before);
+    policy.authorize(7001,&mock,&store).unwrap();
+    assert_eq!(store.launch_mock(&p.job_id,"attempt-a",at+1).unwrap(),"MOCK_RUNNING");
+}
+
+#[test]
+fn bound_mock_launch_rejects_wrong_attempt_without_effect() {
+    let (_dir,mut store,p,policy,at,rev)=fixture();
+    policy.authorize(7001,&json!({"op":"reserve","proposal":p}),&store).unwrap();
+    store.reserve(&p,rev,at).unwrap();
+    store.acknowledge(&p.job_id,"ack-1",rev,at).unwrap();
+    let job=store.job(&p.job_id).unwrap();
+    let events=store.event_log(Some(&p.job_id)).unwrap();
+    let before=balances(&mut store,at);
+    let denied=json!({"op":"launch_mock","job_id":p.job_id,"launch_id":"other-attempt"});
+    assert!(policy.authorize(7001,&denied,&store).is_err(),"gateway accepted wrong mock attempt");
+    assert!(store.launch_mock(&p.job_id,"other-attempt",at+1).is_err(),"store accepted wrong mock attempt");
+    assert_eq!(store.job(&p.job_id).unwrap(),job);
+    assert_eq!(store.event_log(Some(&p.job_id)).unwrap(),events);
+    assert_eq!(balances(&mut store,at),before);
+    assert_eq!(store.launch_mock(&p.job_id,"attempt-a",at+1).unwrap(),"MOCK_RUNNING");
+}
+
+#[test]
+fn bound_mock_direct_store_rejects_wrong_attempt() {
+    let (_dir,mut store,p,_policy,at,rev)=fixture();
+    store.reserve(&p,rev,at).unwrap();
+    store.acknowledge(&p.job_id,"ack-1",rev,at).unwrap();
+    let job=store.job(&p.job_id).unwrap();
+    let events=store.event_log(Some(&p.job_id)).unwrap();
+    assert!(store.launch_mock(&p.job_id,"other-attempt",at+1).is_err(),"store accepted wrong mock attempt");
+    assert_eq!(store.job(&p.job_id).unwrap(),job);
+    assert_eq!(store.event_log(Some(&p.job_id)).unwrap(),events);
+    assert_eq!(store.launch_mock(&p.job_id,"attempt-a",at+1).unwrap(),"MOCK_RUNNING");
 }

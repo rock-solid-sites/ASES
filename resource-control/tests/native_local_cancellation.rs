@@ -18,7 +18,7 @@ const ACCOUNT: &str = "cancellation-account";
 const PROJECT: &str = "cancellation-project";
 const ENVIRONMENT: &str = "cancellation-environment";
 fn admin_policy()->Policy{Policy{bindings:vec![],administrators:vec![unsafe{libc::geteuid()}],callers:vec![]}}
-fn collector_policy()->Policy{Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{uid:unsafe{libc::geteuid()},role:"collector".into(),accounts:vec![ACCOUNT.into()],projects:vec![PROJECT.into()]}]}}
+fn collector_policy()->Policy{Policy{bindings:vec![],administrators:vec![],callers:vec![Grant{uid:unsafe{libc::geteuid()},role:"collector".into(),accounts:vec![ACCOUNT.into()],egresses:vec![],projects:vec![PROJECT.into()]}]}}
 fn account()->Account{Account{id:ACCOUNT.into(),provider:"local".into(),payer_ref:"cancel-test-only".into(),registration_status:"verified".into(),credential_status:"working".into(),entitlement_status:"active".into(),allowed_projects:vec![PROJECT.into()],source:"synthetic-native-local-cancellation".into(),observed_at:now(),ttl_seconds:3600}}
 fn meter()->Meter{Meter{id:"cancellation-meter".into(),account:ACCOUNT.into(),provider:"local".into(),product:"fixed-cancellation-worker".into(),period:"cancellation-test".into(),unit:"units".into(),limit:100,guard:0,observed_at:now(),ttl_seconds:3600,source:"synthetic-native-local-cancellation".into(),period_start:None,period_end:None,price_per_unit_micros:0,price_currency:None,chargeable:false}}
 fn environment()->Environment{Environment{id:ENVIRONMENT.into(),account:ACCOUNT.into(),provider:"local".into(),max_parallel:1,observed_at:now(),ttl_seconds:3600,source:"synthetic-native-local-cancellation".into()}}
