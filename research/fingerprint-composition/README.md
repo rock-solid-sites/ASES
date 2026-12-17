@@ -61,3 +61,8 @@ Persistent, replaceable orchestrator controls dynamic bounded workers; no calend
 ## FP-COMP-02 native passive detector checkpoint
 
 [Native detector follow-up](field-trial-02/README.md): 180 synthetic observations, 22 configurations, 7920 native evaluations across Go and Python. Compatible disjoint union 0 presence/output differences; replacement 40 misses either order; conflicting scalar recursive merge 36 misses either order. Version union preserves presence but loses competing version evidence on 30 observations. Regex lowercasing witness reproduced in actual entrypoints. No full real donor equivalence or upstream adoption. Continue from explicit observable/provenance and conflict criteria.
+
+
+## FP-COMP-03 donor-derived checkpoint
+
+[Strict selection null and successful amended native comparison](field-trial-03/README.md). Six selected disjoint-header projections from 30 eligible shared names, 30 pair-specific observations, both Go/Python zero presence mismatches, actual independent positives verified. No eligible same-header conflict under either narrow literal criterion. Do not conflate empty conflict stratum with proven general equivalence.
