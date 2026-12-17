@@ -29,6 +29,8 @@ Start here for relevant feedback; select only the records that can change the ta
 
 | [IF-008 Source interaction candidate comparison](model-feedback/source-interaction-candidates-2026-12-17.md) | Bounded external experiment and two model families | Source examination; cognitive, interaction, epistemic | Adaptive promising; contiguous optional; trace replacement rejected; no production change |
 
+| [IF-009 Item-level coordination](model-feedback/item-level-coordination-2026-12-17.md) | Model, GPT-6.2 coordinator | Falsework, Console, Solver, Observer, review and receipt lifecycle; cognitive, interaction, recovery, epistemic | Actual 31-document workload; positive pattern and observed friction; composed improvement untested |
+
 ## Use in design and construction
 
 1. Consult relevant records while determining requirements and interfaces; preserve original observations separately from interpretation. Add attributable counterexamples or additional perspectives without editing away disagreement.
