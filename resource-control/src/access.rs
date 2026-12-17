@@ -103,7 +103,18 @@ impl Policy {
                 }
                 self.validate_route_bindings(&p,store)?;
             }
-            "job"|"events"|"timeline"|"acknowledge"|"launch_mock"|"finalize"|"observe_lifecycle" => {
+            "acknowledge"|"launch_mock" => {
+                let job=request.get("job_id").and_then(Value::as_str)
+                    .ok_or_else(||Error::Invalid("job scope required".into()))?;
+                let p=self.job_proposal(store,job)?;
+                self.authorize_proposal_scope(&grant,&p,store,true)?;
+                self.validate_route_bindings(&p,store)?;
+                if op=="launch_mock" && p.launch_identity().as_ref().is_some_and(|i|
+                    request["launch_id"].as_str()!=Some(i.attempt_id.as_str())) {
+                    return Err(Error::Invalid("mock launch identity outside reserved attempt".into()));
+                }
+            }
+            "job"|"events"|"timeline"|"finalize"|"observe_lifecycle" => {
                 let job=request.get("job_id").and_then(Value::as_str)
                     .ok_or_else(||Error::Invalid("job scope required".into()))?;
                 let p=self.job_proposal(store,job)?;

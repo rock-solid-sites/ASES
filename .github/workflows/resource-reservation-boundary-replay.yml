@@ -9,55 +9,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
-      - name: Extract frozen source and compile
+      - name: New scoped red and green authority comparison
         shell: bash
         run: |
           set -euo pipefail
-          pin=ba0d97904e35d79aa76fbe9815c98537df1c29c3
-          git fetch --no-tags --depth=1 origin "$pin"
-          mkdir -p "$RUNNER_TEMP/source"
-          git archive "$pin" resource-control | tar -x -C "$RUNNER_TEMP/source"
-          evidence="$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust"
-          cp "$evidence/launch_boundary_compare.rs" "$RUNNER_TEMP/source/resource-control/tests/"
-          cd "$RUNNER_TEMP/source/resource-control"
           rustc --version && cargo --version
+          cd resource-control
           cargo generate-lockfile
           sha256sum Cargo.lock
-          cargo test --locked --test control
-      - name: Frozen red comparison then candidate green
-        shell: bash
-        run: |
-          set -euo pipefail
-          evidence="$GITHUB_WORKSPACE/research/resource-solver/reservation-boundary-20261208/rust"
-          cd "$RUNNER_TEMP/source/resource-control"
+          cp src/access.rs "$RUNNER_TEMP/access-green.rs"
+          cp src/lib.rs "$RUNNER_TEMP/lib-green.rs"
+          git show b1e91c2d1ca7d73e546d6b08c94c6c35719cc644:resource-control/src/access.rs > src/access.rs
+          git show b1e91c2d1ca7d73e546d6b08c94c6c35719cc644:resource-control/src/lib.rs > src/lib.rs
           set +e
-          cargo test --locked --test launch_boundary_compare -- --test-threads=1 2>&1 | tee "$RUNNER_TEMP/red.log"
+          cargo test --locked --test resource_solver_functional -- --test-threads=1 2>&1 | tee "$RUNNER_TEMP/red.log"
           rc=${PIPESTATUS[0]}
           set -e
           test "$rc" -ne 0
-          for case in ttl_exact_boundary reservation_exact_expiry account_expiry_mock_parity shifted_forecast_mock_parity; do
-            grep -F "test $case ... FAILED" "$RUNNER_TEMP/red.log"
+          for name in revoked_binding_after_reserve_denies_acknowledge revoked_binding_after_ack_denies_mock_and_native_launch bound_mock_launch_rejects_wrong_attempt_without_effect bound_mock_direct_store_rejects_wrong_attempt; do
+            grep -F "test $name ... FAILED" "$RUNNER_TEMP/red.log"
           done
-          grep -F "5 passed; 4 failed" "$RUNNER_TEMP/red.log"
-          cd "$RUNNER_TEMP/source"
-          patch -p1 < "$evidence/launch-boundary.patch"
-          cd resource-control
-          sha256sum Cargo.lock
-          cargo test --locked --test launch_boundary_compare -- --test-threads=1
-          cargo test --locked --test control
-      - name: Run current functional integration candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          rustc --version
-          cargo --version
-          cd "$GITHUB_WORKSPACE/resource-control"
-          cargo generate-lockfile
-          sha256sum Cargo.lock
+          grep -F '4 passed; 4 failed' "$RUNNER_TEMP/red.log"
+          cp "$RUNNER_TEMP/access-green.rs" src/access.rs
+          cp "$RUNNER_TEMP/lib-green.rs" src/lib.rs
+          cargo test --locked --test resource_solver_functional -- --test-threads=1
+          cargo test --locked --test access
           cargo test --locked --test control
           cargo test --locked --test launch_boundary_compare
-          cargo test --locked --test access
-          cargo test --locked --test resource_solver_functional
           cargo test --locked --test route_evaluation
+          cargo test --locked --no-run

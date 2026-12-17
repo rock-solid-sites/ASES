@@ -1076,6 +1076,9 @@ impl Store {
             "SELECT proposal,catalog_version FROM jobs WHERE id=?1",[job],
             |r|Ok((r.get(0)?,r.get(1)?)))?;
         let p:Proposal=serde_json::from_str(&proposal)?;
+        if p.launch_identity().is_some_and(|identity|identity.attempt_id!=launch_id) {
+            return Err(Error::Conflict("mock launch ID must equal the bound attempt ID".into()));
+        }
         Self::validate_launch_current(&tx,&p,version,at)?;
         tx.execute("UPDATE jobs SET state='RUNNING',launch_id=?2 WHERE id=?1",params![job,launch_id])?;
         Self::log(&tx,&format!("{job}:launch:{launch_id}"),Some(job),"MOCK_LAUNCH",at,
