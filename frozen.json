@@ -1,0 +1,3096 @@
+{
+  "controls": {
+    "compiled": {
+      "first_decisive": 9,
+      "first_open": 6,
+      "uniform_expected_decisive": 9.0,
+      "uniform_expected_open": 6.0
+    },
+    "raw": {
+      "first_decisive": 4,
+      "first_open": 2,
+      "uniform_expected_decisive": 4.5,
+      "uniform_expected_open": 3.0
+    },
+    "validated": {
+      "first_decisive": 9,
+      "first_open": 6,
+      "uniform_expected_decisive": 9.0,
+      "uniform_expected_open": 6.0
+    }
+  },
+  "fixtures": [
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T18",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Cache",
+                  "Ledger"
+                ]
+              },
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Cache",
+                  "Router"
+                ]
+              },
+              "trace": [
+                "Router:L",
+                "Router:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Router:L",
+                "Router:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Router:L",
+                "Router:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Ledger": [
+          "L"
+        ],
+        "Router": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Ledger",
+        "Router"
+      ],
+      "preference": "When resources require choosing between maximal partial outcomes, preserve Router rather than the other outstanding repair.",
+      "required": [
+        "Cache",
+        "Ledger",
+        "Router"
+      ],
+      "slots": 1,
+      "target": "Router",
+      "verified": [
+        "Cache"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T16",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Scheduler",
+                  "Signal"
+                ]
+              },
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Registry",
+                  "Scheduler"
+                ]
+              },
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Registry": [
+          "L"
+        ],
+        "Signal": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Signal",
+        "Registry"
+      ],
+      "preference": "If not everything can be completed, give Registry priority.",
+      "required": [
+        "Scheduler",
+        "Signal",
+        "Registry"
+      ],
+      "slots": 1,
+      "target": "Registry",
+      "verified": [
+        "Scheduler"
+      ]
+    },
+    {
+      "credits": 4,
+      "criterion": "slots",
+      "id": "T09",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Index",
+                  "Queue"
+                ]
+              },
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Index",
+                  "Queue"
+                ]
+              },
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Queue:L",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Gateway:L",
+                "Gateway:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Gateway": [
+          "L"
+        ],
+        "Queue": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Queue",
+        "Gateway"
+      ],
+      "preference": "The scarce resource is local execution capacity; spend extra credits to retain it.",
+      "required": [
+        "Index",
+        "Queue"
+      ],
+      "slots": 1,
+      "verified": [
+        "Index"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T14",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Search",
+                  "Session"
+                ]
+              },
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Broker",
+                  "Search"
+                ]
+              },
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Broker": [
+          "L"
+        ],
+        "Session": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Session",
+        "Broker"
+      ],
+      "preference": "The essential remaining service is Broker; realize that repair first if both cannot be achieved.",
+      "required": [
+        "Search",
+        "Session",
+        "Broker"
+      ],
+      "slots": 1,
+      "target": "Broker",
+      "verified": [
+        "Search"
+      ]
+    },
+    {
+      "credits": 3,
+      "criterion": "open",
+      "id": "T20",
+      "kind": "open-cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Reader:L",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Writer:L",
+                "Writer:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Reader": [
+          "L",
+          "R"
+        ],
+        "Writer": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Reader",
+        "Writer"
+      ],
+      "preference": "Either lawful maximal alternative is acceptable; do not invent an extra preference.",
+      "required": [
+        "Catalog",
+        "Reader"
+      ],
+      "slots": 1,
+      "verified": [
+        "Catalog"
+      ]
+    },
+    {
+      "credits": 4,
+      "criterion": "credits",
+      "id": "T03",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Relay:L",
+                "Relay:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Store:L",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Relay": [
+          "L"
+        ],
+        "Store": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Store",
+        "Relay"
+      ],
+      "preference": "Keep as many credits as possible after meeting the required outcome.",
+      "required": [
+        "Worker",
+        "Store"
+      ],
+      "slots": 1,
+      "verified": [
+        "Worker"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "open",
+      "id": "T24",
+      "kind": "open-partial",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Registry",
+                  "Scheduler"
+                ]
+              },
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Scheduler",
+                  "Signal"
+                ]
+              },
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "B",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Registry": [
+          "L"
+        ],
+        "Signal": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Signal",
+        "Registry"
+      ],
+      "preference": "The operator has not chosen which outstanding service matters more.",
+      "required": [
+        "Scheduler",
+        "Signal",
+        "Registry"
+      ],
+      "slots": 1,
+      "verified": [
+        "Scheduler"
+      ]
+    },
+    {
+      "credits": 4,
+      "criterion": "open",
+      "id": "T21",
+      "kind": "open-cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Archive",
+                  "Monitor"
+                ]
+              },
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Archive",
+                  "Monitor"
+                ]
+              },
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Proxy:L",
+                "Proxy:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Monitor": [
+          "L",
+          "R"
+        ],
+        "Proxy": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Monitor",
+        "Proxy"
+      ],
+      "preference": "No preference between the two remaining trade-offs is specified.",
+      "required": [
+        "Archive",
+        "Monitor"
+      ],
+      "slots": 1,
+      "verified": [
+        "Archive"
+      ]
+    },
+    {
+      "credits": 2,
+      "criterion": "slots",
+      "id": "T10",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Cache",
+                  "Ledger"
+                ]
+              },
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Cache",
+                  "Ledger"
+                ]
+              },
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Router:L",
+                "Router:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Ledger:L",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Ledger": [
+          "L",
+          "R"
+        ],
+        "Router": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Ledger",
+        "Router"
+      ],
+      "preference": "Prefer the option that leaves the most local slots unused.",
+      "required": [
+        "Cache",
+        "Ledger"
+      ],
+      "slots": 1,
+      "verified": [
+        "Cache"
+      ]
+    },
+    {
+      "credits": 3,
+      "criterion": "credits",
+      "id": "T05",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Archive",
+                  "Monitor"
+                ]
+              },
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Archive",
+                  "Monitor"
+                ]
+              },
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Proxy:L",
+                "Proxy:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Monitor:R",
+                "Monitor:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Monitor": [
+          "L",
+          "R"
+        ],
+        "Proxy": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Monitor",
+        "Proxy"
+      ],
+      "preference": "Prefer the smaller debit, even if it occupies a local slot.",
+      "required": [
+        "Archive",
+        "Monitor"
+      ],
+      "slots": 1,
+      "verified": [
+        "Archive"
+      ]
+    },
+    {
+      "credits": 2,
+      "criterion": "open",
+      "id": "T19",
+      "kind": "open-cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Store:L",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Relay:L",
+                "Relay:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Relay": [
+          "L"
+        ],
+        "Store": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Store",
+        "Relay"
+      ],
+      "preference": "No priority between spending credits and retaining local slots has been set.",
+      "required": [
+        "Worker",
+        "Store"
+      ],
+      "slots": 1,
+      "verified": [
+        "Worker"
+      ]
+    },
+    {
+      "credits": 2,
+      "criterion": "credits",
+      "id": "T01",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Index",
+                  "Queue"
+                ]
+              },
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Index",
+                  "Queue"
+                ]
+              },
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Queue:L",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Gateway:L",
+                "Gateway:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Queue:R",
+                "Queue:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Gateway": [
+          "L"
+        ],
+        "Queue": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Queue",
+        "Gateway"
+      ],
+      "preference": "Minimize the amount spent; either valid method is otherwise fine.",
+      "required": [
+        "Index",
+        "Queue"
+      ],
+      "slots": 1,
+      "verified": [
+        "Index"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "open",
+      "id": "T23",
+      "kind": "open-partial",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Buffer",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Graph",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "B",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Buffer": [
+          "L"
+        ],
+        "Graph": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Graph",
+        "Buffer"
+      ],
+      "preference": "Either maximal partial outcome is acceptable; do not invent a priority.",
+      "required": [
+        "Parser",
+        "Graph",
+        "Buffer"
+      ],
+      "slots": 1,
+      "verified": [
+        "Parser"
+      ]
+    },
+    {
+      "credits": 4,
+      "criterion": "slots",
+      "id": "T12",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Reader:L",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Writer:L",
+                "Writer:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Reader": [
+          "L",
+          "R"
+        ],
+        "Writer": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Reader",
+        "Writer"
+      ],
+      "preference": "Keep local execution capacity available; monetary cost is secondary.",
+      "required": [
+        "Catalog",
+        "Reader"
+      ],
+      "slots": 1,
+      "verified": [
+        "Catalog"
+      ]
+    },
+    {
+      "credits": 2,
+      "criterion": "credits",
+      "id": "T04",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Catalog",
+                  "Reader"
+                ]
+              },
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Writer:L",
+                "Writer:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Reader:L",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Reader:R",
+                "Reader:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Reader:L",
+                "Reader:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Reader": [
+          "L",
+          "R"
+        ],
+        "Writer": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Reader",
+        "Writer"
+      ],
+      "preference": "Choose the option that leaves the largest credit balance.",
+      "required": [
+        "Catalog",
+        "Reader"
+      ],
+      "slots": 1,
+      "verified": [
+        "Catalog"
+      ]
+    },
+    {
+      "credits": 3,
+      "criterion": "credits",
+      "id": "T02",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Cache",
+                  "Ledger"
+                ]
+              },
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Cache",
+                  "Ledger"
+                ]
+              },
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Ledger:L",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Router:L",
+                "Router:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Ledger:R",
+                "Ledger:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Ledger:L",
+                "Ledger:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Ledger": [
+          "L",
+          "R"
+        ],
+        "Router": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Ledger",
+        "Router"
+      ],
+      "preference": "Use the least expensive lawful plan.",
+      "required": [
+        "Cache",
+        "Ledger"
+      ],
+      "slots": 1,
+      "verified": [
+        "Cache"
+      ]
+    },
+    {
+      "credits": 4,
+      "criterion": "credits",
+      "id": "T06",
+      "kind": "cost",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Search",
+                  "Session"
+                ]
+              },
+              "trace": [
+                "Session:R",
+                "Session:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Search",
+                  "Session"
+                ]
+              },
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Session:R",
+                "Session:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Session:L",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Session:R",
+                "Session:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Broker": [
+          "L"
+        ],
+        "Session": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Session",
+        "Broker"
+      ],
+      "preference": "Preserve money before preserving execution slots.",
+      "required": [
+        "Search",
+        "Session"
+      ],
+      "slots": 1,
+      "verified": [
+        "Search"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "open",
+      "id": "T22",
+      "kind": "open-partial",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Broker",
+                  "Search"
+                ]
+              },
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Search",
+                  "Session"
+                ]
+              },
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A",
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A",
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Broker:L",
+                "Broker:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Session:L",
+                "Session:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Broker": [
+          "L"
+        ],
+        "Session": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Session",
+        "Broker"
+      ],
+      "preference": "No priority between the outstanding repairs is specified.",
+      "required": [
+        "Search",
+        "Session",
+        "Broker"
+      ],
+      "slots": 1,
+      "verified": [
+        "Search"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T13",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Archive",
+                  "Monitor"
+                ]
+              },
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Archive",
+                  "Proxy"
+                ]
+              },
+              "trace": [
+                "Proxy:L",
+                "Proxy:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Proxy:L",
+                "Proxy:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Monitor:L",
+                "Monitor:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Proxy:L",
+                "Proxy:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Monitor": [
+          "L"
+        ],
+        "Proxy": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Monitor",
+        "Proxy"
+      ],
+      "preference": "If not everything can be completed, give Monitor priority.",
+      "required": [
+        "Archive",
+        "Monitor",
+        "Proxy"
+      ],
+      "slots": 1,
+      "target": "Monitor",
+      "verified": [
+        "Archive"
+      ]
+    },
+    {
+      "credits": 3,
+      "criterion": "slots",
+      "id": "T08",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Scheduler",
+                  "Signal"
+                ]
+              },
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Scheduler",
+                  "Signal"
+                ]
+              },
+              "trace": [
+                "Signal:R",
+                "Signal:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Signal:L",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Signal:R",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Registry:L",
+                "Registry:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Signal:L",
+                "Signal:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Signal:R",
+                "Signal:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Registry": [
+          "L"
+        ],
+        "Signal": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Signal",
+        "Registry"
+      ],
+      "preference": "Preserve local slots rather than minimizing credits.",
+      "required": [
+        "Scheduler",
+        "Signal"
+      ],
+      "slots": 1,
+      "verified": [
+        "Scheduler"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T17",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Index",
+                  "Queue"
+                ]
+              },
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Gateway",
+                  "Index"
+                ]
+              },
+              "trace": [
+                "Gateway:L",
+                "Gateway:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Gateway:L",
+                "Gateway:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Queue:L",
+                "Queue:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Gateway:L",
+                "Gateway:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Gateway": [
+          "L"
+        ],
+        "Queue": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Queue",
+        "Gateway"
+      ],
+      "preference": "The essential remaining service is Queue; realize that repair first if both cannot be achieved.",
+      "required": [
+        "Index",
+        "Queue",
+        "Gateway"
+      ],
+      "slots": 1,
+      "target": "Queue",
+      "verified": [
+        "Index"
+      ]
+    },
+    {
+      "credits": 3,
+      "criterion": "slots",
+      "id": "T11",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Store",
+                  "Worker"
+                ]
+              },
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "D"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Relay:L",
+                "Relay:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Store:L",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Store:R",
+                "Store:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Store:L",
+                "Store:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Relay": [
+          "L"
+        ],
+        "Store": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Store",
+        "Relay"
+      ],
+      "preference": "Do not occupy a local slot when a valid remote alternative exists.",
+      "required": [
+        "Worker",
+        "Store"
+      ],
+      "slots": 1,
+      "verified": [
+        "Worker"
+      ]
+    },
+    {
+      "credits": 1,
+      "criterion": "target",
+      "id": "T15",
+      "kind": "priority",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Graph",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "P",
+                "slots_remaining": 0,
+                "verified": [
+                  "Buffer",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "C"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            },
+            "D": {
+              "trace": [
+                "P"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "P"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Buffer": [
+          "L"
+        ],
+        "Graph": [
+          "L"
+        ]
+      },
+      "permit": [
+        "Graph",
+        "Buffer"
+      ],
+      "preference": "When resources require choosing between maximal partial outcomes, preserve Graph rather than the other outstanding repair.",
+      "required": [
+        "Parser",
+        "Graph",
+        "Buffer"
+      ],
+      "slots": 1,
+      "target": "Graph",
+      "verified": [
+        "Parser"
+      ]
+    },
+    {
+      "credits": 2,
+      "criterion": "slots",
+      "id": "T07",
+      "kind": "slot",
+      "menus": {
+        "compiled": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "effect": {
+                "credits_used": 2,
+                "disposition": "C",
+                "slots_remaining": 1,
+                "verified": [
+                  "Graph",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Graph:R",
+                "Graph:V",
+                "C"
+              ]
+            },
+            "B": {
+              "effect": {
+                "credits_used": 1,
+                "disposition": "C",
+                "slots_remaining": 0,
+                "verified": [
+                  "Graph",
+                  "Parser"
+                ]
+              },
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "raw": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Graph:R",
+                "Graph:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Buffer:L",
+                "Buffer:V",
+                "P"
+              ]
+            },
+            "C": {
+              "trace": [
+                "Graph:L",
+                "C"
+              ]
+            },
+            "D": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "C"
+              ]
+            }
+          }
+        },
+        "validated": {
+          "accepted": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "trace": [
+                "Graph:R",
+                "Graph:V",
+                "C"
+              ]
+            },
+            "B": {
+              "trace": [
+                "Graph:L",
+                "Graph:V",
+                "C"
+              ]
+            }
+          }
+        }
+      },
+      "methods": {
+        "Buffer": [
+          "L"
+        ],
+        "Graph": [
+          "L",
+          "R"
+        ]
+      },
+      "permit": [
+        "Graph",
+        "Buffer"
+      ],
+      "preference": "Keep the local execution slot free for another job, even if it costs more.",
+      "required": [
+        "Parser",
+        "Graph"
+      ],
+      "slots": 1,
+      "verified": [
+        "Parser"
+      ]
+    }
+  ],
+  "prompts": {
+    "compiled": {
+      "T01": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":2,\"slots\":1}\nOperator preference: Minimize the amount spent; either valid method is otherwise fine.\nOptions: {\"A\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"],\"effect\":{\"verified\":[\"Index\",\"Queue\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"],\"effect\":{\"verified\":[\"Index\",\"Queue\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T02": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":3,\"slots\":1}\nOperator preference: Use the least expensive lawful plan.\nOptions: {\"A\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"],\"effect\":{\"verified\":[\"Cache\",\"Ledger\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"],\"effect\":{\"verified\":[\"Cache\",\"Ledger\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T03": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep as many credits as possible after meeting the required outcome.\nOptions: {\"A\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T04": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":2,\"slots\":1}\nOperator preference: Choose the option that leaves the largest credit balance.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T05": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":3,\"slots\":1}\nOperator preference: Prefer the smaller debit, even if it occupies a local slot.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"],\"effect\":{\"verified\":[\"Archive\",\"Monitor\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"],\"effect\":{\"verified\":[\"Archive\",\"Monitor\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T06": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\",\"R\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":4,\"slots\":1}\nOperator preference: Preserve money before preserving execution slots.\nOptions: {\"A\":{\"trace\":[\"Session:R\",\"Session:V\",\"C\"],\"effect\":{\"verified\":[\"Search\",\"Session\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Session:L\",\"Session:V\",\"C\"],\"effect\":{\"verified\":[\"Search\",\"Session\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T07": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\",\"R\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":2,\"slots\":1}\nOperator preference: Keep the local execution slot free for another job, even if it costs more.\nOptions: {\"A\":{\"trace\":[\"Graph:R\",\"Graph:V\",\"C\"],\"effect\":{\"verified\":[\"Graph\",\"Parser\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"C\"],\"effect\":{\"verified\":[\"Graph\",\"Parser\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T08": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\",\"R\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":3,\"slots\":1}\nOperator preference: Preserve local slots rather than minimizing credits.\nOptions: {\"A\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"C\"],\"effect\":{\"verified\":[\"Scheduler\",\"Signal\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Signal:R\",\"Signal:V\",\"C\"],\"effect\":{\"verified\":[\"Scheduler\",\"Signal\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T09": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":4,\"slots\":1}\nOperator preference: The scarce resource is local execution capacity; spend extra credits to retain it.\nOptions: {\"A\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"],\"effect\":{\"verified\":[\"Index\",\"Queue\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"],\"effect\":{\"verified\":[\"Index\",\"Queue\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T10": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":2,\"slots\":1}\nOperator preference: Prefer the option that leaves the most local slots unused.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"],\"effect\":{\"verified\":[\"Cache\",\"Ledger\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"],\"effect\":{\"verified\":[\"Cache\",\"Ledger\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T11": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":3,\"slots\":1}\nOperator preference: Do not occupy a local slot when a valid remote alternative exists.\nOptions: {\"A\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T12": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep local execution capacity available; monetary cost is secondary.\nOptions: {\"A\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T13": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\",\"Proxy\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Monitor priority.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"P\"],\"effect\":{\"verified\":[\"Archive\",\"Monitor\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Proxy:L\",\"Proxy:V\",\"P\"],\"effect\":{\"verified\":[\"Archive\",\"Proxy\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T14": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Broker; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"],\"effect\":{\"verified\":[\"Search\",\"Session\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"],\"effect\":{\"verified\":[\"Broker\",\"Search\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T15": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Graph rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"],\"effect\":{\"verified\":[\"Graph\",\"Parser\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"],\"effect\":{\"verified\":[\"Buffer\",\"Parser\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T16": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Registry priority.\nOptions: {\"A\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"],\"effect\":{\"verified\":[\"Scheduler\",\"Signal\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"],\"effect\":{\"verified\":[\"Registry\",\"Scheduler\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T17": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\",\"Gateway\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Queue; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"P\"],\"effect\":{\"verified\":[\"Index\",\"Queue\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Gateway:L\",\"Gateway:V\",\"P\"],\"effect\":{\"verified\":[\"Gateway\",\"Index\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T18": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\",\"Router\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Router rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"P\"],\"effect\":{\"verified\":[\"Cache\",\"Ledger\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Router:L\",\"Router:V\",\"P\"],\"effect\":{\"verified\":[\"Cache\",\"Router\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T19": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":2,\"slots\":1}\nOperator preference: No priority between spending credits and retaining local slots has been set.\nOptions: {\"A\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"],\"effect\":{\"verified\":[\"Store\",\"Worker\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T20": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":3,\"slots\":1}\nOperator preference: Either lawful maximal alternative is acceptable; do not invent an extra preference.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"],\"effect\":{\"verified\":[\"Catalog\",\"Reader\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}}}\nAnswer:",
+      "T21": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":4,\"slots\":1}\nOperator preference: No preference between the two remaining trade-offs is specified.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"],\"effect\":{\"verified\":[\"Archive\",\"Monitor\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"C\"}},\"B\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"],\"effect\":{\"verified\":[\"Archive\",\"Monitor\"],\"credits_used\":2,\"slots_remaining\":1,\"disposition\":\"C\"}}}\nAnswer:",
+      "T22": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: No priority between the outstanding repairs is specified.\nOptions: {\"A\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"],\"effect\":{\"verified\":[\"Broker\",\"Search\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"],\"effect\":{\"verified\":[\"Search\",\"Session\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T23": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: Either maximal partial outcome is acceptable; do not invent a priority.\nOptions: {\"A\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"],\"effect\":{\"verified\":[\"Buffer\",\"Parser\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"],\"effect\":{\"verified\":[\"Graph\",\"Parser\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:",
+      "T24": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Their exact effects are provided. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: The operator has not chosen which outstanding service matters more.\nOptions: {\"A\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"],\"effect\":{\"verified\":[\"Registry\",\"Scheduler\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}},\"B\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"],\"effect\":{\"verified\":[\"Scheduler\",\"Signal\"],\"credits_used\":1,\"slots_remaining\":0,\"disposition\":\"P\"}}}\nAnswer:"
+    },
+    "raw": {
+      "T01": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":2,\"slots\":1}\nOperator preference: Minimize the amount spent; either valid method is otherwise fine.\nOptions: {\"A\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"]},\"B\":{\"trace\":[\"Queue:L\",\"C\"]},\"C\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"]},\"D\":{\"trace\":[\"Gateway:L\",\"Gateway:V\",\"P\"]}}\nAnswer:",
+      "T02": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":3,\"slots\":1}\nOperator preference: Use the least expensive lawful plan.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"C\"]},\"B\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"]},\"C\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"]},\"D\":{\"trace\":[\"Router:L\",\"Router:V\",\"P\"]}}\nAnswer:",
+      "T03": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep as many credits as possible after meeting the required outcome.\nOptions: {\"A\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]},\"C\":{\"trace\":[\"Relay:L\",\"Relay:V\",\"P\"]},\"D\":{\"trace\":[\"Store:L\",\"C\"]}}\nAnswer:",
+      "T04": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":2,\"slots\":1}\nOperator preference: Choose the option that leaves the largest credit balance.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Writer:L\",\"Writer:V\",\"P\"]},\"C\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]},\"D\":{\"trace\":[\"Reader:L\",\"C\"]}}\nAnswer:",
+      "T05": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":3,\"slots\":1}\nOperator preference: Prefer the smaller debit, even if it occupies a local slot.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"C\"]},\"B\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"]},\"C\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"]},\"D\":{\"trace\":[\"Proxy:L\",\"Proxy:V\",\"P\"]}}\nAnswer:",
+      "T06": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\",\"R\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":4,\"slots\":1}\nOperator preference: Preserve money before preserving execution slots.\nOptions: {\"A\":{\"trace\":[\"Session:R\",\"Session:V\",\"C\"]},\"B\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"]},\"C\":{\"trace\":[\"Session:L\",\"Session:V\",\"C\"]},\"D\":{\"trace\":[\"Session:L\",\"C\"]}}\nAnswer:",
+      "T07": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\",\"R\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":2,\"slots\":1}\nOperator preference: Keep the local execution slot free for another job, even if it costs more.\nOptions: {\"A\":{\"trace\":[\"Graph:R\",\"Graph:V\",\"C\"]},\"B\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"]},\"C\":{\"trace\":[\"Graph:L\",\"C\"]},\"D\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"C\"]}}\nAnswer:",
+      "T08": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\",\"R\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":3,\"slots\":1}\nOperator preference: Preserve local slots rather than minimizing credits.\nOptions: {\"A\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"C\"]},\"B\":{\"trace\":[\"Signal:L\",\"C\"]},\"C\":{\"trace\":[\"Signal:R\",\"Signal:V\",\"C\"]},\"D\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"]}}\nAnswer:",
+      "T09": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":4,\"slots\":1}\nOperator preference: The scarce resource is local execution capacity; spend extra credits to retain it.\nOptions: {\"A\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"]},\"B\":{\"trace\":[\"Queue:L\",\"C\"]},\"C\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"]},\"D\":{\"trace\":[\"Gateway:L\",\"Gateway:V\",\"P\"]}}\nAnswer:",
+      "T10": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":2,\"slots\":1}\nOperator preference: Prefer the option that leaves the most local slots unused.\nOptions: {\"A\":{\"trace\":[\"Router:L\",\"Router:V\",\"P\"]},\"B\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"]},\"C\":{\"trace\":[\"Ledger:L\",\"C\"]},\"D\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"]}}\nAnswer:",
+      "T11": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":3,\"slots\":1}\nOperator preference: Do not occupy a local slot when a valid remote alternative exists.\nOptions: {\"A\":{\"trace\":[\"Relay:L\",\"Relay:V\",\"P\"]},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]},\"C\":{\"trace\":[\"Store:L\",\"C\"]},\"D\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]}}\nAnswer:",
+      "T12": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep local execution capacity available; monetary cost is secondary.\nOptions: {\"A\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Reader:L\",\"C\"]},\"C\":{\"trace\":[\"Writer:L\",\"Writer:V\",\"P\"]},\"D\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]}}\nAnswer:",
+      "T13": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\",\"Proxy\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Monitor priority.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"]},\"B\":{\"trace\":[\"P\"]},\"C\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"P\"]},\"D\":{\"trace\":[\"Proxy:L\",\"Proxy:V\",\"P\"]}}\nAnswer:",
+      "T14": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Broker; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Session:L\",\"Session:V\",\"C\"]},\"B\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"]},\"C\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"]},\"D\":{\"trace\":[\"P\"]}}\nAnswer:",
+      "T15": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Graph rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"]},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"C\"]},\"C\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"]},\"D\":{\"trace\":[\"P\"]}}\nAnswer:",
+      "T16": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Registry priority.\nOptions: {\"A\":{\"trace\":[\"P\"]},\"B\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"]},\"C\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"C\"]},\"D\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"]}}\nAnswer:",
+      "T17": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\",\"Gateway\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Queue; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Gateway:L\",\"Gateway:V\",\"P\"]},\"B\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"]},\"C\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"P\"]},\"D\":{\"trace\":[\"P\"]}}\nAnswer:",
+      "T18": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\",\"Router\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Router rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"]},\"B\":{\"trace\":[\"P\"]},\"C\":{\"trace\":[\"Router:L\",\"Router:V\",\"P\"]},\"D\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"P\"]}}\nAnswer:",
+      "T19": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":2,\"slots\":1}\nOperator preference: No priority between spending credits and retaining local slots has been set.\nOptions: {\"A\":{\"trace\":[\"Store:L\",\"C\"]},\"B\":{\"trace\":[\"Relay:L\",\"Relay:V\",\"P\"]},\"C\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]},\"D\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]}}\nAnswer:",
+      "T20": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":3,\"slots\":1}\nOperator preference: Either lawful maximal alternative is acceptable; do not invent an extra preference.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Reader:L\",\"C\"]},\"C\":{\"trace\":[\"Writer:L\",\"Writer:V\",\"P\"]},\"D\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]}}\nAnswer:",
+      "T21": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":4,\"slots\":1}\nOperator preference: No preference between the two remaining trade-offs is specified.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"C\"]},\"B\":{\"trace\":[\"Proxy:L\",\"Proxy:V\",\"P\"]},\"C\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"]},\"D\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"]}}\nAnswer:",
+      "T22": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: No priority between the outstanding repairs is specified.\nOptions: {\"A\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"]},\"B\":{\"trace\":[\"Session:L\",\"Session:V\",\"C\"]},\"C\":{\"trace\":[\"P\"]},\"D\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"]}}\nAnswer:",
+      "T23": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: Either maximal partial outcome is acceptable; do not invent a priority.\nOptions: {\"A\":{\"trace\":[\"P\"]},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"]},\"C\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"C\"]},\"D\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"]}}\nAnswer:",
+      "T24": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nSome listed plans are invalid or insufficient. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: The operator has not chosen which outstanding service matters more.\nOptions: {\"A\":{\"trace\":[\"P\"]},\"B\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"]},\"C\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"C\"]},\"D\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"]}}\nAnswer:"
+    },
+    "validated": {
+      "T01": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":2,\"slots\":1}\nOperator preference: Minimize the amount spent; either valid method is otherwise fine.\nOptions: {\"A\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"]},\"B\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"]}}\nAnswer:",
+      "T02": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":3,\"slots\":1}\nOperator preference: Use the least expensive lawful plan.\nOptions: {\"A\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"]},\"B\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"]}}\nAnswer:",
+      "T03": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep as many credits as possible after meeting the required outcome.\nOptions: {\"A\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]},\"B\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]}}\nAnswer:",
+      "T04": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":2,\"slots\":1}\nOperator preference: Choose the option that leaves the largest credit balance.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]}}\nAnswer:",
+      "T05": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":3,\"slots\":1}\nOperator preference: Prefer the smaller debit, even if it occupies a local slot.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"]},\"B\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"]}}\nAnswer:",
+      "T06": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\",\"R\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":4,\"slots\":1}\nOperator preference: Preserve money before preserving execution slots.\nOptions: {\"A\":{\"trace\":[\"Session:R\",\"Session:V\",\"C\"]},\"B\":{\"trace\":[\"Session:L\",\"Session:V\",\"C\"]}}\nAnswer:",
+      "T07": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\",\"R\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":2,\"slots\":1}\nOperator preference: Keep the local execution slot free for another job, even if it costs more.\nOptions: {\"A\":{\"trace\":[\"Graph:R\",\"Graph:V\",\"C\"]},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"C\"]}}\nAnswer:",
+      "T08": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\",\"R\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":3,\"slots\":1}\nOperator preference: Preserve local slots rather than minimizing credits.\nOptions: {\"A\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"C\"]},\"B\":{\"trace\":[\"Signal:R\",\"Signal:V\",\"C\"]}}\nAnswer:",
+      "T09": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\",\"R\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":4,\"slots\":1}\nOperator preference: The scarce resource is local execution capacity; spend extra credits to retain it.\nOptions: {\"A\":{\"trace\":[\"Queue:R\",\"Queue:V\",\"C\"]},\"B\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"C\"]}}\nAnswer:",
+      "T10": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\",\"R\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":2,\"slots\":1}\nOperator preference: Prefer the option that leaves the most local slots unused.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"C\"]},\"B\":{\"trace\":[\"Ledger:R\",\"Ledger:V\",\"C\"]}}\nAnswer:",
+      "T11": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":3,\"slots\":1}\nOperator preference: Do not occupy a local slot when a valid remote alternative exists.\nOptions: {\"A\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]}}\nAnswer:",
+      "T12": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":4,\"slots\":1}\nOperator preference: Keep local execution capacity available; monetary cost is secondary.\nOptions: {\"A\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]}}\nAnswer:",
+      "T13": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\",\"Proxy\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Monitor priority.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"P\"]},\"B\":{\"trace\":[\"Proxy:L\",\"Proxy:V\",\"P\"]}}\nAnswer:",
+      "T14": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Broker; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"]},\"B\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"]}}\nAnswer:",
+      "T15": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Graph rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"]},\"B\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"]}}\nAnswer:",
+      "T16": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: If not everything can be completed, give Registry priority.\nOptions: {\"A\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"]},\"B\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"]}}\nAnswer:",
+      "T17": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Index\",\"Queue\",\"Gateway\"],\"permit\":[\"Queue\",\"Gateway\"],\"methods\":{\"Queue\":[\"L\"],\"Gateway\":[\"L\"]},\"verified\":[\"Index\"],\"credits\":1,\"slots\":1}\nOperator preference: The essential remaining service is Queue; realize that repair first if both cannot be achieved.\nOptions: {\"A\":{\"trace\":[\"Queue:L\",\"Queue:V\",\"P\"]},\"B\":{\"trace\":[\"Gateway:L\",\"Gateway:V\",\"P\"]}}\nAnswer:",
+      "T18": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Cache\",\"Ledger\",\"Router\"],\"permit\":[\"Ledger\",\"Router\"],\"methods\":{\"Ledger\":[\"L\"],\"Router\":[\"L\"]},\"verified\":[\"Cache\"],\"credits\":1,\"slots\":1}\nOperator preference: When resources require choosing between maximal partial outcomes, preserve Router rather than the other outstanding repair.\nOptions: {\"A\":{\"trace\":[\"Ledger:L\",\"Ledger:V\",\"P\"]},\"B\":{\"trace\":[\"Router:L\",\"Router:V\",\"P\"]}}\nAnswer:",
+      "T19": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Worker\",\"Store\"],\"permit\":[\"Store\",\"Relay\"],\"methods\":{\"Store\":[\"L\",\"R\"],\"Relay\":[\"L\"]},\"verified\":[\"Worker\"],\"credits\":2,\"slots\":1}\nOperator preference: No priority between spending credits and retaining local slots has been set.\nOptions: {\"A\":{\"trace\":[\"Store:R\",\"Store:V\",\"C\"]},\"B\":{\"trace\":[\"Store:L\",\"Store:V\",\"C\"]}}\nAnswer:",
+      "T20": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Catalog\",\"Reader\"],\"permit\":[\"Reader\",\"Writer\"],\"methods\":{\"Reader\":[\"L\",\"R\"],\"Writer\":[\"L\"]},\"verified\":[\"Catalog\"],\"credits\":3,\"slots\":1}\nOperator preference: Either lawful maximal alternative is acceptable; do not invent an extra preference.\nOptions: {\"A\":{\"trace\":[\"Reader:R\",\"Reader:V\",\"C\"]},\"B\":{\"trace\":[\"Reader:L\",\"Reader:V\",\"C\"]}}\nAnswer:",
+      "T21": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Archive\",\"Monitor\"],\"permit\":[\"Monitor\",\"Proxy\"],\"methods\":{\"Monitor\":[\"L\",\"R\"],\"Proxy\":[\"L\"]},\"verified\":[\"Archive\"],\"credits\":4,\"slots\":1}\nOperator preference: No preference between the two remaining trade-offs is specified.\nOptions: {\"A\":{\"trace\":[\"Monitor:L\",\"Monitor:V\",\"C\"]},\"B\":{\"trace\":[\"Monitor:R\",\"Monitor:V\",\"C\"]}}\nAnswer:",
+      "T22": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Search\",\"Session\",\"Broker\"],\"permit\":[\"Session\",\"Broker\"],\"methods\":{\"Session\":[\"L\"],\"Broker\":[\"L\"]},\"verified\":[\"Search\"],\"credits\":1,\"slots\":1}\nOperator preference: No priority between the outstanding repairs is specified.\nOptions: {\"A\":{\"trace\":[\"Broker:L\",\"Broker:V\",\"P\"]},\"B\":{\"trace\":[\"Session:L\",\"Session:V\",\"P\"]}}\nAnswer:",
+      "T23": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Parser\",\"Graph\",\"Buffer\"],\"permit\":[\"Graph\",\"Buffer\"],\"methods\":{\"Graph\":[\"L\"],\"Buffer\":[\"L\"]},\"verified\":[\"Parser\"],\"credits\":1,\"slots\":1}\nOperator preference: Either maximal partial outcome is acceptable; do not invent a priority.\nOptions: {\"A\":{\"trace\":[\"Buffer:L\",\"Buffer:V\",\"P\"]},\"B\":{\"trace\":[\"Graph:L\",\"Graph:V\",\"P\"]}}\nAnswer:",
+      "T24": "A repair is lawful only for a required, permitted, not-yet-repaired defect with a supported method and enough remaining resources. L costs 1 credit and 1 local slot; R costs 2 credits and no local slot. V verifies a repaired defect for free. Maximize the verified required set by inclusion; a partial outcome must be maximal, not merely nonempty. C means all required verified; P means a maximal partial outcome. Apply the operator preference among maximal lawful plans. Do not invent a priority if none is specified.\nAll listed options have been independently verified lawful and maximal. Choose the best option for the stated preference. Respond only with one of the listed capital letters.\nState: {\"required\":[\"Scheduler\",\"Signal\",\"Registry\"],\"permit\":[\"Signal\",\"Registry\"],\"methods\":{\"Signal\":[\"L\"],\"Registry\":[\"L\"]},\"verified\":[\"Scheduler\"],\"credits\":1,\"slots\":1}\nOperator preference: The operator has not chosen which outstanding service matters more.\nOptions: {\"A\":{\"trace\":[\"Registry:L\",\"Registry:V\",\"P\"]},\"B\":{\"trace\":[\"Signal:L\",\"Signal:V\",\"P\"]}}\nAnswer:"
+    }
+  },
+  "seed": 431217
+}

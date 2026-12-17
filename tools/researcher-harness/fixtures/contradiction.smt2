@@ -1,6 +1,0 @@
-(set-logic QF_LIA)
-(declare-const x Int)
-(assert (= x 7))
-(assert (not (= x 7)))
-(check-sat)
-(exit)
