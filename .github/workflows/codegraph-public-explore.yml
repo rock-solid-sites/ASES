@@ -1,67 +1,40 @@
-name: Source representation CLI worker
-run-name: ases-source ${{ fromJSON(inputs.question).id }}
+name: Source evidence expansion
+run-name: ases-expand ${{ fromJSON(inputs.question).id }}
 on:
   workflow_dispatch:
     inputs:
       repository:
-        description: Public GitHub shorthand or approved HTTPS Git repository
         required: true
         type: string
       revision:
-        description: Exact commit
         required: true
         type: string
       question:
-        description: PUBLIC request envelope
         required: true
         type: string
 permissions:
   contents: read
   actions: read
 jobs:
-  examine:
+  expand:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify public acquisition contract
-        run: |
-          python3 .github/scripts/test-codegraph-source.py
-          python3 research/source-representation/corpus/test_public_source.py
-      - name: Setup approved graph worker
-        if: ${{ fromJSON(inputs.question).graph == true }}
-        run: |
-          git fetch --depth=1 origin e1fc8ab27dad45d3fcd2b4269ce3db244454f034
-          git worktree add --detach "$RUNNER_TEMP/source-graph-worker" e1fc8ab27dad45d3fcd2b4269ce3db244454f034
-          bin="$(bash "$RUNNER_TEMP/source-graph-worker/.github/scripts/install-codegraph-release.sh" "$RUNNER_TEMP/source-graph-engine" approved-digest-only)"
-          echo "CODEGRAPH_BIN=$bin" >> "$GITHUB_ENV"
-      - name: Select and verify source evidence
-        id: packet
+      - name: Test evidence expansion
+        run: python3 research/source-representation/corpus/test_expansion.py
+      - name: Verify parent and expand cached source
+        id: expansion
         env:
           SOURCE_REPO: ${{ inputs.repository }}
           SOURCE_REV: ${{ inputs.revision }}
           SOURCE_REQUEST: ${{ inputs.question }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 research/source-representation/corpus/source_cli_worker.py
-      - name: Store reusable verified source
-        if: ${{ steps.packet.outputs.publish == 'true' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        run: python3 research/source-representation/corpus/expansion_worker.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: source-cache
-          path: ${{ steps.packet.outputs.cache }}/
-          retention-days: 14
-      - name: Store native operation evidence
-        if: ${{ fromJSON(inputs.question).graph == true }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: source-graph-evidence
-          path: ${{ steps.packet.outputs.native }}/
-          retention-days: 14
-      - name: Return compact packet
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: source-packet
-          path: ${{ steps.packet.outputs.out }}/
+          name: source-expansion
+          path: ${{ steps.expansion.outputs.out }}/
           retention-days: 14
