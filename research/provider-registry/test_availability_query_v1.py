@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from availability_query_v1 import evaluate, latest_rows, refresh_provider
 from live_observation_v0 import save_snapshot, collection_lock
+from mistral_observation_v1 import UNVERIFIED_ACCOUNT
+from test_mistral_observation_v1 import FIXTURE_RESPONSES, SECRET_REF, WHOAMI_URL, SUB_URL, BUDGET_URL
 
 UTC=dt.timezone.utc
 NOW=dt.datetime(2026,12,8,10,tzinfo=UTC)
@@ -109,3 +111,127 @@ class QueryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);b=p/"bindings.json";b.write_text('{"version":0}');b.chmod(0o600)
             with self.assertRaises(PermissionError):refresh_provider(p,b,"codex")
+
+MACCOUNT="mistral:fixture-customer"
+MRESET="2027-01-01T00:00:00+00:00"
+def allowance(age=0,initial=10.0,used=0.0,reset=MRESET,status="observed",account=MACCOUNT,
+              currency="USD",payg=False,plan="FREE",principal="chat",pct=None,data_account=None):
+    remaining=max(0.0,initial-used);overage=max(0.0,used-initial)
+    if pct is None:pct=used/initial*100 if initial>0 else 0.0
+    return {"provider":"mistral","account":account,"kind":"allowance","status":status,
+            "observed_at":iso(NOW-dt.timedelta(seconds=age)),
+            "data":{"account":data_account or account,"initial":initial,"used":used,
+                    "remaining":remaining,"overage":overage,"usage_percentage":pct,
+                    "currency":currency,"reset_at":reset,"payg_enabled":payg,
+                    "plan":plan,"principal":principal},
+            "admission_authority":False,"remaining":None}
+class MistralQueryTests(unittest.TestCase):
+    def test_headroom_is_observation_not_authority(self):
+        x=evaluate("mistral",[allowance()],NOW,MACCOUNT)
+        self.assertEqual(x["state"],"observed_headroom")
+        self.assertEqual(x["allowance"]["remaining"],10.0)
+        self.assertEqual(x["allowance"]["initial"],10.0)
+        self.assertEqual(x["allowance"]["used"],0.0)
+        self.assertEqual(x["currency"],"USD")
+        self.assertEqual(x["plan"],"FREE")
+        self.assertEqual(x["principal"],"chat")
+        self.assertFalse(x["payg_enabled"])
+        self.assertFalse(x["overage_possible"])
+        self.assertFalse(x["reservable"])
+        self.assertFalse(x["admission_authority"])
+        self.assertTrue(x["account_bound"])
+        self.assertEqual(x["ttl_seconds"],300)
+    def test_exhausted_and_overage(self):
+        self.assertEqual(evaluate("mistral",[allowance(used=10.0)],NOW,MACCOUNT)["state"],"exhausted")
+        x=evaluate("mistral",[allowance(used=12.0,payg=True)],NOW,MACCOUNT)
+        self.assertEqual(x["state"],"exhausted")
+        self.assertEqual(x["allowance"]["overage"],2.0)
+        self.assertTrue(x["overage_possible"])
+    def test_stale_future_and_reset(self):
+        self.assertEqual(evaluate("mistral",[allowance(age=300)],NOW,MACCOUNT)["state"],"stale")
+        self.assertEqual(evaluate("mistral",[allowance(age=299)],NOW,MACCOUNT)["state"],"observed_headroom")
+        self.assertEqual(evaluate("mistral",[allowance(age=-1)],NOW,MACCOUNT)["state"],"invalid")
+        crossed=allowance();crossed["data"]["reset_at"]=iso(NOW-dt.timedelta(seconds=1))
+        self.assertEqual(evaluate("mistral",[crossed],NOW,MACCOUNT)["state"],"stale")
+    def test_missing_reset_is_unknown_not_headroom(self):
+        x=evaluate("mistral",[allowance(reset=None)],NOW,MACCOUNT)
+        self.assertEqual(x["state"],"unknown")
+        self.assertTrue(x["reset_unknown"])
+        self.assertEqual(x["allowance"]["remaining"],10.0)
+    def test_malformed_allowance_is_invalid(self):
+        for bad in (allowance(initial=0.0),allowance(initial=-1.0),allowance(pct=50.0),
+                    allowance(currency=123),allowance(payg="yes"),allowance(plan=123),
+                    allowance(principal="enterprise"),allowance(data_account="mistral:other")):
+            self.assertEqual(evaluate("mistral",[bad],NOW,MACCOUNT)["state"],"invalid")
+        bad=allowance();bad["data"]["remaining"]=5.0
+        self.assertEqual(evaluate("mistral",[bad],NOW,MACCOUNT)["state"],"invalid")
+    def test_unverified_account_and_binding(self):
+        x=evaluate("mistral",[allowance(account=UNVERIFIED_ACCOUNT,data_account=UNVERIFIED_ACCOUNT)],NOW,None)
+        self.assertEqual(x["state"],"unknown")
+        self.assertEqual(evaluate("mistral",[allowance()],NOW,"mistral:other")["state"],"account_mismatch")
+        self.assertEqual(evaluate("mistral",[allowance(),allowance(account="mistral:other",data_account="mistral:other")],NOW,None)["state"],"ambiguous")
+    def test_error_row_classification(self):
+        bad=allowance(status="forbidden");bad["data"]=None
+        self.assertEqual(evaluate("mistral",[bad],NOW,MACCOUNT)["state"],"forbidden")
+    def test_snapshot_roundtrip_and_scope_supersede(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            a=save_snapshot(p,{"version":0,"observations":[allowance(),guest()]})
+            rows,ref=latest_rows(p,"mistral")
+            self.assertEqual(evaluate("mistral",rows,NOW,MACCOUNT)["state"],"observed_headroom")
+            save_snapshot(p,{"version":0,"scope":["mistral"],"observations":[allowance(used=10.0)]})
+            rows,ref=latest_rows(p,"mistral")
+            self.assertEqual(evaluate("mistral",rows,NOW,MACCOUNT)["state"],"exhausted")
+            rows,_=latest_rows(p,"vps")
+            self.assertEqual(rows,[guest()])
+class MistralRefreshTests(unittest.TestCase):
+    def bindings(self,p,cfg=None):
+        b=p/"bindings.json"
+        b.write_text(json.dumps(cfg if cfg is not None else {"version":0,"mistral":SECRET_REF})); b.chmod(0o600)
+        return b
+    def test_refresh_wired_through_observer_transport(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); root=p/"obs"; b=self.bindings(p)
+            calls=[]
+            def fake_secret(ref):
+                self.assertEqual(ref,SECRET_REF); return "fixture-token"
+            def fake_get(url,token):
+                calls.append((url,token))
+                if not token: return (None,None)
+                return FIXTURE_RESPONSES.get(url,(None,None))
+            rows,ref=refresh_provider(root,b,"mistral",secret_fn=fake_secret,get_fn=fake_get)
+            self.assertEqual({r["kind"] for r in rows},{"identity","subscription","allowance"})
+            self.assertTrue(all(r["status"]=="observed" for r in rows))
+            self.assertEqual({r["account"] for r in rows},{"mistral:fixture-customer"})
+            self.assertEqual({u for u,_ in calls},{WHOAMI_URL,SUB_URL,BUDGET_URL})
+            self.assertTrue(all(t=="fixture-token" for _,t in calls))
+            rows2,ref2=latest_rows(root,"mistral")
+            self.assertEqual(ref,ref2)
+            x=evaluate("mistral",rows2,dt.datetime.now(UTC),"mistral:fixture-customer")
+            self.assertEqual(x["state"],"observed_headroom")
+            self.assertEqual(x["allowance"]["remaining"],10.0)
+            self.assertEqual(x["currency"],"USD")
+            self.assertFalse(x["reservable"]); self.assertFalse(x["admission_authority"])
+    def test_refresh_requires_binding_and_secret(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); root=p/"obs"
+            b=self.bindings(p,{"version":0})
+            with self.assertRaises(PermissionError):refresh_provider(root,b,"mistral",secret_fn=lambda r:"t",get_fn=lambda u,t:(None,None))
+            b=self.bindings(p)
+            with self.assertRaises(PermissionError):refresh_provider(root,b,"mistral",secret_fn=lambda r:None,get_fn=lambda u,t:(None,None))
+    def test_refresh_bindings_permissions_and_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); root=p/"obs"; b=self.bindings(p)
+            b.chmod(0o644)
+            with self.assertRaises(PermissionError):refresh_provider(root,b,"mistral",secret_fn=lambda r:"t",get_fn=lambda u,t:(None,None))
+            b=self.bindings(p,{"version":1,"mistral":SECRET_REF})
+            with self.assertRaises(ValueError):refresh_provider(root,b,"mistral",secret_fn=lambda r:"t",get_fn=lambda u,t:(None,None))
+    def test_scoped_refresh_supersedes_without_touching_others(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d); root=p/"obs"; b=self.bindings(p)
+            save_snapshot(root,{"version":0,"observations":[allowance(),guest()]})
+            refresh_provider(root,b,"mistral",secret_fn=lambda r:"t",get_fn=lambda u,t:FIXTURE_RESPONSES.get(u,(None,None)))
+            rows,_=latest_rows(root,"mistral")
+            self.assertEqual(evaluate("mistral",rows,dt.datetime.now(UTC),None)["state"],"observed_headroom")
+            rows,_=latest_rows(root,"vps")
+            self.assertEqual(rows,[guest()])

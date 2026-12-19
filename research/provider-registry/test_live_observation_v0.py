@@ -57,4 +57,60 @@ class ObservationTests(unittest.TestCase):
             self.assertEqual(os.stat(root).st_mode & 0o777,0o700)
             self.assertEqual(os.stat(a).st_mode & 0o777,0o600)
 
+class GetTests(unittest.TestCase):
+    def test_mistral_origins_allowed_through_standard_transport(self):
+        from unittest import mock
+        import urllib.request
+        import live_observation_v0 as lo
+        captured={}
+        class FakeResponse:
+            status=200
+            def __enter__(self): return self
+            def __exit__(self,*a): return False
+            def read(self,n): return b'{"plan_name":"FREE"}'
+        class FakeOpener:
+            def open(self,req,timeout=None):
+                captured["url"]=req.full_url
+                captured["headers"]=dict(req.header_items())
+                return FakeResponse()
+        with mock.patch.object(urllib.request,"build_opener",lambda *a,**k: FakeOpener()):
+            for url in ("https://api.mistral.ai/v1/billing/subscription","https://console.mistral.ai/api/vibe/whoami"):
+                code,data=lo.get(url,"fixture-token")
+                self.assertEqual(code,200)
+                self.assertEqual(data,{"plan_name":"FREE"})
+            self.assertEqual(captured["headers"].get("Authorization"),"Bearer fixture-token")
+            with self.assertRaises(ValueError): lo.get("https://evil.example/x","fixture-token")
+
+class CollectTests(unittest.TestCase):
+    def _run_collect(self, extra_cfg):
+        from unittest import mock
+        import live_observation_v0 as lo
+        from test_mistral_observation_v1 import FIXTURE_RESPONSES, SECRET_REF
+        tmp=tempfile.TemporaryDirectory()
+        p=Path(tmp.name); root=p/"obs"
+        inv=p/"inv.json"; inv.write_text(json.dumps({"records":[]}))
+        cfg={"version":0,"inventory_metadata":{"vault_entries":0,"provider_counts":{},"observed_at":None}}
+        cfg.update(extra_cfg)
+        b=p/"bindings.json"; b.write_text(json.dumps(cfg)); b.chmod(0o600)
+        def fake_get(url,token):
+            if not token: return (None,None)
+            return FIXTURE_RESPONSES.get(url,(None,None))
+        with mock.patch.object(lo,"fetch_secret",lambda ref:"fixture-token" if ref else None), \
+             mock.patch.object(lo,"get",fake_get):
+            lo.collect(root,inv,b)
+        snap=max(root.glob("*.json"),key=lambda x:x.name)
+        return tmp, json.loads(snap.read_text())
+    def test_collect_includes_mistral_when_bound(self):
+        from test_mistral_observation_v1 import SECRET_REF
+        tmp,doc=self._run_collect({"mistral":SECRET_REF})
+        mrows=[r for r in doc["observations"] if r["provider"]=="mistral"]
+        self.assertEqual({r["kind"] for r in mrows},{"identity","subscription","allowance"})
+        self.assertTrue(all(r["status"]=="observed" for r in mrows))
+        self.assertEqual({r["account"] for r in mrows},{"mistral:fixture-customer"})
+        tmp.cleanup()
+    def test_collect_omits_mistral_when_unbound(self):
+        tmp,doc=self._run_collect({})
+        self.assertFalse([r for r in doc["observations"] if r["provider"]=="mistral"])
+        tmp.cleanup()
+
 if __name__=="__main__": unittest.main()

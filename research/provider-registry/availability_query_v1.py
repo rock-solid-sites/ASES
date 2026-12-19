@@ -5,14 +5,15 @@ import json
 import math
 import re
 from pathlib import Path
-from live_observation_v0 import save_snapshot, codex_probe, guest_probe, collection_lock
-from capacity_observation_v1 import iso, percent
+from live_observation_v0 import save_snapshot, codex_probe, guest_probe, collection_lock, fetch_secret, get
+from capacity_observation_v1 import iso, percent, number
+from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
 
 UTC=dt.timezone.utc
-TTL={"codex":120,"vps":15}
+TTL={"codex":120,"vps":15,"mistral":300}  # mistral TTL is a provisional default
 USAGE_TTL=4*3600
-REFRESHABLE={"codex","vps"}
-KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove"}
+REFRESHABLE={"codex","vps","mistral"}
+KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -27,7 +28,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"codex":"quota_windows","vps":"guest_capacity"}.get(provider)
+    kind={"codex":"quota_windows","vps":"guest_capacity","mistral":"allowance"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -77,6 +78,40 @@ def evaluate(provider,rows,now,expected_account=None):
         elif any(w["remaining_percent"]==0 for w in clean):state="exhausted"
         else:state="observed_headroom"
         return out(state,account,windows=clean,**flags,**meta)
+    if provider=="mistral":
+        # Account-scoped Vibe subscription allowance. Observation only: the
+        # unverified account cannot be bound, and a missing period reset makes
+        # the allowance period unverifiable, so both read as unknown.
+        if account==UNVERIFIED_ACCOUNT:return out("unknown",account,**meta)
+        if data.get("account")!=account:return out("invalid",account,**meta)
+        vals={}
+        for k in ("initial","used","remaining","overage","usage_percentage"):
+            x=data.get(k)
+            if not number(x) or x<0:return out("invalid",account,**meta)
+            vals[k]=x
+        if vals["initial"]<=0:return out("invalid",account,**meta)
+        if not math.isclose(vals["used"],vals["initial"]*vals["usage_percentage"]/100,rel_tol=1e-9,abs_tol=1e-12):return out("invalid",account,**meta)
+        if not math.isclose(vals["remaining"],max(0.0,vals["initial"]-vals["used"]),rel_tol=1e-9,abs_tol=1e-12):return out("invalid",account,**meta)
+        if not math.isclose(vals["overage"],max(0.0,vals["used"]-vals["initial"]),rel_tol=1e-9,abs_tol=1e-12):return out("invalid",account,**meta)
+        currency=data.get("currency")
+        if currency is not None and (not isinstance(currency,str) or not currency):return out("invalid",account,**meta)
+        raw_reset=data.get("reset_at")
+        reset=as_time(raw_reset) if raw_reset is not None else None
+        if raw_reset is not None and reset is None:return out("invalid",account,**meta)
+        payg=data.get("payg_enabled")
+        if payg is not None and type(payg) is not bool:return out("invalid",account,**meta)
+        plan=data.get("plan")
+        if plan is not None and not isinstance(plan,str):return out("invalid",account,**meta)
+        principal=data.get("principal")
+        if principal is not None and principal not in PLAN_KINDS:return out("invalid",account,**meta)
+        if reset is not None and reset<=now:return out("stale",account,**meta)
+        fields={"allowance":{k:vals[k] for k in ("initial","used","remaining","overage","usage_percentage")},
+                "currency":currency,"reset_at":reset.isoformat() if reset else None,
+                "plan":plan,"principal":principal,"payg_enabled":payg,
+                "overage_possible":payg if payg is not None else None}
+        if reset is None:return out("unknown",account,reset_unknown=True,**fields,**meta)
+        state="exhausted" if vals["remaining"]==0 else "observed_headroom"
+        return out(state,account,**fields,**meta)
     clean={}
     for k in ("memory","disk"):
         x=data.get(k)
@@ -114,12 +149,28 @@ def latest_rows(root,provider):
         return [r for r in doc["observations"] if r.get("provider")==provider],path.name
     return [],None
 
-def refresh_provider(root,bindings,provider):
+def refresh_provider(root,bindings,provider,*,secret_fn=None,get_fn=None):
     if provider not in REFRESHABLE:raise ValueError("provider refresh not qualified")
     if provider=="codex":
         if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
         cfg=json.loads(bindings.read_text())
         if cfg.get("version")!=0 or cfg.get("monitor_codex_local") is not True:raise PermissionError("Codex opt-in required")
+    elif provider=="mistral":
+        # Authorized read-only observation through the established bindings
+        # convention: a vault secret reference in a private bindings file,
+        # retrieved by the observer's standard transport. The credential is
+        # never printed; secret_fn/get_fn are injectable for local tests.
+        if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
+        cfg=json.loads(bindings.read_text())
+        if cfg.get("version")!=0:raise ValueError("unknown bindings version")
+        ref=cfg.get("mistral")
+        if not isinstance(ref,str) or not ref:raise PermissionError("mistral binding required")
+        token=(secret_fn or fetch_secret)(ref)
+        if not token:raise PermissionError("mistral credential unavailable")
+        with collection_lock(root):
+            rows=mistral_probe(lambda url:(get_fn or get)(url,token))
+            path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})
+            return rows,path.name
     with collection_lock(root):
         rows=(codex_probe if provider=="codex" else guest_probe)()
         path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})

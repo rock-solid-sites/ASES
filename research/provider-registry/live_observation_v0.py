@@ -71,7 +71,7 @@ def get(url, token, github=False):
     if not token: return None,None
     # Only explicit HTTPS provider origins; no redirects with credentials.
     parsed=urllib.parse.urlsplit(url)
-    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com"}: raise ValueError("unapproved origin")
+    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai"}: raise ValueError("unapproved origin")
     headers={"Authorization":"Bearer "+token,"User-Agent":"ASES-resource-observation-v0","Accept":"application/json"}
     if github: headers["X-GitHub-Api-Version"]="2026-03-10"
     req=urllib.request.Request(url,headers=headers,method="GET")
@@ -191,6 +191,16 @@ def save_snapshot(root, data):
         if os.path.exists(tmp): os.unlink(tmp)
     return path
 
+def fetch_secret(secret_id):
+    """Vault retrieval shared by full collection and scoped refresh. Never printed."""
+    if not secret_id: return None
+    try:
+        ident=str(uuid.UUID(secret_id))
+        raw=subprocess.check_output(["ases-bws","secret","get",ident],stderr=subprocess.DEVNULL,timeout=15)
+        row=json.loads(raw)
+        return row["value"] if row.get("id")==ident and isinstance(row.get("value"),str) else None
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError): return None
+
 def collect(root, inventory_path, bindings_path):
     if bindings_path.is_symlink() or bindings_path.stat().st_mode & 0o077:
         raise PermissionError("private bindings file required")
@@ -207,19 +217,18 @@ def collect(root, inventory_path, bindings_path):
           "credential_entries_present":count.get("present"),"credential_entries_expected":count.get("expected"),
           "metadata_observed_at":metadata["observed_at"],
           "disposition":dispositions.get(id,"unreconciled"),"account_entitlement":"unknown"})
-    def secret(id):
-        if not id: return None
-        try:
-            ident=str(uuid.UUID(id))
-            raw=subprocess.check_output(["ases-bws","secret","get",ident],stderr=subprocess.DEVNULL,timeout=15)
-            row=json.loads(raw)
-            return row["value"] if row.get("id")==ident and isinstance(row.get("value"),str) else None
-        except (OSError,ValueError,KeyError,subprocess.SubprocessError): return None
+    secret=fetch_secret
     def gh(binding): return github_probe(binding["alias"],secret(binding["secret_id"]))
     def gl(): return gitlab_probe(secret(config.get("gitlab")))
     def cf(): return cloudflare_probe(secret(config.get("cloudflare")))
     def mo(): return modal_probe({k:secret(config.get("modal",{}).get(k)) for k in ("MODAL_TOKEN_ID","MODAL_TOKEN_SECRET")})
+    def mi(ref):
+        from mistral_observation_v1 import mistral_probe
+        token=secret(ref)
+        return mistral_probe(lambda url:get(url,token))
     tasks=[(gh,(binding,)) for binding in config.get("github",[])]+[(gl,()),(cf,()),(mo,()),(guest_probe,())]
+    ref=config.get("mistral")
+    if isinstance(ref,str) and ref: tasks.append((mi,(ref,)))
     if config.get("monitor_codex_local",False): tasks.append((codex_probe,()))
     rows=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
