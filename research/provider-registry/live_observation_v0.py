@@ -29,6 +29,8 @@ CF = "https://api.cloudflare.com/client/v4"
 # scoped refresh (availability_query_v1.refresh_provider) without duplicating
 # collection, locking, secret retrieval or snapshot persistence code.
 PROBE_ADAPTERS = {
+    "vercel": ("gateway_balance_v1", "vercel_probe"),
+    "openrouter": ("gateway_balance_v1", "openrouter_probe"),
     "mistral": ("mistral_observation_v1", "mistral_probe"),
     "deepseek": ("deepseek_observation_v1", "deepseek_probe"),
 }
@@ -88,7 +90,7 @@ def get(url, token, github=False):
     if not token: return None,None
     # Only explicit HTTPS provider origins; no redirects with credentials.
     parsed=urllib.parse.urlsplit(url)
-    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai","api.deepseek.com"}: raise ValueError("unapproved origin")
+    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai","api.deepseek.com","ai-gateway.vercel.sh","openrouter.ai"}: raise ValueError("unapproved origin")
     headers={"Authorization":"Bearer "+token,"User-Agent":"ASES-resource-observation-v0","Accept":"application/json"}
     if github: headers["X-GitHub-Api-Version"]="2026-03-10"
     req=urllib.request.Request(url,headers=headers,method="GET")

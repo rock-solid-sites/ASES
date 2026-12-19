@@ -13,11 +13,11 @@ from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
 from deepseek_observation_v1 import BALANCE_FIELDS
 
 UTC=dt.timezone.utc
-TTL={"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
+TTL={"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
-KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek"}
+KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -32,7 +32,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
+    kind={"vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -63,6 +63,13 @@ def evaluate(provider,rows,now,expected_account=None):
     if age>=ttl:return out("stale",account,**meta)
     data=row.get("data")
     if not isinstance(data,dict):return out("invalid",account,**meta)
+    if provider in ("vercel","openrouter"):
+        from gateway_balance_v1 import amount
+        try:
+            remaining=amount(data["remaining"]); used=amount(data["used"])
+            if data["currency"]!="USD" or used<0: raise ValueError()
+        except (KeyError,ValueError,TypeError,InvalidOperation): return out("invalid",account,**meta)
+        return result(provider,"observed_headroom" if remaining>0 else "exhausted",account,False,credit_balance={"currency":"USD","remaining":str(remaining),"used":str(used)},**meta)
     if provider=="codex":
         if data.get("account")!=account:return out("invalid",account,**meta)
         windows=data.get("windows")

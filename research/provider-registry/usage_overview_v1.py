@@ -17,7 +17,7 @@ from availability_query_v1 import (KNOWN, REFRESHABLE, evaluate, latest_rows,
                                    refresh_provider, result)
 
 UTC = dt.timezone.utc
-GOOD_STATES = {"observed_headroom", "usage_only"}
+GOOD_STATES = {"observed_headroom", "usage_only", "exhausted", "blocked"}
 
 
 def _entry(provider, rows, ref, now):
@@ -62,7 +62,7 @@ def build_overview(root, bindings, providers=None, refresh=False, now=None, secr
     now = now or dt.datetime.now(UTC)
     for provider, (rows, ref) in refreshed.items():
         entries[provider] = _entry(provider, rows, ref, now)
-        entries[provider]["refresh"] = "ok"
+        entries[provider]["refresh"] = "ok" if entries[provider]["state"] in GOOD_STATES else "failed"
     scan = list(providers) if providers else sorted(KNOWN)
     for provider in scan:
         if provider in entries:
@@ -105,6 +105,8 @@ def format_human(entries):
                              e.get("principal"), e.get("payg_enabled"), e.get("overage_possible")))
             if e.get("reset_unknown"):
                 lines.append("  reset unknown: allowance period unverifiable")
+        if "credit_balance" in e:
+            b=e["credit_balance"]; lines.append("  balance %s: remaining=%s used=%s" % (b["currency"],b["remaining"],b["used"]))
         for b in e.get("balances", []):
             lines.append("  balance %s: total=%s granted=%s topped_up=%s (reported by provider)" % (
                 b["currency"], b["total_balance"], b["granted_balance"], b["topped_up_balance"]))
