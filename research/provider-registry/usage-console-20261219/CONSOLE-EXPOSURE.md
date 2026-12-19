@@ -8,3 +8,16 @@ if len(sys.argv)>1 and sys.argv[1]=="models":
     return subprocess.run(["/usr/local/bin/opencode","models",*sys.argv[2:]]).returncode
 ```
 Update help description accordingly. Native Vibe Console work in separate active job; reconcile entry point before installation. No account identifiers or balances recorded here.
+
+## Provider-native model discovery integration (2026-12-19)
+
+`model_discovery_v1.py` is a read-only, credential-aware provider catalogue adapter. Install beside `live_observation_v0.py` under `/opt/ases-resource-observer/`. The existing `/usr/local/bin/falsework-console` dispatches `models discover` to this script **before** its existing `models` OpenCode branch:
+
+```python
+if len(sys.argv)>2 and sys.argv[1:3]==["models","discover"]:
+    return subprocess.run(["/usr/bin/python3","/opt/ases-resource-observer/model_discovery_v1.py",*sys.argv[3:]]).returncode
+```
+
+Example: `falsework-console models discover --provider cloudflare --json` returns raw catalogue count 54, visible text/embedding count 34, and explicitly false entitlement/inference/admission flags. DeepSeek returns two models; Phoenix Grove returns 36. Cloudflare uses a **separate** private binding `cloudflare_workers_ai` referencing the existing Bitwarden `CLOUDFLARE_WORKERS_AI` secret. Preserve the `cloudflare` binding for account/GraphQL analytics; the dedicated Workers AI credential returned GraphQL errors, while the original token still produced HTTP 200 and a no-usage-report state. Do not commit either private binding or credential IDs. Other native catalogues use their existing provider binding. Cerebras is not integrated yet; the credited Gmail account must be separately routed and qualified. No inference was performed.
+
+This is a first integration slice, not a completed entitlement join, offering/launcher hierarchy or universal provider adapter. Source and install instructions are durable here; VPS installation remains an operational deployment requiring reconciliation with the Console's canonical owning repository.
