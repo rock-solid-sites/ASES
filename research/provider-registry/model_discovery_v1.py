@@ -11,6 +11,8 @@ from live_observation_v0 import fetch_secret
 BINDINGS = Path('/root/.config/ases/resource-solver/bindings.json')
 from cloudflare_usage_v1 import ACCOUNT_ID as CLOUDFLARE_ACCOUNT
 PROVIDERS = {
+    'cerebras': ('https://api.cerebras.ai/v1/models', 'cerebras_gmail'),
+    'cerebras-primary': ('https://api.cerebras.ai/v1/models', 'cerebras'),
     'cloudflare': ('https://api.cloudflare.com/client/v4/accounts/' + CLOUDFLARE_ACCOUNT + '/ai/models/search', 'cloudflare_workers_ai'),
     'deepseek': ('https://api.deepseek.com/models', 'deepseek'),
     'mistral': ('https://api.mistral.ai/v1/models', 'mistral'),
