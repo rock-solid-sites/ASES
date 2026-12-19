@@ -29,6 +29,7 @@ CF = "https://api.cloudflare.com/client/v4"
 # scoped refresh (availability_query_v1.refresh_provider) without duplicating
 # collection, locking, secret retrieval or snapshot persistence code.
 PROBE_ADAPTERS = {
+    "cloudflare": ("cloudflare_usage_v1", "cloudflare_usage_probe"),
     "phoenix-grove": ("grove_usage_v1", "grove_probe"),
     "vercel": ("gateway_balance_v1", "vercel_probe"),
     "openrouter": ("gateway_balance_v1", "openrouter_probe"),
@@ -87,14 +88,19 @@ def modal_usage(v):
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 
-def get(url, token, github=False):
+def get(url, token, github=False, *, body=None):
     if not token: return None,None
     # Only explicit HTTPS provider origins; no redirects with credentials.
     parsed=urllib.parse.urlsplit(url)
     if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai","api.deepseek.com","ai-gateway.vercel.sh","openrouter.ai","api.pgsgrove.com"}: raise ValueError("unapproved origin")
     headers={"Authorization":"Bearer "+token,"User-Agent":"ASES-resource-observation-v0","Accept":"application/json"}
     if github: headers["X-GitHub-Api-Version"]="2026-03-10"
-    req=urllib.request.Request(url,headers=headers,method="GET")
+    if body is not None:
+        from cloudflare_usage_v1 import URL, query_body
+        if url != URL or body != query_body(dt.datetime.now(UTC).date()):
+            raise ValueError("unapproved analytics query")
+        headers["Content-Type"]="application/json"
+    req=urllib.request.Request(url,headers=headers,method="POST" if body is not None else "GET",data=json.dumps(body).encode() if body is not None else None)
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=8) as r:
             raw=r.read(2_000_001)
@@ -244,7 +250,7 @@ def collect(root, inventory_path, bindings_path):
     def mo(): return modal_probe({k:secret(config.get("modal",{}).get(k)) for k in ("MODAL_TOKEN_ID","MODAL_TOKEN_SECRET")})
     def bound(provider,ref):
         token=secret(ref)
-        return load_probe(provider)(lambda url:get(url,token))
+        return load_probe(provider)(lambda url,body=None:get(url,token,body=body) if body is not None else get(url,token))
     tasks=[(gh,(binding,)) for binding in config.get("github",[])]+[(gl,()),(cf,()),(mo,()),(guest_probe,())]
     for provider in PROBE_ADAPTERS:
         ref=config.get(provider)

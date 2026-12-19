@@ -105,6 +105,10 @@ def format_human(entries):
                              e.get("principal"), e.get("payg_enabled"), e.get("overage_possible")))
             if e.get("reset_unknown"):
                 lines.append("  reset unknown: allowance period unverifiable")
+        if "workers_ai_daily" in e:
+            a=e["workers_ai_daily"]
+            lines.append("  Workers AI: reported_neurons=%s estimated_free_remaining=%s daily_free_neurons=%s reset_at=%s" % (a["reported_neurons"],a["estimated_remaining_neurons"],a["daily_free_neurons"],a["reset_at"]))
+            lines.append("  analytics_row_present=%s reported_requests=%s billing_plan=free (operator confirmed); analytics may lag; not a spending limit" % (a["analytics_row_present"],a["reported_requests"]))
         if "credit_balance" in e:
             b=e["credit_balance"]; lines.append("  balance %s: remaining=%s used=%s" % (b["currency"],b["remaining"],b["used"]))
         for b in e.get("balances", []):

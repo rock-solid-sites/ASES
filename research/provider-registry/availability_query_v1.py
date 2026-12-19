@@ -13,7 +13,7 @@ from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
 from deepseek_observation_v1 import BALANCE_FIELDS
 
 UTC=dt.timezone.utc
-TTL={"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
+TTL={"cloudflare":300,"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
@@ -32,7 +32,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
+    kind={"cloudflare":"workers_ai_daily","phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -63,6 +63,23 @@ def evaluate(provider,rows,now,expected_account=None):
     if age>=ttl:return out("stale",account,**meta)
     data=row.get("data")
     if not isinstance(data,dict):return out("invalid",account,**meta)
+    if provider=="cloudflare":
+        from cloudflare_usage_v1 import ACCOUNT_ID, DAILY_FREE_NEURONS
+        from gateway_balance_v1 import amount
+        try:
+            used=amount(data["reported_neurons"])
+            remaining=amount(data["estimated_remaining_neurons"])
+            reset=as_time(data["reset_at"])
+            day=dt.date.fromisoformat(data["date"])
+            expected_reset=dt.datetime.combine(day+dt.timedelta(days=1),dt.time(),tzinfo=UTC)
+            if account!="cloudflare:"+ACCOUNT_ID or used<0 or remaining!=max(0,DAILY_FREE_NEURONS-used) or data["daily_free_neurons"]!=DAILY_FREE_NEURONS or reset!=expected_reset or observed.date()!=day:
+                raise ValueError("invalid daily allowance")
+            count=data["reported_requests"]; present=data["analytics_row_present"]
+            if type(count) is not int or count<0 or type(present) is not bool or (not present and (used!=0 or count!=0)) or data["billing_plan"] != "free" or data["billing_plan_source"] != "operator_confirmed":
+                raise ValueError("invalid analytics")
+        except (KeyError,ValueError,TypeError,InvalidOperation):return out("invalid",account,**meta)
+        if reset<=now:return out("stale",account,**meta)
+        return out("usage_only",account,workers_ai_daily=data,**meta)
     if provider in ("vercel","openrouter"):
         from gateway_balance_v1 import amount
         try:
@@ -228,7 +245,7 @@ def refresh_provider(root,bindings,provider,*,secret_fn=None,get_fn=None):
         token=(secret_fn or fetch_secret)(ref)
         if not token:raise PermissionError(provider+" credential unavailable")
         with collection_lock(root):
-            rows=load_probe(provider)(lambda url:(get_fn or get)(url,token))
+            rows=load_probe(provider)(lambda url,body=None:(get_fn or get)(url,token,body=body) if body is not None else (get_fn or get)(url,token))
             path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})
             return rows,path.name
     with collection_lock(root):
