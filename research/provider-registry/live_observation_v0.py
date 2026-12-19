@@ -3,6 +3,7 @@ import argparse
 import concurrent.futures
 import contextlib
 import fcntl
+import importlib
 import time
 import datetime as dt
 import json
@@ -20,6 +21,22 @@ UTC = dt.timezone.utc
 GH = "https://api.github.com"
 GL = "https://gitlab.com/api/v4"
 CF = "https://api.cloudflare.com/client/v4"
+
+# Read-only probe adapters keyed by provider name; the bindings file key is the
+# provider name. Values are (module, probe attribute), imported lazily because
+# adapter modules import this module (top-level imports would be circular).
+# Registering a provider here enables both full collection (collect) and
+# scoped refresh (availability_query_v1.refresh_provider) without duplicating
+# collection, locking, secret retrieval or snapshot persistence code.
+PROBE_ADAPTERS = {
+    "mistral": ("mistral_observation_v1", "mistral_probe"),
+    "deepseek": ("deepseek_observation_v1", "deepseek_probe"),
+}
+
+
+def load_probe(provider):
+    module_name, attr = PROBE_ADAPTERS[provider]
+    return getattr(importlib.import_module(module_name), attr)
 def classify(code, valid):
     if code == 200: return "observed" if valid else "invalid_response"
     if code is None: return "unavailable"
@@ -71,7 +88,7 @@ def get(url, token, github=False):
     if not token: return None,None
     # Only explicit HTTPS provider origins; no redirects with credentials.
     parsed=urllib.parse.urlsplit(url)
-    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai"}: raise ValueError("unapproved origin")
+    if parsed.scheme!="https" or parsed.netloc not in {"api.github.com","gitlab.com","api.cloudflare.com","api.mistral.ai","console.mistral.ai","api.deepseek.com"}: raise ValueError("unapproved origin")
     headers={"Authorization":"Bearer "+token,"User-Agent":"ASES-resource-observation-v0","Accept":"application/json"}
     if github: headers["X-GitHub-Api-Version"]="2026-03-10"
     req=urllib.request.Request(url,headers=headers,method="GET")
@@ -222,13 +239,13 @@ def collect(root, inventory_path, bindings_path):
     def gl(): return gitlab_probe(secret(config.get("gitlab")))
     def cf(): return cloudflare_probe(secret(config.get("cloudflare")))
     def mo(): return modal_probe({k:secret(config.get("modal",{}).get(k)) for k in ("MODAL_TOKEN_ID","MODAL_TOKEN_SECRET")})
-    def mi(ref):
-        from mistral_observation_v1 import mistral_probe
+    def bound(provider,ref):
         token=secret(ref)
-        return mistral_probe(lambda url:get(url,token))
+        return load_probe(provider)(lambda url:get(url,token))
     tasks=[(gh,(binding,)) for binding in config.get("github",[])]+[(gl,()),(cf,()),(mo,()),(guest_probe,())]
-    ref=config.get("mistral")
-    if isinstance(ref,str) and ref: tasks.append((mi,(ref,)))
+    for provider in PROBE_ADAPTERS:
+        ref=config.get(provider)
+        if isinstance(ref,str) and ref: tasks.append((bound,(provider,ref)))
     if config.get("monitor_codex_local",False): tasks.append((codex_probe,()))
     rows=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

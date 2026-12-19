@@ -4,16 +4,20 @@ import datetime as dt
 import json
 import math
 import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from live_observation_v0 import save_snapshot, codex_probe, guest_probe, collection_lock, fetch_secret, get
+from live_observation_v0 import (save_snapshot, codex_probe, guest_probe, collection_lock,
+                                 fetch_secret, get, PROBE_ADAPTERS, load_probe)
 from capacity_observation_v1 import iso, percent, number
 from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
+from deepseek_observation_v1 import BALANCE_FIELDS
 
 UTC=dt.timezone.utc
-TTL={"codex":120,"vps":15,"mistral":300}  # mistral TTL is a provisional default
+TTL={"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
 USAGE_TTL=4*3600
-REFRESHABLE={"codex","vps","mistral"}
-KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral"}
+LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
+REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
+KNOWN={"codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -28,7 +32,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"codex":"quota_windows","vps":"guest_capacity","mistral":"allowance"}.get(provider)
+    kind={"codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -112,6 +116,38 @@ def evaluate(provider,rows,now,expected_account=None):
         if reset is None:return out("unknown",account,reset_unknown=True,**fields,**meta)
         state="exhausted" if vals["remaining"]==0 else "observed_headroom"
         return out(state,account,**fields,**meta)
+    if provider=="deepseek":
+        # Credential-scoped balance: the endpoint returns no account identity,
+        # so the account label is never a verified identity and account_bound
+        # stays False even when the label itself is expected.
+        def dout(state,**kwargs):return result(provider,state,account,False,**kwargs)
+        if data.get("account")!=account:return dout("invalid",**meta)
+        if type(data.get("is_available")) is not bool:return dout("invalid",**meta)
+        balances=data.get("balances")
+        if not isinstance(balances,list) or not balances:return dout("invalid",**meta)
+        seen=set(); clean=[]; any_positive=False
+        for b in balances:
+            if not isinstance(b,dict):return dout("invalid",**meta)
+            currency=b.get("currency")
+            if not isinstance(currency,str) or not currency or currency in seen:return dout("invalid",**meta)
+            seen.add(currency)
+            entry={"currency":currency}
+            for field in BALANCE_FIELDS:
+                raw=b.get(field)
+                if not isinstance(raw,str):return dout("invalid",**meta)
+                try: value=Decimal(raw)
+                except InvalidOperation: return dout("invalid",**meta)
+                if not value.is_finite() or value<0:return dout("invalid",**meta)
+                entry[field]=raw  # reported string, never estimated or aggregated
+            if Decimal(entry["total_balance"])>0: any_positive=True
+            clean.append(entry)
+        fields={"is_available":data["is_available"],"balances":clean}
+        if not data["is_available"]:
+            # Provider-reported flag without documented further semantics:
+            # reads as unknown, never as zero or exhausted.
+            return dout("unknown",balance_available=False,**fields,**meta)
+        if any_positive:return dout("observed_headroom",**fields,**meta)
+        return dout("exhausted",**fields,**meta)  # every reported total is zero
     clean={}
     for k in ("memory","disk"):
         x=data.get(k)
@@ -150,25 +186,30 @@ def latest_rows(root,provider):
     return [],None
 
 def refresh_provider(root,bindings,provider,*,secret_fn=None,get_fn=None):
-    if provider not in REFRESHABLE:raise ValueError("provider refresh not qualified")
+    # Qualification is derived at call time from the adapter registry, so a
+    # newly registered adapter is refreshable without editing this module.
+    if provider not in LOCAL_REFRESHABLE and provider not in PROBE_ADAPTERS:raise ValueError("provider refresh not qualified")
     if provider=="codex":
         if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
         cfg=json.loads(bindings.read_text())
         if cfg.get("version")!=0 or cfg.get("monitor_codex_local") is not True:raise PermissionError("Codex opt-in required")
-    elif provider=="mistral":
+    elif provider in PROBE_ADAPTERS:
         # Authorized read-only observation through the established bindings
-        # convention: a vault secret reference in a private bindings file,
-        # retrieved by the observer's standard transport. The credential is
-        # never printed; secret_fn/get_fn are injectable for local tests.
+        # convention: a vault secret reference in a private bindings file
+        # (keyed by provider name), retrieved by the observer's standard
+        # transport. The credential is never printed; secret_fn/get_fn are
+        # injectable for local tests. Binding checks, secret retrieval,
+        # collection locking and snapshot persistence are shared by every
+        # registered adapter; only the probe differs.
         if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
         cfg=json.loads(bindings.read_text())
         if cfg.get("version")!=0:raise ValueError("unknown bindings version")
-        ref=cfg.get("mistral")
-        if not isinstance(ref,str) or not ref:raise PermissionError("mistral binding required")
+        ref=cfg.get(provider)
+        if not isinstance(ref,str) or not ref:raise PermissionError(provider+" binding required")
         token=(secret_fn or fetch_secret)(ref)
-        if not token:raise PermissionError("mistral credential unavailable")
+        if not token:raise PermissionError(provider+" credential unavailable")
         with collection_lock(root):
-            rows=mistral_probe(lambda url:(get_fn or get)(url,token))
+            rows=load_probe(provider)(lambda url:(get_fn or get)(url,token))
             path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})
             return rows,path.name
     with collection_lock(root):
