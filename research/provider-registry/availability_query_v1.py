@@ -13,11 +13,11 @@ from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
 from deepseek_observation_v1 import BALANCE_FIELDS
 
 UTC=dt.timezone.utc
-TTL={"cloudflare":300,"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
+TTL={"cloudflare":300,"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300,"groq":300}  # adapter TTLs are provisional defaults
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
-KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek"}
+KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek","groq"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -32,7 +32,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"cloudflare":"workers_ai_daily","phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
+    kind={"cloudflare":"workers_ai_daily","phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance","groq":"rate_limits"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -63,6 +63,13 @@ def evaluate(provider,rows,now,expected_account=None):
     if age>=ttl:return out("stale",account,**meta)
     data=row.get("data")
     if not isinstance(data,dict):return out("invalid",account,**meta)
+    if provider=="groq":
+        limits=data.get("limits")
+        if not isinstance(limits,dict) or not isinstance(data.get("model"),str):return out("invalid",account,**meta)
+        keys=("limit-requests","remaining-requests","limit-tokens","remaining-tokens")
+        if any(type(limits.get(k)) is not int or limits[k]<0 for k in keys):return out("invalid",account,**meta)
+        if any(not isinstance(limits.get(k),str) for k in ("reset-requests","reset-tokens")):return out("invalid",account,**meta)
+        return out("usage_only",account,groq_rate_limits=data,**meta)
     if provider=="cloudflare":
         from cloudflare_usage_v1 import ACCOUNT_ID, DAILY_FREE_NEURONS
         from gateway_balance_v1 import amount
@@ -224,11 +231,24 @@ def latest_rows(root,provider):
 def refresh_provider(root,bindings,provider,*,secret_fn=None,get_fn=None):
     # Qualification is derived at call time from the adapter registry, so a
     # newly registered adapter is refreshable without editing this module.
-    if provider not in LOCAL_REFRESHABLE and provider not in PROBE_ADAPTERS:raise ValueError("provider refresh not qualified")
+    if provider not in LOCAL_REFRESHABLE and provider not in PROBE_ADAPTERS and provider!="groq":raise ValueError("provider refresh not qualified")
     if provider=="codex":
         if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
         cfg=json.loads(bindings.read_text())
         if cfg.get("version")!=0 or cfg.get("monitor_codex_local") is not True:raise PermissionError("Codex opt-in required")
+    elif provider=="groq":
+        if bindings.is_symlink() or bindings.stat().st_mode&0o077:raise PermissionError("private bindings required")
+        cfg=json.loads(bindings.read_text())
+        if cfg.get("version")!=0:raise ValueError("unknown bindings version")
+        ref=cfg.get("groq")
+        if not isinstance(ref,str) or not ref:raise PermissionError("groq binding required")
+        token=(secret_fn or fetch_secret)(ref)
+        if not token:raise PermissionError("groq credential unavailable")
+        from groq_observation_v1 import observe
+        with collection_lock(root):
+            rows=observe(token)
+            path=save_snapshot(root,{"version":0,"scope":[provider],"observations":rows})
+            return rows,path.name
     elif provider in PROBE_ADAPTERS:
         # Authorized read-only observation through the established bindings
         # convention: a vault secret reference in a private bindings file

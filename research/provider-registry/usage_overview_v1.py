@@ -47,7 +47,7 @@ def build_overview(root, bindings, providers=None, refresh=False, now=None, secr
     if refresh:
         refresh_targets = list(providers) if providers else sorted(REFRESHABLE)
     for provider in refresh_targets:
-        if provider not in REFRESHABLE:
+        if provider not in REFRESHABLE and provider!="groq":
             entries[provider] = {**result(provider, "refresh_not_qualified"),
                                  "refresh_error": "not_refreshable"}
             continue
@@ -109,6 +109,9 @@ def format_human(entries):
             a=e["workers_ai_daily"]
             lines.append("  Workers AI: reported_neurons=%s estimated_free_remaining=%s daily_free_neurons=%s reset_at=%s" % (a["reported_neurons"],a["estimated_remaining_neurons"],a["daily_free_neurons"],a["reset_at"]))
             lines.append("  analytics_row_present=%s reported_requests=%s billing_plan=free (operator confirmed); analytics may lag; not a spending limit" % (a["analytics_row_present"],a["reported_requests"]))
+        if "groq_rate_limits" in e:
+            g=e["groq_rate_limits"]; v=g["limits"]
+            lines.append("  model=%s requests=%s/%s tokens=%s/%s reset_requests=%s reset_tokens=%s request_tokens=%s" % (g["model"],v["remaining-requests"],v["limit-requests"],v["remaining-tokens"],v["limit-tokens"],v["reset-requests"],v["reset-tokens"],g["request_tokens"]))
         if "credit_balance" in e:
             b=e["credit_balance"]; lines.append("  balance %s: remaining=%s used=%s" % (b["currency"],b["remaining"],b["used"]))
         for b in e.get("balances", []):
