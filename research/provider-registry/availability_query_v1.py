@@ -13,7 +13,7 @@ from mistral_observation_v1 import PLAN_KINDS, UNVERIFIED_ACCOUNT, mistral_probe
 from deepseek_observation_v1 import BALANCE_FIELDS
 
 UTC=dt.timezone.utc
-TTL={"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
+TTL={"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":120,"vps":15,"mistral":300,"deepseek":300}  # adapter TTLs are provisional defaults
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
@@ -32,7 +32,7 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
-    kind={"vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
+    kind={"phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
     accounts={r.get("account") for r in rows if r.get("status")=="observed" and isinstance(r.get("account"),str)}
@@ -70,6 +70,18 @@ def evaluate(provider,rows,now,expected_account=None):
             if data["currency"]!="USD" or used<0: raise ValueError()
         except (KeyError,ValueError,TypeError,InvalidOperation): return out("invalid",account,**meta)
         return result(provider,"observed_headroom" if remaining>0 else "exhausted",account,False,credit_balance={"currency":"USD","remaining":str(remaining),"used":str(used)},**meta)
+    if provider=="phoenix-grove":
+        windows=data.get("windows")
+        if not isinstance(windows,list) or not windows:return out("invalid",account,**meta)
+        clean=[]; meters=set()
+        for w in windows:
+            if not isinstance(w,dict):return out("invalid",account,**meta)
+            meter=w.get("meter"); remaining=w.get("remaining_percent"); reset=as_time(w.get("resets_at"))
+            if meter not in ("weekly","daily") or meter in meters or not percent(remaining) or reset is None:return out("invalid",account,**meta)
+            if reset<=now:return out("stale",account,**meta)
+            meters.add(meter); clean.append(dict(w,resets_at=reset.isoformat()))
+        if "weekly" not in meters:return out("invalid",account,**meta)
+        return result(provider,"exhausted" if any(w["remaining_percent"]==0 for w in clean) else "observed_headroom",account,False,windows=clean,**meta)
     if provider=="codex":
         if data.get("account")!=account:return out("invalid",account,**meta)
         windows=data.get("windows")
