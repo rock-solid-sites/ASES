@@ -17,7 +17,7 @@ TTL={"cloudflare":300,"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
-KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek","groq"}
+KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek","groq","cerebras"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -32,6 +32,18 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
+    if provider=="cerebras":
+        selected=[r for r in rows if r.get("kind")=="inference_access" and r.get("status")=="observed"]
+        if len(selected)!=2 or {r.get("account") for r in selected}!={"cerebras:primary","cerebras:gmail"}:return out("unknown")
+        accounts=[]
+        for r in sorted(selected,key=lambda x:x["account"]):
+            observed=as_time(r.get("observed_at"))
+            if observed is None or observed>now:return out("invalid")
+            if (now-observed).total_seconds()>=USAGE_TTL:return out("stale")
+            data=r.get("data")
+            if not isinstance(data,dict) or data.get("http_status") not in (200,402):return out("invalid")
+            accounts.append({"account":r["account"],"http_status":data["http_status"],"inference_available":data["http_status"]==200,"rate_limits":data.get("rate_limits"),"source":"live_inference_probe","balance_usd":None})
+        return out("usage_only",accounts=accounts,observed_at=max(r["observed_at"] for r in selected),note="Cached inference access only; balance not retrieved; --refresh unsupported")
     kind={"cloudflare":"workers_ai_daily","phoenix-grove":"quota_windows","vercel":"credit_balance","openrouter":"credit_balance","codex":"quota_windows","vps":"guest_capacity","mistral":"allowance","deepseek":"balance","groq":"rate_limits"}.get(provider)
     if kind:rows=[r for r in rows if r.get("kind")==kind]
     if not rows:return out("unknown")
