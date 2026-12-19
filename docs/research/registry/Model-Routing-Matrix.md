@@ -320,3 +320,7 @@ Two three-family identical-input static panels (86,955 and 91,048 UTF-8 bytes), 
 - **GLM 5.3 Flash**: 106s initial, accept with relevant follow-ups; accurately distinguished declared boundaries from unsupported claims and surfaced historical-review projection gap. 50s corrected delta, accept, concrete function-level analysis and sensible test suggestions. One matched pair, no general latency/quality ranking.
 
 Observed shared plan usage 61.0% → 63.4% → 65.5%; not attributable currency cost or isolated consumption. No paid fallback. Detailed artifacts retained privately. Separate actual synthetic model-cycle evidence remains in the preceding entry.
+
+### 2026-12-19 — Recovered Gemma 4 26B A4B quality observations
+
+See [Gemma 4 26B A4B December feedback](model-feedback-gemma-4-26b-a4b-2026-12.md). December 6 and 9 Cloudflare image-review/artwork trials support promising visual identification and image-to-prompt quality, with a failed museum-review verdict and a reasoning-enabled 1,024-token no-final-output case. December 13 OVHcloud bounded technical review was reportedly mostly correct (~10.42 s). December 19 Vaaya free-model HTTP 200 is an inference-access check, **not** a quality score. These observations are reconstructed from prior session reports, not freshly audited raw receipts. Do not extrapolate to autonomous coding or acceptance authority; keep provider-specific behavior and model identity distinct.
