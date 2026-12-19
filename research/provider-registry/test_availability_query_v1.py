@@ -94,7 +94,7 @@ class QueryTests(unittest.TestCase):
             self.assertEqual(latest_rows(p,"codex")[0],[])
     def test_unqualified_refresh_has_no_provider_calls(self):
         with tempfile.TemporaryDirectory() as d:
-            with self.assertRaises(ValueError):refresh_provider(Path(d),Path(d)/"bindings.json","phoenix-grove")
+            with self.assertRaises(ValueError):refresh_provider(Path(d),Path(d)/"bindings.json","not-a-registered-provider")
     def test_collection_lock_contention_and_release(self):
         import subprocess,sys
         with tempfile.TemporaryDirectory() as d:
