@@ -109,6 +109,8 @@ def format_human(entries):
             a=e["workers_ai_daily"]
             lines.append("  Workers AI: reported_neurons=%s estimated_free_remaining=%s daily_free_neurons=%s reset_at=%s" % (a["reported_neurons"],a["estimated_remaining_neurons"],a["daily_free_neurons"],a["reset_at"]))
             lines.append("  analytics_row_present=%s reported_requests=%s billing_plan=free (operator confirmed); analytics may lag; not a spending limit" % (a["analytics_row_present"],a["reported_requests"]))
+        if e["provider"] in ("vaaya","axforge") and e.get("inference_model"):
+            lines.append("  verified_model=%s enumerated_models=%s balance=unknown" % (e["inference_model"],e.get("model_count")))
         if e["provider"]=="cerebras":
             for a in e.get("accounts",[]):
                 lines.append("  %s: inference_available=%s HTTP=%s balance_usd=unknown" % (a["account"],a["inference_available"],a["http_status"]))

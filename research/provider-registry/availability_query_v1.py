@@ -17,7 +17,7 @@ TTL={"cloudflare":300,"phoenix-grove":300,"vercel":300,"openrouter":300,"codex":
 USAGE_TTL=4*3600
 LOCAL_REFRESHABLE={"codex","vps"}  # local probes; adapter providers come from PROBE_ADAPTERS
 REFRESHABLE=LOCAL_REFRESHABLE|set(PROBE_ADAPTERS)  # overview refresh-all default
-KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek","groq","cerebras"}
+KNOWN={"vercel","openrouter","codex","vps","github","gitlab","modal","cloudflare","opencode","phoenix-grove","mistral","deepseek","groq","cerebras","vaaya","axforge"}
 FAILURES={"unavailable","unauthorized","forbidden","rate_limited","not_found","invalid_response","http_error","rpc_error","response_too_large"}
 
 def result(provider,state,account=None,bound=False,**extra):
@@ -32,6 +32,15 @@ def evaluate(provider,rows,now,expected_account=None):
     def out(state,account=None,**kwargs):
         return result(provider,state,account,expected_account is not None and expected_account==account,**kwargs)
     rows=[r for r in rows if isinstance(r,dict) and r.get("provider")==provider]
+    if provider in ("vaaya","axforge"):
+        selected=[r for r in rows if r.get("kind")=="inference_access" and r.get("status")=="observed"]
+        if len(selected)!=1:return out("unknown")
+        r=selected[0]; observed=as_time(r.get("observed_at"))
+        if observed is None or observed>now:return out("invalid")
+        if (now-observed).total_seconds()>=USAGE_TTL:return out("stale",r.get("account"))
+        data=r.get("data")
+        if not isinstance(data,dict) or data.get("http_status")!=200 or not isinstance(data.get("model"),str):return out("invalid")
+        return out("usage_only",r.get("account"),inference_model=data["model"],model_count=data.get("model_count"),observed_at=r["observed_at"],note="Cached successful inference; free balance unknown; --refresh unsupported; not admission authority")
     if provider=="cerebras":
         selected=[r for r in rows if r.get("kind")=="inference_access" and r.get("status")=="observed"]
         if len(selected)!=2 or {r.get("account") for r in selected}!={"cerebras:primary","cerebras:gmail"}:return out("unknown")
