@@ -257,7 +257,7 @@ def plan_filter_metadata(provider, allowlist_observed=None, all_plans=False):
                 'source': 'provider catalogue; operator-confirmed free billing plan'}
     if provider == 'vercel':
         return {'name': 'Vercel AI Gateway free tier',
-                'rule': 'public availableToFreeTier models plus zero-price entries',
+                'rule': 'public availableToFreeTier=true only; zero-price alone does not prove free-credit eligibility',
                 'source': VERCEL_MODELS_PAGE, 'observed_at': allowlist_observed}
     if provider == 'mistral':
         return {'name': 'Mistral Vibe FREE plan',
@@ -395,9 +395,8 @@ def _discover_live(provider, bindings=BINDINGS, kind='text', all_plans=False):
         elif provider == 'cloudflare':
             eligible, reason = True, 'workers_ai_free_plan'
         elif provider == 'vercel':
-            eligible = ident in vercel_allowed or _row_zero_price(row)
-            reason = 'available_to_free_tier' if ident in vercel_allowed else (
-                'zero_price' if _row_zero_price(row) else 'not_free_tier')
+            eligible = ident in vercel_allowed
+            reason = 'available_to_free_tier' if eligible else 'not_free_tier'
         elif provider == 'mistral':
             eligible, reason = True, 'vibe_free_plan'
         elif provider == 'phoenix-grove':

@@ -6,6 +6,11 @@ import model_find_v1 as finder
 
 
 class FindTests(unittest.TestCase):
+    def test_default_excludes_unfunded_cerebras_primary(self):
+        self.assertIn('cerebras', finder.ALL_PROVIDERS)
+        self.assertNotIn('cerebras-primary', finder.ALL_PROVIDERS)
+        self.assertIn('cerebras-primary', finder.PROVIDERS)  # Explicit diagnostics retained.
+
     def test_normalized_query_matches_model_name_and_aliases(self):
         def fake_discover(provider, kind='text', all_plans=False):
             return {

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from model_discovery_v1 import PROVIDERS, discover
 
-ALL_PROVIDERS = sorted(PROVIDERS)
+ALL_PROVIDERS = sorted(p for p in PROVIDERS if p != 'cerebras-primary')  # Primary account is known unfunded; explicit diagnostics remain available.
 
 
 def _norm(value):

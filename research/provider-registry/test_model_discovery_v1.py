@@ -175,7 +175,7 @@ class DiscoveryTests(unittest.TestCase):
             default = discovery.discover('vercel', path)
             embedding = discovery.discover('vercel', path, kind='embedding')
         self.assertEqual([m['id'] for m in default['models']], ['free/chat'])
-        self.assertEqual([m['id'] for m in embedding['models']], ['free/embed'])
+        self.assertEqual([m['id'] for m in embedding['models']], [])  # Zero price alone is not a free-credit grant.
         self.assertEqual(default['plan_filter']['observed_at'], '2026-12-20T00:00:00+00:00')
 
     def test_phoenix_taster_included_only(self):

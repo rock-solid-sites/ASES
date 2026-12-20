@@ -108,3 +108,7 @@ last update time when refresh is unavailable or fails.
 
 Offline suite verification: from `research/provider-registry/`,
 `python3 -m unittest discover -s . -p 'test_*.py'` — 177 tests OK.
+
+## Default free-credit catalogue tightening (2026-12-20)
+
+Vercel defaults now require the public `availableToFreeTier=true` model flag; a zero list price by itself no longer implies free-credit eligibility. This yields 126 text models at verification time (previously 128). These are *models offered to free-tier accounts*, not zero-cost inference: paid per-token pricing can consume the account's finite free credits. Account balance, model-specific authorization and admission remain separate. The public-page allowlist is a live read with dated inventory fallback; no entitlement claim is made from the fallback. The unfunded `cerebras-primary` credential is excluded from default cross-provider model views, while the funded `cerebras` account remains. Explicit `--provider cerebras-primary` remains available for diagnostic use without spending. No credential was deleted or changed.
