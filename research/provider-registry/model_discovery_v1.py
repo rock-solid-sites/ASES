@@ -26,6 +26,7 @@ PROVIDERS = {
     'cerebras-primary': ('https://api.cerebras.ai/v1/models', 'cerebras'),
     'cloudflare': ('https://api.cloudflare.com/client/v4/accounts/' + CLOUDFLARE_ACCOUNT + '/ai/models/search', 'cloudflare_workers_ai'),
     'deepseek': ('https://api.deepseek.com/models', 'deepseek'),
+    'groq': ('https://api.groq.com/openai/v1/models', 'groq'),
     'mistral': ('https://api.mistral.ai/v1/models', 'mistral_api'),
     'phoenix-grove': ('https://api.pgsgrove.com/v1/models', 'phoenix-grove'),
     'openrouter': ('https://openrouter.ai/api/v1/models', 'openrouter'),
@@ -47,6 +48,7 @@ PHOENIX_TASTER_INCLUDED = {
     'hy4-flash',
 }
 
+GROQ_GENERAL_PURPOSE = {'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'}
 KINDS = ('text', 'decision', 'embedding', 'other', 'all')
 CACHE_ROOT = Path('/root/.local/state/ases/resource-solver/model-discovery-cache')
 
@@ -176,6 +178,8 @@ def classify_kind(provider, row, meta_description=None):
     name = str(row.get('name') or ident)
     desc = str(meta_description or row.get('description') or '')
     lower = (ident + ' ' + name + ' ' + desc).lower()
+    if provider == 'groq':
+        return 'text' if ident in GROQ_GENERAL_PURPOSE else 'other'
     if provider == 'cloudflare':
         task = row.get('task')
         if isinstance(task, dict):
@@ -246,6 +250,8 @@ def classify_kind(provider, row, meta_description=None):
 
 
 def plan_filter_metadata(provider, allowlist_observed=None, all_plans=False):
+    if provider == 'groq':
+        return {'name': 'Groq free tier', 'rule': 'general-purpose models in default text view; active catalogue is not remaining quota', 'source': 'authenticated Groq model catalogue', 'usage': {'unit': 'requests and tokens', 'limits': 'model-specific RPM/RPD/TPM/TPD', 'remaining': 'unknown until metered observation', 'refresh': 'metered request required for rate-limit headers'}}
     if provider == 'vaaya':
         return {'name': 'free daily limit', 'rule': 'zero-price / :free / free-plan metadata',
                 'source': 'provider catalogue'}
@@ -399,6 +405,9 @@ def _discover_live(provider, bindings=BINDINGS, kind='text', all_plans=False):
             reason = 'available_to_free_tier' if eligible else 'not_free_tier'
         elif provider == 'mistral':
             eligible, reason = True, 'vibe_free_plan'
+        elif provider == 'groq':
+            eligible = ident in GROQ_GENERAL_PURPOSE
+            reason = 'general_purpose_free_plan' if eligible else 'specialized_model'
         elif provider == 'phoenix-grove':
             eligible = ident in PHOENIX_TASTER_INCLUDED
             reason = 'taster_included' if eligible else 'not_in_observed_taster_set'
