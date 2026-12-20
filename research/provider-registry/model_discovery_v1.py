@@ -27,6 +27,7 @@ PROVIDERS = {
     'cloudflare': ('https://api.cloudflare.com/client/v4/accounts/' + CLOUDFLARE_ACCOUNT + '/ai/models/search', 'cloudflare_workers_ai'),
     'deepseek': ('https://api.deepseek.com/models', 'deepseek'),
     'groq': ('https://api.groq.com/openai/v1/models', 'groq'),
+    'axforge': ('https://api.axforge.ai/v1/models', 'axforge'),
     'mistral': ('https://api.mistral.ai/v1/models', 'mistral_api'),
     'phoenix-grove': ('https://api.pgsgrove.com/v1/models', 'phoenix-grove'),
     'openrouter': ('https://openrouter.ai/api/v1/models', 'openrouter'),
@@ -178,6 +179,9 @@ def classify_kind(provider, row, meta_description=None):
     name = str(row.get('name') or ident)
     desc = str(meta_description or row.get('description') or '')
     lower = (ident + ' ' + name + ' ' + desc).lower()
+    if provider == 'axforge':
+        typ = str(row.get('type') or '').lower()
+        return {'chat': 'text', 'decision': 'decision', 'embedding': 'embedding'}.get(typ, 'other')
     if provider == 'groq':
         return 'text' if ident in GROQ_GENERAL_PURPOSE else 'other'
     if provider == 'cloudflare':
@@ -250,6 +254,8 @@ def classify_kind(provider, row, meta_description=None):
 
 
 def plan_filter_metadata(provider, allowlist_observed=None, all_plans=False):
+    if provider == 'axforge':
+        return {'name': 'AxForge account catalogue', 'rule': 'authenticated catalogue; free token allowance not yet verified', 'source': 'authenticated AxForge models endpoint'}
     if provider == 'groq':
         return {'name': 'Groq free tier', 'rule': 'general-purpose models in default text view; active catalogue is not remaining quota', 'source': 'authenticated Groq model catalogue', 'usage': {'unit': 'requests and tokens', 'limits': 'model-specific RPM/RPD/TPM/TPD', 'remaining': 'unknown until metered observation', 'refresh': 'metered request required for rate-limit headers'}}
     if provider == 'vaaya':
