@@ -5,7 +5,11 @@ POSITIVE = {'observed_headroom'}
 NEGATIVE = {'exhausted', 'blocked', 'account_mismatch'}
 
 def classify(provider, usage, launcher, model):
-    """Separate funding and launcher evidence; no model becomes admissible."""
+    """Separate funding/model evidence from optional launcher evidence.
+
+    OpenCode or another launcher is an option, not a requirement for a model
+    route to exist. No model becomes admissible here.
+    """
     state = usage.get('state', 'unknown')
     account = usage.get('account')
     funding = 'unknown'
@@ -35,9 +39,11 @@ def classify(provider, usage, launcher, model):
     elif state == 'usage_only':
         funding = 'usage_observed_balance_unknown'
     has_launcher = bool(model.get('launchers'))
+    funding_ok = funding in ('positive_reported_balance', 'observed_headroom_unverified_for_model')
     return {'funding_evidence': funding,
             'launcher_evidence': 'catalogued' if has_launcher else 'not_catalogued',
-            'route_candidate': has_launcher and funding in ('positive_reported_balance', 'observed_headroom_unverified_for_model'),
+            'route_candidate': funding_ok,
+            'launcher_required': False,
             'model_entitlement_verified': False,
             'invocation_qualified': False,
             'admission_authority': False}

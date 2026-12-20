@@ -37,3 +37,74 @@ Added `cerebras` (preferred `cerebras_gmail` credential) and `cerebras-primary` 
 ## Conservative account-scoped eligibility evidence
 
 `route_eligibility_v1.py` classifies each discovered model using cached account usage and exact launcher catalogue matches. The result exposes `funding_evidence`, `launcher_evidence`, `route_candidate`, `model_entitlement_verified=false`, `invocation_qualified=false`, and `admission_authority=false`. A candidate is an informational shortlist only, **not** permission to spend. Stale, unknown, exhausted, or blocked usage never qualifies. Cerebras successful historical inference is not converted into credit balance; the primary 402 account remains separate from the Gmail account. Live DeepSeek check after read-only balance refresh: USD 0.67 remaining, both models candidates, neither admitted. Six new offline tests; full provider-registry suite 162 passing. The installed Console dispatch is still only documented here, not yet reconciled into its owning repository.
+
+## 2026-12-20 — Free-plan/kind filtering, provider-native default, and view-time refresh
+
+The deployed Console wrapper is preserved as
+`research/provider-registry/usage-console-20261219/falsework-console` (VPS
+installation path `/usr/local/bin/falsework-console`). Model catalogues are
+now provider-native: OpenCode is optional launcher evidence via
+`models launcher opencode`, not the catalogue of record and not required for a
+route candidate. The wrapper dispatches `models discover`, `models routes`,
+`models find|search|list`, and the bare provider-native `models` view to the
+provider-registry scripts.
+
+Default listing is free/taster-plan **and** text/coding only:
+
+- Vaaya: zero-price / `:free` / free-plan metadata only. Provider metadata
+  entries are merged for decision/embedding discovery.
+- Vercel: live public `availableToFreeTier` catalogue page plus zero-price
+  entries; dated local inventory fallback if the page is unavailable.
+- Cloudflare: Workers AI free-plan catalogue.
+- OpenRouter: free variants only (`:free` / zero price).
+- Mistral: live Vibe FREE `/v1/model-catalog?surface=vibe-code` entries where
+  `requires` is null; uses the existing Vibe binding for the plan catalogue and
+  a separate `mistral_api` binding for the API catalogue.
+- Phoenix Grove: conservative observed Taster-included chat models
+  (`glm-5.3-flash`, `deepseek-v4.1-flash-1017`, `mimo-v2.6-flash`,
+  `hy4-flash`); the wider catalogue is not Taster entitlement.
+- NVIDIA/OVHcloud/Cerebras/DeepSeek remain provider-native catalogues with no
+  free-plan filter configured.
+
+`--kind text` (default; `coding` aliases text) shows text/coding/chat models.
+`--kind decision`, `--kind embedding`, `--kind other`, or `--kind all` require
+an explicit kind choice. `--all-plans` disables the free/taster filter for
+catalogue audit. `falsework-console models find QUERY --json` searches model
+ids/names/aliases across providers with the same defaults and normalized
+punctuation matching.
+
+Every search/list refreshes at view time. Discovery records an `update` block
+with `refreshed_at`/`last_updated`/`error`; on a failed live fetch it returns
+the last cached result marked `stale: true` with the error and last update
+time. Discovery caches are private under
+`/root/.local/state/ases/resource-solver/model-discovery-cache/`.
+
+`models routes` also attempts scoped usage refresh through the existing
+observer/overview stack. Successful refresh replaces cached usage; failed or
+stale refresh returns the last cached evidence with `refresh_failed`/`stale`
+(or `refresh_unavailable` for unsupported refresh) plus `refresh_error`,
+`last_updated`, and `last_known_state`. Failed refresh never counts as a route
+candidate. Missing observer adapters (NVIDIA/OVHcloud) report
+`no_usage_adapter` and unknown last update time. Vercel, Cloudflare,
+OpenRouter, Mistral, Phoenix Grove, and DeepSeek usage adapters refresh live;
+Vaaya/Cerebras report `refresh_not_supported`. No inference or spending is
+performed, and `admission_authority` remains false.
+
+Bitwarden bindings added on the VPS only (not committed): `vaaya`
+(`VAAYA_API_KEY`), `nvidia` (`NVIDIA_NIM_API_KEY`), and `mistral_api`
+(`MISTRAL_API_KEY`). Existing `mistral` remains the Vibe credential for the
+FREE plan/usage observation. Never commit binding IDs or secret values.
+
+Offline tests: `test_model_discovery_v1.py` (free-plan filters, kinds, cache
+fallback, binding/permission checks), `test_model_routes_v1.py` (refresh
+success/failure/stale/unsupported timestamps and route-candidate blocking),
+`test_route_eligibility_v1.py` (launcher optional), and
+`test_model_find_v1.py` (normalized search, stale/error reporting). VPS
+readback: all 11 discovery providers execute; default shown counts (text):
+Vaaya 7/380, Vercel 128/549, Cloudflare 29/54, OpenRouter 13/448, Mistral
+3/51, Phoenix Grove 4/36, Cerebras 3/3 (both bindings), DeepSeek 2/2,
+NVIDIA 23/33, OVHcloud 24/33. Route views report per-view update status and
+last update time when refresh is unavailable or fails.
+
+Offline suite verification: from `research/provider-registry/`,
+`python3 -m unittest discover -s . -p 'test_*.py'` — 177 tests OK.
