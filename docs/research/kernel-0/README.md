@@ -1,5 +1,7 @@
 # Kernel-0 research
 
+**14 December 2026 · W6 verification repair.** See [W6 decision and reply-order findings](W6-decision-and-reply-order.md) and the [repaired verification packet](W6-verification-repair.md) for the actual delayed-reply/parked-offer controls, revised trace checker and selection-frame evidence. The owner and original evidence are unchanged; the revised packet is experimental.
+
 **Verification status · 14 December 2026.** [W6 decision order and outstanding evidence gaps](W6-decision-and-reply-order.md) distinguishes the held-request control from an unread successful reply and records corrections required before relying on the existing solver and checker results. Independent acceptance remains open.
 
 **Minimality.** The [Work Unit reconstruction](Kernel-Work-Unit-Reconstruction.md) derives a state count for the fixed owner. [One conditional insertion](One-conditional-insertion-for-the-fixed-owner.md) characterizes the intervening changes that invalidate a prepared mutation. [Coordination in the fixed owner](Coordination-in-the-fixed-owner.md) derives an exact compatibility test for overlapping fresh mutations and separates conflict from precedence. [Unilateral fence completion](Unilateral-fence-completion.md) tests whether the trusted side can reach and report a safe replacement without the outgoing execution. These are paper arguments. The insertion construction trades retained history for a simpler write operation.
