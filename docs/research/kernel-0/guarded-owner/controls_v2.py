@@ -44,6 +44,11 @@ def controls(cases):
         ("crash_at_commit", "missing-fault", lambda rs: remove(rs, lambda r: r.get("fault") == "before")),
         ("crash_at_commit", "missing-startup-cause", lambda rs: change(rs, lambda r: "missing_state" in r, lambda r: r.update(stderr="unknown"))),
         ("lost_selection", "omit-selection-fault", lambda rs: remove(rs, lambda r: r.get("fault") == "after")),
+        ("accepted_unread", "omit-fresh-x-denial", lambda rs: remove(rs, lambda r: r.get("send") == 0 and r.get("request", {}).get("key") == 2)),
+        ("accepted_unread", "omit-final-snapshot", lambda rs: rs.pop()),
+        ("accepted_unread", "bool-route-label", lambda rs: change(rs, lambda r: r.get("send") == 1, lambda r: r.update(send=True))),
+        ("parked_fresh", "omit-parked-peek", lambda rs: remove(rs, lambda r: "peek_unread" in r)),
+        ("direct_jump", "omit-direct-jump-snapshots", lambda rs: remove(rs, lambda r: r.get("management") == {"op": "snapshot"})),
     ]
     rejected = []
     for case, name, mutant in checks:

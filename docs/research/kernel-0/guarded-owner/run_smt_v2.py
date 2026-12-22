@@ -31,4 +31,4 @@ def check(path, expected):
 if __name__ == "__main__":
     print(json.dumps({"solver": lib.Z3_get_full_version().decode(),
                       "composition-standard-v2": check("composition-standard-v2.smt2", ["unsat"] * 8 + ["sat", "sat", "unsat", "sat", "sat"]),
-                      "selection-frame-v2": check("selection-frame-v2.smt2", ["unsat", "sat", "sat", "sat"])}, sort_keys=True))
+                      "selection-frame-v2": check("selection-frame-v2.smt2", ["unsat", "sat", "sat", "sat", "sat", "sat"])}, sort_keys=True))

@@ -2,6 +2,7 @@
 import json
 from copy import deepcopy
 import os
+import socket
 from pathlib import Path
 import tempfile
 import time
@@ -45,6 +46,10 @@ def parked_fresh(f):
     f.send(0, {"op": "increment", "key": 0})
     f.manage("select", "selected", position=0, expected=0, next=1)
     expect(history(f, 0), reply("absent"))
+    # Independently witness via non-consuming socket peek that X's datagram is
+    # still sitting unread in the owner-side kernel queue before stopping.
+    peeked = f.ends[1].recv(65536, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+    f.trace.append({"peek_unread": 0, "bytes": len(peeked), "request": json.loads(peeked.decode())})
     f.stop()
     f.start()
     f.receive(0, "denied")
@@ -65,6 +70,7 @@ def direct_jump(f):
     f.offer(1, "increment", 1, "denied")
     f.offer(2, "increment", 1, "accepted", value=1)
     f.offer(3, "increment", 0, "accepted", value=1)
+    expect(f.snapshot()["positions"], [[0, 2, 1], [1, 3, 1]])
 
 
 def settlement_frame(f):
@@ -81,6 +87,7 @@ def settlement_frame(f):
     before["positions"][0][1] = 2
     expect(f.snapshot(), before)
     f.offer(2, "increment", 1, "accepted", value=1)
+    expect(f.snapshot()["positions"], [[0, 2, 1], [1, 3, 0]])
 
 
 def wire_boundary(f):

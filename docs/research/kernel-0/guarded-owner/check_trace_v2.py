@@ -165,11 +165,11 @@ def replay(records):
             owner, must_stop = None, False
         elif "send" in row:
             r = row["send"]
-            require(owner is not None and management_pending is None and r in workers and r not in pending, row)
+            require(owner is not None and management_pending is None and type(r) is int and r in workers and r not in pending, row)
             pending[r] = row["request"]
         elif "receive" in row:
             r = row["receive"]
-            require(owner is not None and management_pending is None and r != held and r in pending, row)
+            require(owner is not None and management_pending is None and type(r) is int and r != held and r in pending, row)
             candidates = [(s, {k: v for k, v in done.items() if k != r})
                           for s, done in decisions(candidates, pending, held)
                           if r in done and same(done[r], row["result"])]
@@ -186,10 +186,17 @@ def replay(records):
             require(owner is not None and fault is not None and management_pending is None
                     and set(pending) <= {held}, row)
             management_pending = row["management-sent"]
+        elif "peek_unread" in row:
+            r = row["peek_unread"]
+            require(owner is not None and management_pending is None and type(r) is int and r == held
+                    and r in pending and type(row.get("bytes")) is int and row["bytes"] > 0
+                    and same(row.get("request"), pending[r])
+                    and all(r not in done for _, done in candidates), row)
         elif "fault" in row:
             stage, r, k = row["fault"], row["route"], row["key"]
-            require(owner is not None and stage in ("before", "after") and
-                    fault == [stage, "manager" if r is None else r, k], row)
+            require(owner is not None and stage in ("before", "after")
+                    and (r is None or type(r) is int) and type(k) is int
+                    and same(fault, [stage, "manager" if r is None else r, k]), row)
             # Fault schedules have exactly one eligible faulting call; unlike
             # ordinary reply overlap they are not searched across a crash.
             if set(pending) - {held} != (set() if r is None else {r}) or not all(not done for _, done in candidates):
@@ -211,7 +218,7 @@ def replay(records):
             fault, must_stop = None, True
         elif "executor_exited" in row:
             r = row["executor_exited"]
-            require(r not in pending and workers.pop(r) == row["pid"], row)
+            require(type(r) is int and r not in pending and workers.pop(r) == row["pid"], row)
         elif "missing_state" in row:
             require(owner is not None and fault is None and not pending and
                     row["missing_state"] == "startup-refused" and
@@ -226,13 +233,24 @@ def replay(records):
     return [s.snapshot() for s, _ in candidates]
 
 
+def has_row(seq, target):
+    return any(same(r, target) for r in seq)
+
+
+def index_row(seq, target):
+    for idx, r in enumerate(seq):
+        if same(r, target):
+            return idx
+    raise AssertionError(("missing required row", target))
+
+
 def validate_case(name, rows):
     # Required evidence must not disappear with a forged pass marker. These
     # are fixture-specific requirements, not a generic crash/recovery grammar.
     faults = [[r["fault"], r["route"], r["key"]] for r in rows if "fault" in r and "owner" not in r]
     expected = {"crash_at_commit": [["before", 3, 4], ["after", 3, 5]],
                 "lost_selection": [["after", None, 0]]}.get(name, [])
-    require(faults == expected, (name, "required fault evidence", faults))
+    require(same(faults, expected), (name, "required fault evidence", faults))
     require(sum("missing_state" in r for r in rows) == int(name == "crash_at_commit"),
             (name, "required startup refusal"))
     if name in {"accepted_unread", "parked_fresh"}:
@@ -246,28 +264,34 @@ def validate_case(name, rows):
         absent = {"management": history, "result": reply("absent")}
         early = name == "accepted_unread"
         receive = {"receive": 0, "result": reply("accepted", value=1) if early else reply("denied")}
-        require(all(row in rows for row in (a, select, receive)), (name, "missing W6 operation"))
-        ia, ir, ix = (rows.index(row) for row in (a, select, receive))
+        require(all(has_row(rows, row) for row in (a, select, receive)), (name, "missing W6 operation"))
+        ia, ir, ix = (index_row(rows, row) for row in (a, select, receive))
         require(ia < ir < ix, (name, "send/selection/reply order"))
-        require(sum(r.get("send") == 0 for r in rows[:ix]) == 1, (name, "ambiguous X attribution"))
+        require(sum(type(r.get("send")) is int and r.get("send") == 0 for r in rows[:ix]) == 1,
+                (name, "ambiguous X attribution"))
         if early:
-            require(found in rows[ia+1:ir] and found in rows[ir+1:ix]
+            require(has_row(rows[ia+1:ir], found) and has_row(rows[ir+1:ix], found)
                     and not any("stopped" in r for r in rows[ia:ix]), (name, "missing pre-cut witness"))
+            require(has_row(rows[ix+1:], {"send": 0, "request": {"op": "increment", "key": 2}})
+                    and has_row(rows[ix+1:], {"receive": 0, "result": reply("denied")}),
+                    (name, "missing post-supersession fresh X denial"))
         else:
             starts = [r for r in rows[:ia] if "owner" in r]
-            require(starts and starts[-1]["hold"] == 0 and absent in rows[ir+1:ix]
+            require(starts and type(starts[-1]["hold"]) is int and starts[-1]["hold"] == 0
+                    and has_row(rows[ir+1:ix], absent)
                     and not any("stopped" in r or "owner" in r for r in rows[ia:ir]),
                     (name, "missing parked ingress/absence witness"))
             stop = next((i for i in range(ir+1, ix) if "stopped" in rows[i]), -1)
-            require(stop > ir and absent in rows[ir+1:stop] and
-                    any("owner" in r and r["hold"] is None for r in rows[stop+1:ix]),
-                    (name, "parked offer not released after observation"))
-        require({"send": 1, "request": {"op": "increment", "key": 1}} in rows[ix+1:]
-                and {"receive": 1, "result": reply("accepted", value=2 if early else 1)} in rows[ix+1:],
+            require(stop > ir and has_row(rows[ir+1:stop], absent)
+                    and any(type(r.get("peek_unread")) is int and r["peek_unread"] == 0 for r in rows[ir+1:stop])
+                    and any("owner" in r and r["hold"] is None for r in rows[stop+1:ix]),
+                    (name, "parked offer not witnessed unread and released after observation"))
+        require(has_row(rows[ix+1:], {"send": 1, "request": {"op": "increment", "key": 1}})
+                and has_row(rows[ix+1:], {"receive": 1, "result": reply("accepted", value=2 if early else 1)}),
                 (name, "missing successor positive control"))
     if name == "direct_jump":
-        require([r["management"] for r in rows if r.get("result") == reply("selected")] ==
-                [{"op": "select", "position": 0, "expected": 0, "next": 2}], "direct jump missing")
+        require(same([r["management"] for r in rows if same(r.get("result"), reply("selected"))],
+                     [{"op": "select", "position": 0, "expected": 0, "next": 2}]), "direct jump missing")
     # A consistent subsequence is not enough for case coverage. Require the
     # named discriminating final states; require intermediate observations for
     # the settlement/route/wire controls separately below.
@@ -300,12 +324,18 @@ def validate_case(name, rows):
     def offer(route, key, outcome):
         return [send(route, {"op": "increment", "key": key}), receive(route, outcome)]
     if name == "direct_jump":
+        snaps = [r["result"] for r in rows if same(r.get("management"), {"op": "snapshot"})]
+        require(len(snaps) >= 2 and same(snaps[0]["positions"][0][1], 0)
+                and same(snaps[1]["positions"][0][1], 2)
+                and same(snaps[0]["claim"], [0, 0, 0]) and same(snaps[1]["claim"], [0, 0, 0])
+                and same(snaps[0]["positions"][1], snaps[1]["positions"][1]),
+                "missing direct_jump before/after frame snapshots")
         subsequence(offer(0, 1, reply("denied")) + offer(1, 1, reply("denied")) +
                     offer(2, 1, reply("accepted", value=1)))
     if name == "settlement_frame":
-        snapshots = [r["result"] for r in rows if r.get("management") == {"op": "snapshot"}]
-        require(len(snapshots) == 4 and [r["positions"][0][1] for r in snapshots] == [0, 1, 1, 2]
-                and [r["claim"] for r in snapshots] == [[0, 0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 1]],
+        snapshots = [r["result"] for r in rows if same(r.get("management"), {"op": "snapshot"})]
+        require(len(snapshots) == 5 and same([r["positions"][0][1] for r in snapshots], [0, 1, 1, 2, 2])
+                and same([r["claim"] for r in snapshots], [[0, 0, 0], [0, 0, 0], [0, 0, 1], [0, 0, 1], [0, 0, 1]]),
                 "missing settlement frame observations")
     if name == "wire_boundary":
         def padded(key, length):
@@ -325,6 +355,11 @@ def validate_case(name, rows):
                     [m("select", reply("selected"), position=0, expected=0, next=1),
                      receive(0, reply("denied")), m("history", reply("absent"), position=0, key=0)] +
                     offer(1, 0, reply("accepted", value=1)))
+    # Require an actual observed final snapshot matching the model state on all v2 cases and handover.
+    if name in NEW or name == "handover":
+        require(bool(rows) and same(rows[-1].get("management"), {"op": "snapshot"})
+                and any(same(rows[-1].get("result"), s) for s in result),
+                (name, "missing observed final snapshot"))
     return result
 
 
@@ -340,4 +375,15 @@ def read_cases(path):
 if __name__ == "__main__":
     for path in sys.argv[1:]:
         cases = read_cases(path)
-        print(json.dumps({"path": path, "cases": {n: validate_case(n, r) for n, r in cases.items()}}, sort_keys=True))
+        out_cases = {}
+        for n, r in cases.items():
+            try:
+                snaps = validate_case(n, r)
+            except UnsupportedTrace as e:
+                print(json.dumps({"path": path, "case": n, "status": "unsupported", "reason": str(e)}, sort_keys=True))
+                sys.exit(2)
+            out_cases[n] = {
+                "classification": "witnessed_order" if n in {"accepted_unread", "parked_fresh"} else "consistent_history",
+                "final_states": snaps,
+            }
+        print(json.dumps({"path": path, "status": "ok", "cases": out_cases}, sort_keys=True))
