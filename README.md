@@ -1,5 +1,5 @@
 ---
-version: 2026-11-24.1
+version: 2026-12-28.1
 title: Repository Overview
 program: EDASES
 layer: Research
@@ -8,8 +8,10 @@ status: Active
 authority: Derived
 canonical_repository: edases
 supersedes: README.md (previous version)
-last_updated: 2026-11-24
+last_updated: 2026-12-28
 ---
+
+[**What has ASES already decided?**](docs/DECISIONS.md) Find the conclusion, the review that shaped it and the question still open.
 
 > **Current ASES documentation:** [documentation navigation and audit index](docs/README.md), [current operational skills](skills/current/README.md) and the [canonical task-scoped information method](docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md). This repository also preserves EDASES research and historical material; its presence alone does not make it an active agent instruction.
 # EDASES
@@ -67,10 +69,7 @@ This repository contains research, methodology and implementation planning.
 - [Researcher Harness](tools/researcher-harness/PROJECT.md): individual ASES project connecting coordinator-side research preparation, scoped evidence, deterministic instruments, verified checkpoints and bounded worker handoffs. [Experimental tool and usage](tools/researcher-harness/README.md).
 Canonical documentation is organised by abstraction level rather than implementation status.
 
-New contributors should begin with:
-1. `ORIENTATION.md`
-2. `docs/standards/Documentation Standard.md`
-3. The foundational documents referenced from the orientation guide
+Use the [project orientation](ORIENTATION.md) for background and the [documentation standard](docs/standards/Documentation%20Standard.md) when editing a source.
 
 AI contributors select the applicable sources through the [current documentation index](docs/README.md) and [current skills](skills/current/README.md). AGENTS.md is a compatibility adapter, not an additional mandatory read.
 
@@ -89,7 +88,7 @@ Recent work has established:
 
 Contributions should follow the project's documentation standards and methodology.
 
-Please read `ORIENTATION.md` before making architectural, methodological or implementation changes.
+For a familiar problem, start with the [previous decision](docs/DECISIONS.md) and check which assumptions still hold.
 
 AI agents should select relevant current sources and verify task-specific authorization using the task-scoped method; do not load historical instructions as active policy.
 
@@ -101,8 +100,4 @@ See the accompanying LICENSE file for licensing information.
 
 Project documentation follows a common documentation standard that defines document classification, abstraction layers, dependencies and relationships.
 
-Contributors should begin with:
-1. `ORIENTATION.md`
-2. `docs/standards/Documentation Standard.md`
-
-The orientation guide introduces the project structure, while the documentation standard defines how canonical project knowledge is represented.
+[Find a governing source](docs/README.md) · [Trace a decision](docs/DECISIONS.md) · [Understand the project layers](ORIENTATION.md)

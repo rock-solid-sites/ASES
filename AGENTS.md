@@ -1,6 +1,6 @@
 ---
 title: ASES Repository Agent Entry Adapter
-version: 1.0.6
+version: 1.0.7
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -13,12 +13,14 @@ depends_on:
 related_documents:
   - skills/current/README.md
   - docs/methodology/AI Orchestration Guide.md
-last_updated: 2026-12-02
+last_updated: 2026-12-28
 ---
 
 # ASES repository agent entry adapter
 
 **This file is a compatibility entrypoint for agent harnesses that automatically load root `AGENTS.md`, not a required ASES startup ritual or a second canonical policy.** The [canonical task-scoped information method](docs/methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md) defines how task context is selected. Current specialized instructions are retrieved selectively from the [ASES current skills index](skills/current/README.md) over read-only HTTPS in ChatGPT; other harnesses must verify their actual load mechanisms. Do not load every skill for every task.
+
+When a question appears settled or has come up before, use the relevant row of the [project decision guide](docs/DECISIONS.md) to find its source and review evidence. Carry forward the supported conclusion. If revisiting it, identify the changed requirement, conflicting evidence or failed assumption. A missing entry calls for a targeted history search. When recovering prior work, repair the link so the next session can find it directly.
 
 For general evidence-based reasoning and role boundaries, see the [AI Orchestration Guide](docs/methodology/AI%20Orchestration%20Guide.md) only as relevant. For each task, identify its actual objective, current source owner/revision, applicable operator/project rules, needed evidence and completion criteria. Distinguish verified source facts from experimental research and stale working notes. Where sources conflict, record the unresolved choice rather than using last-read-wins. A project-approved complete override excludes replaced rule content from the effective task view while retaining provenance.
 

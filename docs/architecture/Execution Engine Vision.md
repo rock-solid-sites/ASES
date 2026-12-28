@@ -1,6 +1,6 @@
 ---
 title: Execution Engine Vision
-version: 2026-12-28.2
+version: 2026-12-28.3
 program: ASES
 layer: Architecture
 document_type: Architecture Vision
@@ -38,6 +38,8 @@ The design question is how little must be trusted to exclude unauthorized change
 The higher authority determines the grant. Kernel-0 gives that decision effect at the point where a change would become authoritative. A lower action can exercise delegated power within its limits. It cannot make itself a source of power. A new governing grant supersedes the old one and invalidates every lower grant derived from it, even where the new scope looks identical. Any continuing permission must be grounded in the new grant.
 
 ### ORDER and internal time
+
+The [review history](../research/kernel-0/ORDER-review.md) traces the two-primitive challenge, the competing proposals and the final build decision. See the [project decision guide](../DECISIONS.md) for adjacent questions.
 
 In the ISOLATE, CONNECT and ORDER formulation, **ORDER** expresses internal time through constraints on which transitions can occur before or after others. If a request starts under a live grant, withdrawal before commitment and withdrawal after commitment must be distinguishable. Otherwise the system cannot both exclude the stale request and preserve an earlier valid commitment.
 

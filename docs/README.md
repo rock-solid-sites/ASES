@@ -1,6 +1,6 @@
 ---
 title: ASES Documentation Navigation and Authority Index
-version: 1.0.46
+version: 1.0.47
 program: ASES
 layer: Methodology
 document_type: Guide
@@ -16,6 +16,8 @@ last_updated: 2026-12-28
 ---
 
 # ASES documentation: current sources, history and status
+
+[**What has ASES already decided?**](DECISIONS.md) Find the conclusion, the review that shaped it and the question still open.
 
 **Use this page as a human navigation index, not as an instruction to load every document.** ASES tasks select information at the point of use, as defined by the [canonical Task-Scoped Information and Handoff Method](methodology/ASES%20Task-Scoped%20Information%20and%20Handoff%20Method.md). Source authority is established by current metadata, owner and decisions, **not** by a filename, repository location, discoverability, or a generated graph.
 
