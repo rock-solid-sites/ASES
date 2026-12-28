@@ -1,6 +1,6 @@
 ---
 title: Execution Engine Vision
-version: 2026-12-28.1
+version: 2026-12-28.2
 program: ASES
 layer: Architecture
 document_type: Architecture Vision
@@ -27,13 +27,21 @@ The engine should coordinate durable work, enforce authority at the actual effec
 
 ## Established authority and continuity requirements
 
-Kernel-0 governs which changes count as authoritative. The Work Unit is its sole direct expression in the ASES work model. It is the first **derived** construct. Everything bound to a Work Unit is conditional on its current authority.
+The goal of Kernel-0 is to construct the smallest object that can constrain computation while preserving the guarantees ASES requires. A candidate must allow the intended computation and exclude forbidden effects even when the computation is untrusted. To justify a proposed element, identify the guarantee that would fail without it and check whether the remaining elements can supply that guarantee.
+
+**ASES requires Work Units to isolate models and their work.** This requirement guides the design of Kernel-0. A candidate must support that isolation. Other uses of the kernel remain open.
 
 ### Kernel-0 and the source of authority
 
 The design question is how little must be trusted to exclude unauthorized change. Start with authority. A computation can produce a perfectly correct result and still have no standing to commit it. The governed computation cannot supply its own permission, certify that a past grant is still live, or enlarge what it received. This applies equally to a model, a deterministic program and a restarted coordinator.
 
 The higher authority determines the grant. Kernel-0 gives that decision effect at the point where a change would become authoritative. A lower action can exercise delegated power within its limits. It cannot make itself a source of power. A new governing grant supersedes the old one and invalidates every lower grant derived from it, even where the new scope looks identical. Any continuing permission must be grounded in the new grant.
+
+### ORDER and internal time
+
+In the ISOLATE, CONNECT and ORDER formulation, **ORDER** expresses internal time through constraints on which transitions can occur before or after others. If a request starts under a live grant, withdrawal before commitment and withdrawal after commitment must be distinguishable. Otherwise the system cannot both exclude the stale request and preserve an earlier valid commitment.
+
+This guarantee requires coherent ordering of the affected events. Independent events can remain unordered. A periodic tick, a global clock and a particular representation of history are optional implementation choices. A guarantee expressed in elapsed seconds would additionally require trustworthy information about elapsed time.
 
 Revocation is immediate in the order of the affected decisions. A pending request loses the ability to commit under the withdrawn grant. An effect already committed remains part of history, even if its receipt arrives later. Physical cancellation, remote delivery and recovery of lost evidence each need an explicit contract. The [Kernel-0 Evidence Packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) sets out these requirements without choosing a processor, clock, compiler, scheduler or storage scheme.
 
@@ -55,7 +63,7 @@ Withdrawal of a grant, sealing of a boundary and destruction of the Work Unit ar
 
 ### Interpretation and evidence
 
-The [September component design, sections A–L](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/architecture/EDASES%20Work%20Unit%20Component%20Design.md) superseded the earlier mandatory three-level hierarchy. References to a Work Unit, Attachment Point and Execution together describe a continuity requirement where that configuration applies. The [foundational reduction](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/research/work-unit-0/Work-Unit-0-Foundational-Reduction.md) explains how the bounded object can be derived. The [December reconstruction](../research/kernel-0/Kernel-Work-Unit-Reconstruction.md) examines a particular model with replaceable positions. Neither construction fixes Kernel-0's vocabulary.
+The [September component design, sections A–L](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/architecture/EDASES%20Work%20Unit%20Component%20Design.md) superseded the earlier mandatory three-level hierarchy. References to a Work Unit, Attachment Point and Execution together describe a continuity requirement where that configuration applies. The [foundational reduction](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/research/work-unit-0/Work-Unit-0-Foundational-Reduction.md) shows how the selected Work Unit policy can be expressed using existing Kernel-0 semantics. This establishes neither mathematical necessity nor uniqueness of the Work Unit. The [December reconstruction](../research/kernel-0/Kernel-Work-Unit-Reconstruction.md) examines a particular model with replaceable positions. Neither construction fixes Kernel-0's vocabulary.
 
 Keep semantic judgment, orchestration, resource management, observation and role profiles above the substrate. Identify every trusted dependency needed for the claimed guarantee. Check the adequacy of the abstract model separately from the behavior of any implementation. Neither a successful run nor a proof about one model establishes that a deployed path enforces its assumptions.
 

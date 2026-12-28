@@ -1,6 +1,6 @@
 ---
 title: Methodology to Requirements Mapping Specification
-version: 2026-12-28.1
+version: 2026-12-28.2
 program: ASES
 layer: Requirements
 document_type: Requirements Specification
@@ -201,10 +201,12 @@ State should be:
 - consistent
 - traceable
 
-The [execution architecture](../architecture/Execution%20Engine%20Vision.md#established-authority-and-continuity-requirements) derives the bounded Work Unit from Kernel-0. The [evidence packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) identifies the guarantees the substrate must support. Check the following cases separately.
+The [execution architecture](../architecture/Execution%20Engine%20Vision.md#established-authority-and-continuity-requirements) requires bounded Work Units to isolate models and their work. Kernel-0 must support these boundaries. The [evidence packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) identifies the guarantees the substrate must support. Check the following cases separately.
 
 | Situation | Required observation |
 | --- | --- |
+| Two Work Units with no grant between them | Each model can carry out permitted work in its own unit. Neither can read or change the other's work through an ungranted path. |
+| Withdrawal before commitment | A pending request may have passed an earlier check. It cannot commit using the withdrawn grant. |
 | Empty Work Unit | Identity and confinement persist with no execution, position, agent or resource allocation. |
 | Execution replaced at a continuing position | Accepted work and the position survive. An enabled successor can act. A pending request relying on the former tenure cannot commit. |
 | Governing grant replaced with identical scope | The old dependent grant remains invalid. Fresh authority must be established under the replacement. |

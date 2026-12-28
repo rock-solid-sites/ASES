@@ -6,7 +6,7 @@ document_type: Evidence Packet
 status: Active
 authority: Derived
 canonical_repository: ASES
-version: 2026-12-28.1
+version: 2026-12-28.2
 last_updated: 2026-12-28
 ---
 
@@ -14,7 +14,7 @@ last_updated: 2026-12-28
 
 ## Purpose
 
-Provide a compact, realization-neutral evidence base for reasoning about the smallest authoritative substrate required by EDASES.
+Identify the smallest object that can constrain computation while meeting the required guarantees. ASES requires Work Units to isolate models and their work. Evaluate proposed reductions against that requirement, including both permitted and forbidden effects.
 
 This packet records established requirements and boundaries. It does not define Kernel-0's internal ontology, primitive vocabulary, state representation, transition vocabulary, implementation architecture, or verification technology.
 
@@ -61,6 +61,8 @@ A protected effect must satisfy the current authority and invariants for the who
 
 ### History and currentness
 
+A candidate must represent enough internal time to distinguish changes whose order determines permission. For example, the same request may commit before withdrawal and must fail under the withdrawn grant afterward. A representation that loses that distinction cannot meet both requirements. This is the ordering problem captured by ORDER. It leaves the choice of mechanism open.
+
 An accepted event cannot become unaccepted by rolling back a representation. Compensation is a further event. Irreversibility of history implies neither growth of authority nor a universal ordering of independent changes.
 
 Consider two histories with the same surviving local record. In one the grant remains live. In the other it was withdrawn and the record was rolled back. A decision using only that record must give the same answer in both cases. It cannot safely reopen the first while refusing the second. Recovery needs distinguishing current evidence under the stated failure assumptions or must withhold use. The absence of usable authority does not erase durable contents.
@@ -103,7 +105,7 @@ Inactive Work Units and Attachment Points should not inherently require resident
 
 ## Work Unit as an adequacy constraint
 
-The [execution architecture](../../architecture/Execution%20Engine%20Vision.md#work-unit-and-conditional-relationships) derives the Work Unit directly from the authority boundary. Use of resources, attachments, execution and nested relationships depends on authority binding them to the bounded work. This direction of dependence does not require Kernel-0 to contain a Work Unit type, an attachment registry or an execution object.
+The [execution architecture](../../architecture/Execution%20Engine%20Vision.md#work-unit-and-conditional-relationships) requires Work Units for isolation. Their policy specifies which resources, attachments, execution and nested relationships are authorized. Supporting this policy does not require Kernel-0 to contain a Work Unit type, an attachment registry or an execution object.
 
 A proposed substrate must support both an idle bounded object with no attachments and a configured object with independently replaceable positions. It must allow enabled work under current grants as well as exclude obsolete authority. Rejecting every request would satisfy only the exclusion half.
 
