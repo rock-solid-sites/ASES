@@ -1,6 +1,6 @@
 ---
 title: Execution Engine Vision
-version: 2026-12-01.1
+version: 2026-12-28.1
 program: ASES
 layer: Architecture
 document_type: Architecture Vision
@@ -14,7 +14,7 @@ depends_on:
 related_documents:
   - docs/historical/Engine Architecture and Experiment History.md
   - docs/architecture/Task-Scoped Information Architecture Decision 2026-11-21.md
-last_updated: 2026-12-01
+last_updated: 2026-12-28
 ---
 
 # Execution Engine Vision
@@ -27,17 +27,41 @@ The engine should coordinate durable work, enforce authority at the actual effec
 
 ## Established authority and continuity requirements
 
-The [Kernel-0 Evidence Packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) is the realization-neutral source for substrate requirements and their unresolved semantic questions. It is intentionally not expanded with November implementation findings: it remains suitable as neutral input to open derivation.
+Kernel-0 governs which changes count as authoritative. The Work Unit is its sole direct expression in the ASES work model. It is the first **derived** construct. Everything bound to a Work Unit is conditional on its current authority.
 
-- **Kernel:** governs authoritative state and permitted authoritative change. An executor's identity, instructions, declared role or claims do not confer authority. An invalid request must not cause partial or different authoritative mutation; stale or revoked execution authority must not remain usable.
-- **Work Unit → Attachment Point → Execution:** durable work, durable executor-facing continuity position, replaceable execution. These are consumer requirements on the substrate, not an assertion that all three are Kernel objects. Replacing an execution must preserve continuing work identity while excluding superseded execution authority.
-- **Verification:** distinguish semantic adequacy of a model from implementation conformance and evidence of real behavior. Formal claims are conditional on explicit trusted assumptions. Local process histories, synthetic property tests and a correctly functioning ledger each establish only their tested properties.
+### Kernel-0 and the source of authority
 
-Single/sequential/concurrent execution, resource sharing/isolation, and higher-level role profiles are configurations, not separate Kernel modes. Keep orchestration, semantic judgment, observation, resource management, issue tracking, review and project knowledge outside the Kernel unless a necessary authoritative guarantee demonstrates otherwise. No language, database, workflow engine, graph store, scheduler or hosting platform is selected by this vision.
+The design question is how little must be trusted to exclude unauthorized change. Start with authority. A computation can produce a perfectly correct result and still have no standing to commit it. The governed computation cannot supply its own permission, certify that a past grant is still live, or enlarge what it received. This applies equally to a model, a deterministic program and a restarted coordinator.
+
+The higher authority determines the grant. Kernel-0 gives that decision effect at the point where a change would become authoritative. A lower action can exercise delegated power within its limits. It cannot make itself a source of power. A new governing grant supersedes the old one and invalidates every lower grant derived from it, even where the new scope looks identical. Any continuing permission must be grounded in the new grant.
+
+Revocation is immediate in the order of the affected decisions. A pending request loses the ability to commit under the withdrawn grant. An effect already committed remains part of history, even if its receipt arrives later. Physical cancellation, remote delivery and recovery of lost evidence each need an explicit contract. The [Kernel-0 Evidence Packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) sets out these requirements without choosing a processor, clock, compiler, scheduler or storage scheme.
+
+### Work Unit and conditional relationships
+
+A **Work Unit** is a durable, bounded identity for work. It can be empty, with no running computation, attached agent, allocated capacity or child. The boundary remains in force while the work is idle. A grant binds a relationship to that particular Work Unit. The Work Unit determines which authorized relationships are available to activity inside it. An attached tool, resource or executor cannot attach itself, keep a grant alive or govern the Work Unit by possessing a handle.
+
+- A **resource** supports or limits activity. Allocation alone gives no callable interface. An **attachment** makes a particular interaction across the boundary available within its grant. Inbound access, outward effects and export each require the applicable authority.
+- **Execution** describes activity inside the boundary. Where work needs a continuing executor-facing position (an **Attachment Point**), that position survives replacement. Its former occupant loses eligibility. The same process may return only under current authority. A Work Unit can have zero, one or several such positions.
+- **Containment** imposes every applicable outer restriction. A child needs its own grant. Possession by a parent confers neither automatic inheritance by the child nor automatic management rights on code running in the parent.
+
+For example, a coordinator may choose between two claims on the same CPU allowance only under delegated allocation authority. The choice of winner belongs to coordination. The protected change must respect the current grant and joint limit. Kernel-0 needs no concept of a CPU or scheduling algorithm.
+
+### Recovery and disposition
+
+Keep identity, provenance, containment, grants and lifecycle facts protected from edits by the work itself. An authentic record can still be obsolete. Restart establishes no authority. Reopen only on trustworthy evidence of the current governing state and outstanding effects. An equivalent current view can suffice without replaying every event. Where current authority cannot be established, no permission can be exercised and surviving work stays sealed.
+
+Withdrawal of a grant, sealing of a boundary and destruction of the Work Unit are different events. Sealing preserves bounded contents while disabling activity. Destruction requires authorized transfer or disposal of all dependent durable contents, including children. Interruption must preserve confinement. Moving a sealed child to another parent cannot widen its authority. Every retained grant must fit the destination or be narrowed or withdrawn in the same authorized change.
+
+### Interpretation and evidence
+
+The [September component design, sections A–L](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/architecture/EDASES%20Work%20Unit%20Component%20Design.md) superseded the earlier mandatory three-level hierarchy. References to a Work Unit, Attachment Point and Execution together describe a continuity requirement where that configuration applies. The [foundational reduction](https://github.com/rock-solid-sites/ASES/blob/741abfb905a270a90cab62213cf74fcda257b223/docs/research/work-unit-0/Work-Unit-0-Foundational-Reduction.md) explains how the bounded object can be derived. The [December reconstruction](../research/kernel-0/Kernel-Work-Unit-Reconstruction.md) examines a particular model with replaceable positions. Neither construction fixes Kernel-0's vocabulary.
+
+Keep semantic judgment, orchestration, resource management, observation and role profiles above the substrate. Identify every trusted dependency needed for the claimed guarantee. Check the adequacy of the abstract model separately from the behavior of any implementation. Neither a successful run nor a proof about one model establishes that a deployed path enforces its assumptions.
 
 ## Agents and Consoles above the substrate
 
-The [Agent/Role/Model/Console methodology](../methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) distinguishes continuing functional participants from replaceable reasoning engines and executions. Agent continuity is a higher-level responsibility, not a replacement for the Work Unit/Attachment Point/Execution guarantees. A Console is a role-facing interface to existing information, instruments, evidence, coordination and recovery capabilities. Strategy and researchers/builders retain scientific and engineering judgment; Orchestration controls authorized execution and resource coordination. A Research Console is one specialization; existing Researcher Harness mechanisms are experimental and independently qualify only their tested slices.
+The [Agent/Role/Model/Console methodology](../methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles) distinguishes continuing functional participants from replaceable reasoning engines and executions. Agent continuity is a higher-level responsibility, not a replacement for the guarantees for work and any continuing positions. A Console is a role-facing interface to existing information, instruments, evidence, coordination and recovery capabilities. Strategy and researchers/builders retain scientific and engineering judgment; Orchestration controls authorized execution and resource coordination. A Research Console is one specialization; existing Researcher Harness mechanisms are experimental and independently qualify only their tested slices.
 
 Do not infer new Kernel primitives, a resident agent process, provider-specific session identity, a unified service, automatic failover or a fixed UI from these requirements. Distinguish accepted authority and work state from replaceable model/context representations, controller observations and Console views. Model or Console replacement must not silently confer authority, lose required recoverable work, repeat unknown effects or defeat independence/provenance. The actual capability-compatible and authorized route remains a separate execution decision.
 
@@ -56,9 +80,9 @@ Recoverability means recovering authoritative state and the actual disposition o
 
 ## Current implementation and assurance position
 
-The November research has native authority/ownership and local Rust execution/custody experiments on **separate unmerged PR stacks**. They demonstrate specific bounded mechanisms and counterexamples, not an integrated Kernel, production launcher, universal security boundary or completed Work Unit model. The [engine architecture and experiment history](../historical/Engine%20Architecture%20and%20Experiment%20History.md) records source-pinned reports, earlier alternatives and current work pointers.
+The November research examined native authority/ownership and local Rust execution/custody experiments on separate experimental PR stacks. They demonstrate specific bounded mechanisms and counterexamples, not an integrated Kernel, production launcher, universal security boundary or completed Work Unit model. The [engine architecture and experiment history](../historical/Engine%20Architecture%20and%20Experiment%20History.md) records source-pinned reports, earlier alternatives and current work pointers.
 
-The latest prepared handoffs in [experimental PR #77](https://github.com/rock-solid-sites/ASES/pull/77) address a confirmed native pending-effect admission defect and Work Unit adequacy against the Rust prototype. They are preparation, not evidence of a repaired implementation or newly passing tests. In particular, native replacement of an execution for the same Work Unit and Attachment Point, with atomic exclusion of the old authority, remains a discriminating adequacy question. Neither a durable job ID nor a process exit check is sufficient.
+The handoffs in [experimental PR #77](https://github.com/rock-solid-sites/ASES/pull/77) address a confirmed native pending-effect admission defect and Work Unit adequacy against the Rust prototype. They are preparation, not evidence of a repaired implementation or newly passing tests. In particular, native replacement of an execution at the same continuing position within a Work Unit, with atomic exclusion of the old authority, is a discriminating adequacy question. Neither a durable job ID nor a process exit check is sufficient. The [December research index](../research/kernel-0/README.md) distinguishes later bounded results from independent acceptance.
 
 Human integration planning is ASES-8; current technical continuation is WNASES-4, with dependency inventory and independent replay tracked separately. Consult current work records and pinned source before dispatching. Do not merge experimental components or revive the retired Crosslink/VPS setup on the strength of this vision.
 

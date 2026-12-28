@@ -6,7 +6,8 @@ document_type: Evidence Packet
 status: Active
 authority: Derived
 canonical_repository: ASES
-last_updated: 2026-09-26
+version: 2026-12-28.1
+last_updated: 2026-12-28
 ---
 
 # Kernel-0 Evidence Packet
@@ -24,7 +25,7 @@ Earlier kernel designs and implementation experiments are provenance and mechani
 This packet was reconciled from the later EDASES work on:
 
 - the minimal execution substrate;
-- the Work Unit / Attachment Point / Execution architecture;
+- the bounded Work Unit and the continuity of any required executor-facing positions;
 - state-machine determinism and model adequacy;
 - formal-verification boundaries;
 - later kernel-verification discussion, including reduction of trusted assumptions;
@@ -54,7 +55,15 @@ Executors may exercise only authority actually granted to them.
 
 Authority that has ceased to be valid must not remain usable merely because an old executor, process, session, or representation still exists.
 
-Where the architecture requires exclusivity, incompatible authoritative states must not coexist.
+A lower action may exercise a live grant and, where delegated, narrow it. No combination of its own outputs, retries or restarts can supply missing authority. Replacing a governing grant invalidates grants that depended on its predecessor. This dependency matters even when the predecessor and replacement allow the same operations.
+
+A protected effect must satisfy the current authority and invariants for the whole change at commitment. Earlier validation cannot authorize a later effect across an intervening withdrawal. Where the architecture requires exclusivity, incompatible authoritative states must not coexist.
+
+### History and currentness
+
+An accepted event cannot become unaccepted by rolling back a representation. Compensation is a further event. Irreversibility of history implies neither growth of authority nor a universal ordering of independent changes.
+
+Consider two histories with the same surviving local record. In one the grant remains live. In the other it was withdrawn and the record was rolled back. A decision using only that record must give the same answer in both cases. It cannot safely reopen the first while refusing the second. Recovery needs distinguishing current evidence under the stated failure assumptions or must withhold use. The absence of usable authority does not erase durable contents.
 
 ### Durable work and disposable execution
 
@@ -62,15 +71,9 @@ The durable object is the work, not the executor.
 
 A Work Unit persists independently of a particular model, process, provider, or session.
 
-An Attachment Point provides durable continuity for an executor-facing position within a Work Unit.
+A Work Unit may be empty. Where replacement must preserve a continuing position, the Attachment Point names that continuity. Execution is the activity that may come and go at such a position.
 
-An Execution is temporary and replaceable.
-
-Executor loss must not itself destroy authoritative work state required for continuation.
-
-A stale or superseded Execution must not be able to mutate current authoritative state merely because it previously had access.
-
-Replacing an executor must not require treating the continuing work as a new piece of work.
+Executor loss must preserve accepted work and required positions. A successor may act under its own current grant. A delayed request from its predecessor cannot use the old grant to commit. A delayed report about an earlier commitment can still be true.
 
 ### Configuration rather than special modes
 
@@ -100,19 +103,9 @@ Inactive Work Units and Attachment Points should not inherently require resident
 
 ## Work Unit as an adequacy constraint
 
-The established architecture is:
+The [execution architecture](../../architecture/Execution%20Engine%20Vision.md#work-unit-and-conditional-relationships) derives the Work Unit directly from the authority boundary. Use of resources, attachments, execution and nested relationships depends on authority binding them to the bounded work. This direction of dependence does not require Kernel-0 to contain a Work Unit type, an attachment registry or an execution object.
 
-```text
-Work Unit
-    └── Attachment Point
-            └── Execution
-```
-
-These concepts constrain what the substrate must be capable of supporting.
-
-They must not automatically be projected into Kernel-0 as kernel objects, state variables, or primitive concepts.
-
-The relevant question is whether the required Work Unit guarantees can be expressed and enforced by the eventual Kernel-0 model.
+A proposed substrate must support both an idle bounded object with no attachments and a configured object with independently replaceable positions. It must allow enabled work under current grants as well as exclude obsolete authority. Rejecting every request would satisfy only the exclusion half.
 
 The Work Unit design intentionally left lower-level questions unresolved, including exact state machines, persistence representation, capability-composition semantics, and concrete resource-enforcement mechanisms. Those unresolved choices must not be silently imported into Kernel-0.
 
@@ -184,6 +177,6 @@ This packet does not answer:
 - which architectural concepts can remain entirely outside Kernel-0;
 - what realization strategy should eventually be used.
 
-Resolving those questions is the purpose of the next reasoning stage.
+The [research index](README.md) tracks candidate answers and their limits. The [original packet](https://github.com/rock-solid-sites/ASES/blob/854ff56afe6819b62eb0023cbe44598be2520311/docs/research/kernel-0/Kernel-0-Evidence-Packet.md) remains available for reproducing earlier studies.
 
 If the established requirements are inconsistent, incomplete, or force a distinction not previously recognized, that is a valid result and should be exposed rather than hidden by adding an implementation convention.

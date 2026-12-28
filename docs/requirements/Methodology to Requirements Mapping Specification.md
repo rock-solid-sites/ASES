@@ -1,6 +1,6 @@
 ---
 title: Methodology to Requirements Mapping Specification
-version: 2026-12-01.1
+version: 2026-12-28.1
 program: ASES
 layer: Requirements
 document_type: Requirements Specification
@@ -20,7 +20,7 @@ related_documents:
   - Evaluation Framework
 
 supersedes: []
-last_updated: 2026-12-01
+last_updated: 2026-12-28
 ---
 
 # Methodology → Requirements Mapping
@@ -169,7 +169,7 @@ The execution system should coordinate rather than replace participants.
 
 Derive the following from the [Agent, Role, Model and Console methodology](../methodology/AI%20Orchestration%20Guide.md#agents-roles-models-and-consoles). The execution system shall support these behaviours where applicable; implementation can use existing components or human-supervised operations.
 
-- Distinguish Agent identity and Role assignment, actual Model/route, Execution and continuing Work Unit position. Support authorized capability-compatible replacement without granting obsolete execution authority or assuming identical reasoning. Preserve actual provenance for independent review.
+- Distinguish Agent identity and Role assignment, actual Model/route, execution and any continuing Work Unit position. Support authorized capability-compatible replacement without granting obsolete execution authority or assuming identical reasoning. Preserve actual provenance for independent review.
 - Make relevant governing context, authorized instruments/operations, communication, evidence/verification and recoverable position available through role-appropriate Console interfaces. Reuse shared capabilities and actual authority boundaries; do not require a separate GUI, service, database or a dedicated implementation per role.
 - Support research continuity across independent branch completion and blocked prerequisites, including scope-relevant next questions, explicit assumptions and conditional findings. Provide targeted evidence retrieval, proof/counterexample instruments, experiment preparation and bounded requests to existing authorized controllers where relevant and qualified. Keep scientific judgment with the assigned participants.
 - Separate caller-side admission, funding, model/host selection, external resource monitoring, execution disposition and recovery from worker task views. Support the applicable allowance-driven, duration-driven or bounded-work policy without treating exhaustion as scientific completion.
@@ -201,7 +201,17 @@ State should be:
 - consistent
 - traceable
 
-State transitions should only occur when permitted by the methodology and actual granted authority. The [Kernel-0 Evidence Packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) states the established substrate constraints: external bounded authority; durable Work Unit and Attachment Point; disposable Execution; stale-authority exclusion; and separately verified model adequacy and realization correspondence. These constraints do not freeze primitive vocabulary or assign all higher-level concepts to the Kernel.
+The [execution architecture](../architecture/Execution%20Engine%20Vision.md#established-authority-and-continuity-requirements) derives the bounded Work Unit from Kernel-0. The [evidence packet](../research/kernel-0/Kernel-0-Evidence-Packet.md) identifies the guarantees the substrate must support. Check the following cases separately.
+
+| Situation | Required observation |
+| --- | --- |
+| Empty Work Unit | Identity and confinement persist with no execution, position, agent or resource allocation. |
+| Execution replaced at a continuing position | Accepted work and the position survive. An enabled successor can act. A pending request relying on the former tenure cannot commit. |
+| Governing grant replaced with identical scope | The old dependent grant remains invalid. Fresh authority must be established under the replacement. |
+| Withdrawal after commitment but before reply | The earlier result remains historical fact. It confers no permission for a fresh effect. |
+| Restart with an authentic but possibly stale record | Keep surviving work sealed until current authority is established. Restart alone changes no permission. |
+
+These are observable requirements. Their representation remains open. Model adequacy and implementation conformance require separate evidence.
 
 ---
 

@@ -1,5 +1,7 @@
 # Kernel-0 research
 
+**Start with the [authority boundary and derived Work Unit](../../architecture/Execution%20Engine%20Vision.md#established-authority-and-continuity-requirements).** The [requirements packet](Kernel-0-Evidence-Packet.md) separates what the substrate must support from the representations explored below. A continuing position is required where the work calls for replacement. An empty Work Unit needs none.
+
 **Verification status · 14 December 2026.** [W6 decision order and outstanding evidence gaps](W6-decision-and-reply-order.md) distinguishes the held-request control from an unread successful reply and records corrections required before relying on the existing solver and checker results. Independent acceptance remains open.
 
 **Minimality.** The [Work Unit reconstruction](Kernel-Work-Unit-Reconstruction.md) derives a state count for the fixed owner. [One conditional insertion](One-conditional-insertion-for-the-fixed-owner.md) characterizes the intervening changes that invalidate a prepared mutation. [Coordination in the fixed owner](Coordination-in-the-fixed-owner.md) derives an exact compatibility test for overlapping fresh mutations and separates conflict from precedence. [Unilateral fence completion](Unilateral-fence-completion.md) tests whether the trusted side can reach and report a safe replacement without the outgoing execution. These are paper arguments. The insertion construction trades retained history for a simpler write operation.
